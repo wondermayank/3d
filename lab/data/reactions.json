@@ -1,0 +1,3562 @@
+[
+  {
+    "id": "hcl_naoh",
+    "reactants": [
+      {
+        "id": "HCl",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "NaOH",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "NaCl",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "H2O",
+        "coeff": 1,
+        "state": "l"
+      }
+    ],
+    "equation": "HCl(aq) + NaOH(aq) -> NaCl(aq) + H2O(l)",
+    "type": "acid-base",
+    "minTempC": 0,
+    "maxTempC": 100,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -57.3,
+    "activationEnergyKJ": 15,
+    "observations": {
+      "colorBefore": "#E2E8F0",
+      "colorAfter": "#E2E8F0",
+      "gas": null,
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Clear solutions warm up as neutral salt water forms."
+    },
+    "explanation": "Strong acid HCl donates a proton to OH- from NaOH, forming water and aqueous sodium chloride.",
+    "safetyNote": "Both HCl and NaOH are corrosive; mix slowly while wearing goggles."
+  },
+  {
+    "id": "h2so4_naoh",
+    "reactants": [
+      {
+        "id": "H2SO4",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "NaOH",
+        "coeff": 2,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "Na2SO4",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "H2O",
+        "coeff": 2,
+        "state": "l"
+      }
+    ],
+    "equation": "H2SO4(aq) + 2 NaOH(aq) -> Na2SO4(aq) + 2 H2O(l)",
+    "type": "acid-base",
+    "minTempC": 0,
+    "maxTempC": 100,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -114.6,
+    "activationEnergyKJ": 15,
+    "observations": {
+      "colorBefore": "#CBD5E1",
+      "colorAfter": "#E2E8F0",
+      "gas": null,
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Noticeable temperature rise as diprotic sulfuric acid neutralizes."
+    },
+    "explanation": "One mole of diprotic H2SO4 neutralizes two moles of NaOH to yield sodium sulfate and water.",
+    "safetyNote": "Strong acid + strong base releases significant heat."
+  },
+  {
+    "id": "hno3_koh",
+    "reactants": [
+      {
+        "id": "HNO3",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "KOH",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "KNO3",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "H2O",
+        "coeff": 1,
+        "state": "l"
+      }
+    ],
+    "equation": "HNO3(aq) + KOH(aq) -> KNO3(aq) + H2O(l)",
+    "type": "acid-base",
+    "minTempC": 0,
+    "maxTempC": 100,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -57.3,
+    "activationEnergyKJ": 15,
+    "observations": {
+      "colorBefore": "#F1F5F9",
+      "colorAfter": "#F1F5F9",
+      "gas": null,
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Warm colorless solution of potassium nitrate forms."
+    },
+    "explanation": "Nitric acid neutralizes potassium hydroxide in a 1:1 molar proton transfer.",
+    "safetyNote": "Corrosive reagents; avoid skin contact."
+  },
+  {
+    "id": "hcl_koh",
+    "reactants": [
+      {
+        "id": "HCl",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "KOH",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "KCl",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "H2O",
+        "coeff": 1,
+        "state": "l"
+      }
+    ],
+    "equation": "HCl(aq) + KOH(aq) -> KCl(aq) + H2O(l)",
+    "type": "acid-base",
+    "minTempC": 0,
+    "maxTempC": 100,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -57.3,
+    "activationEnergyKJ": 15,
+    "observations": {
+      "colorBefore": "#E2E8F0",
+      "colorAfter": "#E2E8F0",
+      "gas": null,
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Solution warms slightly and pH approaches 7."
+    },
+    "explanation": "H+ ions from HCl combine with OH- ions from KOH to form neutral KCl solution.",
+    "safetyNote": "Wear eye protection when handling strong acids and alkalis."
+  },
+  {
+    "id": "ch3cooh_naoh",
+    "reactants": [
+      {
+        "id": "CH3COOH",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "NaOH",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "CH3COONa",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "H2O",
+        "coeff": 1,
+        "state": "l"
+      }
+    ],
+    "equation": "CH3COOH(aq) + NaOH(aq) -> CH3COONa(aq) + H2O(l)",
+    "type": "acid-base",
+    "minTempC": 0,
+    "maxTempC": 100,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -55.2,
+    "activationEnergyKJ": 18,
+    "observations": {
+      "colorBefore": "#F8FAFC",
+      "colorAfter": "#F8FAFC",
+      "gas": null,
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Vinegar odor fades as sodium acetate solution forms."
+    },
+    "explanation": "Weak acetic acid transfers a proton to strong base OH-, producing sodium acetate.",
+    "safetyNote": "NaOH is caustic; rinse thoroughly on contact."
+  },
+  {
+    "id": "hcl_caoh2",
+    "reactants": [
+      {
+        "id": "HCl",
+        "coeff": 2,
+        "state": "aq"
+      },
+      {
+        "id": "Ca(OH)2",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "CaCl2",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "H2O",
+        "coeff": 2,
+        "state": "l"
+      }
+    ],
+    "equation": "2 HCl(aq) + Ca(OH)2(aq) -> CaCl2(aq) + 2 H2O(l)",
+    "type": "acid-base",
+    "minTempC": 0,
+    "maxTempC": 100,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -114.0,
+    "activationEnergyKJ": 15,
+    "observations": {
+      "colorBefore": "#F1F5F9",
+      "colorAfter": "#F1F5F9",
+      "gas": null,
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Cloudy limewater clears up as soluble CaCl2 forms."
+    },
+    "explanation": "Two moles of HCl neutralize one mole of dibasic calcium hydroxide.",
+    "safetyNote": "Eye protection required for alkaline limewater and HCl."
+  },
+  {
+    "id": "h2so4_koh",
+    "reactants": [
+      {
+        "id": "H2SO4",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "KOH",
+        "coeff": 2,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "K2SO4",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "H2O",
+        "coeff": 2,
+        "state": "l"
+      }
+    ],
+    "equation": "H2SO4(aq) + 2 KOH(aq) -> K2SO4(aq) + 2 H2O(l)",
+    "type": "acid-base",
+    "minTempC": 0,
+    "maxTempC": 100,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -114.5,
+    "activationEnergyKJ": 15,
+    "observations": {
+      "colorBefore": "#CBD5E1",
+      "colorAfter": "#E2E8F0",
+      "gas": null,
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Exothermic neutralization yields clear potassium sulfate."
+    },
+    "explanation": "Diprotic H2SO4 reacts with two equivalents of KOH.",
+    "safetyNote": "Corrosive acid/base pair."
+  },
+  {
+    "id": "hcl_nh3",
+    "reactants": [
+      {
+        "id": "HCl",
+        "coeff": 1,
+        "state": "g"
+      },
+      {
+        "id": "NH3",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "products": [
+      {
+        "id": "NH4Cl",
+        "coeff": 1,
+        "state": "s"
+      }
+    ],
+    "equation": "HCl(g) + NH3(g) -> NH4Cl(s)",
+    "type": "acid-base",
+    "minTempC": 0,
+    "maxTempC": 120,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -176.0,
+    "activationEnergyKJ": 10,
+    "observations": {
+      "colorBefore": "#CBD5E1",
+      "colorAfter": "#FFFFFF",
+      "gas": null,
+      "precipitate": "NH4Cl white smoke",
+      "precipitateColor": "#FFFFFF",
+      "heat": "exothermic",
+      "summary": "Dense white smoke of solid ammonium chloride forms where the gases meet."
+    },
+    "explanation": "Ammonia gas accepts a proton from gaseous HCl in a gas-phase Lewis/Bronsted acid-base reaction.",
+    "safetyNote": "Perform inside a fume hood; both gases irritate airways."
+  },
+  {
+    "id": "hno3_nh3",
+    "reactants": [
+      {
+        "id": "HNO3",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "NH3",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "NH4NO3",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "equation": "HNO3(aq) + NH3(aq) -> NH4NO3(aq)",
+    "type": "acid-base",
+    "minTempC": 0,
+    "maxTempC": 90,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -52.0,
+    "activationEnergyKJ": 15,
+    "observations": {
+      "colorBefore": "#F1F5F9",
+      "colorAfter": "#F1F5F9",
+      "gas": null,
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Clear warm ammonium nitrate solution forms."
+    },
+    "explanation": "Aqueous ammonia accepts a proton from nitric acid.",
+    "safetyNote": "Educational aqueous neutralization only; avoid heating dry nitrate salts."
+  },
+  {
+    "id": "hcl_mgo",
+    "reactants": [
+      {
+        "id": "HCl",
+        "coeff": 2,
+        "state": "aq"
+      },
+      {
+        "id": "MgO",
+        "coeff": 1,
+        "state": "s"
+      }
+    ],
+    "products": [
+      {
+        "id": "MgCl2",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "H2O",
+        "coeff": 1,
+        "state": "l"
+      }
+    ],
+    "equation": "2 HCl(aq) + MgO(s) -> MgCl2(aq) + H2O(l)",
+    "type": "acid-base",
+    "minTempC": 10,
+    "maxTempC": 100,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -151.0,
+    "activationEnergyKJ": 25,
+    "observations": {
+      "colorBefore": "#FFFFFF",
+      "colorAfter": "#F1F5F9",
+      "gas": null,
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "White magnesium oxide powder dissolves into a clear solution."
+    },
+    "explanation": "Basic metal oxide MgO reacts with hydrochloric acid to form soluble magnesium chloride and water.",
+    "safetyNote": "Corrosive acid; stir gently."
+  },
+  {
+    "id": "h2so4_cuo",
+    "reactants": [
+      {
+        "id": "H2SO4",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "CuO",
+        "coeff": 1,
+        "state": "s"
+      }
+    ],
+    "products": [
+      {
+        "id": "CuSO4",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "H2O",
+        "coeff": 1,
+        "state": "l"
+      }
+    ],
+    "equation": "H2SO4(aq) + CuO(s) -> CuSO4(aq) + H2O(l)",
+    "type": "acid-base",
+    "minTempC": 35,
+    "maxTempC": 100,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -90.0,
+    "activationEnergyKJ": 35,
+    "observations": {
+      "colorBefore": "#1E293B",
+      "colorAfter": "#0EA5E9",
+      "gas": null,
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Black CuO powder dissolves when warmed, turning the solution sky blue."
+    },
+    "explanation": "Basic copper(II) oxide dissolves in sulfuric acid to produce blue aqueous CuSO4.",
+    "safetyNote": "Warm gently; avoid boiling sulfuric acid."
+  },
+  {
+    "id": "hcl_cao",
+    "reactants": [
+      {
+        "id": "HCl",
+        "coeff": 2,
+        "state": "aq"
+      },
+      {
+        "id": "CaO",
+        "coeff": 1,
+        "state": "s"
+      }
+    ],
+    "products": [
+      {
+        "id": "CaCl2",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "H2O",
+        "coeff": 1,
+        "state": "l"
+      }
+    ],
+    "equation": "2 HCl(aq) + CaO(s) -> CaCl2(aq) + H2O(l)",
+    "type": "acid-base",
+    "minTempC": 0,
+    "maxTempC": 100,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -195.0,
+    "activationEnergyKJ": 15,
+    "observations": {
+      "colorBefore": "#F8FAFC",
+      "colorAfter": "#F1F5F9",
+      "gas": null,
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Quicklime dissolves rapidly with strong heat release."
+    },
+    "explanation": "Basic calcium oxide reacts vigorously with HCl to form aqueous calcium chloride.",
+    "safetyNote": "Strong exotherm; wear goggles."
+  },
+  {
+    "id": "hcl_caco3",
+    "reactants": [
+      {
+        "id": "HCl",
+        "coeff": 2,
+        "state": "aq"
+      },
+      {
+        "id": "CaCO3",
+        "coeff": 1,
+        "state": "s"
+      }
+    ],
+    "products": [
+      {
+        "id": "CaCl2",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "H2O",
+        "coeff": 1,
+        "state": "l"
+      },
+      {
+        "id": "CO2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "2 HCl(aq) + CaCO3(s) -> CaCl2(aq) + H2O(l) + CO2(g)",
+    "type": "acid-base",
+    "minTempC": 0,
+    "maxTempC": 100,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -18.0,
+    "activationEnergyKJ": 20,
+    "observations": {
+      "colorBefore": "#F8FAFC",
+      "colorAfter": "#F1F5F9",
+      "gas": "CO2 bubbles",
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Brisk effervescence as marble/chalk fizzes, releasing CO2 gas."
+    },
+    "explanation": "Acid protonates carbonate ions into unstable H2CO3, which immediately splits into H2O and CO2 bubbles.",
+    "safetyNote": "Avoid sealed containers so CO2 pressure cannot build up."
+  },
+  {
+    "id": "hcl_nahco3",
+    "reactants": [
+      {
+        "id": "HCl",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "NaHCO3",
+        "coeff": 1,
+        "state": "s"
+      }
+    ],
+    "products": [
+      {
+        "id": "NaCl",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "H2O",
+        "coeff": 1,
+        "state": "l"
+      },
+      {
+        "id": "CO2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "HCl(aq) + NaHCO3(s) -> NaCl(aq) + H2O(l) + CO2(g)",
+    "type": "acid-base",
+    "minTempC": 0,
+    "maxTempC": 100,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": 12.0,
+    "activationEnergyKJ": 15,
+    "observations": {
+      "colorBefore": "#FFFFFF",
+      "colorAfter": "#F1F5F9",
+      "gas": "CO2 bubbles",
+      "precipitate": null,
+      "heat": "endothermic",
+      "summary": "Rapid fizzing and slight cooling as CO2 escapes."
+    },
+    "explanation": "Baking soda reacts instantaneously with HCl, releasing carbon dioxide gas and absorbing a small amount of heat.",
+    "safetyNote": "Vent CO2 gas safely."
+  },
+  {
+    "id": "ch3cooh_nahco3",
+    "reactants": [
+      {
+        "id": "CH3COOH",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "NaHCO3",
+        "coeff": 1,
+        "state": "s"
+      }
+    ],
+    "products": [
+      {
+        "id": "CH3COONa",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "H2O",
+        "coeff": 1,
+        "state": "l"
+      },
+      {
+        "id": "CO2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "CH3COOH(aq) + NaHCO3(s) -> CH3COONa(aq) + H2O(l) + CO2(g)",
+    "type": "acid-base",
+    "minTempC": 0,
+    "maxTempC": 90,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": 14.0,
+    "activationEnergyKJ": 15,
+    "observations": {
+      "colorBefore": "#FFFFFF",
+      "colorAfter": "#F8FAFC",
+      "gas": "CO2 bubbles",
+      "precipitate": null,
+      "heat": "endothermic",
+      "summary": "Classic volcano fizz: abundant CO2 foam and cool solution."
+    },
+    "explanation": "Acetic acid reacts with sodium bicarbonate to form sodium acetate, water, and carbon dioxide gas.",
+    "safetyNote": "Safe classroom demonstration."
+  },
+  {
+    "id": "hcl_na2co3",
+    "reactants": [
+      {
+        "id": "HCl",
+        "coeff": 2,
+        "state": "aq"
+      },
+      {
+        "id": "Na2CO3",
+        "coeff": 1,
+        "state": "s"
+      }
+    ],
+    "products": [
+      {
+        "id": "NaCl",
+        "coeff": 2,
+        "state": "aq"
+      },
+      {
+        "id": "H2O",
+        "coeff": 1,
+        "state": "l"
+      },
+      {
+        "id": "CO2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "2 HCl(aq) + Na2CO3(s) -> 2 NaCl(aq) + H2O(l) + CO2(g)",
+    "type": "acid-base",
+    "minTempC": 0,
+    "maxTempC": 100,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -25.0,
+    "activationEnergyKJ": 18,
+    "observations": {
+      "colorBefore": "#F8FAFC",
+      "colorAfter": "#F1F5F9",
+      "gas": "CO2 bubbles",
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Vigorous bubbling of CO2 as washing soda dissolves."
+    },
+    "explanation": "Carbonate ions accept two protons to yield water and carbon dioxide.",
+    "safetyNote": "Acid splash hazard during brisk fizzing; wear goggles."
+  },
+  {
+    "id": "h2so4_na2co3",
+    "reactants": [
+      {
+        "id": "H2SO4",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "Na2CO3",
+        "coeff": 1,
+        "state": "s"
+      }
+    ],
+    "products": [
+      {
+        "id": "Na2SO4",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "H2O",
+        "coeff": 1,
+        "state": "l"
+      },
+      {
+        "id": "CO2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "H2SO4(aq) + Na2CO3(s) -> Na2SO4(aq) + H2O(l) + CO2(g)",
+    "type": "acid-base",
+    "minTempC": 0,
+    "maxTempC": 100,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -32.0,
+    "activationEnergyKJ": 18,
+    "observations": {
+      "colorBefore": "#F8FAFC",
+      "colorAfter": "#F1F5F9",
+      "gas": "CO2 bubbles",
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Strong fizzing releases CO2 gas."
+    },
+    "explanation": "Sulfuric acid displaces carbonic acid, decomposing into H2O and CO2.",
+    "safetyNote": "Corrosive acid."
+  },
+  {
+    "id": "h2so4_caco3",
+    "reactants": [
+      {
+        "id": "H2SO4",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "CaCO3",
+        "coeff": 1,
+        "state": "s"
+      }
+    ],
+    "products": [
+      {
+        "id": "CaSO4",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "H2O",
+        "coeff": 1,
+        "state": "l"
+      },
+      {
+        "id": "CO2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "H2SO4(aq) + CaCO3(s) -> CaSO4(s) + H2O(l) + CO2(g)",
+    "type": "acid-base",
+    "minTempC": 0,
+    "maxTempC": 100,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -20.0,
+    "activationEnergyKJ": 22,
+    "observations": {
+      "colorBefore": "#F8FAFC",
+      "colorAfter": "#E2E8F0",
+      "gas": "CO2 bubbles",
+      "precipitate": "CaSO4",
+      "precipitateColor": "#FFFFFF",
+      "heat": "exothermic",
+      "summary": "Initial CO2 fizz slows as insoluble white CaSO4 coats the marble."
+    },
+    "explanation": "Reaction forms sparingly soluble calcium sulfate which passivates the CaCO3 surface.",
+    "safetyNote": "Standard lab safety goggles."
+  },
+  {
+    "id": "h2so4_cuco3",
+    "reactants": [
+      {
+        "id": "H2SO4",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "CuCO3",
+        "coeff": 1,
+        "state": "s"
+      }
+    ],
+    "products": [
+      {
+        "id": "CuSO4",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "H2O",
+        "coeff": 1,
+        "state": "l"
+      },
+      {
+        "id": "CO2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "H2SO4(aq) + CuCO3(s) -> CuSO4(aq) + H2O(l) + CO2(g)",
+    "type": "acid-base",
+    "minTempC": 10,
+    "maxTempC": 100,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -24.0,
+    "activationEnergyKJ": 22,
+    "observations": {
+      "colorBefore": "#10B981",
+      "colorAfter": "#0EA5E9",
+      "gas": "CO2 bubbles",
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Green copper carbonate fizzes and dissolves into a bright blue CuSO4 solution."
+    },
+    "explanation": "Carbonate reacts with acid to emit CO2 while Cu2+ ions enter solution.",
+    "safetyNote": "Copper salts are harmful if ingested."
+  },
+  {
+    "id": "zn_hcl",
+    "reactants": [
+      {
+        "id": "Zn",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "HCl",
+        "coeff": 2,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "ZnCl2",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "H2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "Zn(s) + 2 HCl(aq) -> ZnCl2(aq) + H2(g)",
+    "type": "redox",
+    "minTempC": 5,
+    "maxTempC": 100,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -153.0,
+    "activationEnergyKJ": 25,
+    "observations": {
+      "colorBefore": "#94A3B8",
+      "colorAfter": "#F1F5F9",
+      "gas": "H2 bubbles",
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Zinc granules bubble steadily, liberating flammable hydrogen gas."
+    },
+    "explanation": "Zinc is above hydrogen in the reactivity series, reducing H+ to H2 gas while oxidizing to Zn2+.",
+    "safetyNote": "H2 gas is flammable; keep flames away except for controlled pop test."
+  },
+  {
+    "id": "mg_hcl",
+    "reactants": [
+      {
+        "id": "Mg",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "HCl",
+        "coeff": 2,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "MgCl2",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "H2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "Mg(s) + 2 HCl(aq) -> MgCl2(aq) + H2(g)",
+    "type": "redox",
+    "minTempC": 0,
+    "maxTempC": 100,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -462.0,
+    "activationEnergyKJ": 15,
+    "observations": {
+      "colorBefore": "#CBD5E1",
+      "colorAfter": "#F1F5F9",
+      "gas": "H2 rapid bubbles",
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Magnesium ribbon fizzes rapidly and warms the beaker as H2 escapes."
+    },
+    "explanation": "Reactive magnesium rapidly transfers electrons to hydrogen ions, forming MgCl2 and H2.",
+    "safetyNote": "Rapid H2 release and heat; keep ignition sources away."
+  },
+  {
+    "id": "fe_hcl",
+    "reactants": [
+      {
+        "id": "Fe",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "HCl",
+        "coeff": 2,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "FeCl2",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "H2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "Fe(s) + 2 HCl(aq) -> FeCl2(aq) + H2(g)",
+    "type": "redox",
+    "minTempC": 15,
+    "maxTempC": 100,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -88.0,
+    "activationEnergyKJ": 30,
+    "observations": {
+      "colorBefore": "#64748B",
+      "colorAfter": "#86EFAC",
+      "gas": "H2 bubbles",
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Slow H2 bubbles form and the solution turns pale green (Fe2+)."
+    },
+    "explanation": "Iron reduces H+ to hydrogen gas, producing pale-green iron(II) chloride.",
+    "safetyNote": "Vent hydrogen gas."
+  },
+  {
+    "id": "al_hcl",
+    "reactants": [
+      {
+        "id": "Al",
+        "coeff": 2,
+        "state": "s"
+      },
+      {
+        "id": "HCl",
+        "coeff": 6,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "AlCl3",
+        "coeff": 2,
+        "state": "aq"
+      },
+      {
+        "id": "H2",
+        "coeff": 3,
+        "state": "g"
+      }
+    ],
+    "equation": "2 Al(s) + 6 HCl(aq) -> 2 AlCl3(aq) + 3 H2(g)",
+    "type": "redox",
+    "minTempC": 20,
+    "maxTempC": 100,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -1050.0,
+    "activationEnergyKJ": 35,
+    "observations": {
+      "colorBefore": "#CBD5E1",
+      "colorAfter": "#F1F5F9",
+      "gas": "H2 vigorous bubbles",
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "After dissolving the thin oxide layer, aluminum reacts vigorously with heat and H2 gas."
+    },
+    "explanation": "Aluminum reduces H+ once its protective Al2O3 skin is breached by chloride ions.",
+    "safetyNote": "Very exothermic; use small pieces in open vessel."
+  },
+  {
+    "id": "zn_h2so4",
+    "reactants": [
+      {
+        "id": "Zn",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "H2SO4",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "ZnSO4",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "H2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "Zn(s) + H2SO4(aq) -> ZnSO4(aq) + H2(g)",
+    "type": "redox",
+    "minTempC": 5,
+    "maxTempC": 100,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -154.0,
+    "activationEnergyKJ": 25,
+    "observations": {
+      "colorBefore": "#94A3B8",
+      "colorAfter": "#F1F5F9",
+      "gas": "H2 bubbles",
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Steady stream of hydrogen gas bubbles off the zinc."
+    },
+    "explanation": "Classic school-lab hydrogen preparation using dilute sulfuric acid and zinc.",
+    "safetyNote": "Flammable H2 gas; dilute acid only."
+  },
+  {
+    "id": "mg_h2so4",
+    "reactants": [
+      {
+        "id": "Mg",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "H2SO4",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "MgSO4",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "H2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "Mg(s) + H2SO4(aq) -> MgSO4(aq) + H2(g)",
+    "type": "redox",
+    "minTempC": 0,
+    "maxTempC": 100,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -465.0,
+    "activationEnergyKJ": 15,
+    "observations": {
+      "colorBefore": "#CBD5E1",
+      "colorAfter": "#F1F5F9",
+      "gas": "H2 rapid bubbles",
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Fast bubbling yields Epsom salt solution (MgSO4) and H2."
+    },
+    "explanation": "Magnesium oxidizes to Mg2+ while H+ reduces to H2 gas.",
+    "safetyNote": "Keep flames away from evolving hydrogen."
+  },
+  {
+    "id": "fe_h2so4",
+    "reactants": [
+      {
+        "id": "Fe",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "H2SO4",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "FeSO4",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "H2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "Fe(s) + H2SO4(aq) -> FeSO4(aq) + H2(g)",
+    "type": "redox",
+    "minTempC": 15,
+    "maxTempC": 100,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -90.0,
+    "activationEnergyKJ": 30,
+    "observations": {
+      "colorBefore": "#64748B",
+      "colorAfter": "#86EFAC",
+      "gas": "H2 bubbles",
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Solution turns pale green as iron(II) sulfate and hydrogen form."
+    },
+    "explanation": "Iron dissolves in dilute sulfuric acid to form green FeSO4(aq) and H2.",
+    "safetyNote": "Use dilute acid; avoid inhaling mist."
+  },
+  {
+    "id": "na_h2o",
+    "reactants": [
+      {
+        "id": "Na",
+        "coeff": 2,
+        "state": "s"
+      },
+      {
+        "id": "H2O",
+        "coeff": 2,
+        "state": "l"
+      }
+    ],
+    "products": [
+      {
+        "id": "NaOH",
+        "coeff": 2,
+        "state": "aq"
+      },
+      {
+        "id": "H2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "2 Na(s) + 2 H2O(l) -> 2 NaOH(aq) + H2(g)",
+    "type": "single-displacement",
+    "minTempC": 0,
+    "maxTempC": 90,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -368.0,
+    "activationEnergyKJ": 10,
+    "observations": {
+      "colorBefore": "#CBD5E1",
+      "colorAfter": "#E2E8F0",
+      "gas": "H2 fizzing",
+      "precipitate": null,
+      "heat": "exothermic",
+      "flameColor": "#FACC15",
+      "summary": "Sodium melts into a silvery sphere, skitters on water, and can ignite H2 with a yellow flame."
+    },
+    "explanation": "Alkali metal sodium rapidly reduces water to hydroxide ions and hydrogen gas.",
+    "safetyNote": "Use only tiny rice-grain pieces behind a safety shield."
+  },
+  {
+    "id": "k_h2o",
+    "reactants": [
+      {
+        "id": "K",
+        "coeff": 2,
+        "state": "s"
+      },
+      {
+        "id": "H2O",
+        "coeff": 2,
+        "state": "l"
+      }
+    ],
+    "products": [
+      {
+        "id": "KOH",
+        "coeff": 2,
+        "state": "aq"
+      },
+      {
+        "id": "H2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "2 K(s) + 2 H2O(l) -> 2 KOH(aq) + H2(g)",
+    "type": "single-displacement",
+    "minTempC": 0,
+    "maxTempC": 90,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -392.0,
+    "activationEnergyKJ": 5,
+    "observations": {
+      "colorBefore": "#CBD5E1",
+      "colorAfter": "#E2E8F0",
+      "gas": "H2 vigorous",
+      "precipitate": null,
+      "heat": "exothermic",
+      "flameColor": "#C084FC",
+      "summary": "Potassium reacts instantaneously and ignites the hydrogen gas with a lilac flame."
+    },
+    "explanation": "Potassium has a lower ionization energy than sodium, making its reaction with water even faster.",
+    "safetyNote": "Highly vigorous; safety screen required."
+  },
+  {
+    "id": "ca_h2o",
+    "reactants": [
+      {
+        "id": "Ca",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "H2O",
+        "coeff": 2,
+        "state": "l"
+      }
+    ],
+    "products": [
+      {
+        "id": "Ca(OH)2",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "H2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "Ca(s) + 2 H2O(l) -> Ca(OH)2(aq) + H2(g)",
+    "type": "single-displacement",
+    "minTempC": 5,
+    "maxTempC": 95,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -414.0,
+    "activationEnergyKJ": 20,
+    "observations": {
+      "colorBefore": "#94A3B8",
+      "colorAfter": "#F1F5F9",
+      "gas": "H2 steady bubbles",
+      "precipitate": "Ca(OH)2 cloudiness",
+      "precipitateColor": "#FFFFFF",
+      "heat": "exothermic",
+      "summary": "Calcium sinks and bubbles steadily; water turns milky white."
+    },
+    "explanation": "Calcium displaces hydrogen from cold water, forming sparingly soluble calcium hydroxide.",
+    "safetyNote": "Alkaline solution; wear goggles."
+  },
+  {
+    "id": "mg_steam",
+    "reactants": [
+      {
+        "id": "Mg",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "H2O",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "products": [
+      {
+        "id": "MgO",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "H2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "Mg(s) + H2O(g) -> MgO(s) + H2(g)",
+    "type": "single-displacement",
+    "minTempC": 100,
+    "maxTempC": 900,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -360.0,
+    "activationEnergyKJ": 60,
+    "observations": {
+      "colorBefore": "#CBD5E1",
+      "colorAfter": "#FFFFFF",
+      "gas": "H2 gas",
+      "precipitate": "MgO white ash",
+      "precipitateColor": "#FFFFFF",
+      "heat": "exothermic",
+      "flameColor": "#FFFFFF",
+      "summary": "Hot magnesium glows brightly in steam, leaving white MgO powder and H2 gas."
+    },
+    "explanation": "Magnesium reacts very slowly with cold water, so steam (>=100 C) is needed to drive rapid oxidation.",
+    "safetyNote": "Intense white light and hot steam hazard."
+  },
+  {
+    "id": "fe_steam",
+    "reactants": [
+      {
+        "id": "Fe",
+        "coeff": 3,
+        "state": "s"
+      },
+      {
+        "id": "H2O",
+        "coeff": 4,
+        "state": "g"
+      }
+    ],
+    "products": [
+      {
+        "id": "Fe3O4",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "H2",
+        "coeff": 4,
+        "state": "g"
+      }
+    ],
+    "equation": "3 Fe(s) + 4 H2O(g) -> Fe3O4(s) + 4 H2(g)",
+    "type": "single-displacement",
+    "minTempC": 350,
+    "maxTempC": 1000,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -151.0,
+    "activationEnergyKJ": 90,
+    "observations": {
+      "colorBefore": "#64748B",
+      "colorAfter": "#1E293B",
+      "gas": "H2 gas",
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Red-hot iron reacts reversibly with steam to form black magnetite and hydrogen."
+    },
+    "explanation": "High-temperature steam oxidizes iron into mixed-valence Fe3O4.",
+    "safetyNote": "High-temperature apparatus required."
+  },
+  {
+    "id": "fe_cuso4",
+    "reactants": [
+      {
+        "id": "Fe",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "CuSO4",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "FeSO4",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "Cu",
+        "coeff": 1,
+        "state": "s"
+      }
+    ],
+    "equation": "Fe(s) + CuSO4(aq) -> FeSO4(aq) + Cu(s)",
+    "type": "single-displacement",
+    "minTempC": 5,
+    "maxTempC": 100,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -152.0,
+    "activationEnergyKJ": 20,
+    "observations": {
+      "colorBefore": "#0EA5E9",
+      "colorAfter": "#86EFAC",
+      "gas": null,
+      "precipitate": "Cu reddish-brown coating",
+      "precipitateColor": "#B45309",
+      "heat": "exothermic",
+      "summary": "Blue CuSO4 fades to pale green while reddish-brown copper coats the iron."
+    },
+    "explanation": "Iron is more reactive than copper and reduces Cu2+ ions to solid copper metal.",
+    "safetyNote": "Dispose of copper/iron waste properly."
+  },
+  {
+    "id": "zn_cuso4",
+    "reactants": [
+      {
+        "id": "Zn",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "CuSO4",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "ZnSO4",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "Cu",
+        "coeff": 1,
+        "state": "s"
+      }
+    ],
+    "equation": "Zn(s) + CuSO4(aq) -> ZnSO4(aq) + Cu(s)",
+    "type": "single-displacement",
+    "minTempC": 5,
+    "maxTempC": 100,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -217.0,
+    "activationEnergyKJ": 18,
+    "observations": {
+      "colorBefore": "#0EA5E9",
+      "colorAfter": "#F1F5F9",
+      "gas": null,
+      "precipitate": "Cu reddish-brown deposit",
+      "precipitateColor": "#B45309",
+      "heat": "exothermic",
+      "summary": "Blue solution turns completely colorless and warms up as copper precipitates."
+    },
+    "explanation": "Zinc displaces Cu2+ ions; this same redox pair powers the Daniell galvanic battery.",
+    "safetyNote": "Copper sulfate is harmful if swallowed."
+  },
+  {
+    "id": "cu_agno3",
+    "reactants": [
+      {
+        "id": "Cu",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "AgNO3",
+        "coeff": 2,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "Cu(NO3)2",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "Ag",
+        "coeff": 2,
+        "state": "s"
+      }
+    ],
+    "equation": "Cu(s) + 2 AgNO3(aq) -> Cu(NO3)2(aq) + 2 Ag(s)",
+    "type": "single-displacement",
+    "minTempC": 5,
+    "maxTempC": 100,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -147.0,
+    "activationEnergyKJ": 20,
+    "observations": {
+      "colorBefore": "#F1F5F9",
+      "colorAfter": "#0EA5E9",
+      "gas": null,
+      "precipitate": "Ag sparkling silver crystals",
+      "precipitateColor": "#E2E8F0",
+      "heat": "exothermic",
+      "summary": "Clear solution turns blue as shimmering metallic silver needles grow on the copper."
+    },
+    "explanation": "Copper reduces Ag+ ions to metallic silver while oxidizing to blue Cu2+ ions.",
+    "safetyNote": "Silver nitrate stains skin dark brown."
+  },
+  {
+    "id": "mg_znso4",
+    "reactants": [
+      {
+        "id": "Mg",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "ZnSO4",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "MgSO4",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "Zn",
+        "coeff": 1,
+        "state": "s"
+      }
+    ],
+    "equation": "Mg(s) + ZnSO4(aq) -> MgSO4(aq) + Zn(s)",
+    "type": "single-displacement",
+    "minTempC": 5,
+    "maxTempC": 100,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -310.0,
+    "activationEnergyKJ": 20,
+    "observations": {
+      "colorBefore": "#F1F5F9",
+      "colorAfter": "#F1F5F9",
+      "gas": null,
+      "precipitate": "Zn grey coating",
+      "precipitateColor": "#94A3B8",
+      "heat": "exothermic",
+      "summary": "Grey zinc deposits on the magnesium ribbon with noticeable warmth."
+    },
+    "explanation": "Magnesium sits above zinc in the activity series and displaces Zn2+.",
+    "safetyNote": "Wear eye protection."
+  },
+  {
+    "id": "zn_pbno3",
+    "reactants": [
+      {
+        "id": "Zn",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "Pb(NO3)2",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "Zn(NO3)2",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "Pb",
+        "coeff": 1,
+        "state": "s"
+      }
+    ],
+    "equation": "Zn(s) + Pb(NO3)2(aq) -> Zn(NO3)2(aq) + Pb(s)",
+    "type": "single-displacement",
+    "minTempC": 5,
+    "maxTempC": 100,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -140.0,
+    "activationEnergyKJ": 20,
+    "observations": {
+      "colorBefore": "#F8FAFC",
+      "colorAfter": "#F8FAFC",
+      "gas": null,
+      "precipitate": "Pb dark grey tree",
+      "precipitateColor": "#475569",
+      "heat": "exothermic",
+      "summary": "Spongy metallic lead dendrites ('lead tree') crystallize on the zinc."
+    },
+    "explanation": "Zinc reduces Pb2+ to crystalline lead metal.",
+    "safetyNote": "Lead compounds are toxic; wash hands."
+  },
+  {
+    "id": "cl2_ki",
+    "reactants": [
+      {
+        "id": "Cl2",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "KI",
+        "coeff": 2,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "KCl",
+        "coeff": 2,
+        "state": "aq"
+      },
+      {
+        "id": "I2",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "equation": "Cl2(aq) + 2 KI(aq) -> 2 KCl(aq) + I2(aq)",
+    "type": "single-displacement",
+    "minTempC": 0,
+    "maxTempC": 80,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -214.0,
+    "activationEnergyKJ": 15,
+    "observations": {
+      "colorBefore": "#FFFFFF",
+      "colorAfter": "#92400E",
+      "gas": null,
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Clear KI solution turns rich amber-brown as elemental iodine is liberated."
+    },
+    "explanation": "More reactive halogen Cl2 oxidizes iodide ions to I2.",
+    "safetyNote": "Chlorine water irritates eyes and lungs; use fume hood."
+  },
+  {
+    "id": "cl2_nabr",
+    "reactants": [
+      {
+        "id": "Cl2",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "NaBr",
+        "coeff": 2,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "NaCl",
+        "coeff": 2,
+        "state": "aq"
+      },
+      {
+        "id": "Br2",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "equation": "Cl2(aq) + 2 NaBr(aq) -> 2 NaCl(aq) + Br2(aq)",
+    "type": "single-displacement",
+    "minTempC": 0,
+    "maxTempC": 80,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -98.0,
+    "activationEnergyKJ": 15,
+    "observations": {
+      "colorBefore": "#FFFFFF",
+      "colorAfter": "#EA580C",
+      "gas": null,
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Solution turns orange-red as bromine forms."
+    },
+    "explanation": "Chlorine displaces bromide ions to release molecular bromine.",
+    "safetyNote": "Use fume hood for halogens."
+  },
+  {
+    "id": "agno3_nacl",
+    "reactants": [
+      {
+        "id": "AgNO3",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "NaCl",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "AgCl",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "NaNO3",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "equation": "AgNO3(aq) + NaCl(aq) -> AgCl(s) + NaNO3(aq)",
+    "type": "precipitation",
+    "minTempC": 0,
+    "maxTempC": 100,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -65.5,
+    "activationEnergyKJ": 10,
+    "observations": {
+      "colorBefore": "#F1F5F9",
+      "colorAfter": "#F8FAFC",
+      "gas": null,
+      "precipitate": "AgCl curdy white",
+      "precipitateColor": "#FFFFFF",
+      "heat": "exothermic",
+      "summary": "Instant curdy white precipitate of silver chloride forms."
+    },
+    "explanation": "Ag+ and Cl- ions combine immediately because AgCl has extremely low solubility in water.",
+    "safetyNote": "Silver nitrate stains skin; AgCl darkens in bright light."
+  },
+  {
+    "id": "agno3_kcl",
+    "reactants": [
+      {
+        "id": "AgNO3",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "KCl",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "AgCl",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "KNO3",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "equation": "AgNO3(aq) + KCl(aq) -> AgCl(s) + KNO3(aq)",
+    "type": "precipitation",
+    "minTempC": 0,
+    "maxTempC": 100,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -65.5,
+    "activationEnergyKJ": 10,
+    "observations": {
+      "colorBefore": "#F1F5F9",
+      "colorAfter": "#F8FAFC",
+      "gas": null,
+      "precipitate": "AgCl white",
+      "precipitateColor": "#FFFFFF",
+      "heat": "exothermic",
+      "summary": "Dense white silver chloride precipitate settles at the bottom."
+    },
+    "explanation": "Classic qualitative test confirming chloride ions.",
+    "safetyNote": "Avoid skin contact with AgNO3."
+  },
+  {
+    "id": "bacl2_na2so4",
+    "reactants": [
+      {
+        "id": "BaCl2",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "Na2SO4",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "BaSO4",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "NaCl",
+        "coeff": 2,
+        "state": "aq"
+      }
+    ],
+    "equation": "BaCl2(aq) + Na2SO4(aq) -> BaSO4(s) + 2 NaCl(aq)",
+    "type": "precipitation",
+    "minTempC": 0,
+    "maxTempC": 100,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -26.0,
+    "activationEnergyKJ": 10,
+    "observations": {
+      "colorBefore": "#F8FAFC",
+      "colorAfter": "#FFFFFF",
+      "gas": null,
+      "precipitate": "BaSO4 heavy white",
+      "precipitateColor": "#FFFFFF",
+      "heat": "exothermic",
+      "summary": "Heavy chalk-white precipitate of barium sulfate forms instantly."
+    },
+    "explanation": "Ba2+ and SO4(2-) combine to form insoluble BaSO4, confirming sulfate ions.",
+    "safetyNote": "Barium chloride is toxic if ingested."
+  },
+  {
+    "id": "bacl2_h2so4",
+    "reactants": [
+      {
+        "id": "BaCl2",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "H2SO4",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "BaSO4",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "HCl",
+        "coeff": 2,
+        "state": "aq"
+      }
+    ],
+    "equation": "BaCl2(aq) + H2SO4(aq) -> BaSO4(s) + 2 HCl(aq)",
+    "type": "precipitation",
+    "minTempC": 0,
+    "maxTempC": 100,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -26.0,
+    "activationEnergyKJ": 10,
+    "observations": {
+      "colorBefore": "#F8FAFC",
+      "colorAfter": "#FFFFFF",
+      "gas": null,
+      "precipitate": "BaSO4 white",
+      "precipitateColor": "#FFFFFF",
+      "heat": "exothermic",
+      "summary": "Thick white BaSO4 precipitate appears immediately even in strong acid."
+    },
+    "explanation": "Unlike BaCO3, BaSO4 does not dissolve in strong acids, making this test definitive for sulfate.",
+    "safetyNote": "Corrosive acid and toxic soluble barium."
+  },
+  {
+    "id": "pbno3_ki",
+    "reactants": [
+      {
+        "id": "Pb(NO3)2",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "KI",
+        "coeff": 2,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "PbI2",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "KNO3",
+        "coeff": 2,
+        "state": "aq"
+      }
+    ],
+    "equation": "Pb(NO3)2(aq) + 2 KI(aq) -> PbI2(s) + 2 KNO3(aq)",
+    "type": "precipitation",
+    "minTempC": 0,
+    "maxTempC": 100,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -46.0,
+    "activationEnergyKJ": 10,
+    "observations": {
+      "colorBefore": "#F8FAFC",
+      "colorAfter": "#FACC15",
+      "gas": null,
+      "precipitate": "PbI2 bright yellow",
+      "precipitateColor": "#FACC15",
+      "heat": "exothermic",
+      "summary": "Two clear solutions instantly erupt into bright canary-yellow crystals ('Golden Rain')."
+    },
+    "explanation": "Pb2+ and I- ions precipitate as vivid yellow lead(II) iodide.",
+    "safetyNote": "Lead salts are toxic; wash hands after virtual/lab use."
+  },
+  {
+    "id": "cuso4_naoh",
+    "reactants": [
+      {
+        "id": "CuSO4",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "NaOH",
+        "coeff": 2,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "Cu(OH)2",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "Na2SO4",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "equation": "CuSO4(aq) + 2 NaOH(aq) -> Cu(OH)2(s) + Na2SO4(aq)",
+    "type": "precipitation",
+    "minTempC": 0,
+    "maxTempC": 80,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -44.0,
+    "activationEnergyKJ": 10,
+    "observations": {
+      "colorBefore": "#0EA5E9",
+      "colorAfter": "#38BDF8",
+      "gas": null,
+      "precipitate": "Cu(OH)2 gelatinous sky-blue",
+      "precipitateColor": "#0284C7",
+      "heat": "exothermic",
+      "summary": "Gelatinous royal/sky-blue precipitate of copper(II) hydroxide forms."
+    },
+    "explanation": "Hydroxide ions precipitate Cu2+ as insoluble blue Cu(OH)2.",
+    "safetyNote": "NaOH is caustic; wear goggles."
+  },
+  {
+    "id": "fecl3_naoh",
+    "reactants": [
+      {
+        "id": "FeCl3",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "NaOH",
+        "coeff": 3,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "Fe(OH)3",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "NaCl",
+        "coeff": 3,
+        "state": "aq"
+      }
+    ],
+    "equation": "FeCl3(aq) + 3 NaOH(aq) -> Fe(OH)3(s) + 3 NaCl(aq)",
+    "type": "precipitation",
+    "minTempC": 0,
+    "maxTempC": 90,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -55.0,
+    "activationEnergyKJ": 10,
+    "observations": {
+      "colorBefore": "#D97706",
+      "colorAfter": "#B45309",
+      "gas": null,
+      "precipitate": "Fe(OH)3 rust-brown",
+      "precipitateColor": "#9A3412",
+      "heat": "exothermic",
+      "summary": "Thick rust-brown precipitate of iron(III) hydroxide settles out."
+    },
+    "explanation": "Fe3+ ions react with OH- to form insoluble rust-colored Fe(OH)3.",
+    "safetyNote": "Corrosive NaOH and acidic FeCl3."
+  },
+  {
+    "id": "cacl2_na2co3",
+    "reactants": [
+      {
+        "id": "CaCl2",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "Na2CO3",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "CaCO3",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "NaCl",
+        "coeff": 2,
+        "state": "aq"
+      }
+    ],
+    "equation": "CaCl2(aq) + Na2CO3(aq) -> CaCO3(s) + 2 NaCl(aq)",
+    "type": "precipitation",
+    "minTempC": 0,
+    "maxTempC": 100,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -13.0,
+    "activationEnergyKJ": 10,
+    "observations": {
+      "colorBefore": "#F8FAFC",
+      "colorAfter": "#FFFFFF",
+      "gas": null,
+      "precipitate": "CaCO3 white",
+      "precipitateColor": "#FFFFFF",
+      "heat": "exothermic",
+      "summary": "Fine white chalk (calcium carbonate) precipitates out."
+    },
+    "explanation": "This double displacement models how washing soda softens hard water by removing Ca2+.",
+    "safetyNote": "Mild eye irritant."
+  },
+  {
+    "id": "caoh2_co2",
+    "reactants": [
+      {
+        "id": "Ca(OH)2",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "CO2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "products": [
+      {
+        "id": "CaCO3",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "H2O",
+        "coeff": 1,
+        "state": "l"
+      }
+    ],
+    "equation": "Ca(OH)2(aq) + CO2(g) -> CaCO3(s) + H2O(l)",
+    "type": "precipitation",
+    "minTempC": 0,
+    "maxTempC": 80,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -113.0,
+    "activationEnergyKJ": 15,
+    "observations": {
+      "colorBefore": "#F1F5F9",
+      "colorAfter": "#FFFFFF",
+      "gas": null,
+      "precipitate": "CaCO3 milky white",
+      "precipitateColor": "#FFFFFF",
+      "heat": "exothermic",
+      "summary": "Clear limewater turns cloudy/milky white \u2014 the classic test for CO2."
+    },
+    "explanation": "Dissolved carbon dioxide reacts with limewater to precipitate insoluble calcium carbonate.",
+    "safetyNote": "Avoid eye contact with limewater."
+  },
+  {
+    "id": "pbno3_na2so4",
+    "reactants": [
+      {
+        "id": "Pb(NO3)2",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "Na2SO4",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "PbSO4",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "NaNO3",
+        "coeff": 2,
+        "state": "aq"
+      }
+    ],
+    "equation": "Pb(NO3)2(aq) + Na2SO4(aq) -> PbSO4(s) + 2 NaNO3(aq)",
+    "type": "precipitation",
+    "minTempC": 0,
+    "maxTempC": 100,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -32.0,
+    "activationEnergyKJ": 10,
+    "observations": {
+      "colorBefore": "#F8FAFC",
+      "colorAfter": "#FFFFFF",
+      "gas": null,
+      "precipitate": "PbSO4 white",
+      "precipitateColor": "#FFFFFF",
+      "heat": "exothermic",
+      "summary": "White lead(II) sulfate precipitates immediately."
+    },
+    "explanation": "Pb2+ and SO4(2-) combine to form insoluble white PbSO4.",
+    "safetyNote": "Toxic lead reagent."
+  },
+  {
+    "id": "h2_o2",
+    "reactants": [
+      {
+        "id": "H2",
+        "coeff": 2,
+        "state": "g"
+      },
+      {
+        "id": "O2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "products": [
+      {
+        "id": "H2O",
+        "coeff": 2,
+        "state": "g"
+      }
+    ],
+    "equation": "2 H2(g) + O2(g) -> 2 H2O(g)",
+    "type": "synthesis",
+    "minTempC": 500,
+    "maxTempC": 3000,
+    "minPressureAtm": 0.2,
+    "catalyst": "spark",
+    "enthalpyKJ": -571.6,
+    "activationEnergyKJ": 150,
+    "observations": {
+      "colorBefore": "#E2E8F0",
+      "colorAfter": "#3B82F6",
+      "gas": "Steam condenses",
+      "precipitate": null,
+      "heat": "exothermic",
+      "flameColor": "#60A5FA",
+      "summary": "With an ignition spark above 500 C, hydrogen and oxygen combine explosively in a clean pop to form water vapor."
+    },
+    "explanation": "Hydrogen is oxidized by oxygen in a strongly exothermic synthesis reaction producing only water.",
+    "safetyNote": "Requires controlled spark; H2/O2 mixtures are highly flammable."
+  },
+  {
+    "id": "na_cl2",
+    "reactants": [
+      {
+        "id": "Na",
+        "coeff": 2,
+        "state": "s"
+      },
+      {
+        "id": "Cl2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "products": [
+      {
+        "id": "NaCl",
+        "coeff": 2,
+        "state": "s"
+      }
+    ],
+    "equation": "2 Na(s) + Cl2(g) -> 2 NaCl(s)",
+    "type": "synthesis",
+    "minTempC": 100,
+    "maxTempC": 800,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -822.0,
+    "activationEnergyKJ": 45,
+    "observations": {
+      "colorBefore": "#A3E635",
+      "colorAfter": "#FFFFFF",
+      "gas": null,
+      "precipitate": "NaCl white crystals",
+      "precipitateColor": "#FFFFFF",
+      "heat": "exothermic",
+      "flameColor": "#FACC15",
+      "summary": "Warm sodium burns with a dazzling yellow flame in chlorine gas, leaving edible white table salt!"
+    },
+    "explanation": "Reactive alkali metal transfers an electron to chlorine, forming a stable ionic NaCl crystal lattice.",
+    "safetyNote": "Demonstrate only inside a fume hood."
+  },
+  {
+    "id": "mg_o2",
+    "reactants": [
+      {
+        "id": "Mg",
+        "coeff": 2,
+        "state": "s"
+      },
+      {
+        "id": "O2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "products": [
+      {
+        "id": "MgO",
+        "coeff": 2,
+        "state": "s"
+      }
+    ],
+    "equation": "2 Mg(s) + O2(g) -> 2 MgO(s)",
+    "type": "synthesis",
+    "minTempC": 450,
+    "maxTempC": 2500,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -1203.0,
+    "activationEnergyKJ": 120,
+    "observations": {
+      "colorBefore": "#CBD5E1",
+      "colorAfter": "#FFFFFF",
+      "gas": null,
+      "precipitate": "MgO white ash",
+      "precipitateColor": "#FFFFFF",
+      "heat": "exothermic",
+      "flameColor": "#FFFFFF",
+      "summary": "Heated magnesium burns with a blinding white flame, leaving crumbly white MgO ash."
+    },
+    "explanation": "Magnesium oxidizes rapidly in oxygen when heated past its ignition temperature.",
+    "safetyNote": "Do not stare directly at burning magnesium (UV emission)."
+  },
+  {
+    "id": "fe_s",
+    "reactants": [
+      {
+        "id": "Fe",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "S",
+        "coeff": 1,
+        "state": "s"
+      }
+    ],
+    "products": [
+      {
+        "id": "FeS",
+        "coeff": 1,
+        "state": "s"
+      }
+    ],
+    "equation": "Fe(s) + S(s) -> FeS(s)",
+    "type": "synthesis",
+    "minTempC": 250,
+    "maxTempC": 900,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -100.0,
+    "activationEnergyKJ": 75,
+    "observations": {
+      "colorBefore": "#FACC15",
+      "colorAfter": "#334155",
+      "gas": null,
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Heated iron filings and yellow sulfur glow red and fuse into non-magnetic black FeS."
+    },
+    "explanation": "Demonstrates the difference between a physical mixture (magnet separates Fe) and a chemical compound (FeS).",
+    "safetyNote": "Heat gently in a fume hood."
+  },
+  {
+    "id": "c_o2",
+    "reactants": [
+      {
+        "id": "C",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "O2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "products": [
+      {
+        "id": "CO2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "C(s) + O2(g) -> CO2(g)",
+    "type": "synthesis",
+    "minTempC": 400,
+    "maxTempC": 2500,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -393.5,
+    "activationEnergyKJ": 110,
+    "observations": {
+      "colorBefore": "#1E293B",
+      "colorAfter": "#CBD5E1",
+      "gas": "CO2 gas",
+      "precipitate": null,
+      "heat": "exothermic",
+      "flameColor": "#FB923C",
+      "summary": "Hot carbon glows orange-red and oxidizes completely into carbon dioxide gas."
+    },
+    "explanation": "Complete combustion of elemental carbon in sufficient oxygen.",
+    "safetyNote": "Ensure ample ventilation."
+  },
+  {
+    "id": "s_o2",
+    "reactants": [
+      {
+        "id": "S",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "O2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "products": [
+      {
+        "id": "SO2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "S(s) + O2(g) -> SO2(g)",
+    "type": "synthesis",
+    "minTempC": 250,
+    "maxTempC": 1200,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -296.8,
+    "activationEnergyKJ": 80,
+    "observations": {
+      "colorBefore": "#FACC15",
+      "colorAfter": "#E2E8F0",
+      "gas": "SO2 pungent gas",
+      "precipitate": null,
+      "heat": "exothermic",
+      "flameColor": "#3B82F6",
+      "summary": "Sulfur melts and burns with a serene blue flame, producing choking SO2 gas."
+    },
+    "explanation": "Sulfur combines with oxygen to form acidic sulfur dioxide.",
+    "safetyNote": "Perform in fume hood; SO2 is an airway irritant."
+  },
+  {
+    "id": "cao_h2o",
+    "reactants": [
+      {
+        "id": "CaO",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "H2O",
+        "coeff": 1,
+        "state": "l"
+      }
+    ],
+    "products": [
+      {
+        "id": "Ca(OH)2",
+        "coeff": 1,
+        "state": "s"
+      }
+    ],
+    "equation": "CaO(s) + H2O(l) -> Ca(OH)2(s)",
+    "type": "synthesis",
+    "minTempC": 0,
+    "maxTempC": 100,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -65.2,
+    "activationEnergyKJ": 10,
+    "observations": {
+      "colorBefore": "#F8FAFC",
+      "colorAfter": "#FFFFFF",
+      "gas": "Steam wisps",
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Quicklime hisses, steams, and crumbles into slaked lime with strong heat."
+    },
+    "explanation": "Exothermic hydration of calcium oxide into calcium hydroxide.",
+    "safetyNote": "Generates enough heat to boil droplets; wear goggles."
+  },
+  {
+    "id": "co2_h2o",
+    "reactants": [
+      {
+        "id": "CO2",
+        "coeff": 1,
+        "state": "g"
+      },
+      {
+        "id": "H2O",
+        "coeff": 1,
+        "state": "l"
+      }
+    ],
+    "products": [
+      {
+        "id": "H2CO3",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "equation": "CO2(g) + H2O(l) -> H2CO3(aq)",
+    "type": "synthesis",
+    "minTempC": 0,
+    "maxTempC": 60,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -20.0,
+    "activationEnergyKJ": 10,
+    "observations": {
+      "colorBefore": "#CBD5E1",
+      "colorAfter": "#E0F2FE",
+      "gas": null,
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Dissolved CO2 slightly acidifies the water (pH drops toward ~4\u20135) as carbonic acid forms."
+    },
+    "explanation": "Equilibrium synthesis of weak carbonic acid \u2014 the chemistry of carbonated drinks and ocean acidification.",
+    "safetyNote": "Safe reaction."
+  },
+  {
+    "id": "fe_o2_rust",
+    "reactants": [
+      {
+        "id": "Fe",
+        "coeff": 4,
+        "state": "s"
+      },
+      {
+        "id": "O2",
+        "coeff": 3,
+        "state": "g"
+      }
+    ],
+    "products": [
+      {
+        "id": "Fe2O3",
+        "coeff": 2,
+        "state": "s"
+      }
+    ],
+    "equation": "4 Fe(s) + 3 O2(g) -> 2 Fe2O3(s)",
+    "type": "synthesis",
+    "minTempC": 0,
+    "maxTempC": 500,
+    "minPressureAtm": 0.2,
+    "catalyst": "moisture",
+    "enthalpyKJ": -1648.0,
+    "activationEnergyKJ": 50,
+    "observations": {
+      "colorBefore": "#64748B",
+      "colorAfter": "#B91C1C",
+      "gas": null,
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Slow oxidation turns shiny iron into flaky reddish-brown iron(III) oxide (rust)."
+    },
+    "explanation": "Iron slowly oxidizes in air (accelerated by moisture and electrolytes) to form Fe2O3.",
+    "safetyNote": "Safe everyday corrosion process."
+  },
+  {
+    "id": "cu_o2",
+    "reactants": [
+      {
+        "id": "Cu",
+        "coeff": 2,
+        "state": "s"
+      },
+      {
+        "id": "O2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "products": [
+      {
+        "id": "CuO",
+        "coeff": 2,
+        "state": "s"
+      }
+    ],
+    "equation": "2 Cu(s) + O2(g) -> 2 CuO(s)",
+    "type": "synthesis",
+    "minTempC": 300,
+    "maxTempC": 1000,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -314.0,
+    "activationEnergyKJ": 95,
+    "observations": {
+      "colorBefore": "#B45309",
+      "colorAfter": "#1E293B",
+      "gas": null,
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Heated copper metal tarnishes and coats with dull black copper(II) oxide."
+    },
+    "explanation": "Copper does not burn easily, but strong heating oxidizes its surface to CuO.",
+    "safetyNote": "Hot surface hazard."
+  },
+  {
+    "id": "n2_h2_haber",
+    "reactants": [
+      {
+        "id": "N2",
+        "coeff": 1,
+        "state": "g"
+      },
+      {
+        "id": "H2",
+        "coeff": 3,
+        "state": "g"
+      }
+    ],
+    "products": [
+      {
+        "id": "NH3",
+        "coeff": 2,
+        "state": "g"
+      }
+    ],
+    "equation": "N2(g) + 3 H2(g) -> 2 NH3(g)",
+    "type": "synthesis",
+    "minTempC": 350,
+    "maxTempC": 550,
+    "minPressureAtm": 10.0,
+    "catalyst": "Fe catalyst",
+    "enthalpyKJ": -92.4,
+    "activationEnergyKJ": 140,
+    "observations": {
+      "colorBefore": "#CBD5E1",
+      "colorAfter": "#94A3B8",
+      "gas": "NH3 pungent gas",
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "At high pressure and 400+ C over iron, nitrogen and hydrogen synthesize ammonia (Haber process)."
+    },
+    "explanation": "Breaking N2's triple bond requires high temperature, high pressure, and an iron catalyst.",
+    "safetyNote": "High-pressure industrial process simulation."
+  },
+  {
+    "id": "h2o_electrolysis",
+    "reactants": [
+      {
+        "id": "H2O",
+        "coeff": 2,
+        "state": "l"
+      }
+    ],
+    "products": [
+      {
+        "id": "H2",
+        "coeff": 2,
+        "state": "g"
+      },
+      {
+        "id": "O2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "2 H2O(l) -> 2 H2(g) + O2(g)",
+    "type": "decomposition",
+    "minTempC": 5,
+    "maxTempC": 95,
+    "minPressureAtm": 0.5,
+    "catalyst": "electricity",
+    "enthalpyKJ": 571.6,
+    "activationEnergyKJ": 120,
+    "observations": {
+      "colorBefore": "#3B82F6",
+      "colorAfter": "#3B82F6",
+      "gas": "2:1 H2 & O2 bubbles",
+      "precipitate": null,
+      "heat": "endothermic",
+      "summary": "Bubbles stream from both electrodes: twice the volume of H2 at the cathode as O2 at the anode!"
+    },
+    "explanation": "Electrical energy drives non-spontaneous water splitting into hydrogen and oxygen gases.",
+    "safetyNote": "Keep sparks away from collected H2/O2."
+  },
+  {
+    "id": "h2o2_decomp",
+    "reactants": [
+      {
+        "id": "H2O2",
+        "coeff": 2,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "H2O",
+        "coeff": 2,
+        "state": "l"
+      },
+      {
+        "id": "O2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "2 H2O2(aq) -> 2 H2O(l) + O2(g)",
+    "type": "decomposition",
+    "minTempC": 5,
+    "maxTempC": 90,
+    "minPressureAtm": 0.2,
+    "catalyst": "MnO2 or KI",
+    "enthalpyKJ": -196.0,
+    "activationEnergyKJ": 20,
+    "observations": {
+      "colorBefore": "#E0F2FE",
+      "colorAfter": "#E0F2FE",
+      "gas": "O2 rapid foam",
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Adding MnO2 or KI catalyst triggers rapid oxygen bubbling and warm steam."
+    },
+    "explanation": "A catalyst lowers the activation energy so hydrogen peroxide rapidly disproportionates into water and O2.",
+    "safetyNote": "Use dilute 3-6% H2O2; oxygen supports combustion."
+  },
+  {
+    "id": "caco3_decomp",
+    "reactants": [
+      {
+        "id": "CaCO3",
+        "coeff": 1,
+        "state": "s"
+      }
+    ],
+    "products": [
+      {
+        "id": "CaO",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "CO2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "CaCO3(s) -> CaO(s) + CO2(g)",
+    "type": "decomposition",
+    "minTempC": 825,
+    "maxTempC": 1500,
+    "minPressureAtm": 0.1,
+    "catalyst": null,
+    "enthalpyKJ": 178.0,
+    "activationEnergyKJ": 160,
+    "observations": {
+      "colorBefore": "#F8FAFC",
+      "colorAfter": "#F1F5F9",
+      "gas": "CO2 gas",
+      "precipitate": null,
+      "heat": "endothermic",
+      "summary": "Intense heating above 825 C drives off CO2, converting limestone into quicklime (CaO)."
+    },
+    "explanation": "Thermal decomposition (calcination) absorbs heat to break carbonate bonds.",
+    "safetyNote": "Requires kiln-level heat (>825 C)."
+  },
+  {
+    "id": "cuco3_decomp",
+    "reactants": [
+      {
+        "id": "CuCO3",
+        "coeff": 1,
+        "state": "s"
+      }
+    ],
+    "products": [
+      {
+        "id": "CuO",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "CO2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "CuCO3(s) -> CuO(s) + CO2(g)",
+    "type": "decomposition",
+    "minTempC": 250,
+    "maxTempC": 700,
+    "minPressureAtm": 0.1,
+    "catalyst": null,
+    "enthalpyKJ": 46.0,
+    "activationEnergyKJ": 85,
+    "observations": {
+      "colorBefore": "#10B981",
+      "colorAfter": "#1E293B",
+      "gas": "CO2 gas",
+      "precipitate": null,
+      "heat": "endothermic",
+      "summary": "Green copper carbonate turns jet black (CuO) while releasing CO2 that turns limewater milky."
+    },
+    "explanation": "Heating decomposes green CuCO3 into black CuO and carbon dioxide gas.",
+    "safetyNote": "Hot glassware; avoid inhaling powder."
+  },
+  {
+    "id": "nahco3_decomp",
+    "reactants": [
+      {
+        "id": "NaHCO3",
+        "coeff": 2,
+        "state": "s"
+      }
+    ],
+    "products": [
+      {
+        "id": "Na2CO3",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "H2O",
+        "coeff": 1,
+        "state": "g"
+      },
+      {
+        "id": "CO2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "2 NaHCO3(s) -> Na2CO3(s) + H2O(g) + CO2(g)",
+    "type": "decomposition",
+    "minTempC": 80,
+    "maxTempC": 300,
+    "minPressureAtm": 0.1,
+    "catalyst": null,
+    "enthalpyKJ": 129.0,
+    "activationEnergyKJ": 60,
+    "observations": {
+      "colorBefore": "#FFFFFF",
+      "colorAfter": "#F8FAFC",
+      "gas": "CO2 + steam",
+      "precipitate": null,
+      "heat": "endothermic",
+      "summary": "Warming baking soda above 80 C releases CO2 and steam, leaving sodium carbonate."
+    },
+    "explanation": "This thermal gas release makes baked goods rise and smothers small grease fires.",
+    "safetyNote": "Safe thermal decomposition."
+  },
+  {
+    "id": "kclo3_decomp",
+    "reactants": [
+      {
+        "id": "KClO3",
+        "coeff": 2,
+        "state": "s"
+      }
+    ],
+    "products": [
+      {
+        "id": "KCl",
+        "coeff": 2,
+        "state": "s"
+      },
+      {
+        "id": "O2",
+        "coeff": 3,
+        "state": "g"
+      }
+    ],
+    "equation": "2 KClO3(s) -> 2 KCl(s) + 3 O2(g)",
+    "type": "decomposition",
+    "minTempC": 250,
+    "maxTempC": 600,
+    "minPressureAtm": 0.1,
+    "catalyst": "MnO2",
+    "enthalpyKJ": -89.4,
+    "activationEnergyKJ": 90,
+    "observations": {
+      "colorBefore": "#FFFFFF",
+      "colorAfter": "#F8FAFC",
+      "gas": "O2 gas",
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Molten potassium chlorate bubbles out pure oxygen gas when heated (faster with MnO2)."
+    },
+    "explanation": "Classic lab oxygen generator via thermal decomposition of chlorate.",
+    "safetyNote": "Keep oxidizer completely free of organic fuel/sugar."
+  },
+  {
+    "id": "agcl_photo",
+    "reactants": [
+      {
+        "id": "AgCl",
+        "coeff": 2,
+        "state": "s"
+      }
+    ],
+    "products": [
+      {
+        "id": "Ag",
+        "coeff": 2,
+        "state": "s"
+      },
+      {
+        "id": "Cl2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "2 AgCl(s) -> 2 Ag(s) + Cl2(g)",
+    "type": "decomposition",
+    "minTempC": 0,
+    "maxTempC": 100,
+    "minPressureAtm": 0.2,
+    "catalyst": "UV light",
+    "enthalpyKJ": 254.0,
+    "activationEnergyKJ": 40,
+    "observations": {
+      "colorBefore": "#FFFFFF",
+      "colorAfter": "#64748B",
+      "gas": "Cl2 trace",
+      "precipitate": null,
+      "heat": "endothermic",
+      "summary": "White AgCl turns grey-violet in light as metallic silver forms (basis of film photography)."
+    },
+    "explanation": "Photochemical reduction splits silver chloride when exposed to light photons.",
+    "safetyNote": "Trace chlorine gas."
+  },
+  {
+    "id": "ch4_comb",
+    "reactants": [
+      {
+        "id": "CH4",
+        "coeff": 1,
+        "state": "g"
+      },
+      {
+        "id": "O2",
+        "coeff": 2,
+        "state": "g"
+      }
+    ],
+    "products": [
+      {
+        "id": "CO2",
+        "coeff": 1,
+        "state": "g"
+      },
+      {
+        "id": "H2O",
+        "coeff": 2,
+        "state": "g"
+      }
+    ],
+    "equation": "CH4(g) + 2 O2(g) -> CO2(g) + 2 H2O(g)",
+    "type": "combustion",
+    "minTempC": 540,
+    "maxTempC": 2500,
+    "minPressureAtm": 0.2,
+    "catalyst": "spark",
+    "enthalpyKJ": -890.0,
+    "activationEnergyKJ": 130,
+    "observations": {
+      "colorBefore": "#94A3B8",
+      "colorAfter": "#CBD5E1",
+      "gas": "CO2 + steam",
+      "precipitate": null,
+      "heat": "exothermic",
+      "flameColor": "#3B82F6",
+      "summary": "Methane burns with a hot clean blue flame (Bunsen burner combustion)."
+    },
+    "explanation": "Complete hydrocarbon combustion yields carbon dioxide, water vapor, and large heat energy.",
+    "safetyNote": "Flammable gas; ensure proper air-fuel mix."
+  },
+  {
+    "id": "c2h5oh_comb",
+    "reactants": [
+      {
+        "id": "C2H5OH",
+        "coeff": 1,
+        "state": "l"
+      },
+      {
+        "id": "O2",
+        "coeff": 3,
+        "state": "g"
+      }
+    ],
+    "products": [
+      {
+        "id": "CO2",
+        "coeff": 2,
+        "state": "g"
+      },
+      {
+        "id": "H2O",
+        "coeff": 3,
+        "state": "g"
+      }
+    ],
+    "equation": "C2H5OH(l) + 3 O2(g) -> 2 CO2(g) + 3 H2O(g)",
+    "type": "combustion",
+    "minTempC": 365,
+    "maxTempC": 2200,
+    "minPressureAtm": 0.2,
+    "catalyst": "spark",
+    "enthalpyKJ": -1367.0,
+    "activationEnergyKJ": 105,
+    "observations": {
+      "colorBefore": "#F1F5F9",
+      "colorAfter": "#CBD5E1",
+      "gas": "CO2 + steam",
+      "precipitate": null,
+      "heat": "exothermic",
+      "flameColor": "#60A5FA",
+      "summary": "Ethanol burns cleanly with a pale blue-yellow flame (spirit lamp)."
+    },
+    "explanation": "Ethanol oxidizes completely to CO2 and H2O vapor.",
+    "safetyNote": "Volatile flammable liquid."
+  },
+  {
+    "id": "c6h12o6_resp",
+    "reactants": [
+      {
+        "id": "C6H12O6",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "O2",
+        "coeff": 6,
+        "state": "g"
+      }
+    ],
+    "products": [
+      {
+        "id": "CO2",
+        "coeff": 6,
+        "state": "g"
+      },
+      {
+        "id": "H2O",
+        "coeff": 6,
+        "state": "l"
+      }
+    ],
+    "equation": "C6H12O6(s) + 6 O2(g) -> 6 CO2(g) + 6 H2O(l)",
+    "type": "combustion",
+    "minTempC": 20,
+    "maxTempC": 45,
+    "minPressureAtm": 0.5,
+    "catalyst": "enzymes",
+    "enthalpyKJ": -2803.0,
+    "activationEnergyKJ": 25,
+    "observations": {
+      "colorBefore": "#FFFFFF",
+      "colorAfter": "#CBD5E1",
+      "gas": "CO2",
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Cellular respiration gently oxidizes glucose at body temperature to power life."
+    },
+    "explanation": "Biochemical enzymes release glucose's energy in controlled steps rather than a flame.",
+    "safetyNote": "Safe biological model."
+  },
+  {
+    "id": "c3h8_comb",
+    "reactants": [
+      {
+        "id": "C3H8",
+        "coeff": 1,
+        "state": "g"
+      },
+      {
+        "id": "O2",
+        "coeff": 5,
+        "state": "g"
+      }
+    ],
+    "products": [
+      {
+        "id": "CO2",
+        "coeff": 3,
+        "state": "g"
+      },
+      {
+        "id": "H2O",
+        "coeff": 4,
+        "state": "g"
+      }
+    ],
+    "equation": "C3H8(g) + 5 O2(g) -> 3 CO2(g) + 4 H2O(g)",
+    "type": "combustion",
+    "minTempC": 470,
+    "maxTempC": 2400,
+    "minPressureAtm": 0.2,
+    "catalyst": "spark",
+    "enthalpyKJ": -2220.0,
+    "activationEnergyKJ": 125,
+    "observations": {
+      "colorBefore": "#CBD5E1",
+      "colorAfter": "#CBD5E1",
+      "gas": "CO2 + steam",
+      "precipitate": null,
+      "heat": "exothermic",
+      "flameColor": "#3B82F6",
+      "summary": "Propane burns cleanly with a high-energy blue torch flame."
+    },
+    "explanation": "Complete combustion of propane gas.",
+    "safetyNote": "Flammable gas."
+  },
+  {
+    "id": "co_comb",
+    "reactants": [
+      {
+        "id": "CO",
+        "coeff": 2,
+        "state": "g"
+      },
+      {
+        "id": "O2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "products": [
+      {
+        "id": "CO2",
+        "coeff": 2,
+        "state": "g"
+      }
+    ],
+    "equation": "2 CO(g) + O2(g) -> 2 CO2(g)",
+    "type": "combustion",
+    "minTempC": 600,
+    "maxTempC": 2200,
+    "minPressureAtm": 0.2,
+    "catalyst": "spark",
+    "enthalpyKJ": -566.0,
+    "activationEnergyKJ": 135,
+    "observations": {
+      "colorBefore": "#CBD5E1",
+      "colorAfter": "#CBD5E1",
+      "gas": "CO2",
+      "precipitate": null,
+      "heat": "exothermic",
+      "flameColor": "#60A5FA",
+      "summary": "Carbon monoxide burns with a pale blue flame to form carbon dioxide."
+    },
+    "explanation": "Oxidation of carbon monoxide to CO2.",
+    "safetyNote": "CO is toxic and odorless; fume hood only."
+  },
+  {
+    "id": "mg_co2",
+    "reactants": [
+      {
+        "id": "Mg",
+        "coeff": 2,
+        "state": "s"
+      },
+      {
+        "id": "CO2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "products": [
+      {
+        "id": "MgO",
+        "coeff": 2,
+        "state": "s"
+      },
+      {
+        "id": "C",
+        "coeff": 1,
+        "state": "s"
+      }
+    ],
+    "equation": "2 Mg(s) + CO2(g) -> 2 MgO(s) + C(s)",
+    "type": "redox",
+    "minTempC": 600,
+    "maxTempC": 2200,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -810.0,
+    "activationEnergyKJ": 135,
+    "observations": {
+      "colorBefore": "#CBD5E1",
+      "colorAfter": "#FFFFFF",
+      "gas": null,
+      "precipitate": "Black carbon soot + white MgO",
+      "precipitateColor": "#1E293B",
+      "heat": "exothermic",
+      "flameColor": "#FFFFFF",
+      "summary": "Burning magnesium keeps burning even inside CO2, leaving white MgO and black carbon specks!"
+    },
+    "explanation": "Magnesium has such high affinity for oxygen that it strips O away from carbon dioxide.",
+    "safetyNote": "Never use a CO2 extinguisher on a magnesium metal fire!"
+  },
+  {
+    "id": "cuo_h2",
+    "reactants": [
+      {
+        "id": "CuO",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "H2",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "products": [
+      {
+        "id": "Cu",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "H2O",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "CuO(s) + H2(g) -> Cu(s) + H2O(g)",
+    "type": "redox",
+    "minTempC": 200,
+    "maxTempC": 700,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -85.0,
+    "activationEnergyKJ": 70,
+    "observations": {
+      "colorBefore": "#1E293B",
+      "colorAfter": "#B45309",
+      "gas": "Steam condenses",
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Heated black CuO powder glows and reduces back to shiny salmon-pink copper metal!"
+    },
+    "explanation": "Hydrogen acts as a reducing agent, removing oxygen from copper(II) oxide to form water.",
+    "safetyNote": "Purge air before heating H2 gas."
+  },
+  {
+    "id": "fe2o3_co",
+    "reactants": [
+      {
+        "id": "Fe2O3",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "CO",
+        "coeff": 3,
+        "state": "g"
+      }
+    ],
+    "products": [
+      {
+        "id": "Fe",
+        "coeff": 2,
+        "state": "s"
+      },
+      {
+        "id": "CO2",
+        "coeff": 3,
+        "state": "g"
+      }
+    ],
+    "equation": "Fe2O3(s) + 3 CO(g) -> 2 Fe(s) + 3 CO2(g)",
+    "type": "redox",
+    "minTempC": 600,
+    "maxTempC": 1500,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -24.8,
+    "activationEnergyKJ": 120,
+    "observations": {
+      "colorBefore": "#B91C1C",
+      "colorAfter": "#64748B",
+      "gas": "CO2",
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Red iron ore is reduced by carbon monoxide into metallic iron (blast furnace chemistry)."
+    },
+    "explanation": "Core reduction step used globally to extract iron from hematite ore.",
+    "safetyNote": "High temperature & toxic CO; industrial furnace model."
+  },
+  {
+    "id": "h2o2_kmno4",
+    "reactants": [
+      {
+        "id": "KMnO4",
+        "coeff": 2,
+        "state": "aq"
+      },
+      {
+        "id": "H2O2",
+        "coeff": 5,
+        "state": "aq"
+      },
+      {
+        "id": "H2SO4",
+        "coeff": 3,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "K2SO4",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "MnSO4",
+        "coeff": 2,
+        "state": "aq"
+      },
+      {
+        "id": "O2",
+        "coeff": 5,
+        "state": "g"
+      },
+      {
+        "id": "H2O",
+        "coeff": 8,
+        "state": "l"
+      }
+    ],
+    "equation": "2 KMnO4(aq) + 5 H2O2(aq) + 3 H2SO4(aq) -> K2SO4(aq) + 2 MnSO4(aq) + 5 O2(g) + 8 H2O(l)",
+    "type": "redox",
+    "minTempC": 0,
+    "maxTempC": 80,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -410.0,
+    "activationEnergyKJ": 18,
+    "observations": {
+      "colorBefore": "#7E22CE",
+      "colorAfter": "#F8FAFC",
+      "gas": "O2 bubbles",
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Deep purple permanganate instantly decolorizes to clear as oxygen gas bubbles off!"
+    },
+    "explanation": "Strong oxidizer MnO4- is reduced to nearly colorless Mn2+ while oxidizing H2O2 to O2.",
+    "safetyNote": "Corrosive acid and strong oxidizer."
+  },
+  {
+    "id": "nh4cl_naoh",
+    "reactants": [
+      {
+        "id": "NH4Cl",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "NaOH",
+        "coeff": 1,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "NaCl",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "NH3",
+        "coeff": 1,
+        "state": "g"
+      },
+      {
+        "id": "H2O",
+        "coeff": 1,
+        "state": "l"
+      }
+    ],
+    "equation": "NH4Cl(aq) + NaOH(aq) -> NaCl(aq) + NH3(g) + H2O(l)",
+    "type": "acid-base",
+    "minTempC": 25,
+    "maxTempC": 100,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": 15.0,
+    "activationEnergyKJ": 25,
+    "observations": {
+      "colorBefore": "#FFFFFF",
+      "colorAfter": "#F1F5F9",
+      "gas": "NH3 pungent gas",
+      "precipitate": null,
+      "heat": "endothermic",
+      "summary": "Warming releases pungent ammonia gas (turns damp red litmus paper blue)."
+    },
+    "explanation": "Strong base OH- deprotonates ammonium ions (NH4+), liberating ammonia gas.",
+    "safetyNote": "Ammonia irritates eyes; use fume hood."
+  },
+  {
+    "id": "fes_hcl",
+    "reactants": [
+      {
+        "id": "FeS",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "HCl",
+        "coeff": 2,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "FeCl2",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "H2S",
+        "coeff": 1,
+        "state": "g"
+      }
+    ],
+    "equation": "FeS(s) + 2 HCl(aq) -> FeCl2(aq) + H2S(g)",
+    "type": "acid-base",
+    "minTempC": 10,
+    "maxTempC": 90,
+    "minPressureAtm": 0.2,
+    "catalyst": null,
+    "enthalpyKJ": -12.0,
+    "activationEnergyKJ": 20,
+    "observations": {
+      "colorBefore": "#334155",
+      "colorAfter": "#86EFAC",
+      "gas": "H2S gas",
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Pale green solution forms alongside hydrogen sulfide gas (rotten-egg odor)."
+    },
+    "explanation": "Sulfide ions are protonated by HCl to release H2S gas.",
+    "safetyNote": "H2S is toxic; perform strictly in a fume hood."
+  },
+  {
+    "id": "feo_hcl",
+    "reactants": [
+      {
+        "id": "FeO",
+        "coeff": 1,
+        "state": "s"
+      },
+      {
+        "id": "HCl",
+        "coeff": 2,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "FeCl2",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "H2O",
+        "coeff": 1,
+        "state": "l"
+      }
+    ],
+    "equation": "FeO(s) + 2 HCl(aq) -> FeCl2(aq) + H2O(l)",
+    "type": "acid-base",
+    "minTempC": 10,
+    "maxTempC": 100,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -82.0,
+    "activationEnergyKJ": 25,
+    "observations": {
+      "colorBefore": "#1E293B",
+      "colorAfter": "#86EFAC",
+      "gas": null,
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Black iron(II) oxide dissolves into a pale green FeCl2 solution."
+    },
+    "explanation": "Basic metal oxide FeO neutralizes hydrochloric acid to yield aqueous Fe2+ and water.",
+    "safetyNote": "Corrosive HCl; wear goggles."
+  },
+  {
+    "id": "feso4_kmno4",
+    "reactants": [
+      {
+        "id": "FeSO4",
+        "coeff": 10,
+        "state": "aq"
+      },
+      {
+        "id": "KMnO4",
+        "coeff": 2,
+        "state": "aq"
+      },
+      {
+        "id": "H2SO4",
+        "coeff": 8,
+        "state": "aq"
+      }
+    ],
+    "products": [
+      {
+        "id": "Fe2(SO4)3",
+        "coeff": 5,
+        "state": "aq"
+      },
+      {
+        "id": "K2SO4",
+        "coeff": 1,
+        "state": "aq"
+      },
+      {
+        "id": "MnSO4",
+        "coeff": 2,
+        "state": "aq"
+      },
+      {
+        "id": "H2O",
+        "coeff": 8,
+        "state": "l"
+      }
+    ],
+    "equation": "10 FeSO4(aq) + 2 KMnO4(aq) + 8 H2SO4(aq) -> 5 Fe2(SO4)3(aq) + K2SO4(aq) + 2 MnSO4(aq) + 8 H2O(l)",
+    "type": "redox",
+    "minTempC": 0,
+    "maxTempC": 90,
+    "minPressureAtm": 0.5,
+    "catalyst": null,
+    "enthalpyKJ": -380.0,
+    "activationEnergyKJ": 15,
+    "observations": {
+      "colorBefore": "#7E22CE",
+      "colorAfter": "#FDE68A",
+      "gas": null,
+      "precipitate": null,
+      "heat": "exothermic",
+      "summary": "Purple permanganate decolorizes instantly to pale amber Fe3+ solution."
+    },
+    "explanation": "MnO4- oxidizes five Fe2+ ions to Fe3+ in acidic medium while reducing to Mn2+.",
+    "safetyNote": "Strong oxidizer and corrosive acid."
+  }
+]

@@ -1,0 +1,8 @@
+# Anti-Gravity Science Lab by wondermayank.in
+
+> Free browser-based 3D chemistry and physics laboratory at https://3d.wondermayank.in/lab/ . Walk around in first-person, mix 118 elements and 45+ compounds using validated textbook chemistry, toggle global Anti-Gravity, open the Component Almari, read the 18-chapter Science Encyclopedia, and run physics & space simulations.
+
+## Highlights
+- [Anti-Gravity Science Lab](https://3d.wondermayank.in/lab/): Interactive 3D WebGL + Rapier WASM physics lab (works offline as a PWA).
+- Datasets: 118 periodic elements, 79+ balanced textbook reactions, 18 science encyclopedia chapters, 50+ lab equipment items.
+- Design: Minimal flat solid-color UI with zero gradients, light/dark themes, desktop & mobile controls.

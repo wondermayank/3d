@@ -1,0 +1,2733 @@
+[
+  {
+    "id": "H2O",
+    "formula": "H2O",
+    "name": "Water",
+    "state": "liquid",
+    "molarMass": 18.015,
+    "pH": 7.0,
+    "color": "#3B82F6",
+    "safety": "Safe solvent; handle hot water with care.",
+    "uses": "Universal lab solvent, cooling, electrolysis.",
+    "atoms": [
+      {
+        "el": "O",
+        "pos": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          0.76,
+          0.58,
+          0
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          -0.76,
+          0.58,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "HCl",
+    "formula": "HCl",
+    "name": "Hydrochloric Acid (aq)",
+    "state": "aqueous",
+    "molarMass": 36.46,
+    "pH": 1.0,
+    "color": "#E2E8F0",
+    "safety": "Corrosive strong acid. Wear goggles and gloves; avoid inhaling fumes.",
+    "uses": "Acid-base titrations, metal-acid reactions, chloride synthesis.",
+    "atoms": [
+      {
+        "el": "Cl",
+        "pos": [
+          0.4,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          -0.85,
+          0,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "H2SO4",
+    "formula": "H2SO4",
+    "name": "Sulfuric Acid (aq)",
+    "state": "aqueous",
+    "molarMass": 98.08,
+    "pH": 0.5,
+    "color": "#CBD5E1",
+    "safety": "Strong corrosive acid and dehydrating agent. Always add acid to water, never water to acid.",
+    "uses": "Acid-base reactions, batteries, dehydration demonstrations.",
+    "atoms": [
+      {
+        "el": "S",
+        "pos": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          0,
+          1.2,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          0,
+          -1.2,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          1.25,
+          0,
+          0.4
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          -1.25,
+          0,
+          -0.4
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          1.95,
+          0.4,
+          0.4
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          -1.95,
+          -0.4,
+          -0.4
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        0,
+        3,
+        1
+      ],
+      [
+        0,
+        4,
+        1
+      ],
+      [
+        3,
+        5,
+        1
+      ],
+      [
+        4,
+        6,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "HNO3",
+    "formula": "HNO3",
+    "name": "Nitric Acid (aq)",
+    "state": "aqueous",
+    "molarMass": 63.01,
+    "pH": 1.0,
+    "color": "#F1F5F9",
+    "safety": "Strong oxidizing acid. Wear eye protection and use fume hood.",
+    "uses": "Acid-base neutralization, nitrate salt preparation.",
+    "atoms": [
+      {
+        "el": "N",
+        "pos": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          1.1,
+          0.6,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          1.1,
+          -0.6,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          -1.2,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          -1.95,
+          0.45,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        3,
+        1
+      ],
+      [
+        3,
+        4,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "CH3COOH",
+    "formula": "CH3COOH",
+    "name": "Acetic Acid (Vinegar)",
+    "state": "aqueous",
+    "molarMass": 60.05,
+    "pH": 2.9,
+    "color": "#F8FAFC",
+    "safety": "Weak acid; concentrated solutions irritate eyes and skin.",
+    "uses": "Vinegar chemistry, carbonate fizzing, buffer solutions.",
+    "atoms": [
+      {
+        "el": "C",
+        "pos": [
+          -0.8,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "C",
+        "pos": [
+          0.65,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          1.25,
+          1.05,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          1.35,
+          -1.05,
+          0
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          2.1,
+          -0.9,
+          0
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          -1.2,
+          0.9,
+          0.5
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          -1.2,
+          -0.9,
+          0.5
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          -1.2,
+          0,
+          -0.95
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        3,
+        4,
+        1
+      ],
+      [
+        0,
+        5,
+        1
+      ],
+      [
+        0,
+        6,
+        1
+      ],
+      [
+        0,
+        7,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "NaOH",
+    "formula": "NaOH",
+    "name": "Sodium Hydroxide",
+    "state": "aqueous",
+    "molarMass": 40.0,
+    "pH": 13.5,
+    "color": "#E2E8F0",
+    "safety": "Caustic strong base. Causes chemical burns; wear goggles and gloves.",
+    "uses": "Neutralization, precipitation of metal hydroxides, soap making.",
+    "atoms": [
+      {
+        "el": "Na",
+        "pos": [
+          -1.4,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          0.4,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          1.35,
+          0,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "KOH",
+    "formula": "KOH",
+    "name": "Potassium Hydroxide",
+    "state": "aqueous",
+    "molarMass": 56.11,
+    "pH": 13.5,
+    "color": "#E2E8F0",
+    "safety": "Caustic strong alkali; wear protective gloves and goggles.",
+    "uses": "Acid neutralization, alkaline batteries, soft soap.",
+    "atoms": [
+      {
+        "el": "K",
+        "pos": [
+          -1.5,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          0.4,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          1.35,
+          0,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "Ca(OH)2",
+    "formula": "Ca(OH)2",
+    "name": "Calcium Hydroxide (Limewater)",
+    "state": "aqueous",
+    "molarMass": 74.09,
+    "pH": 12.4,
+    "color": "#F1F5F9",
+    "safety": "Alkaline irritant; avoid eye contact.",
+    "uses": "CO2 gas detection test (turns milky), neutralizing acids.",
+    "atoms": [
+      {
+        "el": "Ca",
+        "pos": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          1.45,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          -1.45,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          2.3,
+          0.4,
+          0
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          -2.3,
+          -0.4,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        2,
+        4,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "NH3",
+    "formula": "NH3",
+    "name": "Ammonia",
+    "state": "gas",
+    "molarMass": 17.03,
+    "pH": 11.5,
+    "color": "#CBD5E1",
+    "safety": "Pungent irritating gas/solution. Use in fume hood.",
+    "uses": "Weak base reactions, complex copper ion formation, fertilizer.",
+    "atoms": [
+      {
+        "el": "N",
+        "pos": [
+          0,
+          0.2,
+          0
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          0.85,
+          -0.3,
+          0.4
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          -0.85,
+          -0.3,
+          0.4
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          0,
+          -0.3,
+          -0.85
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        3,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "NaCl",
+    "formula": "NaCl",
+    "name": "Sodium Chloride",
+    "state": "solid",
+    "molarMass": 58.44,
+    "pH": 7.0,
+    "color": "#FFFFFF",
+    "safety": "Safe ionic salt (table salt).",
+    "uses": "Chloride precipitation test, saline electrolyte.",
+    "atoms": [
+      {
+        "el": "Na",
+        "pos": [
+          -0.95,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "Cl",
+        "pos": [
+          0.95,
+          0,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "KCl",
+    "formula": "KCl",
+    "name": "Potassium Chloride",
+    "state": "solid",
+    "molarMass": 74.55,
+    "pH": 7.0,
+    "color": "#FFFFFF",
+    "safety": "Low hazard salt; avoid ingesting lab grade.",
+    "uses": "Electrolyte, flame test (lilac), chloride source.",
+    "atoms": [
+      {
+        "el": "K",
+        "pos": [
+          -1.05,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "Cl",
+        "pos": [
+          1.05,
+          0,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "CaCO3",
+    "formula": "CaCO3",
+    "name": "Calcium Carbonate (Chalk/Marble)",
+    "state": "solid",
+    "molarMass": 100.09,
+    "pH": 9.0,
+    "color": "#F8FAFC",
+    "safety": "Safe mineral solid.",
+    "uses": "CO2 generation with acids, thermal decomposition to quicklime.",
+    "atoms": [
+      {
+        "el": "Ca",
+        "pos": [
+          -1.6,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "C",
+        "pos": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          0.5,
+          1.15,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          1.55,
+          -0.6,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          -0.5,
+          -0.6,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        4,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "NaHCO3",
+    "formula": "NaHCO3",
+    "name": "Sodium Bicarbonate (Baking Soda)",
+    "state": "solid",
+    "molarMass": 84.01,
+    "pH": 8.3,
+    "color": "#FFFFFF",
+    "safety": "Safe mild base; neutralizes acid spills.",
+    "uses": "Acid-bicarbonate reactions, fire extinguishers, baking.",
+    "atoms": [
+      {
+        "el": "Na",
+        "pos": [
+          -1.8,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "C",
+        "pos": [
+          0.4,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          0.4,
+          1.15,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          1.45,
+          -0.6,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          -0.6,
+          -0.6,
+          0
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          2.2,
+          -0.2,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        4,
+        1
+      ],
+      [
+        3,
+        5,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "Na2CO3",
+    "formula": "Na2CO3",
+    "name": "Sodium Carbonate (Washing Soda)",
+    "state": "solid",
+    "molarMass": 105.99,
+    "pH": 11.3,
+    "color": "#F8FAFC",
+    "safety": "Mildly alkaline irritant; wear eye protection.",
+    "uses": "Water softening, glassmaking, carbonate precipitation.",
+    "atoms": [
+      {
+        "el": "C",
+        "pos": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          0,
+          1.15,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          1.05,
+          -0.6,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          -1.05,
+          -0.6,
+          0
+        ]
+      },
+      {
+        "el": "Na",
+        "pos": [
+          2.1,
+          -0.9,
+          0
+        ]
+      },
+      {
+        "el": "Na",
+        "pos": [
+          -2.1,
+          -0.9,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        3,
+        1
+      ],
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        3,
+        5,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "CuSO4",
+    "formula": "CuSO4",
+    "name": "Copper(II) Sulfate",
+    "state": "aqueous",
+    "molarMass": 159.61,
+    "pH": 4.5,
+    "color": "#0EA5E9",
+    "safety": "Harmful if swallowed; avoid skin/eye contact. Dispose properly.",
+    "uses": "Single displacement with iron/zinc, blue solution chemistry.",
+    "atoms": [
+      {
+        "el": "Cu",
+        "pos": [
+          -1.9,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "S",
+        "pos": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          0.5,
+          1.2,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          0.5,
+          -1.2,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          1.6,
+          0,
+          0.4
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          -0.6,
+          0,
+          -0.4
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        2
+      ],
+      [
+        1,
+        4,
+        1
+      ],
+      [
+        1,
+        5,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "AgNO3",
+    "formula": "AgNO3",
+    "name": "Silver Nitrate",
+    "state": "aqueous",
+    "molarMass": 169.87,
+    "pH": 6.0,
+    "color": "#F1F5F9",
+    "safety": "Oxidizer and skin stainer; leaves dark silver spots on contact.",
+    "uses": "Halide ion test (white AgCl precipitate), displacement by copper.",
+    "atoms": [
+      {
+        "el": "Ag",
+        "pos": [
+          -1.7,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "N",
+        "pos": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          1.5,
+          0.6,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          1.5,
+          -0.6,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          -0.6,
+          0,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        4,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "BaCl2",
+    "formula": "BaCl2",
+    "name": "Barium Chloride",
+    "state": "aqueous",
+    "molarMass": 208.23,
+    "pH": 7.0,
+    "color": "#F8FAFC",
+    "safety": "Toxic if swallowed. Handle carefully and wash hands.",
+    "uses": "Classic sulfate ion test (forms dense white BaSO4).",
+    "atoms": [
+      {
+        "el": "Ba",
+        "pos": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "Cl",
+        "pos": [
+          1.5,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "Cl",
+        "pos": [
+          -1.5,
+          0,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "Pb(NO3)2",
+    "formula": "Pb(NO3)2",
+    "name": "Lead(II) Nitrate",
+    "state": "aqueous",
+    "molarMass": 331.2,
+    "pH": 4.5,
+    "color": "#F8FAFC",
+    "safety": "Toxic heavy-metal oxidizer. Simulated safely in virtual lab.",
+    "uses": "Golden rain precipitation with potassium iodide.",
+    "atoms": [
+      {
+        "el": "Pb",
+        "pos": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "N",
+        "pos": [
+          1.6,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "N",
+        "pos": [
+          -1.6,
+          0,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "KI",
+    "formula": "KI",
+    "name": "Potassium Iodide",
+    "state": "aqueous",
+    "molarMass": 166.0,
+    "pH": 7.0,
+    "color": "#FFFFFF",
+    "safety": "Low hazard salt; mild irritant.",
+    "uses": "Catalyst for H2O2 elephant toothpaste, lead iodide test.",
+    "atoms": [
+      {
+        "el": "K",
+        "pos": [
+          -1.1,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "I",
+        "pos": [
+          1.1,
+          0,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "FeCl3",
+    "formula": "FeCl3",
+    "name": "Iron(III) Chloride",
+    "state": "aqueous",
+    "molarMass": 162.2,
+    "pH": 2.0,
+    "color": "#D97706",
+    "safety": "Corrosive acidic salt; stains surfaces yellow-brown.",
+    "uses": "PCB etching, hydroxide precipitation, redox tests.",
+    "atoms": [
+      {
+        "el": "Fe",
+        "pos": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "Cl",
+        "pos": [
+          1.3,
+          0.75,
+          0
+        ]
+      },
+      {
+        "el": "Cl",
+        "pos": [
+          -1.3,
+          0.75,
+          0
+        ]
+      },
+      {
+        "el": "Cl",
+        "pos": [
+          0,
+          -1.45,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        3,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "ZnSO4",
+    "formula": "ZnSO4",
+    "name": "Zinc Sulfate",
+    "state": "aqueous",
+    "molarMass": 161.47,
+    "pH": 5.0,
+    "color": "#F1F5F9",
+    "safety": "Eye irritant; handle with lab glasses.",
+    "uses": "Galvanic Daniell cell electrolyte, displacement reference.",
+    "atoms": [
+      {
+        "el": "Zn",
+        "pos": [
+          -1.8,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "S",
+        "pos": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          0.5,
+          1.2,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          0.5,
+          -1.2,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "MgO",
+    "formula": "MgO",
+    "name": "Magnesium Oxide",
+    "state": "solid",
+    "molarMass": 40.3,
+    "pH": 10.3,
+    "color": "#FFFFFF",
+    "safety": "Safe refractory white powder.",
+    "uses": "Antacid, furnace linings, product of burning magnesium.",
+    "atoms": [
+      {
+        "el": "Mg",
+        "pos": [
+          -0.9,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          0.9,
+          0,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "CaO",
+    "formula": "CaO",
+    "name": "Calcium Oxide (Quicklime)",
+    "state": "solid",
+    "molarMass": 56.08,
+    "pH": 12.5,
+    "color": "#F8FAFC",
+    "safety": "Reacts exothermically with water; corrosive dust.",
+    "uses": "Cement production, slaking to limewater.",
+    "atoms": [
+      {
+        "el": "Ca",
+        "pos": [
+          -1.0,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          1.0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "CuO",
+    "formula": "CuO",
+    "name": "Copper(II) Oxide",
+    "state": "solid",
+    "molarMass": 79.55,
+    "pH": 7.0,
+    "color": "#1E293B",
+    "safety": "Irritant black powder; avoid inhalation.",
+    "uses": "Acid reaction to make blue copper salts, reduction by H2.",
+    "atoms": [
+      {
+        "el": "Cu",
+        "pos": [
+          -0.95,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          0.95,
+          0,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "CuCO3",
+    "formula": "CuCO3",
+    "name": "Copper(II) Carbonate",
+    "state": "solid",
+    "molarMass": 123.55,
+    "pH": 8.0,
+    "color": "#10B981",
+    "safety": "Harmful if swallowed; avoid dust.",
+    "uses": "Thermal decomposition demo (green powder turns black).",
+    "atoms": [
+      {
+        "el": "Cu",
+        "pos": [
+          -1.5,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "C",
+        "pos": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          0.5,
+          1.15,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          1.5,
+          -0.6,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "Fe2O3",
+    "formula": "Fe2O3",
+    "name": "Iron(III) Oxide (Rust/Hematite)",
+    "state": "solid",
+    "molarMass": 159.69,
+    "pH": 7.0,
+    "color": "#B91C1C",
+    "safety": "Low hazard red-brown mineral oxide.",
+    "uses": "Iron smelting, pigment, polishing.",
+    "atoms": [
+      {
+        "el": "Fe",
+        "pos": [
+          -1.1,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "Fe",
+        "pos": [
+          1.1,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          0,
+          0.9,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          0,
+          -0.9,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        0,
+        3,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "H2O2",
+    "formula": "H2O2",
+    "name": "Hydrogen Peroxide",
+    "state": "aqueous",
+    "molarMass": 34.01,
+    "pH": 6.0,
+    "color": "#E0F2FE",
+    "safety": "Oxidizer; 3% is mild, concentrated solutions cause skin blanching.",
+    "uses": "Catalytic decomposition to O2 and water, bleaching.",
+    "atoms": [
+      {
+        "el": "O",
+        "pos": [
+          -0.65,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          0.65,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          -1.1,
+          0.8,
+          0.3
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          1.1,
+          -0.8,
+          0.3
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "MnO2",
+    "formula": "MnO2",
+    "name": "Manganese(IV) Dioxide",
+    "state": "solid",
+    "molarMass": 86.94,
+    "pH": 7.0,
+    "color": "#1E293B",
+    "safety": "Oxidizing black powder; wash hands after use.",
+    "uses": "Classic catalyst for decomposing hydrogen peroxide.",
+    "atoms": [
+      {
+        "el": "Mn",
+        "pos": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          1.2,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          -1.2,
+          0,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "CH4",
+    "formula": "CH4",
+    "name": "Methane",
+    "state": "gas",
+    "molarMass": 16.04,
+    "pH": 7.0,
+    "color": "#94A3B8",
+    "safety": "Flammable natural gas; keep away from open flames outside burner.",
+    "uses": "Bunsen burner fuel, clean combustion studies.",
+    "atoms": [
+      {
+        "el": "C",
+        "pos": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          -0.8,
+          -0.8,
+          0.8
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          -0.8,
+          0.8,
+          -0.8
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          0.8,
+          -0.8,
+          -0.8
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        3,
+        1
+      ],
+      [
+        0,
+        4,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "C2H5OH",
+    "formula": "C2H5OH",
+    "name": "Ethanol",
+    "state": "liquid",
+    "molarMass": 46.07,
+    "pH": 7.0,
+    "color": "#F1F5F9",
+    "safety": "Flammable volatile liquid. Keep clear of open ignition sources.",
+    "uses": "Spirit burner fuel, solvent, esterification.",
+    "atoms": [
+      {
+        "el": "C",
+        "pos": [
+          -1.1,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "C",
+        "pos": [
+          0.3,
+          0.4,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          1.3,
+          -0.5,
+          0
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          2.1,
+          -0.1,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        2,
+        3,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "C6H12O6",
+    "formula": "C6H12O6",
+    "name": "Glucose",
+    "state": "solid",
+    "molarMass": 180.16,
+    "pH": 7.0,
+    "color": "#FFFFFF",
+    "safety": "Safe biological sugar.",
+    "uses": "Cellular respiration energy model, Benedict's sugar test.",
+    "atoms": [
+      {
+        "el": "C",
+        "pos": [
+          0,
+          0.9,
+          0
+        ]
+      },
+      {
+        "el": "C",
+        "pos": [
+          0.9,
+          0.4,
+          0
+        ]
+      },
+      {
+        "el": "C",
+        "pos": [
+          0.9,
+          -0.6,
+          0
+        ]
+      },
+      {
+        "el": "C",
+        "pos": [
+          0,
+          -1.0,
+          0
+        ]
+      },
+      {
+        "el": "C",
+        "pos": [
+          -0.9,
+          -0.6,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          -0.9,
+          0.4,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        2,
+        3,
+        1
+      ],
+      [
+        3,
+        4,
+        1
+      ],
+      [
+        4,
+        5,
+        1
+      ],
+      [
+        5,
+        0,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "CO2",
+    "formula": "CO2",
+    "name": "Carbon Dioxide",
+    "state": "gas",
+    "molarMass": 44.01,
+    "pH": 5.6,
+    "color": "#CBD5E1",
+    "safety": "Non-flammable gas; displaces oxygen in confined areas.",
+    "uses": "Photosynthesis, limewater test, dry ice cooling.",
+    "atoms": [
+      {
+        "el": "C",
+        "pos": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          1.25,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          -1.25,
+          0,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "O2",
+    "formula": "O2",
+    "name": "Oxygen Gas",
+    "state": "gas",
+    "molarMass": 32.0,
+    "pH": 7.0,
+    "color": "#93C5FD",
+    "safety": "Supports vigorous combustion.",
+    "uses": "Respiration, combustion, glowing splint test.",
+    "atoms": [
+      {
+        "el": "O",
+        "pos": [
+          -0.6,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          0.6,
+          0,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "H2",
+    "formula": "H2",
+    "name": "Hydrogen Gas",
+    "state": "gas",
+    "molarMass": 2.016,
+    "pH": 7.0,
+    "color": "#E2E8F0",
+    "safety": "Flammable gas; burns with a characteristic squeaky pop.",
+    "uses": "Clean fuel cells, reduction of metal oxides.",
+    "atoms": [
+      {
+        "el": "H",
+        "pos": [
+          -0.45,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          0.45,
+          0,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "N2",
+    "formula": "N2",
+    "name": "Nitrogen Gas",
+    "state": "gas",
+    "molarMass": 28.01,
+    "pH": 7.0,
+    "color": "#CBD5E1",
+    "safety": "Inert gas; asphyxiant in unventilated spaces.",
+    "uses": "Inert blanketing, Haber ammonia synthesis.",
+    "atoms": [
+      {
+        "el": "N",
+        "pos": [
+          -0.55,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "N",
+        "pos": [
+          0.55,
+          0,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "Cl2",
+    "formula": "Cl2",
+    "name": "Chlorine Gas",
+    "state": "gas",
+    "molarMass": 70.91,
+    "pH": 3.0,
+    "color": "#A3E635",
+    "safety": "Toxic oxidizing gas. Use only inside fume hood.",
+    "uses": "Halide displacement, water treatment.",
+    "atoms": [
+      {
+        "el": "Cl",
+        "pos": [
+          -0.9,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "Cl",
+        "pos": [
+          0.9,
+          0,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "KClO3",
+    "formula": "KClO3",
+    "name": "Potassium Chlorate",
+    "state": "solid",
+    "molarMass": 122.55,
+    "pH": 7.0,
+    "color": "#FFFFFF",
+    "safety": "Strong oxidizer; keep separate from combustible powders.",
+    "uses": "Textbook thermal decomposition to oxygen gas.",
+    "atoms": [
+      {
+        "el": "K",
+        "pos": [
+          -1.6,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "Cl",
+        "pos": [
+          0.4,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          1.4,
+          0.8,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          1.4,
+          -0.8,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          0.4,
+          0,
+          1.1
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        2
+      ],
+      [
+        1,
+        4,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "CaCl2",
+    "formula": "CaCl2",
+    "name": "Calcium Chloride",
+    "state": "aqueous",
+    "molarMass": 110.98,
+    "pH": 7.0,
+    "color": "#F8FAFC",
+    "safety": "Exothermic when dissolving; eye irritant.",
+    "uses": "Desiccant drying agent, carbonate precipitation.",
+    "atoms": [
+      {
+        "el": "Ca",
+        "pos": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "Cl",
+        "pos": [
+          1.4,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "Cl",
+        "pos": [
+          -1.4,
+          0,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "Na2SO4",
+    "formula": "Na2SO4",
+    "name": "Sodium Sulfate",
+    "state": "aqueous",
+    "molarMass": 142.04,
+    "pH": 7.0,
+    "color": "#F8FAFC",
+    "safety": "Low hazard salt.",
+    "uses": "Sulfate source for BaCl2 test, thermal storage.",
+    "atoms": [
+      {
+        "el": "S",
+        "pos": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          0,
+          1.2,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          0,
+          -1.2,
+          0
+        ]
+      },
+      {
+        "el": "Na",
+        "pos": [
+          1.8,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "Na",
+        "pos": [
+          -1.8,
+          0,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "NH4Cl",
+    "formula": "NH4Cl",
+    "name": "Ammonium Chloride",
+    "state": "solid",
+    "molarMass": 53.49,
+    "pH": 5.1,
+    "color": "#FFFFFF",
+    "safety": "Mild irritant; forms white smoke when HCl meets NH3.",
+    "uses": "Endothermic dissolution demo, acid-base gas smoke demo.",
+    "atoms": [
+      {
+        "el": "N",
+        "pos": [
+          -0.8,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "Cl",
+        "pos": [
+          1.3,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          -1.4,
+          0.7,
+          0
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          -1.4,
+          -0.7,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        3,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "KMnO4",
+    "formula": "KMnO4",
+    "name": "Potassium Permanganate",
+    "state": "aqueous",
+    "molarMass": 158.03,
+    "pH": 7.0,
+    "color": "#7E22CE",
+    "safety": "Strong oxidizer; stains skin and clothing dark brown.",
+    "uses": "Vivid purple redox titrations and water purification.",
+    "atoms": [
+      {
+        "el": "K",
+        "pos": [
+          -1.8,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "Mn",
+        "pos": [
+          0.4,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          1.4,
+          0.8,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          1.4,
+          -0.8,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "SO2",
+    "formula": "SO2",
+    "name": "Sulfur Dioxide",
+    "state": "gas",
+    "molarMass": 64.07,
+    "pH": 2.0,
+    "color": "#E2E8F0",
+    "safety": "Pungent toxic gas; use fume hood.",
+    "uses": "Acid rain studies, food preservative chemistry.",
+    "atoms": [
+      {
+        "el": "S",
+        "pos": [
+          0,
+          0.3,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          1.1,
+          -0.3,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          -1.1,
+          -0.3,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "FeS",
+    "formula": "FeS",
+    "name": "Iron(II) Sulfide",
+    "state": "solid",
+    "molarMass": 87.91,
+    "pH": 7.0,
+    "color": "#334155",
+    "safety": "Reacts with acids to release H2S (rotten-egg odor).",
+    "uses": "Demonstrates compound properties vs element mixture (non-magnetic).",
+    "atoms": [
+      {
+        "el": "Fe",
+        "pos": [
+          -0.95,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "S",
+        "pos": [
+          0.95,
+          0,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "H2S",
+    "formula": "H2S",
+    "name": "Hydrogen Sulfide",
+    "state": "gas",
+    "molarMass": 34.08,
+    "pH": 4.5,
+    "color": "#CBD5E1",
+    "safety": "Toxic gas with strong rotten-egg smell; fume hood required.",
+    "uses": "Qualitative sulfide precipitation chemistry.",
+    "atoms": [
+      {
+        "el": "S",
+        "pos": [
+          0,
+          0.2,
+          0
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          0.85,
+          -0.5,
+          0
+        ]
+      },
+      {
+        "el": "H",
+        "pos": [
+          -0.85,
+          -0.5,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "Phenolphthalein",
+    "formula": "C20H14O4",
+    "name": "Phenolphthalein Indicator",
+    "state": "aqueous",
+    "molarMass": 318.32,
+    "pH": 7.0,
+    "color": "#F8FAFC",
+    "safety": "Alcohol-based indicator; keep away from flame.",
+    "uses": "Acid-base indicator: colorless below pH 8.2, bright pink above pH 8.2.",
+    "atoms": [
+      {
+        "el": "C",
+        "pos": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "C",
+        "pos": [
+          1.2,
+          0.7,
+          0
+        ]
+      },
+      {
+        "el": "C",
+        "pos": [
+          -1.2,
+          0.7,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          0,
+          -1.2,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        3,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "FeO",
+    "formula": "FeO",
+    "name": "Iron(II) Oxide",
+    "state": "solid",
+    "molarMass": 71.84,
+    "pH": 7.0,
+    "color": "#1E293B",
+    "safety": "Dark mineral oxide powder; avoid inhalation.",
+    "uses": "Reacts with acids to form Fe2+ salts; redox with KMnO4.",
+    "atoms": [
+      {
+        "el": "Fe",
+        "pos": [
+          -0.9,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          0.9,
+          0,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "FeCl2",
+    "formula": "FeCl2",
+    "name": "Iron(II) Chloride",
+    "state": "aqueous",
+    "molarMass": 126.75,
+    "pH": 3.5,
+    "color": "#86EFAC",
+    "safety": "Mildly corrosive green solution.",
+    "uses": "Reducing agent in permanganate redox titrations.",
+    "atoms": [
+      {
+        "el": "Fe",
+        "pos": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "Cl",
+        "pos": [
+          1.3,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "Cl",
+        "pos": [
+          -1.3,
+          0,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "FeSO4",
+    "formula": "FeSO4",
+    "name": "Iron(II) Sulfate",
+    "state": "aqueous",
+    "molarMass": 151.91,
+    "pH": 4.0,
+    "color": "#86EFAC",
+    "safety": "Mild irritant; avoid ingestion.",
+    "uses": "Classic redox titration with KMnO4 in sulfuric acid.",
+    "atoms": [
+      {
+        "el": "Fe",
+        "pos": [
+          -1.6,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "S",
+        "pos": [
+          0.5,
+          0,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          0.5,
+          1.1,
+          0
+        ]
+      },
+      {
+        "el": "O",
+        "pos": [
+          0.5,
+          -1.1,
+          0
+        ]
+      }
+    ],
+    "bonds": [
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        2
+      ]
+    ]
+  }
+]

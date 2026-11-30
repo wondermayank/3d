@@ -1,0 +1,631 @@
+[
+  {
+    "id": "basic-chemistry",
+    "number": 1,
+    "title": "Basic Chemistry",
+    "category": "Chemistry",
+    "summary": "Matter, mixtures, physical vs chemical changes, and conservation of mass.",
+    "sections": [
+      "Everything you can touch is made of matter \u2014 solids, liquids, gases, or plasma. Pure substances are either elements (one kind of atom) or compounds (two or more elements chemically bonded in fixed ratios).",
+      "In a physical change (like melting ice or dissolving salt), molecules stay intact. In a chemical reaction, bonds break and rearrange to form new substances while total mass remains conserved."
+    ],
+    "diagramType": "states",
+    "formulas": [
+      "\\rho = \\frac{m}{V}",
+      "m_{\\text{reactants}} = m_{\\text{products}}"
+    ],
+    "examples": [
+      "Dissolving sugar in water (physical) vs baking bread (chemical).",
+      "Rusting iron gains oxygen mass from air, keeping total mass constant."
+    ],
+    "quiz": [
+      {
+        "q": "Which process creates a brand-new substance?",
+        "choices": [
+          "Melting wax",
+          "Rusting iron",
+          "Boiling water",
+          "Cutting paper"
+        ],
+        "answer": 1,
+        "explain": "Rusting oxidizes iron into Fe2O3, a new chemical compound."
+      }
+    ],
+    "zoneId": "chemistry",
+    "experimentPreset": "hcl_nahco3"
+  },
+  {
+    "id": "atomic-structure",
+    "number": 2,
+    "title": "Atomic Structure",
+    "category": "Chemistry",
+    "summary": "Protons, neutrons, electrons, Bohr shells, and isotopes.",
+    "sections": [
+      "An atom consists of a tiny dense nucleus of positively charged protons and neutral neutrons, surrounded by negatively charged electrons occupying quantized energy shells.",
+      "The atomic number Z equals the number of protons and defines the element. Isotopes of the same element share Z but differ in neutron count."
+    ],
+    "diagramType": "atom",
+    "formulas": [
+      "A = Z + N",
+      "E_n = -\\frac{13.6\\,\\text{eV}}{n^2}"
+    ],
+    "examples": [
+      "Carbon-12 has 6 protons and 6 neutrons; Carbon-14 has 6 protons and 8 neutrons.",
+      "Sodium (2,8,1) easily donates its single outer valence electron."
+    ],
+    "quiz": [
+      {
+        "q": "What determines which element an atom belongs to?",
+        "choices": [
+          "Neutron count",
+          "Proton count (Z)",
+          "Mass number",
+          "Electron speed"
+        ],
+        "answer": 1,
+        "explain": "Every atom of a given element has the exact same atomic number Z (protons)."
+      }
+    ],
+    "zoneId": "periodic",
+    "experimentPreset": "C"
+  },
+  {
+    "id": "periodic-table",
+    "number": 3,
+    "title": "Periodic Table",
+    "category": "Chemistry",
+    "summary": "Periodic law, groups, periods, and reactivity trends.",
+    "sections": [
+      "Elements arranged by increasing atomic number fall into columns (groups) with matching valence electrons and similar chemical behavior.",
+      "Across a period from left to right, atomic radius shrinks and electronegativity rises. Down Group 1 alkali metals, reactivity increases dramatically."
+    ],
+    "diagramType": "periodic",
+    "formulas": [
+      "\\text{Period} = \\text{occupied shells}",
+      "\\text{Group 1} \\rightarrow \\text{ns}^1"
+    ],
+    "examples": [
+      "Lithium, sodium, and potassium all fizz in water to form hydroxides and H2.",
+      "Group 18 noble gases have filled outer shells and resist reacting."
+    ],
+    "quiz": [
+      {
+        "q": "Why are Group 18 noble gases mostly unreactive?",
+        "choices": [
+          "They have heavy nuclei",
+          "Their outer valence shell is full",
+          "They are all liquids",
+          "They lack protons"
+        ],
+        "answer": 1,
+        "explain": "Filled valence shells give noble gases high stability."
+      }
+    ],
+    "zoneId": "periodic",
+    "experimentPreset": "Na"
+  },
+  {
+    "id": "chemical-bonding",
+    "number": 4,
+    "title": "Chemical Bonding",
+    "category": "Chemistry",
+    "summary": "Ionic, covalent, metallic bonds, and molecular shapes.",
+    "sections": [
+      "Atoms bond to reach lower-energy electron arrangements. Metals transfer electrons to nonmetals forming ionic lattices (like NaCl), while nonmetals share electron pairs in covalent molecules (like H2O).",
+      "Electronegativity differences decide whether a bond is nonpolar covalent, polar covalent, or ionic."
+    ],
+    "diagramType": "molecule",
+    "formulas": [
+      "\\Delta \\chi = |\\chi_A - \\chi_B|",
+      "\\text{Formal Charge} = V - N - \\frac{B}{2}"
+    ],
+    "examples": [
+      "Water's polar O-H bonds give it surface tension and make it an exceptional solvent.",
+      "Delocalized 'sea of electrons' explains why copper conducts electricity."
+    ],
+    "quiz": [
+      {
+        "q": "Which bond type involves sharing electron pairs between nonmetals?",
+        "choices": [
+          "Ionic",
+          "Covalent",
+          "Metallic",
+          "Hydrogen"
+        ],
+        "answer": 1,
+        "explain": "Covalent bonds form by sharing valence electron pairs."
+      }
+    ],
+    "zoneId": "chemistry",
+    "experimentPreset": "H2O"
+  },
+  {
+    "id": "chemical-reactions",
+    "number": 5,
+    "title": "Chemical Reactions",
+    "category": "Chemistry",
+    "summary": "Reaction types, stoichiometry, activation energy, and catalysts.",
+    "sections": [
+      "Chemical reactions rearrange atoms into new products. Common types include synthesis, decomposition, single displacement, double displacement, combustion, and redox.",
+      "Reactions require activation energy to begin. Exothermic reactions release net heat to the surroundings; endothermic reactions absorb heat."
+    ],
+    "diagramType": "energy",
+    "formulas": [
+      "\\Delta H = H_{\\text{products}} - H_{\\text{reactants}}",
+      "aA + bB \\rightarrow cC + dD"
+    ],
+    "examples": [
+      "MnO2 catalyst speeds up H2O2 decomposition without being consumed.",
+      "Zinc displaces blue Cu2+ ions in CuSO4 to deposit copper metal."
+    ],
+    "quiz": [
+      {
+        "q": "What does a catalyst change in a reaction?",
+        "choices": [
+          "Total products formed",
+          "Activation energy pathway",
+          "Equilibrium enthalpy",
+          "Conservation of mass"
+        ],
+        "answer": 1,
+        "explain": "A catalyst lowers the activation energy barrier without altering net enthalpy."
+      }
+    ],
+    "zoneId": "chemistry",
+    "experimentPreset": "zn_cuso4"
+  },
+  {
+    "id": "acids-bases-salts",
+    "number": 6,
+    "title": "Acids, Bases and Salts",
+    "category": "Chemistry",
+    "summary": "The pH scale, neutralization, indicators, and salt formation.",
+    "sections": [
+      "Acids release H+ (hydronium) ions in water and have pH < 7. Bases supply OH- or accept protons and have pH > 7. Neutral pure water sits at pH 7.",
+      "Mixing an acid and a base produces a salt plus water in an exothermic neutralization reaction."
+    ],
+    "diagramType": "ph",
+    "formulas": [
+      "\\text{pH} = -\\log_{10}[\\text{H}^+]",
+      "\\text{H}^+ + \\text{OH}^- \\rightarrow \\text{H}_2\\text{O}"
+    ],
+    "examples": [
+      "Vinegar (acetic acid) + baking soda (NaHCO3) produces CO2 fizz.",
+      "Phenolphthalein turns bright pink in basic NaOH solution."
+    ],
+    "quiz": [
+      {
+        "q": "A solution with pH 2 compared to pH 4 is how many times more acidic?",
+        "choices": [
+          "2x",
+          "10x",
+          "100x",
+          "1000x"
+        ],
+        "answer": 2,
+        "explain": "Each pH unit is a factor of 10 in [H+], so 2 units = 10^2 = 100x."
+      }
+    ],
+    "zoneId": "chemistry",
+    "experimentPreset": "hcl_naoh"
+  },
+  {
+    "id": "motion-and-force",
+    "number": 7,
+    "title": "Motion and Force",
+    "category": "Physics",
+    "summary": "Kinematics, velocity, acceleration, friction, and net force.",
+    "sections": [
+      "Motion describes how position changes over time. Velocity includes direction, while acceleration measures how quickly velocity changes.",
+      "Forces are pushes or pulls measured in Newtons (N). When balanced, velocity stays constant; unbalanced net force changes velocity."
+    ],
+    "diagramType": "force",
+    "formulas": [
+      "v = u + at",
+      "s = ut + \\frac{1}{2}at^2"
+    ],
+    "examples": [
+      "A cart rolling on a smooth floor slows down because of rolling friction.",
+      "Pendulum speed peaks at the lowest point of its swing."
+    ],
+    "quiz": [
+      {
+        "q": "If net force on a moving object is zero, what happens?",
+        "choices": [
+          "It stops immediately",
+          "It keeps constant velocity",
+          "It accelerates",
+          "It floats upward"
+        ],
+        "answer": 1,
+        "explain": "Zero net force means zero acceleration \u2014 constant velocity."
+      }
+    ],
+    "zoneId": "physics",
+    "experimentPreset": "pendulum"
+  },
+  {
+    "id": "laws-of-motion",
+    "number": 8,
+    "title": "Laws of Motion",
+    "category": "Physics",
+    "summary": "Newton's three laws, inertia, momentum, and collisions.",
+    "sections": [
+      "Newton's First Law defines inertia: objects resist changes in motion. The Second Law links force, mass, and acceleration (F = ma).",
+      "The Third Law states that forces always come in equal and opposite action-reaction pairs acting on different bodies."
+    ],
+    "diagramType": "newton",
+    "formulas": [
+      "F = ma",
+      "p = mv,\\quad \\sum p_{\\text{before}} = \\sum p_{\\text{after}}"
+    ],
+    "examples": [
+      "Rockets push exhaust gas backward to accelerate forward.",
+      "A heavy bowling ball requires more force to accelerate than a tennis ball."
+    ],
+    "quiz": [
+      {
+        "q": "Doubling the net force on a constant mass will:",
+        "choices": [
+          "Halve acceleration",
+          "Double acceleration",
+          "Keep speed fixed",
+          "Double mass"
+        ],
+        "answer": 1,
+        "explain": "By F = ma, acceleration is directly proportional to net force."
+      }
+    ],
+    "zoneId": "physics",
+    "experimentPreset": "collision"
+  },
+  {
+    "id": "gravity",
+    "number": 9,
+    "title": "Gravity",
+    "category": "Physics",
+    "summary": "Universal gravitation, free fall, microgravity, and orbits.",
+    "sections": [
+      "Every mass attracts every other mass with a force proportional to the product of their masses and inversely proportional to distance squared.",
+      "On Earth g = 9.81 m/s^2, on the Moon 1.62 m/s^2, and in orbit astronauts experience weightlessness because they and their station free-fall together."
+    ],
+    "diagramType": "gravity",
+    "formulas": [
+      "F = G\\frac{m_1 m_2}{r^2}",
+      "g = \\frac{GM}{r^2}"
+    ],
+    "examples": [
+      "Toggle Anti-Gravity (G) in this lab to watch floating droplets and zero-g collisions!",
+      "All objects fall at the same acceleration in a vacuum regardless of mass."
+    ],
+    "quiz": [
+      {
+        "q": "Which planet in our lab presets has ~0.38g surface gravity?",
+        "choices": [
+          "Moon",
+          "Mars",
+          "Jupiter",
+          "Earth"
+        ],
+        "answer": 1,
+        "explain": "Mars surface gravity is about 3.72 m/s^2 (~0.38g)."
+      }
+    ],
+    "zoneId": "gravity",
+    "experimentPreset": "zero"
+  },
+  {
+    "id": "electricity",
+    "number": 10,
+    "title": "Electricity",
+    "category": "Physics",
+    "summary": "Charge, voltage, current, resistance, and simple circuits.",
+    "sections": [
+      "Electric current is the flow of charge driven by a potential difference (voltage) and opposed by resistance.",
+      "In series circuits current is identical through every component; in parallel circuits voltage is identical across branches."
+    ],
+    "diagramType": "circuit",
+    "formulas": [
+      "V = IR",
+      "P = VI = I^2 R"
+    ],
+    "examples": [
+      "A 9V battery across a 3 ohm resistor drives 3 A of current.",
+      "LEDs and bulbs convert electrical power into light and heat."
+    ],
+    "quiz": [
+      {
+        "q": "If V = 12 V and R = 4 ohm, what is the current I?",
+        "choices": [
+          "48 A",
+          "3 A",
+          "0.33 A",
+          "8 A"
+        ],
+        "answer": 1,
+        "explain": "From Ohm's Law I = V / R = 12 / 4 = 3 A."
+      }
+    ],
+    "zoneId": "physics",
+    "experimentPreset": "circuit"
+  },
+  {
+    "id": "magnetism",
+    "number": 11,
+    "title": "Magnetism",
+    "category": "Physics",
+    "summary": "Magnetic poles, field lines, electromagnets, and induction.",
+    "sections": [
+      "Every magnet has North and South poles; opposite poles attract while like poles repel. Moving electric charges create magnetic fields.",
+      "Changing magnetic flux through a coil induces voltage (Faraday's law), powering electric generators and transformers."
+    ],
+    "diagramType": "magnet",
+    "formulas": [
+      "F = qvB\\sin\\theta",
+      "\\mathcal{E} = -N\\frac{\\Delta \\Phi_B}{\\Delta t}"
+    ],
+    "examples": [
+      "Steel and iron objects snap toward neodymium magnets in the physics zone.",
+      "Passing current through a coiled wire creates an electromagnet."
+    ],
+    "quiz": [
+      {
+        "q": "What happens if you break a bar magnet in half?",
+        "choices": [
+          "One piece is only North",
+          "Both pieces have N and S poles",
+          "Magnetism vanishes",
+          "Poles swap"
+        ],
+        "answer": 1,
+        "explain": "Magnetic monopoles are not observed; each half becomes a complete dipole."
+      }
+    ],
+    "zoneId": "physics",
+    "experimentPreset": "magnet"
+  },
+  {
+    "id": "light-and-optics",
+    "number": 12,
+    "title": "Light and Optics",
+    "category": "Physics",
+    "summary": "Reflection, refraction, lenses, prisms, and the electromagnetic spectrum.",
+    "sections": [
+      "Light travels at c = 3.0 x 10^8 m/s in vacuum and slows down inside glass or water, causing refraction (bending).",
+      "Convex lenses converge parallel rays to a focal point; prisms disperse white light because shorter blue wavelengths bend more than red."
+    ],
+    "diagramType": "optics",
+    "formulas": [
+      "n_1 \\sin\\theta_1 = n_2 \\sin\\theta_2",
+      "\\frac{1}{f} = \\frac{1}{d_o} + \\frac{1}{d_i}"
+    ],
+    "examples": [
+      "A glass prism splits white light into a continuous spectrum.",
+      "Magnifying glasses use converging convex lenses."
+    ],
+    "quiz": [
+      {
+        "q": "Why does light bend when entering water from air?",
+        "choices": [
+          "Its frequency doubles",
+          "Its speed changes",
+          "Gravity pulls photons",
+          "Water absorbs red"
+        ],
+        "answer": 1,
+        "explain": "Refraction occurs because light changes speed between media of different refractive index."
+      }
+    ],
+    "zoneId": "physics",
+    "experimentPreset": "optics"
+  },
+  {
+    "id": "sound-and-waves",
+    "number": 13,
+    "title": "Sound and Waves",
+    "category": "Physics",
+    "summary": "Longitudinal sound waves, frequency, amplitude, wavelength, and resonance.",
+    "sections": [
+      "Waves transfer energy without transporting matter permanently. Sound is a mechanical longitudinal compression wave requiring a medium (air, water, or solid).",
+      "Higher frequency produces higher pitch; larger amplitude produces louder volume."
+    ],
+    "diagramType": "wave",
+    "formulas": [
+      "v = f\\lambda",
+      "f = \\frac{1}{T}"
+    ],
+    "examples": [
+      "Sound travels ~343 m/s in room-temperature air and ~1480 m/s in water.",
+      "Sound cannot travel through the vacuum of space."
+    ],
+    "quiz": [
+      {
+        "q": "If wave frequency doubles at constant wave speed, wavelength:",
+        "choices": [
+          "Doubles",
+          "Halves",
+          "Quadruples",
+          "Stays same"
+        ],
+        "answer": 1,
+        "explain": "Since v = f * lambda, doubling f halves lambda."
+      }
+    ],
+    "zoneId": "physics",
+    "experimentPreset": "wave"
+  },
+  {
+    "id": "thermodynamics",
+    "number": 14,
+    "title": "Thermodynamics",
+    "category": "Physics",
+    "summary": "Temperature, heat transfer, entropy, and ideal gas laws.",
+    "sections": [
+      "Temperature measures average kinetic energy of particles. Heat flows spontaneously from hotter to cooler objects via conduction, convection, or radiation.",
+      "Increasing gas temperature or decreasing volume raises collision rate and pressure."
+    ],
+    "diagramType": "thermo",
+    "formulas": [
+      "PV = nRT",
+      "\\Delta U = Q - W"
+    ],
+    "examples": [
+      "Heating a sealed chamber in our simulation raises particle speed and wall pressure.",
+      "Metals conduct heat rapidly via free electrons."
+    ],
+    "quiz": [
+      {
+        "q": "In PV = nRT, doubling Kelvin temperature at fixed volume and moles:",
+        "choices": [
+          "Halves pressure",
+          "Doubles pressure",
+          "Zeroes pressure",
+          "Triples volume"
+        ],
+        "answer": 1,
+        "explain": "Pressure P is directly proportional to absolute temperature T."
+      }
+    ],
+    "zoneId": "simulation",
+    "experimentPreset": "plasma"
+  },
+  {
+    "id": "nuclear-physics",
+    "number": 15,
+    "title": "Nuclear Physics",
+    "category": "Physics",
+    "summary": "Radioactive decay, half-life, binding energy, fission, and fusion.",
+    "sections": [
+      "Atomic nuclei are held together by the strong nuclear force. Unstable nuclei undergo alpha, beta, or gamma decay at a characteristic half-life.",
+      "Fusion combines light nuclei (powering stars), while fission splits heavy nuclei; mass defects convert to energy via E = mc^2."
+    ],
+    "diagramType": "nuclear",
+    "formulas": [
+      "E = \\Delta m c^2",
+      "N(t) = N_0 \\left(\\frac{1}{2}\\right)^{t/t_{1/2}}"
+    ],
+    "examples": [
+      "Solar fusion converts hydrogen into helium in the Sun's core.",
+      "Carbon-14 half-life (5730 years) dates ancient organic artifacts."
+    ],
+    "quiz": [
+      {
+        "q": "After 3 half-lives, what fraction of a radioactive sample remains?",
+        "choices": [
+          "1/3",
+          "1/6",
+          "1/8",
+          "1/9"
+        ],
+        "answer": 2,
+        "explain": "(1/2)^3 = 1/8 remains undecayed."
+      }
+    ],
+    "zoneId": "simulation",
+    "experimentPreset": "atom"
+  },
+  {
+    "id": "biology-basics",
+    "number": 16,
+    "title": "Biology Basics",
+    "category": "Biology",
+    "summary": "Cell theory, organelles, plant vs animal cells, and DNA.",
+    "sections": [
+      "All living organisms are composed of cells. Animal and plant cells share nuclei, mitochondria, and membranes, while plant cells add rigid cell walls and chloroplasts for photosynthesis.",
+      "DNA stores genetic instructions in a double-helix sequence of four nucleotide bases: A-T and C-G."
+    ],
+    "diagramType": "cell",
+    "formulas": [
+      "6\\text{CO}_2 + 6\\text{H}_2\\text{O} \\xrightarrow{\\text{light}} \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2"
+    ],
+    "examples": [
+      "Mitochondria generate ATP energy currency for cellular work.",
+      "Base-pairing rule: Adenine pairs with Thymine; Cytosine pairs with Guanine."
+    ],
+    "quiz": [
+      {
+        "q": "Which organelle is found in plant cells but NOT animal cells?",
+        "choices": [
+          "Mitochondrion",
+          "Nucleus",
+          "Chloroplast",
+          "Ribosome"
+        ],
+        "answer": 2,
+        "explain": "Chloroplasts perform photosynthesis in plant cells."
+      }
+    ],
+    "zoneId": "biology",
+    "experimentPreset": "cell"
+  },
+  {
+    "id": "human-anatomy",
+    "number": 17,
+    "title": "Human Anatomy",
+    "category": "Biology",
+    "summary": "Circulatory, respiratory, nervous, and skeletal organ systems.",
+    "sections": [
+      "The human body coordinates specialized organ systems: the heart pumps oxygenated blood through arteries, lungs exchange O2 and CO2 across alveoli, and neurons relay rapid electrochemical signals.",
+      "The skeleton provides structural support, mineral storage, and protection for vital organs."
+    ],
+    "diagramType": "anatomy",
+    "formulas": [
+      "\\text{CO} = \\text{HR} \\times \\text{SV}",
+      "\\text{Hb} + 4\\text{O}_2 \\rightleftharpoons \\text{Hb}(\\text{O}_2)_4"
+    ],
+    "examples": [
+      "Resting adult heart pumps ~5 liters of blood every minute.",
+      "Iron in hemoglobin binds oxygen reversibly in red blood cells."
+    ],
+    "quiz": [
+      {
+        "q": "Which blood vessels carry blood away from the heart?",
+        "choices": [
+          "Veins",
+          "Arteries",
+          "Capillaries only",
+          "Lymphatics"
+        ],
+        "answer": 1,
+        "explain": "Arteries carry blood away from the heart; veins return it."
+      }
+    ],
+    "zoneId": "biology",
+    "experimentPreset": "anatomy"
+  },
+  {
+    "id": "space-science",
+    "number": 18,
+    "title": "Space Science",
+    "category": "Astronomy",
+    "summary": "Planetary orbits, Kepler's laws, stellar evolution, and black holes.",
+    "sections": [
+      "Planets travel in elliptical orbits around stars balanced between forward inertia and gravitational pull. Closer planets orbit faster according to Kepler's Third Law.",
+      "Massive stars end their lives as neutron stars or black holes, where spacetime curvature prevents even light from escaping inside the event horizon."
+    ],
+    "diagramType": "space",
+    "formulas": [
+      "T^2 = \\frac{4\\pi^2}{GM}a^3",
+      "R_s = \\frac{2GM}{c^2}"
+    ],
+    "examples": [
+      "Mercury orbits the Sun in 88 days while Neptune takes 165 years.",
+      "The Schwarzschild radius defines a non-rotating black hole's event horizon."
+    ],
+    "quiz": [
+      {
+        "q": "What defines the event horizon radius of a non-rotating black hole?",
+        "choices": [
+          "Kepler radius",
+          "Schwarzschild radius",
+          "Bohr radius",
+          "Hubble length"
+        ],
+        "answer": 1,
+        "explain": "R_s = 2GM/c^2 is the Schwarzschild radius."
+      }
+    ],
+    "zoneId": "space",
+    "experimentPreset": "solar"
+  }
+]

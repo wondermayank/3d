@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Anti-Gravity Science Lab — 3D Interactive Chemistry & Physics</title>
+  <meta name="description" content="Walk around a first-person 3D science laboratory, mix real chemicals, toggle anti-gravity, explore all 118 elements, read an interactive encyclopedia, and run physics simulations." />
+  <link rel="canonical" href="https://3d.wondermayank.in/lab/" />
+  <meta name="theme-color" content="#573AFC" />
+  <meta name="author" content="wondermayank" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Anti-Gravity Science Lab — 3D Chemistry & Physics" />
+  <meta property="og:description" content="Interactive 3D chemistry and physics laboratory with 118 elements, 79+ balanced reactions, and global anti-gravity." />
+  <meta property="og:url" content="https://3d.wondermayank.in/lab/" />
+  <meta property="og:image" content="https://3d.wondermayank.in/lab/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://3d.wondermayank.in/lab/og-image.png" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="./favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="./css/ui.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
+        "katex": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.mjs",
+        "@dimforge/rapier3d-compat": "https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.14.0/rapier.es.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="lab-canvas" aria-label="Anti-Gravity Science Lab 3D Viewport"></canvas>
+
+    <!-- Crosshair (desktop pointer-lock / look) -->
+    <div id="crosshair" aria-hidden="true"></div>
+    <div id="target-prompt" class="pill-prompt hidden" role="status"></div>
+
+    <!-- Top Left: Minimal Lab Name & Mode -->
+    <header id="hud-top-left" class="hud-cluster">
+      <div class="brand-pill">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-title">Anti-Gravity Lab</span>
+        <span id="mode-badge" class="mode-badge">Walk</span>
+      </div>
+      <div id="gravity-pill" class="status-pill" title="Current Gravity (G to toggle)">
+        <span id="gravity-pill-text">9.81 m/s² · Earth</span>
+      </div>
+    </header>
+
+    <!-- Top Right: Gravity Toggle, Camera Mode, Sound, Theme, Fullscreen, Settings -->
+    <div id="hud-top-right" class="hud-cluster">
+      <button id="btn-gravity-toggle" class="icon-btn" title="Toggle Anti-Gravity (G)" aria-label="Toggle Anti-Gravity">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg>
+      </button>
+      <button id="btn-camera-mode" class="icon-btn" title="Toggle Orbit / First-Person Camera (C)" aria-label="Toggle Camera Mode">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      </button>
+      <button id="btn-sound" class="icon-btn" title="Sound On/Off" aria-label="Toggle Sound">
+        <svg id="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      </button>
+      <button id="btn-theme" class="icon-btn" title="Light / Dark Theme" aria-label="Toggle Theme">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button id="btn-fullscreen" class="icon-btn" title="Fullscreen" aria-label="Toggle Fullscreen">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+      </button>
+      <button id="btn-settings" class="icon-btn" title="Settings & Lab Tools" aria-label="Settings">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+
+    <!-- Left Edge Rail: Inventory, Book, Periodic Table, Notebook, Zones Quick Jump -->
+    <nav id="hud-left-rail" aria-label="Lab Quick Tools">
+      <button id="btn-chemistry" class="icon-btn" title="Chemistry Mixing Panel (E near table)" aria-label="Chemistry Bench">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7 15h10"/></svg>
+      </button>
+      <button id="btn-inventory" class="icon-btn" title="Component Almari (I)" aria-label="Component Almari">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+      </button>
+      <button id="btn-periodic" class="icon-btn" title="Periodic Table (P)" aria-label="Periodic Table">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      </button>
+      <button id="btn-book" class="icon-btn" title="Science Encyclopedia (B)" aria-label="Science Book">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </button>
+      <button id="btn-notebook" class="icon-btn" title="Lab Notebook & Saved (N)" aria-label="Lab Notebook">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+      </button>
+      <button id="btn-zones" class="icon-btn" title="Jump to Lab Zone" aria-label="Lab Zones">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+      </button>
+    </nav>
+
+    <!-- Right Side Context Panel (appears only when needed) -->
+    <aside id="context-panel" class="context-panel hidden" aria-live="polite">
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <span id="panel-badge" class="panel-badge">ZONE</span>
+          <h2 id="panel-title" class="panel-title">Panel</h2>
+        </div>
+        <button id="panel-close" class="icon-btn-sm" title="Close (ESC)" aria-label="Close panel">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="panel-body" class="panel-body"></div>
+    </aside>
+
+    <!-- Wide Modal Sheet (for Periodic Table / Science Book / Chemistry 3D View when expanded) -->
+    <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div id="modal-card" class="modal-card">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <span id="modal-badge" class="panel-badge">LAB</span>
+            <h2 id="modal-title" class="panel-title">Explorer</h2>
+          </div>
+          <button id="modal-close" class="icon-btn-sm" title="Close (ESC)" aria-label="Close dialog">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Hint Bar -->
+    <div id="hint-bar" class="hint-bar">
+      Click viewport to look · WASD move · E interact · F grab/throw · G anti-gravity · B book · I almari · P periodic · N notebook · ESC close
+    </div>
+
+    <!-- Mobile Touch Controls (auto-shown on touch devices) -->
+    <div id="mobile-controls" class="mobile-controls hidden" aria-label="Touch Controls">
+      <div id="joystick-zone" class="joystick-zone">
+        <div id="joystick-knob" class="joystick-knob"></div>
+      </div>
+      <div class="mobile-actions">
+        <button id="btn-mobile-interact" class="mobile-btn">Interact</button>
+        <button id="btn-mobile-grab" class="mobile-btn">Grab</button>
+      </div>
+    </div>
+
+    <!-- Photo Mode Exit Button (only visible in Photo Mode) -->
+    <button id="btn-exit-photo" class="photo-exit-btn hidden">Exit Photo Mode</button>
+
+    <!-- Fixed Footer Credit (ALWAYS visible above canvas, bottom center, never blocked) -->
+    <footer id="footer-credit" class="footer-credit">
+      <a href="https://3d.wondermayank.in/lab" target="_blank" rel="noopener noreferrer">by wondermayank.in</a>
+    </footer>
+  </div>
+
+  <!-- Loading Overlay (flat solid color, disappears once ready) -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-box">
+      <div class="loading-logo"></div>
+      <h1>Anti-Gravity Science Lab</h1>
+      <p id="loading-status">Initializing 3D lab &amp; physics engine…</p>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
