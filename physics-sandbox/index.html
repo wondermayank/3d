@@ -235,8 +235,8 @@ footer a{color:var(--ac);font-weight:800;text-decoration:none;pointer-events:aut
         <input type="range" id="sl-timescale" min="0.05" max="2" step="0.05" value="1" aria-label="Simulation time scale">
       </div>
       <div class="slider-wrap">
-        <div class="slider-label"><span>✂️ Cloth Tear Limit</span><em id="val-tear">2.0×</em></div>
-        <input type="range" id="sl-tear" min="1.3" max="5" step="0.1" value="2" aria-label="Cloth tear stretch limit (5 = never tears)">
+        <div class="slider-label"><span>✂️ Cloth Tear Limit</span><em id="val-tear">3.0×</em></div>
+        <input type="range" id="sl-tear" min="1.5" max="6" step="0.1" value="3" aria-label="Cloth tear stretch limit (6 = never tears)">
       </div>
       <div class="chip-row" id="grav-presets">
         <button class="btn" data-g="1.6" style="font-size:12px">🌙 Moon</button>
@@ -268,6 +268,21 @@ footer a{color:var(--ac);font-weight:800;text-decoration:none;pointer-events:aut
       <!-- Color Swatches -->
       <div class="sec-head" style="margin-top:10px">Body Colour</div>
       <div class="swatch-row" id="swatch-row"></div>
+    </div>
+
+    <!-- More objects -->
+    <div class="sec" id="sec-objects">
+      <div class="sec-head">More Objects</div>
+      <div class="chip-row" id="obj-grid">
+        <button class="btn" data-obj="plank" style="font-size:12px">🪵 Plank</button>
+        <button class="btn" data-obj="dominoes" style="font-size:12px">🁢 Dominoes</button>
+        <button class="btn" data-obj="jenga" style="font-size:12px">🗼 Jenga</button>
+        <button class="btn" data-obj="pyramid" style="font-size:12px">🔺 Pyramid</button>
+        <button class="btn" data-obj="bowling" style="font-size:12px">🎳 Heavy Ball</button>
+        <button class="btn" data-obj="beach" style="font-size:12px">🏖️ Beach Ball</button>
+        <button class="btn" data-obj="ramp" style="font-size:12px">⛰️ Ramp</button>
+        <button class="btn" data-obj="platform" style="font-size:12px">⬛ Platform</button>
+      </div>
     </div>
 
     <!-- World counts -->
@@ -492,9 +507,9 @@ function addBox(pos = { x: 0, y: 5, z: 0 }, extra = {}) {
   lastShape = 'box';
   const sz = parseFloat(document.getElementById('sl-box-size').value);
   const mass = parseFloat(document.getElementById('sl-mass').value);
-  const color = spawnColor;
-  const body = phys.addBox({ ...pos, w: sz, h: sz, d: sz, mass, color, ...extra });
-  const geo = new THREE.BoxGeometry(sz, sz, sz);
+  const color = extra.color || spawnColor;
+  const body = phys.addBox({ ...pos, w: sz, h: sz, d: sz, mass, ...extra, color });
+  const geo = new THREE.BoxGeometry(body.size.x, body.size.y, body.size.z);
   const mat = makeMat(color);
   const mesh = new THREE.Mesh(geo, mat);
   mesh.castShadow = true;
@@ -502,7 +517,7 @@ function addBox(pos = { x: 0, y: 5, z: 0 }, extra = {}) {
   scene.add(mesh);
   const id = body.id;
   bodyMeshes.set(id, mesh);
-  bodyMetas.set(id, { type: 'box', label: `Box ${++bodyCounter}`, color, physRef: body });
+  bodyMetas.set(id, { type: 'box', label: `${extra.label || 'Box'} ${++bodyCounter}`, color, physRef: body });
   refreshBodyList();
   updateChips();
   return body;
@@ -512,9 +527,9 @@ function addBall(pos = { x: 0, y: 5, z: 0 }, extra = {}) {
   lastShape = 'ball';
   const r = parseFloat(document.getElementById('sl-ball-rad').value);
   const mass = parseFloat(document.getElementById('sl-mass').value);
-  const color = spawnColor;
-  const body = phys.addBall({ ...pos, radius: r, mass, color, ...extra });
-  const geo = new THREE.SphereGeometry(r, 20, 16);
+  const color = extra.color || spawnColor;
+  const body = phys.addBall({ ...pos, radius: r, mass, ...extra, color });
+  const geo = new THREE.SphereGeometry(body.radius, 20, 16);
   const mat = makeMat(color, 0.15, 0.6);
   const mesh = new THREE.Mesh(geo, mat);
   mesh.castShadow = true;
@@ -522,7 +537,7 @@ function addBall(pos = { x: 0, y: 5, z: 0 }, extra = {}) {
   scene.add(mesh);
   const id = body.id;
   bodyMeshes.set(id, mesh);
-  bodyMetas.set(id, { type: 'ball', label: `Ball ${++bodyCounter}`, color, physRef: body });
+  bodyMetas.set(id, { type: 'ball', label: `${extra.label || 'Ball'} ${++bodyCounter}`, color, physRef: body });
   refreshBodyList();
   updateChips();
   return body;
@@ -820,7 +835,7 @@ bindSlider('sl-gravity', 'val-gravity', v => { phys.gravity = v; phys.wakeAll();
 bindSlider('sl-bounce', 'val-bounce', v => phys.bounce = v);
 bindSlider('sl-wind', 'val-wind', v => { phys.wind = v; });
 bindSlider('sl-timescale', 'val-timescale', v => phys.timeScale = v, v => v.toFixed(2) + '×');
-bindSlider('sl-tear', 'val-tear', v => { phys.tearFactor = v >= 5 ? Infinity : v; }, v => v >= 5 ? 'off' : v.toFixed(1) + '×');
+bindSlider('sl-tear', 'val-tear', v => { phys.tearFactor = v >= 6 ? Infinity : v; }, v => v >= 6 ? 'off' : v.toFixed(1) + '×');
 bindSlider('sl-box-size', 'val-box-size', () => {});
 bindSlider('sl-ball-rad', 'val-ball-rad', () => {});
 bindSlider('sl-mass', 'val-mass', () => {});
@@ -1141,6 +1156,35 @@ document.getElementById('btn-del-sel').addEventListener('click', () => {
   removeBody(selectedId);
   toast(`${meta?.label || 'Body'} deleted`, 'ok');
 });
+
+const PALETTE = ['#3b82f6', '#f97316', '#22c55e', '#a855f7', '#f43f5e', '#eab308', '#0ea5e9', '#ec4899'];
+function spawnObject(kind) {
+  const need = { dominoes: 10, jenga: 15, pyramid: 10 }[kind] || 1;
+  if (bodyMetas.size + need > 150) { toast('Not enough room (150 body limit)', 'warn'); return; }
+  const x = (Math.random() - 0.5) * 6, z = (Math.random() - 0.5) * 6;
+  const tilt = a => ({ x: 0, y: 0, z: Math.sin(a / 2), w: Math.cos(a / 2) });
+  if (kind === 'plank') addBox({ x, y: 4, z }, { w: 3.2, h: 0.25, d: 0.7, mass: 1.5, color: '#eab308', label: 'Plank' });
+  else if (kind === 'dominoes') {
+    for (let i = 0; i < 10; i++) addBox({ x: x - 2.5 + i * 0.55, y: i === 0 ? 0.62 : 0.56, z },
+      { w: 0.18, h: 1.1, d: 0.6, mass: 0.6, color: PALETTE[i % PALETTE.length], label: 'Domino',
+        angVel: i === 0 ? { x: 0, y: 0, z: -2 } : null, quat: i === 0 ? tilt(-0.3) : null });
+  } else if (kind === 'jenga') {
+    for (let l = 0; l < 5; l++) for (let k = -1; k <= 1; k++) {
+      const along = l % 2 === 0;
+      addBox({ x: x + (along ? 0 : k * 0.41), y: 0.151 + l * 0.3, z: z + (along ? k * 0.41 : 0) },
+        { w: along ? 1.2 : 0.4, h: 0.3, d: along ? 0.4 : 1.2, mass: 0.5, color: '#d4a373', label: 'Block' });
+    }
+  } else if (kind === 'pyramid') {
+    for (let r = 0; r < 4; r++) for (let i = 0; i < 4 - r; i++)
+      addBox({ x: x + (i - (3 - r) / 2) * 0.85, y: 0.41 + r * 0.82, z },
+        { w: 0.8, h: 0.8, d: 0.8, mass: 1, color: PALETTE[r * 2 % PALETTE.length], label: 'Crate' });
+  } else if (kind === 'bowling') addBall({ x, y: 6, z }, { radius: 0.8, mass: 8, color: '#334155', label: 'Heavy' });
+  else if (kind === 'beach') addBall({ x, y: 6, z }, { radius: 1.0, mass: 0.15, color: '#f43f5e', label: 'Beach' });
+  else if (kind === 'ramp') addBox({ x, y: 1.1, z }, { w: 5, h: 0.25, d: 2.5, pinned: true, mass: 0, color: '#64748b', quat: tilt(0.4), label: 'Ramp' });
+  else if (kind === 'platform') addBox({ x, y: 2.2, z }, { w: 4, h: 0.4, d: 3, pinned: true, mass: 0, color: '#64748b', label: 'Platform' });
+  toast('Added ' + kind, 'ok', 1200);
+}
+document.querySelectorAll('#obj-grid .btn').forEach(b => b.addEventListener('click', () => spawnObject(b.dataset.obj)));
 
 let resetArmedAt = 0;
 function askReset() {

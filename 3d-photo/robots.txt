@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /3d-photo/
+
+Sitemap: https://3d.wondermayank.in/3d-photo/sitemap.xml

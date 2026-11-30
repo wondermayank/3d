@@ -206,7 +206,7 @@ export class PhysicsWorld {
     this._time = 0;
     this._grab = null;
     this.onImpact = opts.onImpact || null;
-    this.tearFactor = opts.tearFactor ?? 2.0; // cloth tears when a link stretches past rest*tearFactor
+    this.tearFactor = opts.tearFactor ?? 3.0; // cloth tears when a link stretches past rest*tearFactor
     this._acc = 0;
     this._stepOnce = false;
   }
@@ -616,7 +616,7 @@ export class PhysicsWorld {
     }
 
     // 3. Sequential impulse solver (6 iterations)
-    const iters = 6;
+    const iters = 12;
     for (let it = 0; it < iters; it++) {
       for (let c = 0; c < contacts.length; c++) {
         this._resolveContact(contacts[c], it === 0);
@@ -1209,8 +1209,12 @@ export class PhysicsWorld {
           const dz = b.pos.z - a.pos.z;
           const dist = Math.hypot(dx, dy, dz);
           if (dist < EPS) continue;
-          if (it === 0 && c.kind === 's' && dist > c.rest * this.tearFactor) {
-            c.dead = true; cloth.alive.delete(c.key); cloth._torn = true; continue;
+          // Tear only under sustained, extreme stretch (a hard pull) — never from brief impacts.
+          if (it === 0 && c.kind === 's') {
+            if (dist > c.rest * this.tearFactor) {
+              c.over = (c.over | 0) + 1;
+              if (c.over > 20) { c.dead = true; cloth.alive.delete(c.key); cloth._torn = true; continue; }
+            } else c.over = 0;
           }
           const diff = ((dist - c.rest) / (dist * wSum)) * c.stiffness;
           if (a.invMass > 0) {

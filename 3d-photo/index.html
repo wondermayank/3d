@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photo to 3D Relief – Free Lithophane & Heightmap STL Maker | wondermayank</title>
+<meta name="description" content="Turn any photo into a 3D printable lithophane or heightmap relief and export an STL file. Free, private, runs fully in your browser.">
+<meta name="theme-color" content="#e0e5ec">
+<link rel="canonical" href="https://3d.wondermayank.in/3d-photo/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="https://3d.wondermayank.in/3d-photo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="https://3d.wondermayank.in/3d-photo/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="https://3d.wondermayank.in/3d-photo/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="wondermayank">
+<meta property="og:title" content="Photo to 3D Relief – Lithophane & Heightmap STL Maker">
+<meta property="og:description" content="Turn a photo into a lithophane or heightmap and export an STL for 3D printing. Free and private.">
+<meta property="og:url" content="https://3d.wondermayank.in/3d-photo/">
+<meta property="og:image" content="https://3d.wondermayank.in/3d-photo/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Photo to 3D Relief – Lithophane & Heightmap STL Maker">
+<meta name="twitter:description" content="Photo → lithophane / heightmap → STL. Free, in your browser.">
+<meta name="twitter:image" content="https://3d.wondermayank.in/3d-photo/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Photo to 3D Relief","url":"https://3d.wondermayank.in/3d-photo/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"wondermayank","url":"https://wondermayank.in"},"image":"https://3d.wondermayank.in/3d-photo/og-image.png","description":"Convert a photo into a lithophane or heightmap and export an STL file for 3D printing."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a lithophane?","acceptedAnswer":{"@type":"Answer","text":"A thin 3D-printed picture whose thickness varies with brightness. Held to a light, thin areas glow and thick areas stay dark, revealing the photo."}},{"@type":"Question","name":"How do I print a lithophane?","acceptedAnswer":{"@type":"Answer","text":"Print upright with white filament, 100% infill, 0.1-0.16 mm layers and a 0.4 mm nozzle. Keep minimum thickness at 0.8 mm or more."}},{"@type":"Question","name":"Is my photo uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser, so your photo never leaves your device."}},{"@type":"Question","name":"Which slicers can open the STL?","acceptedAnswer":{"@type":"Answer","text":"Cura, PrusaSlicer, Bambu Studio, OrcaSlicer and most other slicers."}}]}</script>
+<link rel="stylesheet" href="vendor/introjs.min.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script>
+<style>
+:root{--bg:#e0e5ec;--lt:#fff;--dk:#a3b1c6;--tx:#3d4468;--mu:#6b7394;--ac:#70a1fc;--ok:#2fa36b;--er:#e0485a;--r:20px}
+[data-theme=dark]{--bg:#2b2e35;--lt:#363a43;--dk:#1e2025;--tx:#e6e8f0;--mu:#9aa0b4;--ac:#9A7AFB}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);transition:background .3s}
+.raised{background:var(--bg);border-radius:var(--r);box-shadow:8px 8px 16px var(--dk),-8px -8px 16px var(--lt)}
+.inset{background:var(--bg);border-radius:14px;box-shadow:inset 5px 5px 10px var(--dk),inset -5px -5px 10px var(--lt)}
+header{display:flex;align-items:center;gap:12px;padding:20px 24px;flex-wrap:wrap}
+header .logo{width:46px;height:46px;display:grid;place-items:center;font-weight:800;color:var(--ac);font-size:17px}
+header h1{font-size:clamp(18px,3vw,24px);margin:0;flex:1;min-width:180px}
+header h1 small{display:block;font-size:12px;font-weight:500;color:var(--mu)}
+.btn{border:0;cursor:pointer;color:var(--tx);font:600 14px inherit;font-family:inherit;padding:11px 18px;border-radius:14px;background:var(--bg);box-shadow:5px 5px 10px var(--dk),-5px -5px 10px var(--lt);transition:.15s;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn:hover{color:var(--ac)}.btn:active,.btn.on{box-shadow:inset 4px 4px 8px var(--dk),inset -4px -4px 8px var(--lt);color:var(--ac)}
+.btn:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.btn.pri{color:#fff;background:var(--ac);box-shadow:5px 5px 10px var(--dk),-5px -5px 10px var(--lt)}.btn.pri:hover{filter:brightness(1.07);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+main{flex:1;display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:28px;padding:8px 24px 24px;max-width:1200px;width:100%;margin:0 auto}
+@media(max-width:820px){main{grid-template-columns:1fr;padding:8px 16px 20px}}
+.panel{padding:22px;display:flex;flex-direction:column;gap:18px}
+#drop{padding:26px 14px;text-align:center;cursor:pointer;border:2px dashed transparent;transition:.2s}
+#drop.over{border-color:var(--ac)}#drop b{color:var(--ac)}#drop p{margin:4px 0 0;color:var(--mu);font-size:13px}
+#drop .ic{font-size:34px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.row{display:block;font-size:13px;font-weight:600}
+label.row span{display:flex;justify-content:space-between;margin-bottom:8px}
+label.row output{color:var(--ac)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:10px;background:var(--bg);box-shadow:inset 3px 3px 6px var(--dk),inset -3px -3px 6px var(--lt)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--ac);box-shadow:3px 3px 6px var(--dk),-2px -2px 5px var(--lt);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--ac);box-shadow:3px 3px 6px var(--dk);cursor:pointer}
+.sw{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:13px}
+.sw input{display:none}.sw i{width:50px;height:26px;border-radius:20px;position:relative;cursor:pointer;background:var(--bg);box-shadow:inset 3px 3px 6px var(--dk),inset -3px -3px 6px var(--lt)}
+.sw i:after{content:"";position:absolute;top:3px;left:4px;width:20px;height:20px;border-radius:50%;background:var(--mu);transition:.2s}
+.sw input:checked+i:after{left:26px;background:var(--ac)}
+.view{display:flex;flex-direction:column;gap:16px}
+#stage{position:relative;flex:1;min-height:380px;overflow:hidden}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mu);padding:20px;pointer-events:none}
+.stats{display:flex;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--mu)}
+.stats span{padding:7px 12px;border-radius:12px}
+.hint{font-size:12px;color:var(--mu);margin:0}
+footer{text-align:center;padding:18px 16px 24px;font-size:13px;color:var(--mu)}
+footer a{color:var(--ac);font-weight:700;text-decoration:none}footer a:hover{text-decoration:underline}
+#toasts{position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:10px;z-index:9999;width:min(92vw,420px)}
+.toast{display:flex;gap:10px;align-items:flex-start;padding:13px 14px;border-radius:16px;background:var(--bg);box-shadow:6px 6px 14px var(--dk),-6px -6px 14px var(--lt);border-left:5px solid var(--ac);animation:in .25s}
+.toast.error{border-color:var(--er)}.toast.success{border-color:var(--ok)}.toast.warn{border-color:#e6a23c}
+.toast span{flex:1;font-size:14px}.toast button{border:0;background:none;color:var(--mu);font-size:20px;line-height:1;cursor:pointer}
+@keyframes in{from{opacity:0;transform:translateY(-12px)}}
+.introjs-tooltip{background:var(--bg);color:var(--tx);border-radius:18px;box-shadow:8px 8px 18px var(--dk),-8px -8px 18px var(--lt)}
+.introjs-tooltip-title,.introjs-tooltiptext{color:var(--tx)}
+.introjs-button{border-radius:12px;border:0;text-shadow:none;background:var(--bg);color:var(--tx);box-shadow:4px 4px 8px var(--dk),-4px -4px 8px var(--lt)}
+.introjs-button:hover,.introjs-button:focus{background:var(--bg);color:var(--ac);box-shadow:inset 3px 3px 6px var(--dk),inset -3px -3px 6px var(--lt)}
+.introjs-arrow.top{border-bottom-color:var(--bg)}.introjs-arrow.bottom{border-top-color:var(--bg)}.introjs-arrow.left{border-right-color:var(--bg)}.introjs-arrow.right{border-left-color:var(--bg)}
+.introjs-bullets ul li a.active{background:var(--ac)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips .btn{padding:8px 12px;font-size:13px}.btn{min-height:44px}
+.faq{max-width:900px;margin:0 auto;padding:0 24px 16px}.faq h2{font-size:18px}.faq details{padding:12px 16px;margin:12px 0}.faq summary{cursor:pointer;font-weight:600}.faq p{margin:8px 0 0;color:var(--mu)}
+.more{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:8px 16px}.more a{text-decoration:none}
+@media(max-width:820px){#dl{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5}}
+</style>
+</head>
+<body>
+<div id="toasts" aria-live="assertive"></div>
+<header>
+  <div class="logo raised" aria-hidden="true">3D</div>
+  <h1>Photo to 3D Relief<small>Lithophane &amp; heightmap → STL for 3D printing</small></h1>
+  <button class="btn" id="install" hidden>⬇ Install</button>
+  <button class="btn" id="guide" aria-label="Start guided tour" data-intro="Need a refresher? Tap here any time to replay this tour." data-step="6">❓ Guide</button>
+  <button class="btn" id="theme" aria-label="Toggle dark mode">🌓</button>
+</header>
+
+<main>
+  <section class="panel raised" aria-label="Controls">
+    <div id="drop" class="inset" tabindex="0" role="button" aria-label="Upload a photo" data-intro="Start here: drop a photo, click to browse, or paste one (Ctrl+V). It never leaves your device." data-step="1">
+      <div class="ic">🖼️</div><b id="fname">Drop, click or paste a photo</b><p>JPG, PNG, WebP · up to 25 MB</p>
+      <input type="file" id="file" accept="image/*" hidden>
+    </div>
+    <button class="btn" id="sample">✨ Try a sample</button>
+    <div class="chips" aria-label="Presets"><button class="btn" data-p="lamp">💡 Lamp</button><button class="btn" data-p="key">🔑 Keychain</button><button class="btn" data-p="wall">🖼️ Wall art</button><button class="btn" data-p="terrain">⛰️ Terrain</button></div>
+    <div class="chips"><button class="btn" id="rot">⟳ Rotate</button><button class="btn" id="flp">⇋ Flip</button><button class="btn" id="rst">↺ Reset</button><button class="btn" id="share">🔗 Link</button></div>
+
+    <div class="seg" data-intro="Pick a style. Lithophane: dark areas are thicker so light glows through. Heightmap: bright areas rise up like terrain." data-step="2">
+      <button class="btn on" id="m-litho" data-mode="litho">Lithophane</button>
+      <button class="btn" id="m-height" data-mode="height">Heightmap</button>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:16px" data-intro="Fine-tune the size, thickness and detail. The 3D preview updates live." data-step="3">
+      <label class="row"><span>Width <output id="o-width"></output></span><input type="range" id="width" min="30" max="250" value="100"></label>
+      <label class="row"><span>Max thickness <output id="o-maxT"></output></span><input type="range" id="maxT" min="1" max="10" step=".1" value="3.5"></label>
+      <label class="row"><span>Min thickness (base) <output id="o-minT"></output></span><input type="range" id="minT" min=".2" max="4" step=".1" value=".8"></label>
+      <label class="row"><span>Detail <output id="o-detail"></output></span><input type="range" id="detail" min="60" max="300" step="10" value="180"></label>
+      <label class="row"><span>Contrast <output id="o-contrast"></output></span><input type="range" id="contrast" min=".5" max="2.5" step=".1" value="1.2"></label>
+      <label class="row"><span>Smoothing <output id="o-smooth"></output></span><input type="range" id="smooth" min="0" max="5" step="1" value="1"></label>
+      <label class="row"><span>Brightness <output id="o-gamma"></output></span><input type="range" id="gamma" min=".5" max="2" step=".05" value="1"></label>
+      <label class="row"><span>Frame <output id="o-frame"></output></span><input type="range" id="frame" min="0" max="10" step=".5" value="0"></label>
+      <label class="row"><span>Curve (lamp) <output id="o-curve"></output></span><input type="range" id="curve" min="0" max="270" step="5" value="0"></label>
+      <label class="sw">Invert heights <input type="checkbox" id="invert"><i></i></label>
+      <label class="sw">Backlit preview <input type="checkbox" id="back"><i></i></label>
+    </div>
+  </section>
+
+  <section class="view">
+    <div id="stage" class="raised" data-intro="Your live 3D preview. Drag to rotate, scroll or pinch to zoom, right-drag to pan." data-step="4">
+      <button class="btn" id="fs" aria-label="Fullscreen" style="position:absolute;right:12px;top:12px;z-index:2;padding:8px 12px;min-height:0">⛶</button><div id="empty"><div><div style="font-size:42px">🧊</div>Upload a photo to see your relief here</div></div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <button class="btn pri" id="dl" disabled data-intro="Happy? Download the STL and slice it in Cura, PrusaSlicer or Bambu Studio." data-step="5">⬇ Download STL</button>
+    <p class="hint">Tip: for lithophanes print upright in white filament with 100% infill and ~0.12 mm layers. Everything runs locally in your browser.</p>
+  </section>
+</main>
+
+<section class="faq"><h2>FAQ</h2>
+<details class="raised"><summary>What is a lithophane?</summary><p>A thin 3D-printed picture whose thickness varies with brightness. Held to a light, thin areas glow and thick areas stay dark, revealing the photo.</p></details>
+<details class="raised"><summary>How do I print a lithophane?</summary><p>Print upright with white filament, 100% infill, 0.1–0.16 mm layers and a 0.4 mm nozzle. Keep minimum thickness at 0.8 mm or more.</p></details>
+<details class="raised"><summary>Is my photo uploaded anywhere?</summary><p>No. Everything runs in your browser, so your photo never leaves your device.</p></details>
+<details class="raised"><summary>Which slicers can open the STL?</summary><p>Cura, PrusaSlicer, Bambu Studio, OrcaSlicer and most other slicers.</p></details></section>
+<nav class="more" aria-label="More tools by wondermayank"><a class="btn" href="https://thunderstudy.indevs.in">📚 ThunderStudy</a><a class="btn" href="https://thundertest.indevs.in">📝 ThunderTest</a><a class="btn" href="https://project.wondermayank.in/tools/image">🖼️ Image tools</a><a class="btn" href="https://project.wondermayank.in/tools/pdf">📄 PDF tools</a><a class="btn" href="https://project.wondermayank.in/tools/wonderprint">🖨️ WonderPrint</a></nav>
+<footer>Made with ♥ by <a href="https://wondermayank.in" target="_blank" rel="noopener">wondermayank</a> · <a href="https://wondermayank.in" target="_blank" rel="noopener">wondermayank.in</a></footer>
+
+<script src="vendor/intro.min.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/OrbitControls.js';
+const $=s=>document.querySelector(s), ls={get:k=>{try{return localStorage.getItem(k)}catch(e){}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* ---------- toast ---------- */
+function toast(msg,type='info',ms=4500){
+  const t=document.createElement('div');t.className='toast '+type;t.setAttribute('role','alert');
+  const s=document.createElement('span');s.textContent=msg;const b=document.createElement('button');b.textContent='×';b.setAttribute('aria-label','Dismiss');
+  const kill=()=>t.remove();b.onclick=kill;t.append(s,b);$('#toasts').append(t);setTimeout(kill,ms);
+}
+window.addEventListener('error',()=>toast('Something went wrong. Please try again.','error'));
+window.addEventListener('unhandledrejection',()=>toast('Something went wrong. Please try again.','error'));
+
+/* ---------- theme / install ---------- */
+const setTheme=t=>{document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==='dark'?'#2b2e35':'#e0e5ec';ls.set('3dp-theme',t)};
+setTheme(ls.get('3dp-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+$('#theme').onclick=()=>{setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');paint()};
+let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#install').hidden=false});
+$('#install').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('#install').hidden=true};
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+/* ---------- three.js preview ---------- */
+let renderer,scene,camera,controls,mesh,fitted=false;
+const stage=$('#stage');
+try{
+  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));stage.prepend(renderer.domElement);
+  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(40,1,.1,5000);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x8899aa,1.1));
+  const dl=new THREE.DirectionalLight(0xffffff,2.2);dl.position.set(-.6,.8,1);camera.add(dl);scene.add(camera);
+  controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;
+  const rs=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
+  new ResizeObserver(rs).observe(stage);rs();
+  (function loop(){requestAnimationFrame(loop);controls.update();renderer.render(scene,camera)})();
+}catch(e){toast('Your browser does not support WebGL, so the 3D preview is off. STL export still works.','warn',7000)}
+
+/* ---------- state & inputs ---------- */
+let img=null,tris=null,mode='litho',stl=null;
+const ids=['width','maxT','minT','detail','contrast','smooth','gamma','frame','curve'],units={width:' mm',maxT:' mm',minT:' mm',detail:' px',contrast:'×',smooth:'',gamma:'×',frame:' mm',curve:'°'};
+const val=id=>+$('#'+id).value;
+const label=()=>ids.forEach(i=>$('#o-'+i).textContent=val(i)+units[i]);
+let timer;const queue=()=>{label();save();clearTimeout(timer);timer=setTimeout(update,140)};
+ids.forEach(i=>$('#'+i).addEventListener('input',queue));$('#invert').onchange=queue;$('#back').onchange=paint;label();
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',x===b));update()});
+
+/* ---------- presets, transforms, settings ---------- */
+let th;const DEF={width:100,maxT:3.5,minT:.8,detail:180,contrast:1.2,smooth:1,gamma:1,frame:0,curve:0,invert:false};
+const P={lamp:{mode:'litho',width:120,detail:200,curve:200},key:{mode:'litho',width:50,minT:1,detail:120,frame:2},wall:{mode:'litho',width:150,maxT:4,detail:260,frame:3},terrain:{mode:'height',width:120,maxT:10,minT:1,detail:160,smooth:2}};
+const setMode=m=>{mode=m;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',x.dataset.mode===m))};
+function apply(o){for(const k in o){if(k==='mode')setMode(o[k]);else if(k==='invert')$('#invert').checked=o[k];else $('#'+k).value=o[k]}queue()}
+function save(){const o={mode,invert:$('#invert').checked};ids.forEach(k=>o[k]=val(k));ls.set('3dp-set',JSON.stringify(o));return o}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{apply({...DEF,...P[b.dataset.p]});toast('Preset applied: '+b.textContent.trim(),'success',2500)});
+$('#rst').onclick=()=>{apply({...DEF,mode:'litho'});toast('Reset to recommended values.','success',2500)};
+$('#minT').addEventListener('change',()=>{if(val('minT')<.6)toast('Min thickness under 0.6 mm may print poorly with a 0.4 mm nozzle. 0.8 mm is safe.','warn',6000)});
+$('#share').onclick=()=>navigator.clipboard.writeText(location.origin+location.pathname+'#'+btoa(JSON.stringify(save()))).then(()=>toast('Settings link copied.','success'),()=>toast('Could not copy the link.','error'));
+$('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():(stage.requestFullscreen?stage.requestFullscreen():toast('Fullscreen is not supported here.','error'));
+function xf(r){
+  if(!img)return toast('Upload a photo first.','error');
+  const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height,c=document.createElement('canvas'),x=c.getContext('2d');
+  if(r){c.width=h;c.height=w;x.translate(h,0);x.rotate(Math.PI/2)}else{c.width=w;c.height=h;x.translate(w,0);x.scale(-1,1)}
+  x.drawImage(img,0,0);img=c;fitted=false;update();
+}
+$('#rot').onclick=()=>xf(1);$('#flp').onclick=()=>xf(0);
+function bend(w){
+  th=new Float32Array(tris.length/3);for(let i=0;i<th.length;i++)th[i]=tris[i*3+2];
+  const A=val('curve')*Math.PI/180;if(!A)return;const R=w/A;
+  for(let k=0;k<tris.length;k+=3){const t=(tris[k]-w/2)/R,r=R+tris[k+2];tris[k]=r*Math.sin(t);tris[k+2]=r*Math.cos(t)-R}
+}
+
+/* ---------- load image ---------- */
+function load(src,name){
+  const i=new Image();
+  i.onload=()=>{img=i;$('#fname').textContent=name||'Photo loaded';$('#empty').hidden=true;fitted=false;update();toast('Photo loaded – tweak the sliders, then download your STL.','success',3000)};
+  i.onerror=()=>toast('Could not read that image. Try a JPG, PNG or WebP file (HEIC is not supported by browsers).','error',6000);
+  i.src=src;
+}
+function pick(f){
+  if(!f)return;
+  if(!f.type.startsWith('image/'))return toast('That is not an image. Please choose a JPG, PNG or WebP photo.','error');
+  if(f.size>25*1048576)return toast('Image is larger than 25 MB. Please use a smaller photo.','error');
+  const u=URL.createObjectURL(f);load(u,f.name);
+}
+const drop=$('#drop'),file=$('#file');
+drop.onclick=()=>file.click();drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click()}};
+file.onchange=()=>{pick(file.files[0]);file.value=''};
+['dragenter','dragover'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>pick(e.dataTransfer.files[0]));
+addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])][0];if(f)pick(f)});
+$('#sample').onclick=()=>{
+  const c=document.createElement('canvas');c.width=600;c.height=400;const x=c.getContext('2d');
+  const g=x.createRadialGradient(300,200,10,300,200,300);g.addColorStop(0,'#fff');g.addColorStop(1,'#222');x.fillStyle=g;x.fillRect(0,0,600,400);
+  x.fillStyle='#000';x.font='bold 190px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('3D',300,215);
+  x.strokeStyle='#fff';x.lineWidth=10;x.beginPath();x.arc(300,200,170,0,7);x.stroke();
+  load(c.toDataURL(),'Sample image');
+};
+
+/* ---------- height grid → triangles ---------- */
+function heights(){
+  const W=val('detail'),H=Math.max(2,Math.round(W*(img.naturalHeight||img.height)/(img.naturalWidth||img.width)));
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.imageSmoothingQuality='high';x.drawImage(img,0,0,W,H);
+  const d=x.getImageData(0,0,W,H).data,n=W*H;let l=new Float32Array(n);
+  const k=val('contrast'),g=1/val('gamma');
+  for(let i=0;i<n;i++){let v=(.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2])/255;l[i]=Math.min(1,Math.max(0,(Math.pow(v,g)-.5)*k+.5))}
+  for(let p=0;p<val('smooth');p++){const o=new Float32Array(n);
+    for(let j=0;j<H;j++)for(let i=0;i<W;i++){let s=0,c=0;for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const a=i+di,b=j+dj;if(a>=0&&b>=0&&a<W&&b<H){s+=l[b*W+a];c++}}o[j*W+i]=s/c}l=o}
+  let minT=val('minT'),maxT=val('maxT');
+  if(minT>=maxT){minT=maxT-.2;toast('Min thickness must be lower than max thickness – adjusted automatically.','warn')}
+  const inv=$('#invert').checked,h=new Float32Array(n);
+  for(let i=0;i<n;i++){let t=mode==='litho'?1-l[i]:l[i];if(inv)t=1-t;h[i]=minT+t*(maxT-minT)}
+  const s=val('width')/(W-1),f=Math.round(val('frame')/s);
+  if(f)for(let j=0;j<H;j++)for(let i=0;i<W;i++)if(i<f||j<f||i>=W-f||j>=H-f)h[j*W+i]=maxT;
+  return {h,W,H,s};
+}
+function build({h,W,H,s}){
+  const n=4*(W-1)*(H-1)+4*(W-1)+4*(H-1),a=new Float32Array(n*9);let k=0;
+  const v=(i,j)=>[i*s,(H-1-j)*s,h[j*W+i]],b=(i,j)=>[i*s,(H-1-j)*s,0];
+  const T=(p,q,r)=>{a[k++]=p[0];a[k++]=p[1];a[k++]=p[2];a[k++]=q[0];a[k++]=q[1];a[k++]=q[2];a[k++]=r[0];a[k++]=r[1];a[k++]=r[2]};
+  const Q=(i1,j1,i2,j2)=>{const p=v(i1,j1),q=v(i2,j2),bp=b(i1,j1),bq=b(i2,j2);T(bp,q,bq);T(bp,p,q)};
+  for(let j=0;j<H-1;j++)for(let i=0;i<W-1;i++){
+    T(v(i,j),v(i,j+1),v(i+1,j));T(v(i+1,j),v(i,j+1),v(i+1,j+1));
+    T(b(i,j),b(i+1,j),b(i,j+1));T(b(i+1,j),b(i+1,j+1),b(i,j+1));}
+  for(let i=0;i<W-1;i++){Q(i,0,i+1,0);Q(i+1,H-1,i,H-1)}
+  for(let j=0;j<H-1;j++){Q(W-1,j,W-1,j+1);Q(0,j+1,0,j)}
+  return a;
+}
+function update(){
+  if(!img)return;
+  try{
+    const g=heights();tris=build(g);bend(val('width'));stl=null;
+    const w=val('width'),hh=w*(g.H-1)/(g.W-1),nt=tris.length/9;
+    $('#stats').innerHTML='';
+    [`📐 ${w.toFixed(0)} × ${hh.toFixed(0)} × ${val('maxT')} mm`,`🔺 ${nt.toLocaleString()} triangles`,`💾 ≈ ${(nt*50/1048576).toFixed(1)} MB`].forEach(t=>{const e=document.createElement('span');e.className='inset';e.textContent=t;$('#stats').append(e)});
+    $('#dl').disabled=false;paint();
+  }catch(e){toast('Could not build the 3D model. Try lowering the Detail slider.','error',6000)}
+}
+function paint(){
+  if(!renderer||!tris)return;
+  if(mesh){scene.remove(mesh);mesh.geometry.dispose()}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(tris,3));geo.computeVertexNormals();geo.center();
+  const dark=document.documentElement.dataset.theme==='dark';
+  const bk=$('#back').checked;stage.style.background=bk?'#15161b':'';let mat;
+  if(bk){const n=th.length,c=new Float32Array(n*3),a=val('minT'),b=Math.max(.1,val('maxT')-a);
+    for(let i=0;i<n;i++){const t=Math.min(1,Math.max(0,(th[i]-a)/b)),L=1-.88*t;c[i*3]=L;c[i*3+1]=.92*L;c[i*3+2]=.72*L}
+    geo.setAttribute('color',new THREE.BufferAttribute(c,3));mat=new THREE.MeshBasicMaterial({vertexColors:true})}
+  else mat=new THREE.MeshStandardMaterial({color:dark?0xd9dcea:0xf4f1ea,roughness:.85,metalness:0});
+  mesh=new THREE.Mesh(geo,mat);
+  scene.add(mesh);
+  if(!fitted){geo.computeBoundingSphere();const r=geo.boundingSphere.radius;camera.position.set(0,-r*.35,r*2.6);controls.target.set(0,0,0);controls.update();fitted=true}
+}
+
+/* ---------- STL export ---------- */
+$('#dl').onclick=()=>{
+  if(!tris)return toast('Upload a photo first, then download your STL.','error');
+  try{
+    const nt=tris.length/9,buf=new ArrayBuffer(84+nt*50),dv=new DataView(buf);
+    new TextEncoder().encodeInto('Photo to 3D Relief - wondermayank.in',new Uint8Array(buf,0,80));dv.setUint32(80,nt,true);
+    let o=84;
+    for(let t=0;t<nt;t++){
+      const p=t*9,ux=tris[p+3]-tris[p],uy=tris[p+4]-tris[p+1],uz=tris[p+5]-tris[p+2],vx=tris[p+6]-tris[p],vy=tris[p+7]-tris[p+1],vz=tris[p+8]-tris[p+2];
+      let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const L=Math.hypot(nx,ny,nz)||1;
+      dv.setFloat32(o,nx/L,true);dv.setFloat32(o+4,ny/L,true);dv.setFloat32(o+8,nz/L,true);o+=12;
+      for(let q=0;q<9;q++){dv.setFloat32(o,tris[p+q],true);o+=4}o+=2;
+    }
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'model/stl'}));
+    a.download=`relief-${mode==='litho'?'lithophane':'heightmap'}-${val('width')}mm.stl`;document.body.append(a);a.click();a.remove();
+    toast('STL downloaded! Open it in your slicer to print.','success');
+  }catch(e){toast('STL export failed – the model may be too large. Lower the Detail slider.','error',6000)}
+};
+
+try{const r=location.hash.slice(1)?atob(location.hash.slice(1)):ls.get('3dp-set');if(r)apply(JSON.parse(r))}catch(e){}
+/* ---------- intro.js ---------- */
+function tour(){
+  if(!window.introJs)return toast('Guide could not load. Check your connection and reload.','error');
+  introJs().setOptions({nextLabel:'Next →',prevLabel:'← Back',doneLabel:'Done ✓',showProgress:false,showBullets:true,exitOnOverlayClick:true,scrollToElement:true}).oncomplete(()=>ls.set('3dp-tour','1')).onexit(()=>ls.set('3dp-tour','1')).start();
+}
+$('#guide').onclick=tour;
+if(!ls.get('3dp-tour'))setTimeout(tour,700);
+</script>
+</body>
+</html>
