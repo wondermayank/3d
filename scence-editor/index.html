@@ -231,6 +231,8 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {TransformControls} from 'three/addons/controls/TransformControls.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {OBJExporter} from 'three/addons/exporters/OBJExporter.js';
 import {STLExporter} from 'three/addons/exporters/STLExporter.js';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -364,10 +366,11 @@ $('#load').onclick=()=>$('#file').click();
 function addLoaded(kids,replace){if(replace)world.clear();kids.forEach(k=>{k.traverse(m=>{if(m.isMesh||m.isLight)m.castShadow=true;if(m.isMesh)m.receiveShadow=true});world.add(k)});select(null);commit()}
 function applySettings(s){if(!s)return;customBg=s.bg||null;fogOn=!!s.fog;shadowOn=s.shadow!==false;$('#fog').classList.toggle('on',fogOn);$('#shadow').classList.toggle('on',shadowOn);renderer.shadowMap.enabled=shadowOn;ground.visible=shadowOn;applyTheme()}
 function loadData(d){if(d.app!=='wondermayank-scene-editor'||!d.scene)throw new Error('This JSON is not a scene saved by this editor');const g=new THREE.ObjectLoader().parse(d.scene);applySettings(d.settings);addLoaded([...g.children],true)}
+let _gl=null;function gltfLoader(){if(!_gl){_gl=new GLTFLoader();_gl.setDRACOLoader(new DRACOLoader().setDecoderPath('./vendor/three/jsm/libs/draco/gltf/'));_gl.setMeshoptDecoder(MeshoptDecoder)}return _gl}
 async function loadFile(f){if(f.size>50*1048576)return toast('File is too large (max 50 MB)');
   try{const ext=f.name.split('.').pop().toLowerCase();
     if(ext==='json'){loadData(JSON.parse(await f.text()));toast('Scene loaded','ok')}
-    else if(ext==='gltf'||ext==='glb'){new GLTFLoader().parse(await f.arrayBuffer(),'',g=>{const kids=[...g.scene.children];if(!kids.length)return toast('That glTF file has no objects');addLoaded(kids,false);toast('glTF added to scene','ok')},err=>toast('Could not read glTF: '+(err.message||err)))}
+    else if(ext==='gltf'||ext==='glb'){gltfLoader().parse(await f.arrayBuffer(),'',g=>{const kids=[...g.scene.children];if(!kids.length)return toast('That glTF file has no objects');addLoaded(kids,false);toast('glTF added to scene','ok')},err=>toast('Could not read glTF: '+(err.message||err)))}
     else if(f.type.startsWith('image/')){if(!sel||!sel.material)return toast('Select an object first, then drop the image','info');const t=new THREE.TextureLoader().load(URL.createObjectURL(f));t.colorSpace=THREE.SRGBColorSpace;sel.material.map=t;sel.material.needsUpdate=true;toast('Texture applied','ok')}
     else throw new Error('Unsupported file. Use .json, .gltf, .glb or an image')}
   catch(err){toast(err.message||'Could not load file')}}
