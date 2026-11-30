@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+(function(){try{var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})();
+window.toast=function(m,t){var b=document.getElementById('toasts');if(!b)return;var d=document.createElement('div');d.className='toast '+(t||'error');d.setAttribute('role','alert');d.textContent=m;b.appendChild(d);setTimeout(function(){d.classList.add('out');setTimeout(function(){d.remove()},300)},4800)};
+addEventListener('error',function(e){if(e.message)toast('Something went wrong: '+e.message)});
+addEventListener('unhandledrejection',function(e){toast('Error: '+((e.reason&&e.reason.message)||e.reason))});
+</script>
+<title>Free Online 3D Scene Editor – Move, Rotate, Scale, Save glTF | Wondermayank</title>
+<meta name="description" content="Free browser-based 3D scene editor with move, rotate and scale gizmos, object list, undo/redo, snap to grid, camera presets, and JSON/glTF save and load. Works offline as a PWA.">
+<meta name="theme-color" content="#573AFC">
+<meta name="author" content="Wondermayank">
+<link rel="canonical" href="https://3d.wondermayank.in/scence-editor">
+<link rel="icon" type="image/svg+xml" href="https://3d.wondermayank.in/favicon.svg">
+<link rel="apple-touch-icon" href="https://3d.wondermayank.in/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wondermayank 3D">
+<meta property="og:title" content="Free Online 3D Scene Editor – Gizmos, Undo/Redo, glTF Export">
+<meta property="og:description" content="Build 3D scenes in your browser: move, rotate, scale, snap to grid, camera presets, save and load JSON or glTF.">
+<meta property="og:url" content="https://3d.wondermayank.in/scence-editor">
+<meta property="og:image" content="https://3d.wondermayank.in/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Online 3D Scene Editor">
+<meta name="twitter:description" content="Move, rotate, scale, snap, undo/redo and export glTF – right in your browser.">
+<meta name="twitter:image" content="https://3d.wondermayank.in/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"3D Scene Editor","url":"https://3d.wondermayank.in/scence-editor","applicationCategory":"DesignApplication","operatingSystem":"Any","browserRequirements":"Requires WebGL","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Person","name":"Wondermayank","url":"https://wondermayank.in"},"image":"https://3d.wondermayank.in/og-image.png","description":"Browser-based 3D scene editor with transform gizmos, undo/redo, snap to grid, camera presets and JSON/glTF save and load."}</script>
+<link rel="stylesheet" href="./vendor/intro/introjs.min.css">
+<style>
+:root{--canvas:#F4F1FC;--canvas-deep:#ECE6FB;--surface:#FAF8FE;--ink:#2B2640;--body-c:#5C5575;--muted:#8B84A0;--primary:#573AFC;--primary-active:#4527E0;--primary-soft:#E4DEFF;--on-primary:#fff;--clay-light:rgba(255,255,255,.9);--clay-dark:rgba(120,108,180,.5);--font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+[data-theme=dark]{--canvas:#1A1730;--canvas-deep:#15122A;--surface:#221D3C;--ink:#F1EEFB;--body-c:#C7C0E0;--muted:#8E86AC;--primary:#9A7AFB;--primary-active:#B196FB;--primary-soft:#2E2650;--on-primary:#1A1730;--clay-light:rgba(255,255,255,.05);--clay-dark:rgba(0,0,0,.55)}
+:root{--raise:7px 7px 16px var(--clay-dark),-7px -7px 16px var(--clay-light);--raise-s:4px 4px 9px var(--clay-dark),-4px -4px 9px var(--clay-light);--press:inset 4px 4px 9px var(--clay-dark),inset -4px -4px 9px var(--clay-light)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--canvas);color:var(--ink);font:400 14px/1.4 var(--font);display:grid;grid-template-rows:auto 1fr auto;height:100dvh;overflow:hidden}
+a{color:var(--primary);text-decoration:none}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{border:0;background:var(--canvas);color:var(--ink);box-shadow:var(--raise-s);border-radius:14px;min-height:40px;min-width:40px;padding:0 12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:center;font:600 13px var(--font);transition:color .15s,box-shadow .15s}
+.btn:hover{color:var(--primary)}
+.btn:active,.btn.on{box-shadow:var(--press);color:var(--primary)}
+.btn:disabled{opacity:.4;pointer-events:none}
+.btn.ic{padding:0;width:36px;min-height:36px;min-width:36px}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:12px 16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;margin-right:4px}
+.brand img{width:36px;height:36px;border-radius:12px;box-shadow:var(--raise-s)}
+.grp{display:flex;gap:8px;align-items:center;padding:6px;border-radius:18px;box-shadow:var(--press)}
+.grp .btn{box-shadow:var(--raise-s)}
+.grp .btn:active,.grp .btn.on{box-shadow:var(--press)}
+.sp{flex:1}
+select,input{font:500 13px var(--font);color:var(--ink);background:var(--canvas);border:0;border-radius:12px;box-shadow:var(--press);min-height:36px;padding:0 10px;min-width:0}
+select{cursor:pointer}
+main{display:grid;grid-template-columns:230px 1fr 260px;gap:16px;padding:4px 16px 12px;min-height:0}
+.panel{background:var(--canvas);border-radius:24px;box-shadow:var(--raise);padding:14px;overflow:auto;min-height:0;display:flex;flex-direction:column;gap:12px}
+h2{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;display:flex;justify-content:space-between}
+.adds{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;flex:1;overflow:auto;padding:6px}
+.row{display:flex;gap:6px;align-items:center;padding:4px;border-radius:14px}
+.row.on{box-shadow:var(--press)}
+.nm{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:600 13px var(--font);text-align:left;padding:8px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:10px}
+.row.on .nm{color:var(--primary)}
+.empty{color:var(--muted);text-align:center;padding:14px 6px}
+.center{display:flex;flex-direction:column;gap:14px;min-height:0;min-width:0}
+#view{flex:1;position:relative;border-radius:28px;box-shadow:var(--press);overflow:hidden;min-height:240px;background:var(--canvas-deep)}
+#view canvas{display:block;width:100%;height:100%;outline:0;touch-action:none}
+#hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600;pointer-events:none;text-align:center;padding:20px}
+#cam{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:8px;border-radius:22px;box-shadow:var(--raise-s)}
+.f{display:grid;grid-template-columns:22px 1fr 1fr 1fr;gap:6px;align-items:center}
+.f label,.f b{color:var(--muted);font-size:12px;font-weight:700}
+.f input{width:100%}
+.f2{display:grid;gap:6px}
+.credit{text-align:center;padding:4px 16px 12px;font-size:13px;color:var(--muted)}
+.credit a{font-weight:700}
+#toasts{position:fixed;top:14px;right:14px;display:flex;flex-direction:column;gap:10px;z-index:9999;max-width:min(360px,calc(100vw - 28px))}
+.toast{background:var(--canvas);color:var(--ink);border-radius:16px;box-shadow:var(--raise);padding:12px 14px 12px 16px;border-left:5px solid #dc2626;font-weight:600;animation:in .25s ease}
+.toast.info{border-color:var(--primary)}.toast.ok{border-color:#22c55e}
+.toast.out{opacity:0;transform:translateX(20px);transition:.3s}
+@keyframes in{from{opacity:0;transform:translateX(20px)}}
+.introjs-tooltip{background:var(--canvas);color:var(--ink);border-radius:22px;box-shadow:var(--raise);font-family:var(--font)}
+.introjs-tooltip-title,.introjs-tooltiptext{color:var(--ink)}
+.introjs-button,.introjs-button:focus{background:var(--canvas)!important;color:var(--ink)!important;border:0!important;border-radius:12px;box-shadow:var(--raise-s)!important;text-shadow:none!important;font-family:var(--font)}
+.introjs-button:hover{color:var(--primary)!important}
+.introjs-arrow.top{border-bottom-color:var(--canvas)}.introjs-arrow.bottom{border-top-color:var(--canvas)}.introjs-arrow.left{border-right-color:var(--canvas)}.introjs-arrow.right{border-left-color:var(--canvas)}
+.introjs-bullets ul li a.active{background:var(--primary)}
+@media(max-width:1000px){main{grid-template-columns:1fr 1fr;grid-template-rows:minmax(340px,1fr) auto;overflow:auto}.center{grid-column:1/-1;order:-1}.panel{max-height:320px}body{overflow:auto;height:auto;min-height:100dvh}#view{min-height:55vh}}
+@media(max-width:640px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v4h-4"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M4 20L20 4M14 4h6v6M10 20H4v-6"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M2 12s4-7 10-7c2 0 3.800.7 5.200 1.700M22 12s-4 7-10 7c-2 0-3.800-.7-5.200-1.700"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9.300h16M4 14.600h16M9.300 4v16M14.600 4v16"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.400-1 1-1 1.700M12 17h.01"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</defs></svg>
+
+<header>
+  <div class="brand"><img src="https://3d.wondermayank.in/favicon.svg" alt="" width="36" height="36"><span>3D Scene Editor</span></div>
+  <div class="grp" id="tools" role="group" aria-label="Transform tools">
+    <button class="btn on" data-mode="translate" title="Move (W)"><svg class="i"><use href="#i-move"/></svg>Move</button>
+    <button class="btn" data-mode="rotate" title="Rotate (E)"><svg class="i"><use href="#i-rotate"/></svg>Rotate</button>
+    <button class="btn" data-mode="scale" title="Scale (R)"><svg class="i"><use href="#i-scale"/></svg>Scale</button>
+  </div>
+  <div class="grp" id="hist" role="group" aria-label="History">
+    <button class="btn ic" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg class="i"><use href="#i-undo"/></svg></button>
+    <button class="btn ic" id="redo" title="Redo (Ctrl+Y)" aria-label="Redo"><svg class="i"><use href="#i-redo"/></svg></button>
+  </div>
+  <div class="grp" id="snapBox" role="group" aria-label="Snap to grid">
+    <button class="btn" id="snap" title="Snap to grid (G)" aria-pressed="false"><svg class="i"><use href="#i-grid"/></svg>Snap</button>
+    <select id="gridSize" aria-label="Grid size"><option value=".25">0.25</option><option value=".5" selected>0.5</option><option value="1">1</option><option value="2">2</option></select>
+  </div>
+  <div class="grp" id="files" role="group" aria-label="Files">
+    <button class="btn" id="saveJson" title="Save scene as JSON"><svg class="i"><use href="#i-save"/></svg>JSON</button>
+    <button class="btn" id="saveGltf" title="Export as glTF"><svg class="i"><use href="#i-save"/></svg>glTF</button>
+    <button class="btn" id="load" title="Load JSON / glTF / GLB"><svg class="i"><use href="#i-folder"/></svg>Load</button>
+    <input type="file" id="file" accept=".json,.gltf,.glb" hidden>
+  </div>
+  <span class="sp"></span>
+  <button class="btn" id="install" hidden><svg class="i"><use href="#i-save"/></svg>Install</button>
+  <button class="btn ic" id="help" title="Take the tour" aria-label="Take the tour"><svg class="i"><use href="#i-help"/></svg></button>
+  <button class="btn ic" id="theme" title="Toggle theme" aria-label="Toggle theme"><svg class="i" id="tsun"><use href="#i-sun"/></svg><svg class="i" id="tmoon" style="display:none"><use href="#i-moon"/></svg></button>
+</header>
+
+<main>
+  <aside class="panel" aria-label="Objects">
+    <div id="addBox"><h2>Add shape</h2><div class="adds" style="margin-top:10px">
+      <button class="btn" data-add="cube"><svg class="i"><use href="#i-plus"/></svg>Cube</button>
+      <button class="btn" data-add="sphere"><svg class="i"><use href="#i-plus"/></svg>Sphere</button>
+      <button class="btn" data-add="cylinder"><svg class="i"><use href="#i-plus"/></svg>Cylinder</button>
+      <button class="btn" data-add="cone"><svg class="i"><use href="#i-plus"/></svg>Cone</button>
+      <button class="btn" data-add="torus"><svg class="i"><use href="#i-plus"/></svg>Torus</button>
+      <button class="btn" data-add="plane"><svg class="i"><use href="#i-plus"/></svg>Plane</button>
+    </div></div>
+    <h2>Objects <span id="count">0</span></h2>
+    <ul id="list" aria-label="Object list"></ul>
+  </aside>
+
+  <section class="center">
+    <div id="view"><div id="hint">Add a shape from the left panel to begin.<br>Drag to orbit, scroll to zoom, right-drag to pan.</div></div>
+    <div id="cam" role="group" aria-label="Camera presets"></div>
+  </section>
+
+  <aside class="panel" id="props" aria-label="Properties">
+    <h2>Properties</h2>
+    <div id="pbody" class="f2">
+      <input id="pname" aria-label="Name" placeholder="Name" maxlength="60">
+      <div class="f"><b>Pos</b><input type="number" step=".1" data-k="p0" aria-label="Position X"><input type="number" step=".1" data-k="p1" aria-label="Position Y"><input type="number" step=".1" data-k="p2" aria-label="Position Z"></div>
+      <div class="f"><b>Rot</b><input type="number" step="5" data-k="r0" aria-label="Rotation X degrees"><input type="number" step="5" data-k="r1" aria-label="Rotation Y degrees"><input type="number" step="5" data-k="r2" aria-label="Rotation Z degrees"></div>
+      <div class="f"><b>Scl</b><input type="number" step=".1" data-k="s0" aria-label="Scale X"><input type="number" step=".1" data-k="s1" aria-label="Scale Y"><input type="number" step=".1" data-k="s2" aria-label="Scale Z"></div>
+      <div class="f" style="grid-template-columns:50px 1fr"><b>Color</b><input type="color" id="pcolor" aria-label="Color" style="width:100%;padding:2px"></div>
+      <div class="adds"><button class="btn" id="dup"><svg class="i"><use href="#i-copy"/></svg>Duplicate</button><button class="btn" id="del"><svg class="i"><use href="#i-trash"/></svg>Delete</button></div>
+    </div>
+    <div class="empty" id="pempty">Select an object to edit it.</div>
+    <div style="color:var(--muted);font-size:12px;margin-top:auto">Keys: W/E/R tools · G snap · F focus · Del delete · Ctrl+Z/Y undo/redo · Ctrl+D duplicate</div>
+  </aside>
+</main>
+
+<footer class="credit">Made by <a href="https://wondermayank.in" target="_blank" rel="noopener">Wondermayank</a> (<a href="https://wondermayank.in" target="_blank" rel="noopener">wondermayank.in</a>)</footer>
+<div id="toasts" aria-live="polite"></div>
+<noscript><p style="padding:20px">This 3D Scene Editor needs JavaScript and WebGL. Please enable JavaScript to use it.</p></noscript>
+
+<script src="./vendor/intro/intro.min.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/jsm/"}}</script>
+<script type="module" onerror="toast('Could not load the 3D engine. Check your connection and reload.')">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {TransformControls} from 'three/addons/controls/TransformControls.js';
+import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rad=THREE.MathUtils.degToRad,deg=THREE.MathUtils.radToDeg;
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+/* renderer + scene */
+const wrap=$('#view');let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true})}catch(e){toast('WebGL is not available on this device or browser.');throw e}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));wrap.prepend(renderer.domElement);
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(50,1,.1,500);camera.position.set(7,6,9);
+const orbit=new OrbitControls(camera,renderer.domElement);orbit.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xffffff,0x8878c8,1.2));
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(5,10,6);scene.add(sun);
+const world=new THREE.Group();world.name='Scene';scene.add(world);
+let grid;
+function applyTheme(){const d=document.documentElement.dataset.theme==='dark';scene.background=new THREE.Color(css('--canvas-deep'));
+  if(grid){scene.remove(grid);grid.geometry.dispose()}grid=new THREE.GridHelper(40,40,d?0x9A7AFB:0x573AFC,d?0x3A3260:0xB8AEE0);scene.add(grid);
+  $('#tsun').style.display=d?'none':'block';$('#tmoon').style.display=d?'block':'none'}
+$('#theme').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}applyTheme()};
+const tc=new TransformControls(camera,renderer.domElement);scene.add(tc.getHelper());
+tc.addEventListener('dragging-changed',e=>{orbit.enabled=!e.value;if(!e.value)commit()});
+tc.addEventListener('objectChange',syncProps);
+function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(wrap);
+
+/* objects */
+const GEO={cube:()=>new THREE.BoxGeometry(1,1,1),sphere:()=>new THREE.SphereGeometry(.6,32,16),cylinder:()=>new THREE.CylinderGeometry(.5,.5,1,32),cone:()=>new THREE.ConeGeometry(.55,1,32),torus:()=>new THREE.TorusGeometry(.5,.2,16,48),plane:()=>new THREE.PlaneGeometry(2,2)};
+const COLORS=['#573AFC','#E0467F','#0EA894','#D99A1F','#1AA3E8','#E0622E','#8B3DE8'];let n=0,sel=null;
+function addPrim(t){const m=new THREE.Mesh(GEO[t](),new THREE.MeshStandardMaterial({color:COLORS[n%7],roughness:.55,side:THREE.DoubleSide}));n++;
+  m.name=t[0].toUpperCase()+t.slice(1)+' '+n;m.position.y=t==='plane'?.01:.5;if(t==='plane')m.rotation.x=-Math.PI/2;world.add(m);select(m);commit()}
+$$('[data-add]').forEach(b=>b.onclick=()=>addPrim(b.dataset.add));
+function select(o){sel=o;if(o&&o.visible)tc.attach(o);else tc.detach();refresh()}
+function del(o){if(!o)return toast('Select an object first','info');world.remove(o);if(sel===o)select(null);commit()}
+function dup(){if(!sel)return toast('Select an object first','info');const c=sel.clone();c.traverse(m=>{if(m.isMesh)m.material=m.material.clone()});c.name=sel.name+' copy';c.position.x+=1;world.add(c);select(c);commit()}
+$('#del').onclick=()=>del(sel);$('#dup').onclick=dup;
+
+/* history (snapshots keep object references) */
+let hist=[],hi=-1,lastKey='';
+const snap=()=>world.children.map(o=>({o,p:o.position.toArray(),q:o.quaternion.toArray(),s:o.scale.toArray(),n:o.name,c:o.material&&o.material.color?o.material.color.getHex():null,v:o.visible}));
+const keyOf=s=>JSON.stringify(s.map(x=>({...x,o:x.o.uuid})));
+function commit(){const s=snap(),k=keyOf(s);if(k===lastKey){refresh();return}lastKey=k;hist=hist.slice(0,hi+1);hist.push(s);if(hist.length>100)hist.shift();hi=hist.length-1;refresh()}
+function restore(s){world.clear();s.forEach(x=>{const o=x.o;o.position.fromArray(x.p);o.quaternion.fromArray(x.q);o.scale.fromArray(x.s);o.name=x.n;if(x.c!==null)o.material.color.setHex(x.c);o.visible=x.v;world.add(o)});lastKey=keyOf(s);if(sel&&(sel.parent!==world||!sel.visible))select(null);else refresh()}
+function undo(){if(hi<=0)return toast('Nothing to undo','info');restore(hist[--hi])}
+function redo(){if(hi>=hist.length-1)return toast('Nothing to redo','info');restore(hist[++hi])}
+$('#undo').onclick=undo;$('#redo').onclick=redo;
+
+/* UI refresh */
+function iconBtn(i,l,fn){const b=document.createElement('button');b.className='btn ic';b.title=l;b.setAttribute('aria-label',l);b.innerHTML='<svg class="i"><use href="#i-'+i+'"/></svg>';b.onclick=fn;return b}
+function refresh(){const ul=$('#list');ul.textContent='';
+  world.children.forEach(o=>{const li=document.createElement('li');li.className='row'+(o===sel?' on':'');const b=document.createElement('button');b.className='nm';b.textContent=o.name||'Object';b.onclick=()=>select(o);
+    li.append(b,iconBtn(o.visible?'eye':'eyeoff','Toggle visibility',()=>{o.visible=!o.visible;if(o===sel)select(o.visible?o:null);commit()}),iconBtn('trash','Delete',()=>del(o)));ul.append(li)});
+  if(!world.children.length){const e=document.createElement('li');e.className='empty';e.textContent='No objects yet';ul.append(e)}
+  $('#count').textContent=world.children.length;$('#hint').style.display=world.children.length?'none':'flex';
+  $('#undo').disabled=hi<=0;$('#redo').disabled=hi>=hist.length-1;syncProps()}
+const inputs=$$('[data-k]'),colorEl=$('#pcolor'),nameEl=$('#pname');
+function syncProps(){$('#pbody').style.display=sel?'grid':'none';$('#pempty').style.display=sel?'none':'block';if(!sel)return;
+  const v={p:sel.position.toArray(),r:[sel.rotation.x,sel.rotation.y,sel.rotation.z].map(deg),s:sel.scale.toArray()};
+  inputs.forEach(i=>{if(document.activeElement!==i)i.value=+v[i.dataset.k[0]][+i.dataset.k[1]].toFixed(3)});
+  if(document.activeElement!==nameEl)nameEl.value=sel.name;
+  const m=sel.material&&sel.material.color;colorEl.disabled=!m;if(m)colorEl.value='#'+sel.material.color.getHexString()}
+inputs.forEach(i=>i.onchange=()=>{const f=parseFloat(i.value);if(isNaN(f)){toast('Please enter a valid number');return syncProps()}
+  const k=i.dataset.k[0],a=+i.dataset.k[1];if(k==='p')sel.position.setComponent(a,f);else if(k==='s')sel.scale.setComponent(a,Math.max(.01,f));
+  else{const r=[sel.rotation.x,sel.rotation.y,sel.rotation.z];r[a]=rad(f);sel.rotation.set(...r)}commit()});
+nameEl.onchange=()=>{if(sel){sel.name=nameEl.value.trim()||'Object';commit()}};
+colorEl.oninput=()=>{if(sel&&sel.material)sel.material.color.set(colorEl.value)};colorEl.onchange=commit;
+
+/* tools + snap */
+$$('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+function setMode(m){tc.setMode(m);$$('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m))}
+let snapOn=false;
+function applySnap(){const g=parseFloat($('#gridSize').value);tc.setTranslationSnap(snapOn?g:null);tc.setRotationSnap(snapOn?rad(15):null);tc.setScaleSnap(snapOn?.25:null);$('#snap').classList.toggle('on',snapOn);$('#snap').setAttribute('aria-pressed',snapOn)}
+$('#snap').onclick=()=>{snapOn=!snapOn;applySnap();toast('Snap to grid '+(snapOn?'on':'off'),'info')};$('#gridSize').onchange=applySnap;
+
+/* picking */
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2(),cv=renderer.domElement;let down=null;
+cv.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4||tc.axis)return;
+  const r=cv.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mouse,camera);
+  const h=ray.intersectObjects(world.children.filter(o=>o.visible),true)[0];if(!h)return select(null);let o=h.object;while(o.parent!==world)o=o.parent;select(o)});
+
+/* camera presets */
+const PRE={Perspective:[7,6,9],Front:[0,1.5,10],Back:[0,1.5,-10],Left:[-10,1.5,0],Right:[10,1.5,0],Top:[0,12,.001],Isometric:[8,8,8]};
+let tw=null;
+function goCam(pos,target){tw={t0:performance.now(),p0:camera.position.clone(),p1:pos,o0:orbit.target.clone(),o1:target}}
+Object.entries(PRE).forEach(([k,v])=>{const b=document.createElement('button');b.className='btn';b.textContent=k;b.onclick=()=>{const t=sel?sel.getWorldPosition(new THREE.Vector3()):new THREE.Vector3();goCam(new THREE.Vector3(...v).add(t),t)};$('#cam').append(b)});
+const fb=document.createElement('button');fb.className='btn';fb.textContent='Focus (F)';fb.onclick=focus;$('#cam').append(fb);
+function focus(){if(!sel)return toast('Select an object to focus on','info');const t=sel.getWorldPosition(new THREE.Vector3()),d=camera.position.clone().sub(orbit.target).normalize().multiplyScalar(6);goCam(t.clone().add(d),t)}
+
+/* files */
+function download(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('#saveJson').onclick=()=>{if(!world.children.length)return toast('Add an object before saving','info');try{download('scene.json',JSON.stringify({app:'wondermayank-scene-editor',version:1,scene:world.toJSON()}),'application/json');toast('Scene saved as JSON','ok')}catch(e){toast('Save failed: '+e.message)}};
+$('#saveGltf').onclick=()=>{if(!world.children.length)return toast('Add an object before exporting','info');
+  new GLTFExporter().parse(world.children.filter(o=>o.visible),r=>{download('scene.gltf',JSON.stringify(r),'model/gltf+json');toast('Scene exported as glTF','ok')},e=>toast('glTF export failed: '+(e.message||e)),{binary:false})};
+$('#load').onclick=()=>$('#file').click();
+function addLoaded(kids,replace){if(replace)world.clear();kids.forEach(k=>world.add(k));select(null);commit()}
+$('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  if(f.size>50*1048576)return toast('File is too large (max 50 MB)');
+  try{const ext=f.name.split('.').pop().toLowerCase();
+    if(ext==='json'){const d=JSON.parse(await f.text());if(d.app!=='wondermayank-scene-editor'||!d.scene)throw new Error('This JSON is not a scene saved by this editor');
+      const g=new THREE.ObjectLoader().parse(d.scene);addLoaded([...g.children],true);toast('Scene loaded','ok')}
+    else if(ext==='gltf'||ext==='glb'){new GLTFLoader().parse(await f.arrayBuffer(),'',g=>{const kids=[...g.scene.children];if(!kids.length)return toast('That glTF file has no objects');addLoaded(kids,false);toast('glTF added to scene','ok')},err=>toast('Could not read glTF: '+(err.message||err)))}
+    else throw new Error('Unsupported file type. Use .json, .gltf or .glb')}
+  catch(err){toast(err.message||'Could not load file')}};
+
+/* shortcuts */
+addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase(),c=e.ctrlKey||e.metaKey;
+  if(c&&k==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if(c&&k==='y'){e.preventDefault();redo()}else if(c&&k==='d'){e.preventDefault();dup()}
+  else if(!c){if(k==='w')setMode('translate');else if(k==='e')setMode('rotate');else if(k==='r')setMode('scale');else if(k==='g')$('#snap').click();else if(k==='f')focus();
+    else if(k==='delete'||k==='backspace')del(sel);else if(k==='escape')select(null)}});
+
+/* tour + PWA */
+function tour(){introJs().setOptions({showProgress:true,exitOnOverlayClick:false,steps:[
+  {title:'Welcome',intro:'A quick tour of your 3D scene editor. It takes 30 seconds.'},
+  {element:'#addBox',intro:'Add shapes to your scene here.'},
+  {element:'#list',intro:'Every object is listed here. Click to select, toggle visibility, or delete.'},
+  {element:'#view',intro:'Click an object to select it. Drag to orbit, scroll to zoom, right-drag to pan.'},
+  {element:'#tools',intro:'Switch between Move, Rotate and Scale gizmos (keys W, E, R).'},
+  {element:'#snapBox',intro:'Turn on snap to grid and pick the step size for precise placement.'},
+  {element:'#hist',intro:'Undo and redo any change (Ctrl+Z / Ctrl+Y).'},
+  {element:'#props',intro:'Type exact position, rotation, scale, name and colour here.'},
+  {element:'#cam',intro:'Jump to Front, Top, Isometric and other camera presets, or focus the selection.'},
+  {element:'#files',intro:'Save your scene as JSON or glTF, and load JSON, glTF or GLB files back in.'}]})
+  .oncomplete(()=>{try{localStorage.setItem('se_tour','1')}catch(e){}}).onexit(()=>{try{localStorage.setItem('se_tour','1')}catch(e){}}).start()}
+$('#help').onclick=tour;
+let dip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('#install').hidden=false});
+$('#install').onclick=async()=>{if(!dip)return;dip.prompt();await dip.userChoice;dip=null;$('#install').hidden=true};
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+
+/* start */
+applyTheme();resize();commit();
+(function loop(){requestAnimationFrame(loop);
+  if(tw){const t=Math.min(1,(performance.now()-tw.t0)/450),e=1-Math.pow(1-t,3);camera.position.lerpVectors(tw.p0,tw.p1,e);orbit.target.lerpVectors(tw.o0,tw.o1,e);if(t>=1)tw=null}
+  orbit.update();renderer.render(scene,camera)})();
+let seen=false;try{seen=localStorage.getItem('se_tour')}catch(e){}
+if(!seen&&typeof introJs==='function')setTimeout(tour,700);
+</script>
+</body>
+</html>
