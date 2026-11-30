@@ -1,0 +1,92 @@
+# Physics Sandbox — Full LLM Reference
+
+## URL
+https://3d.wondermayank.in/physics-sandbox/
+
+## Purpose
+Free, offline-capable 3D physics sandbox that runs entirely in the browser. Drop boxes and balls, hang pendulum ropes, drape cloth meshes, and tune gravity, bounce and wind in real-time. No sign-up, no server — everything stays in the browser.
+
+## Tech Stack
+- **Renderer**: Three.js r170 (three.module.min.js) + OrbitControls
+- **Physics**: Custom ES-module engine (physics.js) — zero external dependencies
+  - Rigid bodies: Boxes (OBB SAT with Sutherland-Hodgman face clipping), Spheres
+  - Soft bodies: Position-Based / Verlet ropes and cloth with distance constraints
+  - Solver: Sequential impulse, 4 substeps/frame, 6 solver iterations/substep
+  - Arena floor + optional axis-aligned walls
+- **Tour**: Intro.js 7.2 (local vendor file)
+- **PWA**: service worker (sw.js) with cache-first / network-fallback strategy
+- **UI**: Pure HTML + CSS neumorphism (no framework), dark/light theme, error toasts
+
+## Physics Engine API (physics.js)
+```js
+import { PhysicsWorld } from './physics.js';
+
+const world = new PhysicsWorld({ gravity: 9.8, bounce: 0.45, friction: 0.5 });
+
+// Add bodies
+const box  = world.addBox({ x, y, z, w, h, d, mass, color, pinned });
+const ball = world.addBall({ x, y, z, radius, mass, color, pinned });
+const rope = world.addRope({ x, y, z, segments, segLen, color, bobColor, withBob });
+const cloth = world.addCloth({ x, y, z, cols, rows, spacing, color, pinMode });
+
+// Step (call in rAF loop)
+world.step(deltaTime);   // dt in seconds; timeScale is applied internally
+
+// Interaction
+world.startGrab({ kind:'body', body }, { x, y, z });
+world.moveGrab({ x, y, z });
+world.endGrab();
+
+// Controls
+world.gravity    = 9.8;   // m/s²
+world.bounce     = 0.45;  // restitution 0..1
+world.friction   = 0.5;
+world.timeScale  = 1.0;   // slow-mo: 0.2
+world.wind       = 2.0;   // force on ropes/cloth
+world.paused     = false;
+
+// Utilities
+world.resetBody(body);
+world.removeBody(body);
+world.removeRope(rope);
+world.removeCloth(cloth);
+world.setBodyPinned(body, true);
+world.clear();
+```
+
+## Keyboard Shortcuts
+| Key | Action |
+|-----|--------|
+| B | Add Box |
+| L | Add Ball |
+| R | Add Rope |
+| C | Add Cloth |
+| T | Throw tool |
+| G | Grab tool |
+| S | Slow-Mo toggle |
+| W | Reset World |
+| P | Pin/Unpin selected |
+| Del / Backspace | Delete selected body |
+
+## Files
+| File | Purpose |
+|------|---------|
+| index.html | App shell, Three.js scene, UI, tour |
+| physics.js | Custom physics engine (ES module) |
+| sw.js | Service worker (offline / PWA) |
+| manifest.webmanifest | PWA manifest |
+| sitemap.xml | SEO sitemap |
+| robots.txt | Crawler directives |
+| llms.txt | LLM index (this condensed version) |
+| llms-full.txt | Full LLM reference |
+| favicon.svg | Vector icon |
+| favicon.ico | Multi-size ICO |
+| apple-touch-icon.png | 180×180 iOS icon |
+| icon-192.png | PWA icon 192px |
+| icon-512.png | PWA icon 512px |
+| og-image.png | 1200×630 Open Graph image |
+| vendor/three/ | Three.js r170 (local) |
+| vendor/intro/ | Intro.js 7.2 (local) |
+
+## Creator
+wondermayank — https://wondermayank.in — student developer, Indore, India

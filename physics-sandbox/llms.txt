@@ -1,0 +1,24 @@
+# Physics Sandbox by wondermayank
+
+> Free interactive 3D physics sandbox at https://3d.wondermayank.in/physics-sandbox/ — drop boxes, roll balls, swing pendulum ropes and drape cloth, with real-time gravity, bounce, wind, slow-motion and a throw tool. Installable as a PWA and works offline.
+
+## Main page
+- [Physics Sandbox](https://3d.wondermayank.in/physics-sandbox/): the sandbox itself (WebGL + custom physics engine)
+
+## Features
+- **Bodies**: rigid boxes (OBB SAT collision), spheres (balls), Verlet-integrated pendulum ropes, cloth meshes
+- **Physics sliders**: gravity (0–30), bounce/restitution (0–1), wind force, time scale (0.05–2×)
+- **Throw tool**: click-drag on the viewport to fling a body in any direction with configurable strength
+- **Slow-motion button**: instantly drops time scale to 0.2× for detailed observation
+- **Reset World**: clears every body in one click; Reset Body teleports a selected body back to its spawn
+- **Body list**: select, pin, clone, delete individual bodies from the sidebar
+- **Keyboard shortcuts**: B=Box, L=Ball, R=Rope, C=Cloth, T=Throw, G=Grab, S=Slow-Mo, W=Reset, P=Pin, Del=Delete
+- **Tour**: Intro.js guided walkthrough launches automatically on first visit
+- **Neumorphic UI**: soft-shadow light/dark theme throughout
+- **PWA**: installs offline via service worker
+
+## Author
+- [wondermayank](https://wondermayank.in): student developer from Indore, India
+
+## llms-full.txt
+- [Physics Engine source](https://3d.wondermayank.in/physics-sandbox/physics.js): custom rigid-body + Verlet engine (no external physics library)
