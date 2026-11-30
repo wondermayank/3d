@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://3d.wondermayank.in/3d-printing/sitemap.xml

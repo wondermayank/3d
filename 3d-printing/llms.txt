@@ -1,0 +1,17 @@
+# 3D Printing Helper
+
+> Free browser tool by wondermayank that estimates 3D print volume, filament weight, filament length, print time and cost from an STL file. Files are processed locally and never uploaded.
+
+URL: https://3d.wondermayank.in/3d-printing/
+Author: wondermayank (https://wondermayank.in)
+
+## What it does
+- Reads binary and ASCII STL files and computes exact mesh volume and surface area
+- Supports mm, cm and inch units and percentage scaling
+- Materials: PLA, PETG, ABS, ASA, TPU, Nylon, with editable density
+- Settings: infill, wall count, supports and waste, print quality, filament price per kg, machine cost per hour, profit margin, quantity, currency
+- Outputs: volume, weight, filament length (1.75 mm), print time, material cost, cost per part, total cost
+- Installable as an offline PWA
+
+## Pages
+- https://3d.wondermayank.in/3d-printing/ : the estimator

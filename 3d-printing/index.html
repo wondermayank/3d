@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D Printing Helper - STL Volume, Weight and Cost Estimator</title>
+<meta name="description" content="Free 3D Printing Helper. Upload an STL file and estimate model volume, filament weight, print time and cost in seconds. Works offline as an app.">
+<meta name="theme-color" content="#dbe3e8">
+<meta name="author" content="wondermayank">
+<link rel="canonical" href="https://3d.wondermayank.in/3d-printing/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="3D Printing Helper">
+<meta property="og:title" content="3D Printing Helper - STL Volume, Weight and Cost Estimator">
+<meta property="og:description" content="Upload an STL and get volume, weight, print time and cost instantly.">
+<meta property="og:url" content="https://3d.wondermayank.in/3d-printing/">
+<meta property="og:image" content="https://3d.wondermayank.in/3d-printing/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3D Printing Helper">
+<meta name="twitter:description" content="Estimate STL volume, weight and cost in seconds.">
+<meta name="twitter:image" content="https://3d.wondermayank.in/3d-printing/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"3D Printing Helper","url":"https://3d.wondermayank.in/3d-printing/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","image":"https://3d.wondermayank.in/3d-printing/og-image.png","description":"Estimate 3D print volume, weight, time and cost from an STL file.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"wondermayank","url":"https://wondermayank.in"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="introjs.min.css">
+<style>
+:root{--bg:#dbe3e8;--hi:#f6fafd;--lo:#b4bfc7;--ink:#18293a;--mute:#5b6c7b;--acc:#1d5fd8;--acc2:#0f9d8a;--err:#c92a4b;
+--up:8px 8px 18px var(--lo),-8px -8px 18px var(--hi);--sm:4px 4px 9px var(--lo),-4px -4px 9px var(--hi);--in:inset 5px 5px 10px var(--lo),inset -5px -5px 10px var(--hi)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;line-height:1.5;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);min-height:100vh;display:flex;flex-direction:column}
+h1,h2,.num{font-family:Unbounded,Figtree,sans-serif}
+.wrap{width:min(1120px,100% - 32px);margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:48px;height:48px;border-radius:14px;box-shadow:var(--sm);display:grid;place-items:center}
+h1{font-size:clamp(1.15rem,2.6vw,1.6rem);font-weight:600;letter-spacing:-.02em}
+.sub{color:var(--mute);font-size:.92rem}
+.btn{font:600 .95rem Figtree,sans-serif;color:var(--ink);background:var(--bg);border:0;border-radius:14px;padding:12px 20px;box-shadow:var(--sm);cursor:pointer;transition:box-shadow .15s,transform .15s}
+.btn:hover{color:var(--acc)}
+.btn:active{box-shadow:inset 3px 3px 7px var(--lo),inset -3px -3px 7px var(--hi);transform:scale(.98)}
+.btn.pri{color:#fff;background:linear-gradient(145deg,#2a70ec,#1850b9);box-shadow:5px 5px 12px var(--lo),-5px -5px 12px var(--hi)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.drop:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+main{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;padding-bottom:28px}
+.card{background:var(--bg);border-radius:26px;box-shadow:var(--up);padding:24px}
+h2{font-size:1rem;font-weight:600;margin-bottom:16px}
+.drop{display:grid;place-items:center;text-align:center;gap:6px;min-height:150px;border-radius:20px;box-shadow:var(--in);padding:20px;cursor:pointer;transition:color .15s}
+.drop.over{color:var(--acc)}
+.drop b{font-family:Unbounded,sans-serif;font-weight:500;font-size:1rem}
+.drop span{color:var(--mute);font-size:.9rem}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.view{margin-top:18px;border-radius:20px;box-shadow:var(--in);aspect-ratio:16/10;position:relative;overflow:hidden}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.view p{position:absolute;inset:auto 0 10px;text-align:center;color:var(--mute);font-size:.82rem;pointer-events:none}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;color:var(--mute);font-size:.88rem}
+.meta b{color:var(--ink);font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-size:.84rem;font-weight:600;color:var(--mute);margin-bottom:6px}
+input,select{width:100%;font:500 .98rem Figtree,sans-serif;color:var(--ink);background:var(--bg);border:0;border-radius:12px;padding:11px 14px;box-shadow:var(--in)}
+input[type=range]{padding:0;height:10px;accent-color:var(--acc);box-shadow:none}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.stat{border-radius:18px;box-shadow:var(--sm);padding:16px 14px}
+.stat small{color:var(--mute);font-size:.8rem;font-weight:600;display:block}
+.num{font-size:clamp(1.05rem,2vw,1.35rem);font-weight:600;margin-top:4px;word-break:break-word}
+.stat.big{grid-column:span 3;background:linear-gradient(145deg,#e6edf2,#cfd9e0);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.stat.big .num{color:var(--acc);font-size:clamp(1.5rem,3.4vw,2.1rem)}
+.note{color:var(--mute);font-size:.82rem;margin-top:14px}
+footer{margin-top:auto;padding:26px 0 30px;text-align:center;color:var(--mute);font-size:.92rem}
+footer a{color:var(--acc);font-weight:700;text-decoration:none}
+footer a:hover{text-decoration:underline}
+#toasts{position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:grid;gap:12px;z-index:9999;width:min(420px,calc(100% - 28px))}
+.toast{background:var(--bg);border-radius:16px;box-shadow:var(--up);padding:14px 18px;border-left:6px solid var(--err);font-weight:500;font-size:.94rem;animation:in .25s ease}
+.toast.ok{border-color:var(--acc2)}.toast.warn{border-color:#d98e04}
+@keyframes in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.introjs-tooltip{background:var(--bg);color:var(--ink);border-radius:20px;box-shadow:var(--up);font-family:Figtree,sans-serif;max-width:340px}
+.introjs-tooltip-title{font-family:Unbounded,sans-serif;font-size:1rem}
+.introjs-button{background:var(--bg);color:var(--ink);border:0;border-radius:12px;box-shadow:var(--sm);text-shadow:none;font-family:Figtree,sans-serif;font-weight:600}
+.introjs-button:hover,.introjs-button:focus{background:var(--bg);color:var(--acc);box-shadow:var(--sm)}
+.introjs-nextbutton{color:var(--acc)}
+.introjs-helperLayer{border-radius:22px;background:transparent;box-shadow:0 0 0 3px var(--acc),rgba(18,30,45,.6) 0 0 0 5000px}
+.introjs-arrow{display:none}
+@media(max-width:860px){main{grid-template-columns:1fr}.res{grid-template-columns:1fr 1fr}.stat.big{grid-column:span 2}header .sub{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="toasts" role="status" aria-live="assertive"></div>
+<div class="wrap">
+<header>
+ <div class="brand">
+  <div class="logo"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#1d5fd8" stroke-width="2.2" stroke-linejoin="round"><path d="M16 3 28 9.5v13L16 29 4 22.5v-13z"/><path d="M4 9.5 16 16l12-6.5M16 16v13"/></svg></div>
+  <div><h1>3D Printing Helper</h1><div class="sub">Volume, weight and cost from any STL</div></div>
+ </div>
+ <button class="btn" id="tour" type="button">Take a tour</button>
+</header>
+<main>
+ <section class="card" data-title="Add your model" data-intro="Drop an STL file here or tap to browse. Binary and ASCII STL both work, and the file never leaves your device." data-step="1">
+  <h2>Your model</h2>
+  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose an STL file"><b>Drop an STL file here</b><span>or tap to browse. Max 200 MB.</span></div>
+  <input type="file" id="file" accept=".stl,model/stl,application/sla" hidden>
+  <div class="row"><button class="btn" id="sample" type="button" data-title="No file yet?" data-intro="Load a 20 mm calibration cube to see how the numbers work." data-step="2">Try sample cube</button><button class="btn" id="copy" type="button" data-title="Share the numbers" data-intro="Copy a plain text summary to send to a client or paste in a quote." data-step="8">Copy summary</button></div>
+  <div class="view" data-title="3D preview" data-intro="Drag to rotate your model and check that it looks right before printing." data-step="3"><canvas id="cv" aria-label="3D preview of the model"></canvas><p id="hint">Preview appears here</p></div>
+  <div class="meta" id="meta"><span>Size <b id="dims">-</b></span><span>Triangles <b id="tri">-</b></span><span>Surface <b id="area">-</b></span></div>
+ </section>
+ <section class="card">
+  <h2>Print settings</h2>
+  <div class="grid">
+   <div data-title="Units and scale" data-intro="Pick the unit your STL was exported in. Most slicers use millimetres. Scale resizes the model before estimating." data-step="4"><label for="unit">STL units</label><select id="unit"><option value="1">Millimetres</option><option value="10">Centimetres</option><option value="25.4">Inches</option></select></div>
+   <div><label for="scale">Scale (%)</label><input id="scale" type="number" value="100" min="1" max="1000" step="1" inputmode="decimal"></div>
+   <div data-title="Material" data-intro="Choose a filament. Density is filled in for you, or type your own for a special spool." data-step="5"><label for="mat">Material</label><select id="mat"><option value="1.24">PLA</option><option value="1.27">PETG</option><option value="1.04">ABS</option><option value="1.07">ASA</option><option value="1.21">TPU</option><option value="1.14">Nylon</option></select></div>
+   <div><label for="den">Density (g/cm3)</label><input id="den" type="number" value="1.24" min="0.5" max="5" step="0.01" inputmode="decimal"></div>
+   <div data-title="Infill and walls" data-intro="Infill and wall count change how much plastic is used. Higher values mean a stronger and heavier part." data-step="6"><label for="inf">Infill: <span id="infv">20</span>%</label><input id="inf" type="range" min="0" max="100" value="20"></div>
+   <div><label for="wal">Wall count</label><input id="wal" type="number" value="3" min="1" max="20" step="1" inputmode="numeric"></div>
+   <div><label for="sup">Supports and waste (%)</label><input id="sup" type="number" value="10" min="0" max="200" step="1" inputmode="decimal"></div>
+   <div><label for="spd">Print quality</label><select id="spd"><option value="12">Draft (fast)</option><option value="8" selected>Standard</option><option value="5">Fine (slow)</option></select></div>
+   <div><label for="cur">Currency</label><select id="cur"><option>₹</option><option>$</option><option>€</option><option>£</option></select></div>
+   <div><label for="prc">Filament price per kg</label><input id="prc" type="number" value="999" min="0" step="1" inputmode="decimal"></div>
+   <div><label for="hr">Machine and power per hour</label><input id="hr" type="number" value="20" min="0" step="1" inputmode="decimal"></div>
+   <div><label for="mk">Profit margin (%)</label><input id="mk" type="number" value="0" min="0" max="1000" step="1" inputmode="decimal"></div>
+   <div><label for="qty">Quantity</label><input id="qty" type="number" value="1" min="1" max="10000" step="1" inputmode="numeric"></div>
+  </div>
+ </section>
+ <section class="card" style="grid-column:1/-1" data-title="Your estimate" data-intro="Results update live as you change any setting. The big number is the total cost for all copies." data-step="7">
+  <h2>Estimate</h2>
+  <div class="res" aria-live="polite">
+   <div class="stat"><small>Model volume</small><div class="num" id="rVol">-</div></div>
+   <div class="stat"><small>Filament weight</small><div class="num" id="rWt">-</div></div>
+   <div class="stat"><small>Filament length</small><div class="num" id="rLen">-</div></div>
+   <div class="stat"><small>Print time</small><div class="num" id="rTime">-</div></div>
+   <div class="stat"><small>Material cost</small><div class="num" id="rMat">-</div></div>
+   <div class="stat"><small>Cost per part</small><div class="num" id="rPart">-</div></div>
+   <div class="stat big"><div><small>Total cost</small><div class="num" id="rTot">-</div></div><div class="sub" id="rNote">Add a model to begin</div></div>
+  </div>
+  <p class="note">Estimates assume 1.75 mm filament and a 0.4 mm nozzle. Slicer results vary with layer height, top and bottom layers and travel moves, so treat these as a close guide.</p>
+ </section>
+</main>
+</div>
+<footer>by <a href="https://wondermayank.in" target="_blank" rel="noopener">wondermayank</a></footer>
+<script src="introjs.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function toast(m,t){const d=document.createElement('div');d.className='toast '+(t||'');d.textContent=m;$('toasts').appendChild(d);setTimeout(()=>d.remove(),4800)}
+let tris=null,base=null,rx=-.5,ry=.7,spin=true,fileName='';
+function parse(buf){
+ const dv=new DataView(buf);
+ if(buf.byteLength>=84){const n=dv.getUint32(80,true);if(84+n*50===buf.byteLength&&n>0){const a=new Float32Array(n*9);let o=84,k=0;for(let i=0;i<n;i++){o+=12;for(let j=0;j<9;j++){a[k++]=dv.getFloat32(o,true);o+=4}o+=2}return a}}
+ const txt=new TextDecoder().decode(buf),re=/vertex\s+([-+\d.eE]+)\s+([-+\d.eE]+)\s+([-+\d.eE]+)/g,out=[];let m;
+ while((m=re.exec(txt)))out.push(+m[1],+m[2],+m[3]);
+ if(!out.length||out.length%9)throw new Error('empty');
+ return Float32Array.from(out);
+}
+function analyze(a){
+ let v=0,s=0;const mn=[1/0,1/0,1/0],mx=[-1/0,-1/0,-1/0];
+ for(let i=0;i<a.length;i+=9){
+  const ax=a[i],ay=a[i+1],az=a[i+2],bx=a[i+3],by=a[i+4],bz=a[i+5],cx=a[i+6],cy=a[i+7],cz=a[i+8];
+  v+=(ax*(by*cz-bz*cy)-ay*(bx*cz-bz*cx)+az*(bx*cy-by*cx))/6;
+  const ux=bx-ax,uy=by-ay,uz=bz-az,wx=cx-ax,wy=cy-ay,wz=cz-az;
+  s+=.5*Math.hypot(uy*wz-uz*wy,uz*wx-ux*wz,ux*wy-uy*wx);
+  for(let j=0;j<9;j+=3)for(let k=0;k<3;k++){const p=a[i+j+k];if(p<mn[k])mn[k]=p;if(p>mx[k])mx[k]=p}
+ }
+ if(![v,s,...mn,...mx].every(isFinite))throw new Error('bad');
+ return{V:Math.abs(v),A:s,mn,mx,d:[mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2]]};
+}
+function load(buf,name){
+ try{
+  if(!buf.byteLength)throw new Error('empty');
+  const a=parse(buf),r=analyze(a);
+  if(r.V<=0)throw new Error('flat');
+  tris=a;base=r;fileName=name;spin=true;$('hint').textContent=name+' - drag to rotate';
+  const mxd=Math.max(...r.d);
+  if(mxd>1000&&$('unit').value==='1')toast('This model is over 1000 mm wide. If it was exported in metres or inches, change STL units.','warn');
+  else toast('Loaded '+name,'ok');
+  calc();
+ }catch(e){
+  tris=null;base=null;calc();
+  toast(e.message==='flat'?'This STL has no enclosed volume. Check that the mesh is closed (watertight) and try again.':'Could not read this file. Export it again as a binary or ASCII STL.');
+ }
+}
+function pick(f){
+ if(!f)return;
+ if(!/\.stl$/i.test(f.name))return toast('Only .stl files are supported. Export your model as STL and try again.');
+ if(f.size>200*1048576)return toast('File is larger than 200 MB. Simplify the mesh and try again.');
+ const r=new FileReader();r.onerror=()=>toast('The file could not be read. Please try again.');r.onload=()=>load(r.result,f.name);r.readAsArrayBuffer(f);
+}
+function cube(){const s=20,P=[[0,0,0],[s,0,0],[s,s,0],[0,s,0],[0,0,s],[s,0,s],[s,s,s],[0,s,s]],F=[[0,2,1],[0,3,2],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[2,3,7],[2,7,6],[1,2,6],[1,6,5],[3,0,4],[3,4,7]],a=[];F.forEach(f=>f.forEach(i=>a.push(...P[i])));return Float32Array.from(a).buffer}
+function num(id,lab,min,max){const el=$(id),v=parseFloat(el.value);if(!isFinite(v)||v<min||v>max){el.setAttribute('aria-invalid','true');return null}el.removeAttribute('aria-invalid');return v}
+let lastErr='';
+function calc(){
+ const ids=['rVol','rWt','rLen','rTime','rMat','rPart','rTot'];
+ if(!base){ids.forEach(i=>$(i).textContent='-');$('dims').textContent=$('tri').textContent=$('area').textContent='-';$('rNote').textContent='Add a model to begin';return}
+ const f={scale:num('scale','Scale',1,1000),den:num('den','Density',.5,5),wal:num('wal','Wall count',1,20),sup:num('sup','Supports',0,200),prc:num('prc','Price',0,1e7),hr:num('hr','Hourly cost',0,1e6),mk:num('mk','Margin',0,1000),qty:num('qty','Quantity',1,10000)};
+ const bad=Object.keys(f).filter(k=>f[k]===null).join();
+ if(bad){if(bad!==lastErr)toast('Some settings are empty or out of range. Check the fields marked in red.');lastErr=bad;return}
+ lastErr='';
+ const k=parseFloat($('unit').value)*f.scale/100,V=base.V*k**3,A=base.A*k*k,inf=+$('inf').value/100;
+ const shell=Math.min(V,A*f.wal*.45),used=(shell+(V-shell)*inf)*(1+f.sup/100);
+ const g=used/1000*f.den,len=used/(Math.PI*.875*.875)/1000,hrs=used/(+$('spd').value)/3600,c=$('cur').value;
+ const mat=g/1000*f.prc,part=(mat+hrs*f.hr)*(1+f.mk/100),tot=part*Math.round(f.qty);
+ const m=x=>c+x.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+ $('rVol').textContent=(V/1000).toFixed(2)+' cm3';$('rWt').textContent=g.toFixed(1)+' g';$('rLen').textContent=len.toFixed(2)+' m';
+ $('rTime').textContent=Math.floor(hrs)+' h '+Math.round(hrs%1*60)+' min';$('rMat').textContent=m(mat);$('rPart').textContent=m(part);$('rTot').textContent=m(tot);
+ $('rNote').textContent=Math.round(f.qty)+' x '+m(part)+' with '+Math.round(inf*100)+'% infill';
+ $('dims').textContent=base.d.map(x=>(x*k).toFixed(1)).join(' x ')+' mm';$('tri').textContent=(tris.length/9).toLocaleString();$('area').textContent=(A/100).toFixed(1)+' cm2';
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',()=>{if(e.id==='inf')$('infv').textContent=e.value;if(e.id==='mat')$('den').value=e.value;calc()}));
+const drop=$('drop'),fi=$('file');
+drop.onclick=()=>fi.click();drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}};
+fi.onchange=()=>{pick(fi.files[0]);fi.value=''};
+['dragover','dragenter'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove('over')));
+drop.addEventListener('drop',e=>{e.preventDefault();pick(e.dataTransfer.files[0])});
+$('sample').onclick=()=>load(cube(),'sample-cube-20mm.stl');
+$('copy').onclick=async()=>{
+ if(!base)return toast('Nothing to copy yet. Add an STL file first.');
+ const t=`3D print estimate${fileName?' for '+fileName:''}\nSize: ${$('dims').textContent}\nVolume: ${$('rVol').textContent}\nWeight: ${$('rWt').textContent}\nTime: ${$('rTime').textContent}\nTotal cost: ${$('rTot').textContent}\nMade with 3d.wondermayank.in/3d-printing`;
+ try{await navigator.clipboard.writeText(t);toast('Summary copied','ok')}catch(e){toast('Copy is blocked by your browser. Select the numbers and copy them manually.')}
+};
+/* preview */
+const cv=$('cv'),cx=cv.getContext('2d');let drag=null;
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];spin=false;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;ry+=(e.clientX-drag[0])*.01;rx+=(e.clientY-drag[1])*.01;drag=[e.clientX,e.clientY]});
+cv.addEventListener('pointerup',()=>drag=null);
+function draw(){
+ const w=cv.clientWidth,h=cv.clientHeight,d=devicePixelRatio||1;
+ if(cv.width!==w*d){cv.width=w*d;cv.height=h*d}
+ cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,w,h);
+ if(tris&&base){
+  if(spin)ry+=.006;
+  const c=base.mn.map((m,i)=>(m+base.mx[i])/2),sc=Math.min(w,h)*.38/(Math.max(...base.d)/2),sx=Math.sin(rx),cxr=Math.cos(rx),sy=Math.sin(ry),cy=Math.cos(ry);
+  const n=tris.length/9,step=Math.max(1,Math.ceil(n/2500));
+  const P=(i)=>{let x=tris[i]-c[0],y=tris[i+1]-c[1],z=tris[i+2]-c[2];const x1=x*cy+z*sy,z1=-x*sy+z*cy,y1=y*cxr-z1*sx;return[w/2+x1*sc,h/2-y1*sc]};
+  cx.strokeStyle='rgba(29,95,216,.5)';cx.lineWidth=1;cx.beginPath();
+  for(let t=0;t<n;t+=step){const i=t*9,a=P(i),b=P(i+3),e=P(i+6);cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.lineTo(e[0],e[1]);cx.closePath()}
+  cx.stroke();
+ }
+ requestAnimationFrame(draw);
+}
+draw();
+/* tour */
+function tour(){if(typeof introJs!=='function')return toast('The guided tour could not load. Refresh the page and try again.');introJs().setOptions({showProgress:true,showBullets:false,nextLabel:'Next',prevLabel:'Back',doneLabel:'Done',skipLabel:'Skip',scrollToElement:true,exitOnOverlayClick:false}).start()}
+$('tour').onclick=tour;
+try{if(!localStorage.getItem('3dph-tour')){localStorage.setItem('3dph-tour','1');setTimeout(tour,700)}}catch(e){}
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
