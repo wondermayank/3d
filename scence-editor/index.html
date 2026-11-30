@@ -6,7 +6,7 @@
 <script>
 if(/^https?:$/.test(location.protocol)&&!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash);
 (function(){try{var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})();
-window.toast=function(m,t){var b=document.getElementById('toasts');if(!b)return;var d=document.createElement('div');d.className='toast '+(t||'error');d.setAttribute('role','alert');d.textContent=m;b.appendChild(d);if(t==='update'){d.style.cursor='pointer';d.onclick=function(){location.reload()};return}setTimeout(function(){d.classList.add('out');setTimeout(function(){d.remove()},300)},4800)};
+window.toast=function(m,t,a){var b=document.getElementById('toasts');if(!b)return;var d=document.createElement('div');d.className='toast '+(t||'error');d.setAttribute('role','alert');d.textContent=m;if(a){var bt=document.createElement('button');bt.className='tbtn';bt.textContent=a.label;bt.onclick=function(e){e.stopPropagation();a.fn();d.remove()};d.appendChild(bt)}b.appendChild(d);if(t==='update'){d.style.cursor='pointer';d.onclick=function(){location.reload()};return}setTimeout(function(){d.classList.add('out');setTimeout(function(){d.remove()},300)},4800)};
 addEventListener('error',function(e){if(e.message)toast('Something went wrong: '+e.message)});
 addEventListener('unhandledrejection',function(e){toast('Error: '+((e.reason&&e.reason.message)||e.reason))});
 </script>
@@ -72,7 +72,7 @@ h2{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:v
 #view canvas{display:block;width:100%;height:100%;outline:0;touch-action:none}
 #hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600;pointer-events:none;text-align:center;padding:20px}
 #cam{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:8px;border-radius:22px;box-shadow:var(--raise-s)}
-.f{display:grid;grid-template-columns:22px 1fr 1fr 1fr;gap:6px;align-items:center}
+.f{display:grid;grid-template-columns:36px 1fr 1fr 1fr;gap:6px;align-items:center}
 .f label,.f b{color:var(--muted);font-size:12px;font-weight:700}
 .f input{width:100%}
 .f2{display:grid;gap:6px}
@@ -106,6 +106,27 @@ input[type=range]{padding:0;accent-color:var(--primary);width:100%;min-height:24
 #about .links{display:flex;flex-wrap:wrap;gap:10px}#about .links a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:14px;box-shadow:var(--raise-s);font-weight:600}
 @media(max-width:1000px){main{grid-template-columns:1fr 1fr;grid-template-rows:minmax(340px,1fr) auto;overflow:auto}.center{grid-column:1/-1;order:-1}.panel{max-height:320px}#app{height:auto;min-height:100dvh}#view{min-height:55vh}}
 @media(max-width:640px){main{grid-template-columns:1fr}}
+
+.tbtn{margin-left:12px;border:0;background:var(--canvas);color:var(--primary);font:700 13px var(--font);border-radius:10px;box-shadow:var(--raise-s);padding:6px 12px;cursor:pointer}
+.pill{font:600 12px var(--font);color:var(--muted);padding:4px 10px;border-radius:999px;box-shadow:var(--press);white-space:nowrap}
+.hc{pointer-events:auto;display:flex;flex-direction:column;gap:12px;align-items:center}.hb{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.hc b{color:var(--ink);font-size:18px}
+#drop,#busy{position:absolute;inset:0;display:none;align-items:center;justify-content:center;z-index:5;font-weight:700;font-size:18px;color:var(--primary);background:color-mix(in srgb,var(--canvas) 80%,transparent);pointer-events:none}
+#drop{border:3px dashed var(--primary);border-radius:28px;margin:10px}#drop.on,#busy.on{display:flex}
+#phead{display:flex;justify-content:space-between;gap:8px;align-items:baseline}#pn{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pt{color:var(--muted);font-size:12px;font-weight:600;text-transform:capitalize}
+input[type=number]{cursor:ew-resize;-moz-appearance:textfield}input[type=number]:focus{cursor:text}input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.rn{width:100%;flex:1}
+#more,#mbar{display:none}
+@media(pointer:coarse){.btn{min-height:44px;min-width:44px}.btn.ic{width:44px;min-height:44px}select,input{min-height:44px}.swc{max-width:40px}}
+@media(max-width:760px){
+ #tools,#hist,.ex{display:none}header.more .ex{display:flex;flex-wrap:wrap;width:100%}#more{display:inline-flex}
+ #app{height:100dvh;padding-bottom:70px}
+ main{grid-template-columns:1fr;grid-template-rows:1fr;padding:4px 8px 8px;overflow:hidden}
+ .center{order:0;grid-column:auto}
+ .panel{position:fixed;left:8px;right:8px;bottom:78px;max-height:58vh;z-index:50;transform:translateY(130%);transition:transform .25s;pointer-events:none}.panel.open{transform:none;pointer-events:auto}
+ #mbar{display:flex;position:fixed;left:0;right:0;bottom:0;gap:8px;justify-content:space-around;align-items:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:var(--canvas);box-shadow:0 -6px 16px var(--clay-dark);z-index:60}
+ #cam{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}.credit{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -131,7 +152,7 @@ input[type=range]{padding:0;accent-color:var(--primary);width:100%;min-height:24
 
 <div id="app">
 <header>
-  <div class="brand"><img src="./favicon.svg" alt="" width="36" height="36"><span>3D Scene Editor</span></div>
+  <div class="brand"><img src="./favicon.svg" alt="" width="36" height="36"><span>3D Scene Editor</span><span id="saved" class="pill" aria-live="polite">Autosave on</span></div>
   <div class="grp" id="tools" role="group" aria-label="Transform tools">
     <button class="btn on" data-mode="translate" title="Move (W)"><svg class="i"><use href="#i-move"/></svg>Move</button>
     <button class="btn" data-mode="rotate" title="Rotate (E)"><svg class="i"><use href="#i-rotate"/></svg>Rotate</button>
@@ -141,11 +162,11 @@ input[type=range]{padding:0;accent-color:var(--primary);width:100%;min-height:24
     <button class="btn ic" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg class="i"><use href="#i-undo"/></svg></button>
     <button class="btn ic" id="redo" title="Redo (Ctrl+Y)" aria-label="Redo"><svg class="i"><use href="#i-redo"/></svg></button>
   </div>
-  <div class="grp" id="snapBox" role="group" aria-label="Snap to grid">
+  <div class="grp ex" id="snapBox" role="group" aria-label="Snap to grid">
     <button class="btn" id="snap" title="Snap to grid (G)" aria-pressed="false"><svg class="i"><use href="#i-grid"/></svg>Snap</button>
     <select id="gridSize" aria-label="Grid size"><option value=".25">0.25</option><option value=".5" selected>0.5</option><option value="1">1</option><option value="2">2</option></select>
   </div>
-  <div class="grp" id="files" role="group" aria-label="Files">
+  <div class="grp ex" id="files" role="group" aria-label="Files">
     <button class="btn" id="saveJson" title="Save scene as JSON"><svg class="i"><use href="#i-save"/></svg>JSON</button>
     <button class="btn" id="saveGltf" title="Export as glTF"><svg class="i"><use href="#i-save"/></svg>glTF</button>
     <select id="exp" aria-label="Export format"><option value="">Export…</option><option value="glb">GLB</option><option value="obj">OBJ</option><option value="stl">STL</option></select>
@@ -154,7 +175,7 @@ input[type=range]{padding:0;accent-color:var(--primary);width:100%;min-height:24
     <button class="btn" id="load" title="Load JSON / glTF / GLB"><svg class="i"><use href="#i-folder"/></svg>Load</button>
     <input type="file" id="file" accept=".json,.gltf,.glb" hidden>
   </div>
-  <div class="grp" id="scn" role="group" aria-label="Scene settings">
+  <div class="grp ex" id="scn" role="group" aria-label="Scene settings">
     <input type="color" id="bg" title="Background color" aria-label="Background color" style="width:44px;min-height:36px;height:36px">
     <button class="btn" id="fog" title="Toggle fog">Fog</button>
     <button class="btn on" id="shadow" title="Toggle shadows">Shadows</button>
@@ -162,6 +183,7 @@ input[type=range]{padding:0;accent-color:var(--primary);width:100%;min-height:24
     <button class="btn" id="tr" title="Transparent PNG background">Transparent</button>
   </div>
   <span class="sp"></span>
+  <button class="btn" id="more" aria-label="More options">More</button>
   <button class="btn" id="install" hidden><svg class="i"><use href="#i-save"/></svg>Install</button>
   <button class="btn ic" id="keysBtn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><b>?</b></button>
   <button class="btn ic" id="help" title="Take the tour" aria-label="Take the tour"><svg class="i"><use href="#i-help"/></svg></button>
@@ -169,7 +191,7 @@ input[type=range]{padding:0;accent-color:var(--primary);width:100%;min-height:24
 </header>
 
 <main>
-  <aside class="panel" aria-label="Objects">
+  <aside class="panel" id="leftp" aria-label="Objects">
     <div id="addBox"><h2>Add shape</h2><div class="adds" style="margin-top:10px">
       <button class="btn" data-add="cube"><svg class="i"><use href="#i-plus"/></svg>Cube</button>
       <button class="btn" data-add="sphere"><svg class="i"><use href="#i-plus"/></svg>Sphere</button>
@@ -186,17 +208,19 @@ input[type=range]{padding:0;accent-color:var(--primary);width:100%;min-height:24
   </aside>
 
   <section class="center">
-    <div id="view"><div id="meas"></div><div id="hint">Add a shape from the left panel to begin.<br>Drag to orbit, scroll to zoom, right-drag to pan.</div></div>
+    <div id="view"><div id="meas"></div><div id="hint"><div class="hc"><b>Start your scene</b><span>Drag to orbit, scroll to zoom, right-drag to pan.</span><div class="hb"><button class="btn" id="hAdd">Add a cube</button><button class="btn" id="hEx">Try an example</button><button class="btn" id="hOpen">Open a file</button></div></div></div><div id="drop">Drop file to import</div><div id="busy" role="status">Loading…</div></div>
     <div id="cam" role="group" aria-label="Camera presets"></div>
   </section>
 
   <aside class="panel" id="props" aria-label="Properties">
     <h2>Properties</h2>
     <div id="pbody" class="f2">
+      <div id="phead"><b id="pn"></b><span id="pt"></span></div>
+      <div class="lbl">Position (m) · Rotation (°) · Scale (×)</div>
       <input id="pname" aria-label="Name" placeholder="Name" maxlength="60">
       <div class="f"><b>Pos</b><input type="number" step=".1" data-k="p0" aria-label="Position X"><input type="number" step=".1" data-k="p1" aria-label="Position Y"><input type="number" step=".1" data-k="p2" aria-label="Position Z"></div>
       <div class="f"><b>Rot</b><input type="number" step="5" data-k="r0" aria-label="Rotation X degrees"><input type="number" step="5" data-k="r1" aria-label="Rotation Y degrees"><input type="number" step="5" data-k="r2" aria-label="Rotation Z degrees"></div>
-      <div class="f"><b>Scl</b><input type="number" step=".1" data-k="s0" aria-label="Scale X"><input type="number" step=".1" data-k="s1" aria-label="Scale Y"><input type="number" step=".1" data-k="s2" aria-label="Scale Z"></div>
+      <div class="f"><button class="btn ic on" id="uni" title="Uniform scale: linked" aria-label="Uniform scale"><svg class="i"><use href="#i-lock"/></svg></button><input type="number" step=".1" data-k="s0" aria-label="Scale X"><input type="number" step=".1" data-k="s1" aria-label="Scale Y"><input type="number" step=".1" data-k="s2" aria-label="Scale Z"></div>
       <div id="colorBox" class="f2"><b class="lbl">Color</b><div id="sw"></div><input type="color" id="pcolor" aria-label="Custom color"><div id="hex"></div></div>
       <div id="matbox" class="f2"><div class="rg"><b>Metal</b><input type="range" id="pmt" min="0" max="1" step=".01" aria-label="Metalness"></div><div class="rg"><b>Rough</b><input type="range" id="pro" min="0" max="1" step=".01" aria-label="Roughness"></div><div class="rg"><b>Opacity</b><input type="range" id="pop" min="0" max="1" step=".01" aria-label="Opacity"></div><div class="rg"><b>Emissive</b><input type="color" id="pem" aria-label="Emissive color"></div><button class="btn" id="pwf">Wireframe</button></div>
       <div id="intbox" class="f2"><div class="rg"><b>Intensity</b><input type="range" id="pint" min="0" max="100" step=".5" aria-label="Light intensity"></div></div>
@@ -209,6 +233,15 @@ input[type=range]{padding:0;accent-color:var(--primary);width:100%;min-height:24
 
 <footer class="credit">Made by <a href="https://wondermayank.in" target="_blank" rel="noopener">Wondermayank</a> (<a href="https://wondermayank.in" target="_blank" rel="noopener">wondermayank.in</a>)</footer>
 </div>
+<nav id="mbar" aria-label="Quick toolbar">
+  <button class="btn" data-panel="left">Objects</button>
+  <button class="btn ic" data-mode="translate" aria-label="Move"><svg class="i"><use href="#i-move"/></svg></button>
+  <button class="btn ic" data-mode="rotate" aria-label="Rotate"><svg class="i"><use href="#i-rotate"/></svg></button>
+  <button class="btn ic" data-mode="scale" aria-label="Scale"><svg class="i"><use href="#i-scale"/></svg></button>
+  <button class="btn ic" id="undoM" aria-label="Undo"><svg class="i"><use href="#i-undo"/></svg></button>
+  <button class="btn ic" id="redoM" aria-label="Redo"><svg class="i"><use href="#i-redo"/></svg></button>
+  <button class="btn" data-panel="props">Props</button>
+</nav>
 <section id="about">
   <h2>How to use this free online 3D scene editor</h2>
   <ol><li>Add shapes and lights from the left panel, or load an example scene.</li><li>Click an object, then use Move, Rotate or Scale (W, E, R). Turn on Snap for precise placement.</li><li>Fine-tune color, metalness, roughness, opacity and emissive in Properties.</li><li>Export glTF, GLB, OBJ or STL, save JSON to keep editing, or grab a PNG. Your scene also autosaves in this browser.</li></ol>
@@ -248,15 +281,16 @@ const orbit=new OrbitControls(camera,renderer.domElement);orbit.enableDamping=tr
 scene.add(new THREE.HemisphereLight(0xffffff,0x8878c8,1.2));
 const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(5,10,6);sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-15,right:15,top:15,bottom:-15});scene.add(sun);
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.ShadowMaterial({opacity:.25}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const selBox=new THREE.BoxHelper(new THREE.Mesh(),0x573AFC);selBox.visible=false;scene.add(selBox);
 const world=new THREE.Group();world.name='Scene';scene.add(world);
 let grid;
 let customBg=null,fogOn=false,shadowOn=true,trOn=false;
 function updFog(){scene.fog=fogOn?new THREE.Fog(scene.background.getHex(),15,60):null}
-function applyTheme(){const d=document.documentElement.dataset.theme==='dark';scene.background=new THREE.Color(customBg||css('--canvas-deep'));if(!customBg)$('#bg').value=css('--canvas-deep');updFog();
+function applyTheme(){const d=document.documentElement.dataset.theme==='dark';scene.background=new THREE.Color(customBg||css('--canvas-deep'));if(!customBg)$('#bg').value=css('--canvas-deep');updFog();selBox.material.color.set(css('--primary'));
   if(grid){scene.remove(grid);grid.geometry.dispose()}grid=new THREE.GridHelper(40,40,d?0x9A7AFB:0x573AFC,d?0x3A3260:0xB8AEE0);scene.add(grid);
   $('#tsun').style.display=d?'none':'block';$('#tmoon').style.display=d?'block':'none'}
 $('#theme').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}applyTheme()};
-const tc=new TransformControls(camera,renderer.domElement);scene.add(tc.getHelper());
+const tc=new TransformControls(camera,renderer.domElement);scene.add(tc.getHelper());tc.setSize(matchMedia('(pointer:coarse)').matches?1.7:1);
 tc.addEventListener('dragging-changed',e=>{orbit.enabled=!e.value;if(!e.value)commit()});
 tc.addEventListener('objectChange',syncProps);
 function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
@@ -271,13 +305,13 @@ function mkLight(t,x=2,y=4,z=2,c='#ffffff',i){const L=t==='point'?new THREE.Poin
   L.castShadow=true;if(t==='directional')Object.assign(L.shadow.camera,{left:-15,right:15,top:15,bottom:-15});n++;L.name=(t==='directional'?'Sun':cap(t))+' light '+n;L.position.set(x,y,z);
   const h=new THREE.Mesh(new THREE.OctahedronGeometry(.18),new THREE.MeshBasicMaterial({color:c}));h.userData.helper=true;L.add(h);world.add(L);return L}
 function addPrim(t){const m=mk(t,0,t==='plane'?.01:.5);if(t==='plane')m.rotation.x=-Math.PI/2;select(m);commit()}
-$$('[data-add]').forEach(b=>b.onclick=()=>{const t=b.dataset.add;if(['point','spot','directional'].includes(t)){select(mkLight(t));commit()}else addPrim(t)});
-function select(o){sel=o;if(o&&o.visible&&!o.userData.locked)tc.attach(o);else tc.detach();refresh()}
+$$('[data-add]').forEach(b=>b.onclick=()=>{const t=b.dataset.add;if(['point','spot','directional'].includes(t)){select(mkLight(t));commit();tip('light','Tip: drag the diamond to move a light. Color and intensity are in Properties.')}else addPrim(t)});
+function select(o){sel=o;if(o&&o.visible&&!o.userData.locked)tc.attach(o);else tc.detach();if(o)tip('sel','Tip: W, E, R switch tools. Drag across a number field to scrub its value.');refresh()}
 function toggleLock(o){o.userData.locked=!o.userData.locked;if(o===sel)select(o);commit()}
 function getMP(o){if(o.isLight)return{c:o.color.getHex(),i:o.intensity};const m=o.material;return m&&m.color?{c:m.color.getHex(),e:m.emissive?m.emissive.getHex():0,mt:m.metalness,ro:m.roughness,op:m.opacity,wf:m.wireframe}:null}
 function setMP(o,x){if(!x)return;if(o.isLight){o.color.setHex(x.c);o.intensity=x.i;const h=o.children.find(k=>k.userData.helper);if(h)h.material.color.copy(o.color);return}
   const m=o.material;m.color.setHex(x.c);if(m.emissive)m.emissive.setHex(x.e);if(m.metalness!==undefined){m.metalness=x.mt;m.roughness=x.ro}m.opacity=x.op;m.transparent=x.op<1;m.wireframe=x.wf}
-function del(o){if(!o)return toast('Select an object first','info');if(o.userData.locked)return toast('Unlock the object first','info');world.remove(o);if(sel===o)select(null);commit()}
+function del(o){if(!o)return toast('Select an object first','info');if(o.userData.locked)return toast('Unlock the object first','info');world.remove(o);if(sel===o)select(null);commit();toast('Deleted '+o.name,'info',{label:'Undo',fn:undo})}
 function dup(){if(!sel)return toast('Select an object first','info');const c=sel.clone();c.traverse(m=>{if(m.isMesh)m.material=m.material.clone()});c.name=sel.name+' copy';c.position.x+=1;world.add(c);select(c);commit()}
 $('#del').onclick=()=>del(sel);$('#dup').onclick=dup;
 
@@ -294,11 +328,11 @@ $('#undo').onclick=undo;$('#redo').onclick=redo;
 /* UI refresh */
 function iconBtn(i,l,fn){const b=document.createElement('button');b.className='btn ic';b.title=l;b.setAttribute('aria-label',l);b.innerHTML='<svg class="i"><use href="#i-'+i+'"/></svg>';b.onclick=fn;return b}
 function refresh(){const ul=$('#list');ul.textContent='';
-  world.children.forEach(o=>{const li=document.createElement('li');li.className='row'+(o===sel?' on':'');const b=document.createElement('button');b.className='nm';b.textContent=o.name||'Object';b.onclick=()=>select(o);
+  world.children.forEach(o=>{const li=document.createElement('li');li.className='row'+(o===sel?' on':'');const b=document.createElement('button');b.className='nm';b.textContent=o.name||'Object';b.title='Double-click to rename';b.onclick=()=>select(o);b.ondblclick=()=>rename(o,b);
     const lb=iconBtn('lock','Lock / unlock',()=>toggleLock(o));if(o.userData.locked)lb.classList.add('on');li.append(b,lb,iconBtn(o.visible?'eye':'eyeoff','Toggle visibility',()=>{o.visible=!o.visible;if(o===sel)select(o.visible?o:null);commit()}),iconBtn('trash','Delete',()=>del(o)));ul.append(li)});
   if(!world.children.length){const e=document.createElement('li');e.className='empty';e.textContent='No objects yet';ul.append(e)}
   $('#count').textContent=world.children.length;$('#hint').style.display=world.children.length?'none':'flex';
-  $('#undo').disabled=hi<=0;$('#redo').disabled=hi>=hist.length-1;syncProps()}
+  $('#undo').disabled=hi<=0;$('#redo').disabled=hi>=hist.length-1;$('#undoM').disabled=hi<=0;$('#redoM').disabled=hi>=hist.length-1;syncProps()}
 const inputs=$$('[data-k]'),colorEl=$('#pcolor'),nameEl=$('#pname');
 function syncProps(){$('#pbody').style.display=sel?'grid':'none';$('#pempty').style.display=sel?'none':'block';$('#meas').textContent='';if(!sel)return;
   const v={p:sel.position.toArray(),r:[sel.rotation.x,sel.rotation.y,sel.rotation.z].map(deg),s:sel.scale.toArray()};
@@ -308,11 +342,20 @@ function syncProps(){$('#pbody').style.display=sel?'grid':'none';$('#pempty').st
   $('#matbox').style.display=mp&&!L?'grid':'none';$('#intbox').style.display=L?'grid':'none';$('#colorBox').style.display=mp?'grid':'none';
   if(mp){const c=hex(mp.c);colorEl.value=c;$('#hex').textContent=c.toUpperCase();$$('.swc').forEach(s=>s.classList.toggle('on',s.dataset.c.toLowerCase()===c.toLowerCase()));
     if(L)$('#pint').value=mp.i;else{$('#pem').value=hex(mp.e||0);$('#pmt').value=mp.mt??0;$('#pro').value=mp.ro??1;$('#pop').value=mp.op;$('#pwf').classList.toggle('on',!!mp.wf)}}
-  $('#lock').classList.toggle('on',lk);
+  $('#lock').classList.toggle('on',lk);$('#pn').textContent=sel.name;$('#pt').textContent=L?sel.type.replace('Light',' light'):sel.isMesh?sel.geometry.type.replace('Geometry',''):sel.type;
   if(!L){const b=new THREE.Box3().setFromObject(sel).getSize(new THREE.Vector3());$('#meas').textContent='W '+b.x.toFixed(2)+'   H '+b.y.toFixed(2)+'   D '+b.z.toFixed(2)}}
-inputs.forEach(i=>i.onchange=()=>{const f=parseFloat(i.value);if(isNaN(f)){toast('Please enter a valid number');return syncProps()}
-  const k=i.dataset.k[0],a=+i.dataset.k[1];if(k==='p')sel.position.setComponent(a,f);else if(k==='s')sel.scale.setComponent(a,Math.max(.01,f));
-  else{const r=[sel.rotation.x,sel.rotation.y,sel.rotation.z];r[a]=rad(f);sel.rotation.set(...r)}commit()});
+let uni=true;
+function applyIn(i,fin){if(!sel||sel.userData.locked)return;const f=parseFloat(i.value);if(isNaN(f)){toast('Please enter a valid number');return syncProps()}
+  const k=i.dataset.k[0],a=+i.dataset.k[1];
+  if(k==='p')sel.position.setComponent(a,f);
+  else if(k==='s'){const o=sel.scale.getComponent(a),nv=Math.max(.01,f);if(uni&&o)sel.scale.multiplyScalar(nv/o);else sel.scale.setComponent(a,nv)}
+  else{const r=[sel.rotation.x,sel.rotation.y,sel.rotation.z];r[a]=rad(f);sel.rotation.set(...r)}
+  fin?commit():syncProps()}
+inputs.forEach(i=>{i.onchange=()=>applyIn(i,true);let sx=0,sv=0,on=false,drag=false;const st=parseFloat(i.step)||.1;
+  i.addEventListener('pointerdown',e=>{if(document.activeElement===i||(sel&&sel.userData.locked))return;e.preventDefault();on=true;drag=false;sx=e.clientX;sv=parseFloat(i.value)||0;i.setPointerCapture(e.pointerId)});
+  i.addEventListener('pointermove',e=>{if(!on)return;const dx=e.clientX-sx;if(Math.abs(dx)>4)drag=true;if(drag){i.value=+(sv+Math.round(dx/4)*st).toFixed(3);applyIn(i,false)}});
+  i.addEventListener('pointerup',()=>{if(!on)return;on=false;if(drag)applyIn(i,true);else{i.focus();i.select()}})});
+$('#uni').onclick=()=>{uni=!uni;$('#uni').classList.toggle('on',uni);$('#uni').title=uni?'Uniform scale: linked':'Uniform scale: unlinked'};
 nameEl.onchange=()=>{if(sel){sel.name=nameEl.value.trim()||'Object';commit()}};
 function upd(k,v,fin){if(!sel)return;const mp=getMP(sel);if(!mp)return;mp[k]=v;setMP(sel,mp);fin?commit():syncProps()}
 ['#FFFFFF','#9CA3AF','#2B2640','#573AFC','#9A7AFB','#E0467F','#E0622E','#D99A1F','#22C55E','#0EA894','#1AA3E8','#2F6FEE'].forEach(c=>{const b=document.createElement('button');b.className='swc';b.style.background=c;b.dataset.c=c;b.title=c;b.setAttribute('aria-label','Color '+c);b.onclick=()=>upd('c',parseInt(c.slice(1),16),true);$('#sw').append(b)});
@@ -359,7 +402,7 @@ function exportGl(bin){const show=hideHelpers();new GLTFExporter().parse(world.c
 $('#saveGltf').onclick=()=>{if(!world.children.length)return toast('Add an object before exporting','info');exportGl(false)};
 $('#exp').onchange=e=>{const v=e.target.value;e.target.value='';if(!v)return;if(!world.children.length)return toast('Add an object before exporting','info');
   if(v==='glb')return exportGl(true);const show=hideHelpers();try{if(v==='obj')download('scene.obj',new OBJExporter().parse(world),'text/plain');else download('scene.stl',new STLExporter().parse(world),'text/plain');toast('Exported '+v.toUpperCase(),'ok')}catch(err){toast('Export failed: '+err.message)}finally{show()}};
-function shot(){const th=tc.getHelper(),g=grid.visible,b=scene.background;th.visible=false;if(trOn){scene.background=null;grid.visible=false}renderer.render(scene,camera);const u=renderer.domElement.toDataURL('image/png');scene.background=b;grid.visible=g;th.visible=true;
+function shot(){const th=tc.getHelper(),g=grid.visible,b=scene.background;th.visible=false;selBox.visible=false;if(trOn){scene.background=null;grid.visible=false}renderer.render(scene,camera);const u=renderer.domElement.toDataURL('image/png');scene.background=b;grid.visible=g;th.visible=true;
   const a=document.createElement('a');a.href=u;a.download='scene.png';document.body.append(a);a.click();a.remove();toast('Screenshot saved','ok')}
 $('#shot').onclick=shot;
 $('#load').onclick=()=>$('#file').click();
@@ -367,25 +410,38 @@ function addLoaded(kids,replace){if(replace)world.clear();kids.forEach(k=>{k.tra
 function applySettings(s){if(!s)return;customBg=s.bg||null;fogOn=!!s.fog;shadowOn=s.shadow!==false;$('#fog').classList.toggle('on',fogOn);$('#shadow').classList.toggle('on',shadowOn);renderer.shadowMap.enabled=shadowOn;ground.visible=shadowOn;applyTheme()}
 function loadData(d){if(d.app!=='wondermayank-scene-editor'||!d.scene)throw new Error('This JSON is not a scene saved by this editor');const g=new THREE.ObjectLoader().parse(d.scene);applySettings(d.settings);addLoaded([...g.children],true)}
 let _gl=null;function gltfLoader(){if(!_gl){_gl=new GLTFLoader();_gl.setDRACOLoader(new DRACOLoader().setDecoderPath('./vendor/three/jsm/libs/draco/gltf/'));_gl.setMeshoptDecoder(MeshoptDecoder)}return _gl}
+const busy=v=>$('#busy').classList.toggle('on',v);
 async function loadFile(f){if(f.size>50*1048576)return toast('File is too large (max 50 MB)');
+  if(f.size>10*1048576&&!confirm('This file is '+(f.size/1048576).toFixed(0)+' MB and may be slow to load. Import anyway?'))return;busy(true);
   try{const ext=f.name.split('.').pop().toLowerCase();
-    if(ext==='json'){loadData(JSON.parse(await f.text()));toast('Scene loaded','ok')}
-    else if(ext==='gltf'||ext==='glb'){gltfLoader().parse(await f.arrayBuffer(),'',g=>{const kids=[...g.scene.children];if(!kids.length)return toast('That glTF file has no objects');addLoaded(kids,false);toast('glTF added to scene','ok')},err=>toast('Could not read glTF: '+(err.message||err)))}
-    else if(f.type.startsWith('image/')){if(!sel||!sel.material)return toast('Select an object first, then drop the image','info');const t=new THREE.TextureLoader().load(URL.createObjectURL(f));t.colorSpace=THREE.SRGBColorSpace;sel.material.map=t;sel.material.needsUpdate=true;toast('Texture applied','ok')}
+    if(ext==='json'){loadData(JSON.parse(await f.text()));busy(false);toast('Scene replaced','info',{label:'Undo',fn:undo})}
+    else if(ext==='gltf'||ext==='glb'){gltfLoader().parse(await f.arrayBuffer(),'',g=>{busy(false);const kids=[...g.scene.children];if(!kids.length)return toast('That glTF file has no objects');addLoaded(kids,false);toast('glTF added to scene','ok')},err=>{busy(false);toast('Could not read glTF: '+(err.message||err))})}
+    else if(f.type.startsWith('image/')){busy(false);if(!sel||!sel.material)return toast('Select an object first, then drop the image','info');const t=new THREE.TextureLoader().load(URL.createObjectURL(f));t.colorSpace=THREE.SRGBColorSpace;sel.material.map=t;sel.material.needsUpdate=true;toast('Texture applied','ok')}
     else throw new Error('Unsupported file. Use .json, .gltf, .glb or an image')}
-  catch(err){toast(err.message||'Could not load file')}}
+  catch(err){busy(false);toast(err.message||'Could not load file')}}
 $('#file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)loadFile(f)};
-wrap.addEventListener('dragover',e=>e.preventDefault());wrap.addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f)loadFile(f)});
+wrap.addEventListener('dragover',e=>{e.preventDefault();$('#drop').classList.add('on')});wrap.addEventListener('dragleave',e=>{if(!wrap.contains(e.relatedTarget))$('#drop').classList.remove('on')});wrap.addEventListener('drop',e=>{e.preventDefault();$('#drop').classList.remove('on');const f=e.dataTransfer.files[0];if(f)loadFile(f)});
 function copy(){if(!sel)return;try{localStorage.setItem('se_clip',JSON.stringify(sel.toJSON()));toast('Copied '+sel.name,'ok')}catch(e){toast('Copy failed')}}
 function paste(){try{const s=localStorage.getItem('se_clip');if(!s)return toast('Nothing copied yet','info');const o=new THREE.ObjectLoader().parse(JSON.parse(s));o.position.x+=.5;o.userData.locked=false;addLoaded([o],false);select(o)}catch(e){toast('Paste failed: '+e.message)}}
 const EX={tower(){mk('cube',0,.7,0,'#573AFC',1.4);mk('cube',0,1.95,0,'#9A7AFB',1.1);mk('cube',0,2.9,0,'#E0467F',.8);mk('sphere',0,3.72,0,'#D99A1F',.7)},
   planets(){mk('sphere',0,1.5,0,'#D99A1F',1.6);mk('torus',0,1.5,0,'#8B8BAA',3.2).rotation.x=1.3;mk('sphere',4,1.5,0,'#1AA3E8',.6);mk('sphere',-3,2,2,'#E0467F',.4)},
   lit(){mk('plane',0,.01,0,'#ECE6FB',6).rotation.x=-Math.PI/2;mk('cube',-1.5,.5,0,'#573AFC');mk('sphere',1.2,.6,.5,'#0EA894');mk('cone',0,.55,-2,'#E0622E');mkLight('point',0,3,1,'#FFF2D0',40)}};
-$('#examples').onchange=e=>{const v=e.target.value;e.target.value='';if(!v)return;world.clear();EX[v]();select(null);commit();toast('Example loaded','ok')};
+$('#examples').onchange=e=>{const v=e.target.value;e.target.value='';if(!v)return;runEx(v)}
+function runEx(v){world.clear();EX[v]();select(null);commit();toast('Scene replaced','info',{label:'Undo',fn:undo})};
 const KEY='se_autosave';let asT=0;
-function autosaveSoon(){clearTimeout(asT);asT=setTimeout(autosave,1200)}
-function autosave(){try{localStorage.setItem(KEY,JSON.stringify({app:'wondermayank-scene-editor',version:2,scene:world.toJSON(),settings:{bg:customBg,fog:fogOn,shadow:shadowOn}}))}catch(e){toast('Autosave failed. Browser storage may be full.')}}
+function autosaveSoon(){$('#saved').textContent='Saving…';clearTimeout(asT);asT=setTimeout(autosave,1200)}
+function autosave(){try{localStorage.setItem(KEY,JSON.stringify({app:'wondermayank-scene-editor',version:2,scene:world.toJSON(),settings:{bg:customBg,fog:fogOn,shadow:shadowOn}}));$('#saved').textContent='Saved '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}catch(e){$('#saved').textContent='Not saved';toast('Autosave failed. Browser storage may be full.')}}
 addEventListener('pagehide',autosave);document.addEventListener('visibilitychange',()=>{if(document.hidden)autosave()});
+function tip(k,m){try{const s=JSON.parse(localStorage.getItem('se_tips')||'{}');if(s[k])return;s[k]=1;localStorage.setItem('se_tips',JSON.stringify(s));toast(m,'info')}catch(e){}}
+function rename(o,b){const i=document.createElement('input');i.value=o.name;i.maxLength=60;i.className='rn';i.setAttribute('aria-label','Rename object');b.replaceWith(i);i.focus();i.select();let done=false;
+  const fin=ok=>{if(done)return;done=true;const v=i.value.trim();if(ok&&v&&v!==o.name){o.name=v;commit()}else refresh()};i.onblur=()=>fin(true);i.onkeydown=e=>{if(e.key==='Enter')fin(true);if(e.key==='Escape')fin(false);e.stopPropagation()}}
+$('#hAdd').onclick=()=>addPrim('cube');$('#hEx').onclick=()=>runEx('tower');$('#hOpen').onclick=()=>$('#file').click();
+$('#undoM').onclick=undo;$('#redoM').onclick=redo;$('#more').onclick=()=>$('header').classList.toggle('more');
+$$('[data-panel]').forEach(b=>b.onclick=()=>{const t=b.dataset.panel==='left'?$('#leftp'):$('#props');const o=!t.classList.contains('open');$$('.panel').forEach(p=>p.classList.remove('open'));t.classList.toggle('open',o)});
+const TIPS={'#undo':'Undo (Ctrl+Z)','#redo':'Redo (Ctrl+Y)','#snap':'Snap to grid (G)','#dup':'Duplicate (Ctrl+D)','#del':'Delete (Del)','#lock':'Lock / unlock object','#reset':'Reset position, rotation and scale','#floor':'Drop object to the floor','#saveJson':'Save scene as JSON','#saveGltf':'Export glTF','#exp':'Export GLB, OBJ or STL','#shot':'Save PNG screenshot','#load':'Open JSON, glTF or GLB (or drop a file)','#examples':'Load an example scene','#help':'Take the quick tour','#keysBtn':'Keyboard shortcuts (?)','#theme':'Toggle light / dark theme','#space':'Gizmo space: World / Local','#fog':'Toggle fog','#shadow':'Toggle shadows','#tr':'Transparent PNG background','#bg':'Background color','#more':'More options','#gridSize':'Snap grid size'};
+Object.entries(TIPS).forEach(([s,t])=>{const e=$(s);if(e){e.title=t;if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',t)}});
+$$('[data-mode]').forEach(b=>{const m={translate:'Move (W)',rotate:'Rotate (E)',scale:'Scale (R)'}[b.dataset.mode];b.title=m;b.setAttribute('aria-label',m)});
+$$('[data-add]').forEach(b=>b.title='Add '+b.dataset.add);
 $('#keysBtn').onclick=()=>$('#keys').hidden=false;$('#keys').onclick=()=>$('#keys').hidden=true;
 
 /* shortcuts */
@@ -396,16 +452,11 @@ addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)
 
 /* tour + PWA */
 function tour(){introJs().setOptions({showProgress:true,exitOnOverlayClick:false,steps:[
-  {title:'Welcome',intro:'A quick tour of your 3D scene editor. It takes 30 seconds.'},
-  {element:'#addBox',intro:'Add shapes to your scene here.'},
-  {element:'#list',intro:'Every object is listed here. Click to select, toggle visibility, or delete.'},
+  {title:'Welcome',intro:'Build a 3D scene in 5 quick steps. Start by adding a shape or light here.',element:'#addBox'},
   {element:'#view',intro:'Click an object to select it. Drag to orbit, scroll to zoom, right-drag to pan.'},
-  {element:'#tools',intro:'Switch between Move, Rotate and Scale gizmos (keys W, E, R).'},
-  {element:'#snapBox',intro:'Turn on snap to grid and pick the step size for precise placement.'},
-  {element:'#hist',intro:'Undo and redo any change (Ctrl+Z / Ctrl+Y).'},
-  {element:'#props',intro:'Type exact position, rotation, scale, name and colour here.'},
-  {element:'#cam',intro:'Jump to Front, Top, Isometric and other camera presets, or focus the selection.'},
-  {element:'#files',intro:'Save your scene as JSON or glTF, and load JSON, glTF or GLB files back in.'}]})
+  {element:'#tools',intro:'Move, Rotate and Scale with gizmos (W, E, R). Snap, undo and redo are next to them.'},
+  {element:'#props',intro:'Type or drag across numbers to edit position, rotation and scale. Change color and materials here.'},
+  {element:'#files',intro:'Save as JSON, export glTF, GLB, OBJ or STL, or load files. Your scene also autosaves.'}].filter(s=>!s.element||$(s.element).offsetParent)})
   .oncomplete(()=>{try{localStorage.setItem('se_tour','1')}catch(e){}}).onexit(()=>{try{localStorage.setItem('se_tour','1')}catch(e){}}).start()}
 $('#help').onclick=tour;
 let dip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('#install').hidden=false});
@@ -419,7 +470,7 @@ try{const s=localStorage.getItem(KEY);if(s){loadData(JSON.parse(s));toast('Resto
 commit();
 (function loop(){requestAnimationFrame(loop);
   if(tw){const t=Math.min(1,(performance.now()-tw.t0)/450),e=1-Math.pow(1-t,3);camera.position.lerpVectors(tw.p0,tw.p1,e);orbit.target.lerpVectors(tw.o0,tw.o1,e);if(t>=1)tw=null}
-  orbit.update();renderer.render(scene,camera)})();
+  if(sel&&sel.visible&&!sel.isLight){selBox.setFromObject(sel);selBox.visible=true}else selBox.visible=false;orbit.update();renderer.render(scene,camera)})();
 let seen=false;try{seen=localStorage.getItem('se_tour')}catch(e){}
 if(!seen&&typeof introJs==='function')setTimeout(tour,700);
 </script>
