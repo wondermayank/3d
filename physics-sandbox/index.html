@@ -65,9 +65,6 @@ h1 small{display:block;font-size:11px;color:var(--mu);font-weight:500;margin-top
 .btn:active,.btn.on{box-shadow:var(--in-s);color:var(--ac);transform:translateY(0)}
 .btn:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .btn.sq{width:36px;height:36px;padding:0;min-height:36px}
-.btn.pri{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff!important;box-shadow:0 6px 16px #2563eb55}
-.btn.pri:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.btn.pri:active{filter:brightness(0.96);transform:translateY(0)}
 .btn.danger{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff!important;box-shadow:0 6px 16px #ef444455}
 .btn.warn{background:linear-gradient(135deg,#f97316,#c2410c);color:#fff!important;box-shadow:0 6px 16px #f9731655}
 .btn.active-tool{box-shadow:var(--in-s);color:var(--ac)}
@@ -150,7 +147,7 @@ footer a{color:var(--ac);font-weight:800;text-decoration:none;pointer-events:aut
 @media(max-width:680px){
   .workspace{grid-template-columns:1fr;grid-template-rows:1fr auto}
   .panel{max-height:38vh;box-shadow:0 -3px 0 var(--sh)}
-  #toolbar{gap:5px;padding:7px 10px}
+  #toolbar{gap:5px;padding:7px 10px;flex-wrap:nowrap;overflow-x:auto;max-width:calc(100% - 16px);justify-content:flex-start}
   .btn{padding:7px 10px;font-size:12px;min-height:33px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -188,7 +185,7 @@ footer a{color:var(--ac);font-weight:800;text-decoration:none;pointer-events:aut
     <canvas id="world" tabindex="0" aria-label="3D physics simulation viewport"></canvas>
 
     <!-- STATUS BAR -->
-    <div id="statusbar" aria-live="polite">
+    <div id="statusbar">
       <span id="stat-bodies">📦 0</span>
       <span id="stat-fps">60 fps</span>
       <span id="stat-time">1×</span>
@@ -197,18 +194,21 @@ footer a{color:var(--ac);font-weight:800;text-decoration:none;pointer-events:aut
     <!-- FLOATING TOOLBAR -->
     <div id="toolbar" role="toolbar" aria-label="Physics toolbar">
       <!-- Add bodies -->
-      <button class="btn" id="btn-add-box" title="Add Box (B)" data-intro-step="add-box">📦 Box</button>
-      <button class="btn" id="btn-add-ball" title="Add Ball (L)" data-intro-step="add-ball">🔴 Ball</button>
-      <button class="btn" id="btn-add-rope" title="Add Rope (R)" data-intro-step="add-rope">〰️ Rope</button>
-      <button class="btn" id="btn-add-cloth" title="Add Cloth (C)" data-intro-step="add-cloth">🧣 Cloth</button>
+      <button class="btn" id="btn-add-box" title="Add Box (B)">📦 Box</button>
+      <button class="btn" id="btn-add-ball" title="Add Ball (L)">🔴 Ball</button>
+      <button class="btn" id="btn-add-rope" title="Add Rope (R)">〰️ Rope</button>
+      <button class="btn" id="btn-add-cloth" title="Add Cloth (C)">🧣 Cloth</button>
       <div class="sep" role="separator"></div>
       <!-- Tools -->
       <button class="btn active-tool" id="btn-tool-select" title="Select / Grab (G)" data-tool="grab">✋ Grab</button>
-      <button class="btn" id="btn-tool-throw" title="Throw tool – click and drag to fling (T)" data-tool="throw" data-intro-step="throw">🎯 Throw</button>
+      <button class="btn" id="btn-tool-throw" title="Throw tool – click and drag to fling (T)" data-tool="throw">🎯 Throw</button>
       <div class="sep" role="separator"></div>
       <!-- Sim controls -->
-      <button class="btn" id="btn-slowmo" title="Toggle slow-motion (S)" data-intro-step="slowmo">🐢 Slow-Mo</button>
-      <button class="btn warn" id="btn-reset-world" title="Reset world – remove all bodies (W)" data-intro-step="reset">💥 Reset World</button>
+      <button class="btn" id="btn-slowmo" title="Toggle slow-motion (S)">🐢 Slow-Mo</button>
+      <button class="btn" id="btn-pause" title="Pause / play (Space)">⏸ Pause</button>
+      <button class="btn sq" id="btn-step" title="Step one frame (.)">⏭</button>
+      <button class="btn sq" id="btn-mute" title="Mute sounds (M)">🔊</button>
+      <button class="btn warn" id="btn-reset-world" title="Reset world – remove all bodies (W)">💥 Reset World</button>
       <button class="btn" id="btn-reset-body" title="Reset selected body position (Backspace)">↩ Body</button>
     </div>
   </div>
@@ -216,7 +216,7 @@ footer a{color:var(--ac);font-weight:800;text-decoration:none;pointer-events:aut
   <!-- RIGHT PANEL -->
   <aside class="panel" id="right-panel" aria-label="Controls panel">
     <!-- Gravity & Bounce -->
-    <div class="sec" id="sec-physics" data-intro-step="sliders">
+    <div class="sec" id="sec-physics">
       <div class="sec-head">Physics</div>
       <div class="slider-wrap">
         <div class="slider-label"><span>🌍 Gravity</span><em id="val-gravity">9.8</em></div>
@@ -234,10 +234,20 @@ footer a{color:var(--ac);font-weight:800;text-decoration:none;pointer-events:aut
         <div class="slider-label"><span>🐢 Time Scale</span><em id="val-timescale">1.00×</em></div>
         <input type="range" id="sl-timescale" min="0.05" max="2" step="0.05" value="1" aria-label="Simulation time scale">
       </div>
+      <div class="slider-wrap">
+        <div class="slider-label"><span>✂️ Cloth Tear Limit</span><em id="val-tear">2.0×</em></div>
+        <input type="range" id="sl-tear" min="1.3" max="5" step="0.1" value="2" aria-label="Cloth tear stretch limit (5 = never tears)">
+      </div>
+      <div class="chip-row" id="grav-presets">
+        <button class="btn" data-g="1.6" style="font-size:12px">🌙 Moon</button>
+        <button class="btn" data-g="9.8" style="font-size:12px">🌍 Earth</button>
+        <button class="btn" data-g="24.8" style="font-size:12px">🪐 Jupiter</button>
+        <button class="btn" data-g="0" style="font-size:12px">🚀 Zero-G</button>
+      </div>
     </div>
 
     <!-- Spawn options -->
-    <div class="sec" id="sec-spawn" data-intro-step="spawn-opts">
+    <div class="sec" id="sec-spawn">
       <div class="sec-head">Spawn Options</div>
       <div class="slider-wrap">
         <div class="slider-label"><span>📐 Box Size</span><em id="val-box-size">1.0</em></div>
@@ -272,7 +282,7 @@ footer a{color:var(--ac);font-weight:800;text-decoration:none;pointer-events:aut
     </div>
 
     <!-- Body List -->
-    <div class="sec" id="sec-bodylist" data-intro-step="body-list">
+    <div class="sec" id="sec-bodylist">
       <div class="sec-head">Bodies</div>
       <div id="body-list" role="list" aria-label="Body list"></div>
       <div id="body-list-empty" style="font-size:12px;color:var(--mu);margin-top:4px;display:none">No bodies yet — add some!</div>
@@ -302,6 +312,9 @@ footer a{color:var(--ac);font-weight:800;text-decoration:none;pointer-events:aut
         <code style="font-weight:700">W</code><span>Reset World</span>
         <code style="font-weight:700">Del/⌫</code><span>Delete body</span>
         <code style="font-weight:700">P</code><span>Pin/Unpin</span>
+        <code style="font-weight:700">Space</code><span>Pause / play</span>
+        <code style="font-weight:700">.</code><span>Step one frame</span>
+        <code style="font-weight:700">M</code><span>Mute</span>
       </div>
     </div>
   </aside>
@@ -325,10 +338,6 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { PhysicsWorld } from './physics.js';
 
-/* ── Persist theme early ───────────────────────────────────────────────*/
-(function() {
-  try { document.documentElement.dataset.theme = localStorage.getItem('ps_theme') || 'light'; } catch(_) {}
-})();
 
 /* ══════════════════════════════════════════════
    TOAST
@@ -337,7 +346,7 @@ function toast(msg, type = 'info', dur = 3000) {
   const wrap = document.getElementById('toasts');
   const icons = { info: 'ℹ️', err: '⚠️', warn: '🔔', ok: '✅' };
   const d = document.createElement('div');
-  d.className = `toast ${type === 'err' ? 'err' : type === 'warn' ? 'warn' : 'info'}`;
+  d.className = 'toast ' + (type === 'err' ? 'err' : type === 'warn' ? 'warn' : type === 'ok' ? '' : 'info');
   d.setAttribute('role', 'alert');
   d.innerHTML = `<span class="ti">${icons[type] || '✅'}</span><span class="tm">${msg}</span>`;
   wrap.appendChild(d);
@@ -358,10 +367,13 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
 const scene = new THREE.Scene();
+let floorMat = null, gridHelper = null;
 function updateSkyColor() {
   const dark = document.documentElement.dataset.theme === 'dark';
-  renderer.setClearColor(dark ? 0x0a0e18 : 0x1a2236);
-  scene.background = new THREE.Color(dark ? 0x0a0e18 : 0x1a2236);
+  const sky = dark ? 0x0a0e18 : 0xa9c4e4;
+  renderer.setClearColor(sky);
+  scene.background = new THREE.Color(sky);
+  if (floorMat) floorMat.color.set(dark ? 0x1e2d4a : 0x7f97b8);
 }
 updateSkyColor();
 
@@ -383,8 +395,9 @@ scene.add(ambient);
 const sun = new THREE.DirectionalLight(0xffeedd, 1.4);
 sun.position.set(8, 16, 10);
 sun.castShadow = true;
-sun.shadow.mapSize.width = 2048;
-sun.shadow.mapSize.height = 2048;
+const lowEnd = matchMedia('(pointer:coarse)').matches || innerWidth < 700;
+sun.shadow.mapSize.width = lowEnd ? 1024 : 2048;
+sun.shadow.mapSize.height = lowEnd ? 1024 : 2048;
 sun.shadow.camera.near = 0.1;
 sun.shadow.camera.far = 80;
 sun.shadow.camera.left = -16;
@@ -398,16 +411,17 @@ fill.position.set(-6, 8, -8);
 scene.add(fill);
 
 /* ── Floor ───────────────────────────────────────────────────────────── */
-const floorGeo = new THREE.PlaneGeometry(24, 24);
-const floorMat = new THREE.MeshStandardMaterial({ color: 0x1e2d4a, metalness: 0.0, roughness: 0.9 });
+const floorGeo = new THREE.PlaneGeometry(21, 21);
+floorMat = new THREE.MeshStandardMaterial({ color: 0x1e2d4a, metalness: 0.0, roughness: 0.9 });
 const floorMesh = new THREE.Mesh(floorGeo, floorMat);
 floorMesh.rotation.x = -Math.PI / 2;
 floorMesh.receiveShadow = true;
 scene.add(floorMesh);
 
 /* Floor grid */
-const gridHelper = new THREE.GridHelper(24, 24, 0x2a4060, 0x243550);
+gridHelper = new THREE.GridHelper(21, 21, 0x2a4060, 0x243550);
 scene.add(gridHelper);
+updateSkyColor();
 
 /* Arena wall wireframe (visual only) */
 const wallMat = new THREE.LineBasicMaterial({ color: 0x1d4080, transparent: true, opacity: 0.35 });
@@ -431,10 +445,13 @@ const phys = new PhysicsWorld({
    SOUND (web audio)
 ══════════════════════════════════════════════*/
 let audioCtx = null;
+let muted = false;
+try { muted = localStorage.getItem('ps_mute') === '1'; } catch (_) {}
 function ensureAudio() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 }
 function playImpact(speed) {
+  if (muted) return;
   try {
     ensureAudio();
     if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -461,6 +478,7 @@ let selectedId = null;
 
 const COLORS = ['#3b82f6','#f97316','#22c55e','#a855f7','#f43f5e','#eab308','#0ea5e9','#ec4899','#14b8a6','#f97316'];
 let spawnColor = COLORS[0];
+let lastShape = 'box';
 
 /* ── Material factory ─────────────────────────────────────────────────*/
 function makeMat(hex, metalness = 0.08, roughness = 0.75) {
@@ -470,11 +488,12 @@ function makeMat(hex, metalness = 0.08, roughness = 0.75) {
 /* ══════════════════════════════════════════════
    ADD BODIES
 ══════════════════════════════════════════════*/
-function addBox(pos = { x: 0, y: 5, z: 0 }) {
+function addBox(pos = { x: 0, y: 5, z: 0 }, extra = {}) {
+  lastShape = 'box';
   const sz = parseFloat(document.getElementById('sl-box-size').value);
   const mass = parseFloat(document.getElementById('sl-mass').value);
   const color = spawnColor;
-  const body = phys.addBox({ ...pos, w: sz, h: sz, d: sz, mass, color });
+  const body = phys.addBox({ ...pos, w: sz, h: sz, d: sz, mass, color, ...extra });
   const geo = new THREE.BoxGeometry(sz, sz, sz);
   const mat = makeMat(color);
   const mesh = new THREE.Mesh(geo, mat);
@@ -489,11 +508,12 @@ function addBox(pos = { x: 0, y: 5, z: 0 }) {
   return body;
 }
 
-function addBall(pos = { x: 0, y: 5, z: 0 }) {
+function addBall(pos = { x: 0, y: 5, z: 0 }, extra = {}) {
+  lastShape = 'ball';
   const r = parseFloat(document.getElementById('sl-ball-rad').value);
   const mass = parseFloat(document.getElementById('sl-mass').value);
   const color = spawnColor;
-  const body = phys.addBall({ ...pos, radius: r, mass, color });
+  const body = phys.addBall({ ...pos, radius: r, mass, color, ...extra });
   const geo = new THREE.SphereGeometry(r, 20, 16);
   const mat = makeMat(color, 0.15, 0.6);
   const mesh = new THREE.Mesh(geo, mat);
@@ -546,24 +566,20 @@ function buildRopeMeshes(rope) {
   return objs;
 }
 
+const _va = new THREE.Vector3(), _vb = new THREE.Vector3(), _vd = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
+let nrmTick = 0;
 function updateRopeMeshes(id) {
   const objs = bodyMeshes.get(id);
   if (!objs || objs.type !== 'rope') return;
   const nodes = objs.ropeRef.nodes;
   for (let i = 0; i < objs.segs.length; i++) {
-    const a = nodes[i].pos;
-    const b = nodes[i + 1].pos;
-    const ax = new THREE.Vector3(a.x, a.y, a.z);
-    const bx = new THREE.Vector3(b.x, b.y, b.z);
-    const mid = ax.clone().lerp(bx, 0.5);
-    const len = ax.distanceTo(bx);
+    const a = nodes[i].pos, b = nodes[i + 1].pos;
+    _va.set(a.x, a.y, a.z); _vb.set(b.x, b.y, b.z);
     const seg = objs.segs[i];
-    seg.position.copy(mid);
-    seg.scale.y = len;
-    seg.quaternion.setFromUnitVectors(
-      new THREE.Vector3(0, 1, 0),
-      bx.clone().sub(ax).normalize()
-    );
+    seg.position.copy(_va).lerp(_vb, 0.5);
+    seg.scale.y = _va.distanceTo(_vb);
+    _vd.subVectors(_vb, _va).normalize();
+    seg.quaternion.setFromUnitVectors(_up, _vd);
   }
   if (objs.bob) {
     const last = nodes[nodes.length - 1].pos;
@@ -588,27 +604,27 @@ function buildClothMesh(cloth) {
   const { cols, rows } = cloth;
   const nNodes = cloth.nodes.length;
   const positions = new Float32Array(nNodes * 3);
-  const indices = [];
-  for (let r = 0; r < rows - 1; r++) {
-    for (let c = 0; c < cols - 1; c++) {
-      const a = r * cols + c;
-      const b = r * cols + c + 1;
-      const c1 = (r + 1) * cols + c;
-      const d = (r + 1) * cols + c + 1;
-      indices.push(a, b, c1, b, d, c1);
-    }
-  }
+  const indices = Array.from(cloth.buildIndex());
   const geo = new THREE.BufferGeometry();
   const posAttr = new THREE.BufferAttribute(positions, 3);
   posAttr.setUsage(THREE.DynamicDrawUsage);
   geo.setAttribute('position', posAttr);
   geo.setIndex(indices);
+  const base = new THREE.Color(cloth.color), cArr = new Float32Array(nNodes * 3);
+  for (let i = 0; i < nNodes; i++) {
+    const f = ((((i / cols) | 0) >> 1) + ((i % cols) >> 1)) & 1 ? 1 : 0.74;
+    cArr[i * 3] = base.r * f; cArr[i * 3 + 1] = base.g * f; cArr[i * 3 + 2] = base.b * f;
+  }
+  geo.setAttribute('color', new THREE.BufferAttribute(cArr, 3));
 
   const frontMat = makeMat(cloth.color, 0.05, 0.75);
   frontMat.side = THREE.DoubleSide;
+  frontMat.vertexColors = true;
+  frontMat.color.set(0xffffff);
   const mesh = new THREE.Mesh(geo, frontMat);
   mesh.castShadow = true;
   mesh.receiveShadow = true;
+  mesh.frustumCulled = false; // bounding sphere is stale while the cloth moves
   scene.add(mesh);
 
   // Rope-like pin point spheres at top
@@ -623,13 +639,17 @@ function buildClothMesh(cloth) {
     }
   });
 
-  return { type: 'cloth', clothMesh: mesh, posAttr, clothRef: cloth, pinSpheres };
+  return { type: 'cloth', clothMesh: mesh, posAttr, clothRef: cloth, pinSpheres, ver: cloth.version };
 }
 
 function updateClothMesh(id) {
   const objs = bodyMeshes.get(id);
   if (!objs || objs.type !== 'cloth') return;
   const nodes = objs.clothRef.nodes;
+  if (objs.ver !== objs.clothRef.version) {
+    objs.clothMesh.geometry.setIndex(Array.from(objs.clothRef.buildIndex()));
+    objs.ver = objs.clothRef.version;
+  }
   const pa = objs.posAttr.array;
   for (let i = 0; i < nodes.length; i++) {
     pa[i * 3] = nodes[i].pos.x;
@@ -637,7 +657,7 @@ function updateClothMesh(id) {
     pa[i * 3 + 2] = nodes[i].pos.z;
   }
   objs.posAttr.needsUpdate = true;
-  objs.clothMesh.geometry.computeVertexNormals();
+  if ((nrmTick++ & 1) === 0) objs.clothMesh.geometry.computeVertexNormals();
   objs.pinSpheres.forEach(ps => {
     ps.mesh.position.set(ps.node.pos.x, ps.node.pos.y, ps.node.pos.z);
   });
@@ -655,6 +675,8 @@ function setSelected(id) {
   refreshBodyList();
   const secSel = document.getElementById('sec-sel');
   secSel.style.display = id !== null ? '' : 'none';
+  const pm = id !== null ? bodyMetas.get(id) : null;
+  document.getElementById('btn-pin-sel').textContent = pm && pm.physRef.pinned ? '📌 Unpin' : '📌 Pin';
   if (id === null) { selBox.visible = false; return; }
   const mesh = bodyMeshes.get(id);
   if (mesh && mesh.type !== 'rope' && mesh.type !== 'cloth') {
@@ -794,10 +816,11 @@ function bindSlider(id, valId, cb, fmt = v => v) {
   vl.textContent = fmt(parseFloat(sl.value));
   sl.addEventListener('input', () => { const v = parseFloat(sl.value); vl.textContent = fmt(v); cb(v); });
 }
-bindSlider('sl-gravity', 'val-gravity', v => phys.gravity = v);
+bindSlider('sl-gravity', 'val-gravity', v => { phys.gravity = v; phys.wakeAll(); });
 bindSlider('sl-bounce', 'val-bounce', v => phys.bounce = v);
 bindSlider('sl-wind', 'val-wind', v => { phys.wind = v; });
 bindSlider('sl-timescale', 'val-timescale', v => phys.timeScale = v, v => v.toFixed(2) + '×');
+bindSlider('sl-tear', 'val-tear', v => { phys.tearFactor = v >= 5 ? Infinity : v; }, v => v >= 5 ? 'off' : v.toFixed(1) + '×');
 bindSlider('sl-box-size', 'val-box-size', () => {});
 bindSlider('sl-ball-rad', 'val-ball-rad', () => {});
 bindSlider('sl-mass', 'val-mass', () => {});
@@ -861,7 +884,6 @@ document.getElementById('sl-timescale').addEventListener('input', () => {
    RAYCASTER / PICKING
 ══════════════════════════════════════════════*/
 const raycaster = new THREE.Raycaster();
-const mouse2 = new THREE.Vector2();
 
 function getCanvasUV(event) {
   const rect = canvas.getBoundingClientRect();
@@ -957,7 +979,8 @@ let pointerMoved = false;
 let pointerDownUV = null;
 
 canvas.addEventListener('pointerdown', e => {
-  if (e.button !== 0) return;
+  if (e.button !== 0 || !e.isPrimary) return;
+  try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
   pointerDown = true;
   pointerMoved = false;
   pointerDownUV = getCanvasUV(e);
@@ -1005,7 +1028,7 @@ canvas.addEventListener('pointermove', e => {
     const dir = new THREE.Vector3(pt.x - throwStart.x, pt.y - throwStart.y, pt.z - throwStart.z);
     const len = dir.length();
     if (len > 0.05) {
-      throwArrow.setDirection(dir.normalize());
+      throwArrow.setDirection(dir.negate().normalize()); // arrow = launch direction (slingshot)
       throwArrow.setLength(Math.min(len, 7), 0.4, 0.2);
       throwArrow.visible = true;
     }
@@ -1030,8 +1053,13 @@ canvas.addEventListener('pointermove', e => {
   }
 }, { passive: true });
 
-canvas.addEventListener('pointerup', e => {
+canvas.addEventListener('lostpointercapture', () => {
   if (!pointerDown) return;
+  pointerDown = false; phys.endGrab(); throwArrow.visible = false; throwStart = null;
+  orbit.enabled = currentTool === 'grab';
+});
+canvas.addEventListener('pointerup', e => {
+  if (!pointerDown || !e.isPrimary) return;
   pointerDown = false;
 
   if (currentTool === 'throw' && throwStart && throwPointer) {
@@ -1041,35 +1069,11 @@ canvas.addEventListener('pointerup', e => {
     const len = Math.hypot(dx, dy, dz);
     throwArrow.visible = false;
     if (len > 0.15) {
-      // Spawn body at start, fling with velocity
-      const spd = Math.min(len * 5.5, 38);
-      const nx = dx / len, nz = dz / len;
-      const vel = { x: -nx * spd, y: 3.5 + len * 0.5, z: -nz * spd };
+      const k = Math.min(len * 5.5, 38) / len;
+      const vel = { x: -dx * k, y: Math.max(1.5, -dy * k + 2), z: -dz * k };
       const spawnPos = { x: throwStart.x, y: Math.max(0.6, throwStart.y), z: throwStart.z };
-      let body;
-      const mass = parseFloat(document.getElementById('sl-mass').value);
-      if (Math.random() < 0.5) {
-        const sz = parseFloat(document.getElementById('sl-box-size').value);
-        body = phys.addBox({ ...spawnPos, w: sz, h: sz, d: sz, mass, color: spawnColor, vel,
-          angVel: { x: (Math.random()-0.5)*6, y: (Math.random()-0.5)*6, z: (Math.random()-0.5)*6 } });
-        const geo = new THREE.BoxGeometry(sz, sz, sz);
-        const mesh = new THREE.Mesh(geo, makeMat(spawnColor));
-        mesh.castShadow = true; mesh.receiveShadow = true;
-        scene.add(mesh);
-        bodyMeshes.set(body.id, mesh);
-        bodyMetas.set(body.id, { type: 'box', label: `Box ${++bodyCounter}`, color: spawnColor, physRef: body });
-      } else {
-        const r = parseFloat(document.getElementById('sl-ball-rad').value);
-        body = phys.addBall({ ...spawnPos, radius: r, mass, color: spawnColor, vel,
-          angVel: { x: (Math.random()-0.5)*6, y: (Math.random()-0.5)*6, z: (Math.random()-0.5)*6 } });
-        const geo = new THREE.SphereGeometry(r, 20, 16);
-        const mesh = new THREE.Mesh(geo, makeMat(spawnColor, 0.15, 0.6));
-        mesh.castShadow = true; mesh.receiveShadow = true;
-        scene.add(mesh);
-        bodyMeshes.set(body.id, mesh);
-        bodyMetas.set(body.id, { type: 'ball', label: `Ball ${++bodyCounter}`, color: spawnColor, physRef: body });
-      }
-      refreshBodyList(); updateChips();
+      const angVel = { x: (Math.random() - 0.5) * 6, y: (Math.random() - 0.5) * 6, z: (Math.random() - 0.5) * 6 };
+      (lastShape === 'ball' ? addBall : addBox)(spawnPos, { vel, angVel });
       toast('💥 Thrown!', 'ok', 1200);
     }
     throwStart = null;
@@ -1080,12 +1084,6 @@ canvas.addEventListener('pointerup', e => {
 
   phys.endGrab();
   orbit.enabled = true;
-
-  // Tap without drag — no auto-spawn (toolbar buttons / keyboard only)
-  if (!pointerMoved && currentTool === 'grab') {
-    const uv = getCanvasUV(e);
-    getFloorPoint(uv, 0); // resolved but unused — kept for future click-to-spawn
-  }
 }, { passive: true });
 
 canvas.addEventListener('pointercancel', () => {
@@ -1100,6 +1098,7 @@ canvas.addEventListener('pointercancel', () => {
    TOOLBAR BUTTONS
 ══════════════════════════════════════════════*/
 function spawnAtRandom(fn) {
+  if (bodyMetas.size >= 150) { toast('Body limit (150) reached — delete some first', 'warn'); return null; }
   const x = (Math.random() - 0.5) * 8;
   const y = 5 + Math.random() * 3;
   const z = (Math.random() - 0.5) * 8;
@@ -1109,7 +1108,7 @@ document.getElementById('btn-add-box').addEventListener('click', () => { spawnAt
 document.getElementById('btn-add-ball').addEventListener('click', () => { spawnAtRandom(addBall); toast('🔴 Ball added', 'ok', 1500); });
 document.getElementById('btn-add-rope').addEventListener('click', () => { spawnAtRandom(pos => addRope({ x: pos.x, y: 7, z: pos.z })); toast('〰️ Rope added', 'ok', 1500); });
 document.getElementById('btn-add-cloth').addEventListener('click', () => { spawnAtRandom(pos => addCloth({ x: pos.x, y: 7.5, z: pos.z })); toast('🧣 Cloth added', 'ok', 1500); });
-document.getElementById('btn-reset-world').addEventListener('click', resetWorld);
+document.getElementById('btn-reset-world').addEventListener('click', askReset);
 document.getElementById('btn-reset-body').addEventListener('click', resetSelectedBody);
 document.getElementById('btn-pin-sel').addEventListener('click', () => {
   if (selectedId === null) { toast('Nothing selected', 'warn'); return; }
@@ -1143,12 +1142,42 @@ document.getElementById('btn-del-sel').addEventListener('click', () => {
   toast(`${meta?.label || 'Body'} deleted`, 'ok');
 });
 
+let resetArmedAt = 0;
+function askReset() {
+  if (bodyMetas.size === 0) return;
+  const now = performance.now();
+  if (now - resetArmedAt < 3000) { resetArmedAt = 0; resetWorld(); }
+  else { resetArmedAt = now; toast('Press again within 3s to reset the whole world', 'warn', 3000); }
+}
+function setPaused(p) {
+  phys.paused = p;
+  const b = document.getElementById('btn-pause');
+  b.classList.toggle('on', p);
+  b.textContent = p ? '▶ Play' : '⏸ Pause';
+}
+function toggleMute() {
+  muted = !muted;
+  document.getElementById('btn-mute').textContent = muted ? '🔇' : '🔊';
+  try { localStorage.setItem('ps_mute', muted ? '1' : '0'); } catch (_) {}
+}
+document.getElementById('btn-mute').textContent = muted ? '🔇' : '🔊';
+document.getElementById('btn-pause').addEventListener('click', () => setPaused(!phys.paused));
+document.getElementById('btn-step').addEventListener('click', () => { setPaused(true); phys._stepOnce = true; });
+document.getElementById('btn-mute').addEventListener('click', toggleMute);
+document.querySelectorAll('#grav-presets .btn').forEach(b => b.addEventListener('click', () => {
+  const sl = document.getElementById('sl-gravity');
+  sl.value = b.dataset.g;
+  sl.dispatchEvent(new Event('input'));
+  toast(`Gravity ${b.dataset.g} m/s²`, 'info', 1200);
+}));
+
 /* ══════════════════════════════════════════════
    KEYBOARD SHORTCUTS
 ══════════════════════════════════════════════*/
 window.addEventListener('keydown', e => {
   const tag = e.target.tagName;
   if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return; // never hijack browser shortcuts
   switch (e.key.toLowerCase()) {
     case 'b': spawnAtRandom(addBox); toast('📦 Box added', 'ok', 1200); break;
     case 'l': spawnAtRandom(addBall); toast('🔴 Ball added', 'ok', 1200); break;
@@ -1157,7 +1186,10 @@ window.addEventListener('keydown', e => {
     case 't': setTool('throw'); toast('🎯 Throw tool active', 'info', 1500); break;
     case 'g': setTool('grab'); toast('✋ Grab tool active', 'info', 1500); break;
     case 's': document.getElementById('btn-slowmo').click(); break;
-    case 'w': resetWorld(); break;
+    case 'w': askReset(); break;
+    case ' ': if (tag === 'BUTTON') break; e.preventDefault(); setPaused(!phys.paused); break;
+    case '.': setPaused(true); phys._stepOnce = true; break;
+    case 'm': toggleMute(); break;
     case 'p':
       if (selectedId !== null) document.getElementById('btn-pin-sel').click();
       break;
@@ -1227,7 +1259,7 @@ function startTour() {
     { element: '#btn-add-ball', title: '🔴 Add a Ball', intro: 'Click to spawn a ball. Press <b>L</b> for a quick shortcut.' },
     { element: '#btn-add-rope', title: '〰️ Add Rope', intro: 'Drops a pendulum rope pinned at the top. The bob at the bottom will swing freely.' },
     { element: '#btn-add-cloth', title: '🧣 Add Cloth', intro: 'Adds a cloth sheet pinned at the top corners. Wind will make it billow!' },
-    { element: '#btn-tool-throw', title: '🎯 Throw Tool', intro: 'Switch to Throw, then click-and-drag on the viewport. A body launches in the direction you drag. The longer the drag, the harder the throw!' },
+    { element: '#btn-tool-throw', title: '🎯 Throw Tool', intro: 'Switch to Throw, then click-and-drag on the viewport. Drag back like a slingshot; the arrow shows where it will fly. The longer the drag, the harder the throw!' },
     { element: '#btn-slowmo', title: '🐢 Slow-Motion', intro: 'Drops time to 0.2× — great for watching a collision in detail. Press <b>S</b> to toggle.' },
     { element: '#btn-reset-world', title: '💥 Reset World', intro: 'Removes everything from the sandbox. Press <b>W</b> as a shortcut.' },
     { element: '#sec-physics', title: '🌍 Physics Sliders', intro: 'Control gravity (0 = zero-G!), bounciness, wind force, and time scale. Changes apply instantly.' },
@@ -1270,6 +1302,7 @@ let lastT = performance.now();
 let frameCount = 0;
 let fpsAcc = 0;
 let fpsDisplay = 60;
+let lowFps = 0;
 const _quat = new THREE.Quaternion();
 
 function loop(now) {
@@ -1284,6 +1317,9 @@ function loop(now) {
     fpsDisplay = Math.round(frameCount / fpsAcc);
     document.getElementById('stat-fps').textContent = `${fpsDisplay} fps`;
     fpsAcc = 0; frameCount = 0;
+    if (fpsDisplay < 30 && !phys.paused) {
+      if (++lowFps >= 6 && renderer.getPixelRatio() > 1) { renderer.setPixelRatio(1); onResize(); toast('Lowered render quality for smoother play', 'warn'); }
+    } else lowFps = 0;
   }
 
   // Step physics

@@ -206,6 +206,9 @@ export class PhysicsWorld {
     this._time = 0;
     this._grab = null;
     this.onImpact = opts.onImpact || null;
+    this.tearFactor = opts.tearFactor ?? 2.0; // cloth tears when a link stretches past rest*tearFactor
+    this._acc = 0;
+    this._stepOnce = false;
   }
 
   clear() {
@@ -284,6 +287,9 @@ export class PhysicsWorld {
     return body;
   }
 
+  wake(b) { b.asleep = false; b.sleepT = 0; }
+  wakeAll() { for (const b of this.bodies) this.wake(b); }
+
   setBodyPinned(body, pinned) {
     if (!body) return;
     body.pinned = !!pinned;
@@ -310,6 +316,7 @@ export class PhysicsWorld {
   }
 
   resetBody(body) {
+    if (body) this.wake(body);
     if (!body) return;
     body.pos = { ...body.spawn };
     body.vel = { x: 0, y: 0, z: 0 };
@@ -320,6 +327,7 @@ export class PhysicsWorld {
   }
 
   removeBody(body) {
+    this.wakeAll();
     const idx = this.bodies.indexOf(body);
     if (idx !== -1) this.bodies.splice(idx, 1);
   }
@@ -381,9 +389,9 @@ export class PhysicsWorld {
 
   addCloth({
     x = -2.0, y = 6.2, z = -1.8,
-    cols = 13,
-    rows = 11,
-    spacing = 0.33,
+    cols = 19,
+    rows = 17,
+    spacing = 0.22,
     color = '#0ea5e9',
     pinMode = 'corners', // 'corners' | 'top' | 'none'
   } = {}) {
@@ -412,23 +420,41 @@ export class PhysicsWorld {
     }
     const constraints = [];
     const idx = (r, c) => r * cols + c;
-    const addC = (a, b, stiffness) => {
-      const pa = nodes[a].pos, pb = nodes[b].pos;
+    const ek = (u, v) => (u < v ? u * 65536 + v : v * 65536 + u);
+    const alive = new Set();
+    const addC = (u, v, stiffness, kind, dep) => {
+      const pa = nodes[u].pos, pb = nodes[v].pos;
       const rest = Math.hypot(pb.x - pa.x, pb.y - pa.y, pb.z - pa.z);
-      constraints.push({ i: a, j: b, rest, stiffness });
+      constraints.push({ i: u, j: v, rest, stiffness, kind, dep: dep || null, key: ek(u, v) });
+      if (kind === 's') alive.add(ek(u, v));
     };
+    const cellDep = (r, c) => [ek(idx(r, c), idx(r, c + 1)), ek(idx(r + 1, c), idx(r + 1, c + 1)),
+                               ek(idx(r, c), idx(r + 1, c)), ek(idx(r, c + 1), idx(r + 1, c + 1))];
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
-        if (c + 1 < cols) addC(idx(r, c), idx(r, c + 1), 0.96);
-        if (r + 1 < rows) addC(idx(r, c), idx(r + 1, c), 0.96);
+        if (c + 1 < cols) addC(idx(r, c), idx(r, c + 1), 0.96, 's');
+        if (r + 1 < rows) addC(idx(r, c), idx(r + 1, c), 0.96, 's');
         if (r + 1 < rows && c + 1 < cols) {
-          addC(idx(r, c), idx(r + 1, c + 1), 0.72);
-          addC(idx(r + 1, c), idx(r, c + 1), 0.72);
+          const dep = cellDep(r, c);
+          addC(idx(r, c), idx(r + 1, c + 1), 0.72, 'd', dep);
+          addC(idx(r + 1, c), idx(r, c + 1), 0.72, 'd', dep);
         }
-        if (c + 2 < cols) addC(idx(r, c), idx(r, c + 2), 0.35);
-        if (r + 2 < rows) addC(idx(r, c), idx(r + 2, c), 0.35);
+        if (c + 2 < cols) addC(idx(r, c), idx(r, c + 2), 0.35, 'b', [ek(idx(r, c), idx(r, c + 1)), ek(idx(r, c + 1), idx(r, c + 2))]);
+        if (r + 2 < rows) addC(idx(r, c), idx(r + 2, c), 0.35, 'b', [ek(idx(r, c), idx(r + 1, c)), ek(idx(r + 1, c), idx(r + 2, c))]);
       }
     }
+    // Triangle indices for every cell whose four edges are still intact (torn cells vanish).
+    const buildIndex = () => {
+      const out = [];
+      for (let r = 0; r < rows - 1; r++) {
+        for (let c = 0; c < cols - 1; c++) {
+          if (!cellDep(r, c).every(k => alive.has(k))) continue;
+          const a0 = idx(r, c), b0 = idx(r, c + 1), c0 = idx(r + 1, c), d0 = idx(r + 1, c + 1);
+          out.push(a0, b0, c0, b0, d0, c0);
+        }
+      }
+      return out;
+    };
     const cloth = {
       id: this._nextId++,
       type: 'cloth',
@@ -439,6 +465,11 @@ export class PhysicsWorld {
       constraints,
       color,
       pinMode,
+      alive,
+      buildIndex,
+      version: 0,
+      selfCollide: true,
+      _torn: false,
     };
     this.cloths.push(cloth);
     return cloth;
@@ -454,6 +485,7 @@ export class PhysicsWorld {
     if (!target) return;
     if (target.kind === 'body') {
       const b = target.body;
+      this.wake(b);
       const localOffset = rotateVecByInvQuat(
         { x: point.x - b.pos.x, y: point.y - b.pos.y, z: point.z - b.pos.z },
         b.quat
@@ -487,15 +519,17 @@ export class PhysicsWorld {
   }
 
   step(rawDt) {
-    if (this.paused) return;
-    const dtFrame = Math.min(rawDt, 1 / 25) * this.timeScale;
-    if (dtFrame <= 1e-6) return;
-
-    const substeps = 4;
-    const dt = dtFrame / substeps;
-    for (let s = 0; s < substeps; s++) {
-      this._stepSub(dt);
+    let dt = Math.min(rawDt, 0.1);
+    if (this.paused) {
+      if (!this._stepOnce) return;
+      this._stepOnce = false;
+      dt = 1 / 60;
     }
+    // Fixed-timestep accumulator: identical behaviour at 60/120/144 Hz.
+    this._acc = Math.min(this._acc + dt * this.timeScale, 0.1);
+    const H = (1 / 240) * Math.min(1, this.timeScale * 2);
+    let n = 0;
+    while (this._acc >= H && n < 16) { this._stepSub(H); this._acc -= H; n++; }
   }
 
   _stepSub(dt) {
@@ -505,7 +539,7 @@ export class PhysicsWorld {
     // 1. Apply grab force & gravity to rigid bodies
     for (let i = 0; i < this.bodies.length; i++) {
       const b = this.bodies[i];
-      if (b.invMass === 0) continue;
+      if (b.invMass === 0 || b.asleep) continue;
       b.vel.y += g * dt;
       // Gentle air drag
       const linDamp = Math.pow(0.992, dt * 60);
@@ -553,6 +587,7 @@ export class PhysicsWorld {
     // Update axes & world inertia before collision detection
     for (let i = 0; i < this.bodies.length; i++) {
       const b = this.bodies[i];
+      b._br = b.type === 'sphere' ? b.radius : Math.hypot(b.half.x, b.half.y, b.half.z);
       b._axes = quatToAxes(b.quat);
       b._invI = computeWorldInvInertia(b);
     }
@@ -561,11 +596,21 @@ export class PhysicsWorld {
     const contacts = [];
     this._collectWallContacts(contacts);
     const nBodies = this.bodies.length;
+    const order = this.bodies.slice().sort((u, v) => (u.pos.x - u._br) - (v.pos.x - v._br));
     for (let i = 0; i < nBodies; i++) {
+      const A = order[i];
+      const maxX = A.pos.x + A._br;
       for (let j = i + 1; j < nBodies; j++) {
-        const A = this.bodies[i];
-        const B = this.bodies[j];
+        const B = order[j];
+        if (B.pos.x - B._br > maxX) break;
+        const rs = A._br + B._br;
+        if (Math.abs(A.pos.y - B.pos.y) > rs || Math.abs(A.pos.z - B.pos.z) > rs) continue;
         if (A.invMass === 0 && B.invMass === 0) continue;
+        if (A.asleep && B.asleep) continue;
+        if (A.asleep !== B.asleep) {
+          const sl = A.asleep ? A : B, aw = A.asleep ? B : A;
+          if (aw.invMass > 0 && lenSq(aw.vel) > 0.3) this.wake(sl);
+        }
         this._collidePair(A, B, contacts);
       }
     }
@@ -587,6 +632,7 @@ export class PhysicsWorld {
     for (let i = 0; i < nBodies; i++) {
       const b = this.bodies[i];
       if (b.invMass === 0) continue;
+      if (b.asleep) { b.vel.x = b.vel.y = b.vel.z = 0; b.angVel.x = b.angVel.y = b.angVel.z = 0; continue; }
       // Clamp extreme velocities for numerical safety
       const vSq = lenSq(b.vel);
       if (vSq > 3600) {
@@ -598,6 +644,10 @@ export class PhysicsWorld {
         const s = 30 / Math.sqrt(wSq);
         b.angVel.x *= s; b.angVel.y *= s; b.angVel.z *= s;
       }
+      if (this.gravity > 0.5 && vSq < 0.0064 && lenSq(b.angVel) < 0.0064 && !(this._grab && this._grab.body === b)) {
+        b.sleepT = (b.sleepT || 0) + dt;
+        if (b.sleepT > 0.6) { b.asleep = true; continue; }
+      } else b.sleepT = 0;
       b.pos.x += b.vel.x * dt;
       b.pos.y += b.vel.y * dt;
       b.pos.z += b.vel.z * dt;
@@ -1149,6 +1199,7 @@ export class PhysicsWorld {
       for (let it = 0; it < iters; it++) {
         for (let k = 0; k < cloth.constraints.length; k++) {
           const c = cloth.constraints[k];
+          if (c.dead) continue;
           const a = nodes[c.i];
           const b = nodes[c.j];
           const wSum = a.invMass + b.invMass;
@@ -1158,6 +1209,9 @@ export class PhysicsWorld {
           const dz = b.pos.z - a.pos.z;
           const dist = Math.hypot(dx, dy, dz);
           if (dist < EPS) continue;
+          if (it === 0 && c.kind === 's' && dist > c.rest * this.tearFactor) {
+            c.dead = true; cloth.alive.delete(c.key); cloth._torn = true; continue;
+          }
           const diff = ((dist - c.rest) / (dist * wSum)) * c.stiffness;
           if (a.invMass > 0) {
             a.pos.x += dx * diff * a.invMass;
@@ -1172,6 +1226,45 @@ export class PhysicsWorld {
         }
         this._collideVerletNodes(nodes, dt, it === iters - 1);
       }
+      if (cloth._torn) this._pruneCloth(cloth);
+      if (cloth.selfCollide && ((this._sc = (this._sc | 0) + 1) % 2 === 0)) this._selfCollide(cloth);
+    }
+  }
+
+  _pruneCloth(cloth) {
+    cloth._torn = false;
+    cloth.constraints = cloth.constraints.filter(c => !c.dead && (!c.dep || c.dep.every(k => cloth.alive.has(k))));
+    cloth.version++;
+  }
+
+  // Cloth self-collision via spatial hash (skips nodes within 2 grid steps).
+  _selfCollide(cloth) {
+    const nodes = cloth.nodes, cols = cloth.cols, th = 0.17, cell = 0.2;
+    const grid = new Map();
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i], p = n.pos;
+      const cx = Math.floor(p.x / cell), cy = Math.floor(p.y / cell), cz = Math.floor(p.z / cell);
+      const ri = (i / cols) | 0, ci = i % cols;
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) {
+        const arr = grid.get(((cx + dx + 512) * 1024 + (cy + dy + 512)) * 1024 + (cz + dz + 512));
+        if (!arr) continue;
+        for (let k = 0; k < arr.length; k++) {
+          const j = arr[k], m = nodes[j];
+          if (Math.abs(ri - ((j / cols) | 0)) <= 2 && Math.abs(ci - (j % cols)) <= 2) continue;
+          const ex = p.x - m.pos.x, ey = p.y - m.pos.y, ez = p.z - m.pos.z;
+          const dSq = ex * ex + ey * ey + ez * ez;
+          if (dSq >= th * th || dSq < 1e-10) continue;
+          const d = Math.sqrt(dSq), push = (th - d) / d;
+          const w = n.invMass + m.invMass;
+          if (w === 0) continue;
+          const fi = n.invMass / w, fj = m.invMass / w;
+          n.pos.x += ex * push * fi; n.pos.y += ey * push * fi; n.pos.z += ez * push * fi;
+          m.pos.x -= ex * push * fj; m.pos.y -= ey * push * fj; m.pos.z -= ez * push * fj;
+        }
+      }
+      const key = ((cx + 512) * 1024 + (cy + 512)) * 1024 + (cz + 512);
+      const bucket = grid.get(key);
+      if (bucket) bucket.push(i); else grid.set(key, [i]);
     }
   }
 
@@ -1219,7 +1312,8 @@ export class PhysicsWorld {
               const nvz = (n.pos.z - n.prev.z) / Math.max(dt, 1e-4);
               const relVn = (nvx - b.vel.x) * nx + (nvy - b.vel.y) * ny + (nvz - b.vel.z) * nz;
               if (relVn < 0) {
-                const k = 0.08 * b.invMass / Math.max(0.2, n.invMass);
+                if (relVn < -0.3) this.wake(b);
+                const k = 0.35 * b.invMass / (b.invMass + n.invMass);
                 b.vel.x += nx * relVn * k;
                 b.vel.y += ny * relVn * k;
                 b.vel.z += nz * relVn * k;
@@ -1264,7 +1358,8 @@ export class PhysicsWorld {
               const nvz = (n.pos.z - n.prev.z) / Math.max(dt, 1e-4);
               const relVn = (nvx - b.vel.x) * wx + (nvy - b.vel.y) * wy + (nvz - b.vel.z) * wz;
               if (relVn < 0) {
-                const k = 0.06 * b.invMass / Math.max(0.2, n.invMass);
+                if (relVn < -0.3) this.wake(b);
+                const k = 0.35 * b.invMass / (b.invMass + n.invMass);
                 b.vel.x += wx * relVn * k;
                 b.vel.y += wy * relVn * k;
                 b.vel.z += wz * relVn * k;
