@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en" data-theme="light"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Firework Lab - Free Particle Editor for Confetti, Fireworks &amp; Sparkles | wondermayank</title>
-<meta name="description" content="Design confetti, fireworks and sparkles with sliders for speed, size, colour and gravity. Build your own in the Lab and export a snippet for any website.">
+<meta name="description" content="Stack and merge components to design confetti, fireworks and sparkles. Sliders for speed, size, colour and gravity, then export a snippet for any website.">
 <link rel="canonical" href="https://3d.wondermayank.in/firework/">
 <meta name="theme-color" content="#e0e5ec"><meta name="author" content="wondermayank">
 <meta property="og:type" content="website"><meta property="og:title" content="Firework Lab - Particle Editor">
-<meta property="og:description" content="Make confetti, fireworks and sparkles and export them for any website.">
+<meta property="og:description" content="Stack components, experiment, and export confetti, fireworks and sparkles for any website.">
 <meta property="og:url" content="https://3d.wondermayank.in/firework/"><meta property="og:image" content="https://3d.wondermayank.in/firework/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://3d.wondermayank.in/firework/og-image.png">
@@ -15,49 +15,75 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intro.js/7.2.0/introjs.min.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Firework Lab","url":"https://3d.wondermayank.in/firework/","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"wondermayank","url":"https://wondermayank.in"}}</script>
 <style>
-:root{--bg:#e0e5ec;--tx:#3d4468;--mu:#7a829e;--ac:#ff5d8f;--sh:#a3b1c6;--hi:#fff;--out:8px 8px 16px var(--sh),-8px -8px 16px var(--hi);--sm:4px 4px 8px var(--sh),-4px -4px 8px var(--hi);--in:inset 4px 4px 8px var(--sh),inset -4px -4px 8px var(--hi)}
+:root{--bg:#e0e5ec;--tx:#3d4468;--mu:#7a829e;--ac:#ff5d8f;--ac2:#7c5cff;--sh:#a3b1c6;--hi:#fff;--out:9px 9px 18px var(--sh),-9px -9px 18px var(--hi);--sm:5px 5px 10px var(--sh),-5px -5px 10px var(--hi);--in:inset 5px 5px 10px var(--sh),inset -5px -5px 10px var(--hi)}
+[data-theme=dark]{--bg:#2a2e3b;--tx:#e3e7f5;--mu:#8f98b5;--sh:#1b1e27;--hi:#393e4f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding:16px 16px 70px}
-h1{font-size:22px;margin:0}h1 small{display:block;font-size:13px;color:var(--mu);font-weight:500}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:1100px;margin:0 auto 18px}
-.btn{border:0;background:var(--bg);color:var(--tx);box-shadow:var(--sm);padding:10px 16px;border-radius:14px;font:600 14px inherit;font-family:inherit;cursor:pointer;min-height:42px;transition:.15s}
-.btn:hover{color:var(--ac)}.btn:active,.btn.on{box-shadow:var(--in);color:var(--ac)}.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.main{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;max-width:1100px;margin:0 auto}
-.card{background:var(--bg);box-shadow:var(--out);border-radius:24px;padding:16px}
-.stage{position:relative;border-radius:18px;box-shadow:var(--in);background:radial-gradient(circle at 50% 100%,#232a52,#0d1020);height:min(62vh,520px);overflow:hidden;cursor:crosshair}
-canvas{width:100%;height:100%;display:block}
-.hint{position:absolute;left:0;right:0;top:12px;text-align:center;color:#ffffff99;font-size:13px;pointer-events:none}
-.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.bar .big{flex:1;color:var(--ac)}
-.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}.tabs .btn{flex:1;padding:8px}
-.pane{display:none}.pane.show{display:block}
-.pre{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pre .btn{padding:16px 6px;font-size:13px}.pre b{display:block;font-size:26px}
-label.r{display:block;margin:12px 0}label.r span{display:flex;justify-content:space-between;font-weight:600;font-size:13px}label.r em{font-style:normal;color:var(--ac)}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:8px;background:var(--bg);box-shadow:var(--in);margin:8px 0}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--bg);box-shadow:var(--sm);border:3px solid var(--ac);cursor:pointer}
-input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--bg);box-shadow:var(--sm);border:3px solid var(--ac);cursor:pointer}
-.cols{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.cols input{width:42px;height:42px;border:0;border-radius:50%;padding:0;background:none;box-shadow:var(--sm);cursor:pointer}
-.h{font-weight:700;font-size:13px;margin:14px 0 8px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}
-.chips{display:flex;gap:8px;flex-wrap:wrap}.chips .btn{padding:8px 12px}
-textarea{width:100%;height:150px;border:0;border-radius:14px;background:var(--bg);box-shadow:var(--in);padding:12px;font:12px/1.4 ui-monospace,Menlo,monospace;color:var(--tx);resize:vertical}
-.tip{color:var(--mu);font-size:13px;margin:6px 0}
-#toasts{position:fixed;top:14px;right:14px;z-index:9999;display:flex;flex-direction:column;gap:10px;max-width:calc(100vw - 28px)}
-.toast{background:var(--bg);box-shadow:var(--out);border-left:5px solid #06d6a0;padding:12px 16px;border-radius:14px;font-weight:600;font-size:14px;animation:in .25s}.toast.err{border-color:#e63946;color:#c1121f}
-@keyframes in{from{transform:translateX(30px);opacity:0}}
-footer{position:fixed;left:0;right:0;bottom:0;text-align:center;padding:12px;font-size:13px;color:var(--mu);background:linear-gradient(transparent,var(--bg) 40%)}footer a{color:var(--ac);font-weight:700;text-decoration:none}
-@media(max-width:820px){.main{grid-template-columns:1fr}.stage{height:46vh}}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding:18px 18px 76px;transition:background .3s}
+.grad{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1180px;margin:0 auto 20px}
+.logo{display:flex;align-items:center;gap:12px}.logo i{width:46px;height:46px;border-radius:15px;box-shadow:var(--out);display:grid;place-items:center;font-style:normal;font-size:24px}
+h1{font-size:23px;margin:0;line-height:1.1}h1 small{display:block;font-size:12.5px;color:var(--mu);font-weight:500;-webkit-text-fill-color:var(--mu);margin-top:3px}
+.btn{border:0;background:var(--bg);color:var(--tx);box-shadow:var(--sm);padding:10px 16px;border-radius:14px;font:600 14px/1.2 inherit;font-family:inherit;cursor:pointer;min-height:42px;transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{color:var(--ac);transform:translateY(-1px)}.btn:active,.btn.on{box-shadow:var(--in);color:var(--ac);transform:none}
+.btn.pri{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;box-shadow:0 8px 18px #7c5cff55}.btn.pri:hover{color:#fff;filter:brightness(1.08)}.btn.sq{width:42px;padding:0}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;max-width:1180px;margin:0 auto}
+.card{background:var(--bg);box-shadow:var(--out);border-radius:28px;padding:18px}
+.stage{position:relative;border-radius:20px;box-shadow:var(--in);background:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent),radial-gradient(1px 1px at 72% 12%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 40% 30%,#fff9 50%,transparent),radial-gradient(1px 1px at 88% 38%,#fff 50%,transparent),radial-gradient(1px 1px at 25% 52%,#fff8 50%,transparent),radial-gradient(ellipse at 50% 110%,#3a2f6b,#12142b 60%,#080915);height:min(58vh,500px);overflow:hidden;cursor:crosshair;touch-action:manipulation}
+canvas{width:100%;height:100%;display:block;position:relative;z-index:2}.sky{position:absolute;left:0;bottom:0;width:100%;height:90px;z-index:1;pointer-events:none}
+.hint{position:absolute;left:0;right:0;top:12px;text-align:center;color:#fff9;font-size:12.5px;pointer-events:none;z-index:3}.hint kbd{background:#ffffff22;border-radius:6px;padding:1px 7px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.bar .grow{flex:1}
+.h{font-weight:800;font-size:11.5px;margin:18px 0 10px;color:var(--mu);text-transform:uppercase;letter-spacing:.09em;display:flex;justify-content:space-between;align-items:center}
+.rail{display:flex;gap:12px;overflow-x:auto;padding:6px 6px 14px;margin:0 -6px;scroll-snap-type:x proximity}
+.lyr{flex:0 0 150px;scroll-snap-align:start;border-radius:18px;padding:12px;box-shadow:var(--sm);cursor:pointer;transition:.15s;border:2px solid transparent;position:relative}
+.lyr.sel{box-shadow:var(--in);border-color:var(--ac)}.lyr.off{opacity:.45}
+.lyr b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lyr .ic{font-size:22px}.lyr .dots{display:flex;gap:4px;margin:6px 0}.lyr .dots s{width:12px;height:12px;border-radius:50%;box-shadow:1px 1px 3px var(--sh)}
+.lyr .ac{display:flex;gap:4px}.lyr .ac button{flex:1;border:0;background:var(--bg);box-shadow:var(--sm);border-radius:9px;padding:4px 0;cursor:pointer;color:var(--tx);font-size:13px}.lyr .ac button:hover{color:var(--ac)}
+.lyr small{color:var(--mu);font-size:11px}
+.tabs{display:flex;gap:8px;margin-bottom:6px;padding:6px;border-radius:18px;box-shadow:var(--in)}.tabs .btn{flex:1;padding:8px 4px;box-shadow:none;font-size:13px;background:transparent}.tabs .btn.on{box-shadow:var(--sm);background:var(--bg)}
+.pane{display:none;animation:fd .25s}.pane.show{display:block}@keyframes fd{from{opacity:0;transform:translateY(6px)}}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tile{display:flex;align-items:center;gap:10px;padding:12px;text-align:left}.tile b{font-size:24px}.tile span{font-size:13px;flex:1}.tile em{font-style:normal;color:var(--mu);font-size:11px;display:block;font-weight:500}
+.rcp{display:flex;gap:8px}.rcp .btn:first-child{flex:1}
+label.r{display:block;margin:12px 0}label.r span{display:flex;justify-content:space-between;font-weight:600;font-size:13px}label.r em{font-style:normal;color:var(--ac);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:8px;background:var(--bg);box-shadow:var(--in);margin:9px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--bg);box-shadow:var(--sm);border:4px solid var(--ac);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--bg);box-shadow:var(--sm);border:4px solid var(--ac);cursor:pointer}
+.cols{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.cols input[type=color]{width:42px;height:42px;border:0;border-radius:50%;padding:0;background:none;box-shadow:var(--sm);cursor:pointer}
+.sw{display:flex;align-items:center;justify-content:space-between;padding:10px 4px;font-weight:600;font-size:14px;cursor:pointer}.sw i{width:50px;height:28px;border-radius:20px;box-shadow:var(--in);position:relative;transition:.2s}.sw i:after{content:'';position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:50%;background:var(--mu);box-shadow:var(--sm);transition:.2s}.sw.on i:after{left:26px;background:var(--ac)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg .btn{flex:1;padding:8px 10px;font-size:13px}
+input[type=text]{width:100%;border:0;border-radius:14px;background:var(--bg);box-shadow:var(--in);padding:11px 14px;color:var(--tx);font:inherit}
+textarea{width:100%;height:170px;border:0;border-radius:16px;background:var(--bg);box-shadow:var(--in);padding:12px;font:12px/1.45 ui-monospace,Menlo,monospace;color:var(--tx);resize:vertical}
+.tip{color:var(--mu);font-size:13px;margin:8px 0}
+#toasts{position:fixed;top:14px;right:14px;z-index:99999;display:flex;flex-direction:column;gap:10px;max-width:calc(100vw - 28px)}
+.toast{background:var(--bg);box-shadow:var(--out);border-left:5px solid #06d6a0;padding:12px 16px;border-radius:14px;font-weight:600;font-size:14px;animation:in .25s}.toast.err{border-color:#e63946;color:#e63946}@keyframes in{from{transform:translateX(30px);opacity:0}}
+footer{position:fixed;left:0;right:0;bottom:0;text-align:center;padding:14px;font-size:13px;color:var(--mu);background:linear-gradient(transparent,var(--bg) 45%);pointer-events:none}footer a{color:var(--ac);font-weight:800;text-decoration:none;pointer-events:auto}
+/* intro.js neumorphic skin */
+.introjs-overlay{background:#1a1d2e!important;opacity:.55!important}
+.introjs-helperLayer{border-radius:22px!important;background:transparent!important;box-shadow:0 0 0 4px var(--ac),0 0 0 9999px #1a1d2e8c!important;border:0!important}
+.introjs-tooltip{background:var(--bg)!important;color:var(--tx)!important;border-radius:24px!important;box-shadow:var(--out)!important;padding:6px!important;min-width:280px!important;max-width:340px!important;font-family:inherit!important}
+.introjs-tooltip-title{font-size:17px!important;font-weight:800!important;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.introjs-tooltiptext{padding:12px 16px!important;font-size:14px!important;line-height:1.55!important}
+.introjs-arrow{display:none!important}
+.introjs-progress{background:var(--bg)!important;box-shadow:var(--in)!important;border-radius:10px!important;height:10px!important;margin:6px 16px!important}.introjs-progressbar{background:linear-gradient(90deg,var(--ac),var(--ac2))!important;border-radius:10px!important}
+.introjs-bullets ul li a{background:var(--mu)!important;opacity:.5}.introjs-bullets ul li a.active{background:var(--ac)!important;opacity:1}
+.introjs-tooltipbuttons{border:0!important;padding:8px 14px 12px!important;display:flex!important;gap:8px;justify-content:flex-end}
+.introjs-button,.introjs-skipbutton{background:var(--bg)!important;color:var(--tx)!important;border:0!important;text-shadow:none!important;border-radius:12px!important;box-shadow:var(--sm)!important;padding:8px 14px!important;font:700 13px inherit!important;font-family:inherit!important;transition:.15s}
+.introjs-button:hover{color:var(--ac)!important;background:var(--bg)!important}.introjs-button:active{box-shadow:var(--in)!important}.introjs-nextbutton,.introjs-donebutton{background:linear-gradient(135deg,var(--ac),var(--ac2))!important;color:#fff!important}
+.introjs-skipbutton{position:absolute!important;top:10px!important;right:12px!important;width:30px;height:30px;padding:0!important;line-height:30px!important;font-size:18px!important;border-radius:50%!important}
+@media(max-width:860px){.main{grid-template-columns:1fr}.stage{height:44vh}.grid{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><h1>🎆 Firework Lab<small>Particle editor with export</small></h1>
-<div class="cols"><button class="btn" id="inst" hidden>Install</button><button class="btn" id="tour" aria-label="Start tour">❓ Tour</button></div></header>
+<header><div class="logo"><i>🎆</i><h1 class="grad">Firework Lab<small>Stack, merge &amp; export particle effects</small></h1></div>
+<div class="cols"><button class="btn" id="inst" hidden>⬇ Install</button><button class="btn sq" id="theme" aria-label="Toggle dark mode">🌙</button><button class="btn" id="tour">❓ Tour</button></div></header>
 <main class="main">
-<section class="card"><div class="stage" id="stage" data-step="1" data-intro="This is your stage. Tap or click anywhere to fire the effect exactly there."><canvas id="cv"></canvas><div class="hint">Tap anywhere to fire</div></div>
-<div class="bar"><button class="btn big" id="fire" data-step="2" data-intro="Fire the effect at a random spot. Changes also preview automatically.">🎇 Fire</button><button class="btn" id="auto" aria-pressed="false" data-step="3" data-intro="Auto repeats the effect so you can tune sliders hands-free.">🔁 Auto</button><button class="btn" id="rnd">🎲 Surprise</button></div></section>
-<section class="card"><div class="tabs" role="tablist" data-step="4" data-intro="Switch between presets, sliders, the Lab and Export."><button class="btn on" data-t="p">Presets</button><button class="btn" data-t="t">Tune</button><button class="btn" data-t="l">Lab</button><button class="btn" data-t="e">Export</button></div>
-<div class="pane show" id="p"><div class="pre"><button class="btn" data-p="confetti"><b>🎊</b>Confetti</button><button class="btn" data-p="firework"><b>🎆</b>Firework</button><button class="btn" data-p="sparkles"><b>✨</b>Sparkles</button></div><p class="tip">Pick a preset, then adjust it in Tune or the Lab.</p></div>
-<div class="pane" id="t"><div id="sl"></div><div class="h">Colours</div><div class="cols" id="cols"></div><p class="tip">Tap a circle to change it. Up to 6 colours.</p></div>
-<div class="pane" id="l"><div class="h">Add to your firework</div><div class="chips" id="tg"></div><div class="h">Burst pattern</div><div class="chips" id="pt"></div><div class="h">Particle shape</div><div class="chips" id="sh"></div></div>
-<div class="pane" id="e"><div class="h">Embed code for Tiny's festival pages</div><textarea id="code" readonly aria-label="Embed code"></textarea>
-<div class="bar"><button class="btn" id="cp">📋 Copy</button><button class="btn" id="dl">⬇ JSON</button><label class="btn" for="imp">⬆ Import</label><input id="imp" type="file" accept=".json,application/json" hidden></div><p class="tip">Paste the code into any page. Tap on the page fires your effect.</p></div></section>
+<section class="card"><div class="stage" id="stage"><canvas id="cv"></canvas><svg class="sky" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#05060f" d="M0 90V62h18V48h14v20h12V40h16v26h14V54h20v14h14V34h14v30h16V50h18v16h14V44h20v22h16V56h14V38h16v28h18V52h20v14h14V46h16v44z"/></svg><div class="hint">Tap the sky to fire &middot; <kbd>Space</kbd> fires &middot; <kbd>Ctrl+Z</kbd> undo</div></div>
+<div class="bar"><button class="btn pri grow" id="fire">🎇 Fire stack</button><button class="btn" id="auto" aria-pressed="false">🔁 Auto</button><button class="btn" id="undo" aria-label="Undo">↩ Undo</button></div>
+<div class="h"><span>Your stack · layers fire together</span><span id="cnt"></span></div><div class="rail" id="rail"></div></section>
+<section class="card"><div class="tabs" id="tabs" role="tablist"><button class="btn on" data-t="b">🧩 Build</button><button class="btn" data-t="t">🎚 Tune</button><button class="btn" data-t="l">🧪 Lab</button><button class="btn" data-t="e">📤 Export</button></div>
+<div class="pane show" id="b"><div class="h">Recipes · replace or merge</div><div id="rcp" style="display:grid;gap:10px"></div><div class="h">Components · tap to add a layer</div><div class="grid" id="lib"></div></div>
+<div class="pane" id="t"><div class="h"><span id="ed">Editing</span></div><div id="sl"></div><div class="h">Colours</div><div class="cols" id="cols"></div><p class="tip">Tap a circle to recolour. Double-tap to remove.</p></div>
+<div class="pane" id="l"><div class="h">Layer name</div><input type="text" id="nm" maxlength="20" aria-label="Layer name"><div class="h">Abilities</div><div id="tg"></div><div class="h">Burst pattern</div><div class="seg" id="pt"></div><div class="h">Particle shape</div><div class="seg" id="sh"></div><div class="h">Timing &amp; position</div><div id="tm"></div><div class="h">Experiment</div><div class="seg"><button class="btn" id="mut">🎲 Mutate layer</button><button class="btn" id="rnd">🌈 Surprise stack</button></div></div>
+<div class="pane" id="e"><div class="h">Embed code for Tiny's festival pages</div><textarea id="code" readonly aria-label="Embed code"></textarea><div class="bar"><button class="btn pri" id="cp">📋 Copy</button><button class="btn" id="dl">⬇ JSON</button><label class="btn" for="imp">⬆ Import</label><input id="imp" type="file" accept=".json,application/json" hidden></div><p class="tip">Paste into any page. Every tap fires your whole stack.</p></div></section>
 </main>
 <div id="toasts" role="status" aria-live="polite"></div>
 <footer>by <a href="https://wondermayank.in" target="_blank" rel="noopener">wondermayank</a></footer>
@@ -65,53 +91,76 @@ footer{position:fixed;left:0;right:0;bottom:0;text-align:center;padding:12px;fon
 <script src="https://cdnjs.cloudflare.com/ajax/libs/intro.js/7.2.0/intro.min.js" async></script>
 <script>
 (function(){'use strict';
-var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
-function toast(m,err){var t=document.createElement('div');t.className='toast'+(err?' err':'');t.textContent=(err?'⚠️ ':'✅ ')+m;$('#toasts').appendChild(t);setTimeout(function(){t.remove()},err?5000:2600)}
-window.addEventListener('error',function(e){toast('Something went wrong: '+(e.message||'unknown error'),1)});
-window.addEventListener('unhandledrejection',function(){toast('An action failed. Please try again.',1)});
-var cfg,eng,cv=$('#cv'),timer,autoT;
-try{eng=new WonderFX.Engine(cv)}catch(e){toast('Your browser cannot run the canvas effects.',1)}
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))},R=Math.random;
+function toast(m,err){var t=document.createElement('div');t.className='toast'+(err?' err':'');t.textContent=(err?'⚠️ ':'✅ ')+m;$('#toasts').appendChild(t);setTimeout(function(){t.remove()},err?5000:2400)}
+addEventListener('error',function(e){toast('Something went wrong: '+(e.message||'unknown'),1)});
+addEventListener('unhandledrejection',function(){toast('An action failed. Try again.',1)});
+var eng,cv=$('#cv'),L=[],sel=0,hist=[],uid=0,timer,autoT;
+try{eng=new WonderFX.Engine(cv)}catch(e){toast('Canvas effects are not supported here.',1)}
 addEventListener('resize',function(){eng&&eng.rs()});
-function load(o){cfg=JSON.parse(JSON.stringify(o));ui()}
-var SL=[['speed','Speed',1,14,.5],['size','Size',1,14,.5],['gravity','Gravity',-.2,.6,.01],['count','Amount',10,300,5],['life','Lifetime',30,220,5],['spread','Spread °',20,360,10]];
-var TG=[['rocket','🚀 Rocket'],['trail','✨ Trails'],['crackle','💥 Crackle'],['twinkle','🌟 Twinkle'],['double','🎆 Double burst']],PT=[['random','Random'],['ring','Ring'],['heart','Heart ❤']],SH=[['circle','Dots'],['rect','Confetti'],['star','Stars']];
+var BASE={shape:'circle',pattern:'random',count:100,speed:6,size:3,gravity:.07,life:90,spread:360,colors:['#ff595e','#ffca3a','#8ac926','#1982c4','#ffffff'],trail:true,rocket:false,crackle:false,twinkle:false,double:false,delay:0,dx:0,dy:0,on:true};
+function mk(n,i,o){var l=Object.assign({},BASE,{colors:BASE.colors.slice()},o||{});if(o&&o.colors)l.colors=o.colors.slice();l.name=n;l.icon=i;l.id=++uid;return l}
+var LIB=[['Rocket Burst','🚀','Launches, then explodes',{rocket:true,crackle:true}],['Ring','💍','Perfect circle burst',{pattern:'ring',count:60,speed:5}],['Heart','❤️','Heart-shaped burst',{pattern:'heart',count:90,speed:6,gravity:.04,colors:['#ff2e63','#ff6b9d','#ffd1dc']}],['Confetti Pop','🎊','Party cannon',{shape:'rect',trail:false,spread:120,speed:8,size:6,gravity:.25,life:140,count:120,colors:['#ff5d8f','#ffd166','#06d6a0','#4cc9f0','#b388ff']}],['Sparkle Dust','✨','Twinkling stars',{shape:'star',trail:false,twinkle:true,count:40,speed:2.5,size:5,gravity:-.02,life:70,colors:['#fff3b0','#ffd166','#ffffff','#f4a8ff']}],['Willow','🌿','Long golden droop',{gravity:.12,life:150,count:90,speed:5,crackle:true,colors:['#ffd166','#ffb703','#fff3b0']}],['Crackle','💥','Tiny white pops',{count:70,speed:4,size:2,crackle:true,colors:['#ffffff','#ffe9a8']}],['Fountain','⛲','Upward spray',{spread:40,speed:10,gravity:.2,count:80,life:100,colors:['#4cc9f0','#4895ef','#ffffff']}]];
+var RCP=[['Confetti','🎊',function(){return [mk.apply(0,LIB[3].slice(0,2).concat([LIB[3][3]]))]}],['Firework','🎆',function(){return [mk('Rocket Burst','🚀',LIB[0][3]),mk('Crackle','💥',Object.assign({delay:900},LIB[6][3]))]}],['Sparkles','✨',function(){return [mk.apply(0,LIB[4].slice(0,2).concat([LIB[4][3]]))]}],['Grand Finale','🏆',function(){return [mk('Rocket Burst','🚀',Object.assign({},LIB[0][3],{dx:-120})),mk('Heart','❤️',Object.assign({delay:500,rocket:true},LIB[2][3])),mk('Ring','💍',Object.assign({delay:900,dx:120,rocket:true},LIB[1][3])),mk('Confetti Pop','🎊',Object.assign({delay:1500},LIB[3][3]))]}]];
+var SL=[['speed','Speed',1,14,.5],['size','Size',1,14,.5],['gravity','Gravity',-.2,.6,.01],['count','Amount',10,300,5],['life','Lifetime',30,220,5],['spread','Spread °',20,360,10]],TM=[['delay','Delay (ms)',0,3000,50],['dx','Offset X',-250,250,10],['dy','Offset Y',-250,250,10]];
+var TG=[['rocket','🚀 Rocket launch'],['trail','✨ Glowing trails'],['crackle','💥 Crackle on fade'],['twinkle','🌟 Twinkle'],['double','🎆 Double burst']],PT=[['random','Random'],['ring','Ring'],['heart','Heart ❤']],SH=[['circle','Dots'],['rect','Confetti'],['star','Stars']];
+function cur(){return L[sel]}
+function snap(){hist.push(JSON.stringify({L:L,sel:sel}));if(hist.length>40)hist.shift()}
+function clean(){return {v:2,layers:L.map(function(l){var o=Object.assign({},l);delete o.id;return o})}}
+function fire(x,y){if(!eng)return toast('Effects unavailable in this browser.',1);try{eng.play(clean(),x,y)}catch(e){toast('Could not play: '+e.message,1)}}
+function prev(){code();clearTimeout(timer);timer=setTimeout(function(){fire()},300)}
+function hex(h){var s=.85,l=.58,a=s*Math.min(l,1-l),f=function(n){var k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(Math.min(k-3,9-k,1),-1))).toString(16).padStart(2,'0')};return '#'+f(0)+f(8)+f(4)}
+function sliders(box,spec){box.innerHTML=spec.map(function(s){return '<label class="r"><span>'+s[1]+'<em id="v_'+s[0]+'"></em></span><input type="range" data-k="'+s[0]+'" min="'+s[2]+'" max="'+s[3]+'" step="'+s[4]+'" aria-label="'+s[1]+'"></label>'}).join('');
+ $$('#'+box.id+' input').forEach(function(i){i.onpointerdown=snap;i.oninput=function(){cur()[i.dataset.k]=+i.value;$('#v_'+i.dataset.k).textContent=i.value;rail();prev()}})}
+function seg(id,spec,key){$(id).innerHTML=spec.map(function(t){return '<button class="btn" data-v="'+t[0]+'">'+t[1]+'</button>'}).join('');$$(id+' .btn').forEach(function(b){b.onclick=function(){snap();cur()[key]=b.dataset.v;ui();prev()}})}
 function build(){
- $('#sl').innerHTML=SL.map(function(s){return '<label class="r"><span>'+s[1]+'<em id="v_'+s[0]+'"></em></span><input type="range" data-k="'+s[0]+'" min="'+s[2]+'" max="'+s[3]+'" step="'+s[4]+'" aria-label="'+s[1]+'"></label>'}).join('');
- $$('#sl input').forEach(function(i){i.oninput=function(){cfg[i.dataset.k]=+i.value;$('#v_'+i.dataset.k).textContent=i.value;prev()}});
- $('#tg').innerHTML=TG.map(function(t){return '<button class="btn" data-g="'+t[0]+'">'+t[1]+'</button>'}).join('');
- $('#pt').innerHTML=PT.map(function(t){return '<button class="btn" data-pt="'+t[0]+'">'+t[1]+'</button>'}).join('');
- $('#sh').innerHTML=SH.map(function(t){return '<button class="btn" data-sh="'+t[0]+'">'+t[1]+'</button>'}).join('');
- $$('[data-g]').forEach(function(b){b.onclick=function(){cfg[b.dataset.g]=!cfg[b.dataset.g];ui();prev()}});
- $$('[data-pt]').forEach(function(b){b.onclick=function(){cfg.pattern=b.dataset.pt;ui();prev()}});
- $$('[data-sh]').forEach(function(b){b.onclick=function(){cfg.shape=b.dataset.sh;ui();prev()}});
+ sliders($('#sl'),SL);sliders($('#tm'),TM);seg('#pt',PT,'pattern');seg('#sh',SH,'shape');
+ $('#tg').innerHTML=TG.map(function(t){return '<div class="sw" data-g="'+t[0]+'" role="switch" tabindex="0">'+t[1]+'<i></i></div>'}).join('');
+ $$('[data-g]').forEach(function(b){var f=function(){snap();cur()[b.dataset.g]=!cur()[b.dataset.g];ui();prev()};b.onclick=f;b.onkeydown=function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();f()}}});
+ $('#lib').innerHTML=LIB.map(function(c,i){return '<button class="btn tile" data-c="'+i+'"><b>'+c[1]+'</b><span>'+c[0]+'<em>'+c[2]+'</em></span></button>'}).join('');
+ $$('[data-c]').forEach(function(b){b.onclick=function(){var c=LIB[b.dataset.c];add(mk(c[0],c[1],c[3]))}});
+ $('#rcp').innerHTML=RCP.map(function(r,i){return '<div class="rcp"><button class="btn" data-r="'+i+'">'+r[1]+' '+r[0]+'</button><button class="btn sq" data-m="'+i+'" aria-label="Merge '+r[0]+' into stack" title="Merge into stack">＋</button></div>'}).join('');
+ $$('[data-r]').forEach(function(b){b.onclick=function(){snap();L=RCP[b.dataset.r][2]();sel=0;ui();fire();toast(RCP[b.dataset.r][0]+' loaded')}});
+ $$('[data-m]').forEach(function(b){b.onclick=function(){var n=RCP[b.dataset.m][2]();if(L.length+n.length>8)return toast('Max 8 layers. Delete a few first.',1);snap();L=L.concat(n);sel=L.length-1;ui();fire();toast('Merged into your stack')}});
+ $('#nm').oninput=function(){cur().name=this.value||'Layer';rail();code()};
 }
-function ui(){
- SL.forEach(function(s){var i=$('[data-k='+s[0]+']');i.value=cfg[s[0]];$('#v_'+s[0]).textContent=cfg[s[0]]});
- $$('[data-g]').forEach(function(b){b.classList.toggle('on',!!cfg[b.dataset.g])});
- $$('[data-pt]').forEach(function(b){b.classList.toggle('on',cfg.pattern===b.dataset.pt)});
- $$('[data-sh]').forEach(function(b){b.classList.toggle('on',cfg.shape===b.dataset.sh)});
- var c=$('#cols');c.innerHTML='';
- cfg.colors.forEach(function(col,i){var p=document.createElement('input');p.type='color';p.value=col;p.setAttribute('aria-label','Colour '+(i+1));p.oninput=function(){cfg.colors[i]=p.value;code()};p.onchange=prev;p.ondblclick=function(){if(cfg.colors.length>1){cfg.colors.splice(i,1);ui();prev()}else toast('Keep at least one colour.',1)};c.appendChild(p)});
- var a=document.createElement('button');a.className='btn';a.textContent='＋';a.setAttribute('aria-label','Add colour');a.onclick=function(){if(cfg.colors.length>=6)return toast('Maximum 6 colours. Double-tap one to remove it.',1);cfg.colors.push('#'+('00000'+Math.floor(Math.random()*16777215).toString(16)).slice(-6));ui();prev()};c.appendChild(a);
- code()}
-function fire(x,y){if(!eng)return toast('Effects unavailable in this browser.',1);try{eng.play(cfg,x,y)}catch(e){toast('Could not play effect: '+e.message,1)}}
-function prev(){code();clearTimeout(timer);timer=setTimeout(function(){fire()},250)}
-function code(){$('#code').value='<script src="https://3d.wondermayank.in/firework/fx.js"><\/script>\n<script>\nvar fx = '+JSON.stringify(cfg)+';\n// fire wherever the visitor taps\ndocument.addEventListener("click", function(e){ WonderFX.play(fx, e.clientX, e.clientY); });\n// or fire once: WonderFX.play(fx);\n<\/script>'}
+function add(l){if(L.length>=8)return toast('Max 8 layers. Delete one first.',1);snap();L.push(l);sel=L.length-1;ui();fire();toast(l.name+' added')}
+function rail(){$('#cnt').textContent=L.length+' / 8';$('#rail').innerHTML=L.map(function(l,i){return '<div class="lyr'+(i===sel?' sel':'')+(l.on?'':' off')+'" data-i="'+i+'" tabindex="0" role="button" aria-label="Select '+l.name+'"><span class="ic">'+l.icon+'</span><b>'+l.name.replace(/</g,'')+'</b><div class="dots">'+l.colors.slice(0,5).map(function(c){return '<s style="background:'+c+'"></s>'}).join('')+'</div><small>'+(l.delay?l.delay+'ms':'instant')+'</small><div class="ac"><button data-a="eye" title="Mute">'+(l.on?'👁':'🚫')+'</button><button data-a="dup" title="Duplicate">⧉</button><button data-a="del" title="Delete">🗑</button></div></div>'}).join('')}
+$('#rail').onclick=function(e){var c=e.target.closest('.lyr');if(!c)return;var i=+c.dataset.i,a=e.target.closest('[data-a]');a=a&&a.dataset.a;
+ if(a==='del'){if(L.length<2)return toast('Keep at least one layer.',1);snap();L.splice(i,1);sel=Math.min(sel,L.length-1)}
+ else if(a==='dup'){if(L.length>=8)return toast('Max 8 layers.',1);snap();var d=JSON.parse(JSON.stringify(L[i]));d.id=++uid;d.name=d.name+' 2';d.delay+=300;L.splice(i+1,0,d);sel=i+1}
+ else if(a==='eye'){snap();L[i].on=!L[i].on;sel=i}else sel=i;ui();if(a==='eye'||a==='dup')prev()};
+function ui(){var c=cur();$('#ed').textContent='Editing: '+c.icon+' '+c.name;$('#nm').value=c.name;
+ SL.concat(TM).forEach(function(s){var i=$('[data-k='+s[0]+']');i.value=c[s[0]];$('#v_'+s[0]).textContent=c[s[0]]});
+ $$('[data-g]').forEach(function(b){b.classList.toggle('on',!!c[b.dataset.g])});
+ $$('#pt .btn').forEach(function(b){b.classList.toggle('on',c.pattern===b.dataset.v)});$$('#sh .btn').forEach(function(b){b.classList.toggle('on',c.shape===b.dataset.v)});
+ var b=$('#cols');b.innerHTML='';c.colors.forEach(function(col,i){var p=document.createElement('input');p.type='color';p.value=col;p.setAttribute('aria-label','Colour '+(i+1));p.oninput=function(){c.colors[i]=p.value;rail();code()};p.onchange=prev;p.ondblclick=function(){if(c.colors.length>1){snap();c.colors.splice(i,1);ui();prev()}else toast('Keep at least one colour.',1)};b.appendChild(p)});
+ var a=document.createElement('button');a.className='btn sq';a.textContent='＋';a.setAttribute('aria-label','Add colour');a.onclick=function(){if(c.colors.length>=6)return toast('Max 6 colours. Double-tap one to remove it.',1);snap();c.colors.push(hex(R()*360));ui();prev()};b.appendChild(a);rail();code()}
+function code(){$('#code').value='<script src="https://3d.wondermayank.in/firework/fx.js"><\/script>\n<script>\nvar fx = '+JSON.stringify(clean())+';\n// fire wherever the visitor taps\ndocument.addEventListener("click", function(e){ WonderFX.play(fx, e.clientX, e.clientY); });\n// or fire once: WonderFX.play(fx);\n<\/script>'}
 cv.addEventListener('pointerdown',function(e){var r=cv.getBoundingClientRect();fire(e.clientX-r.left,e.clientY-r.top)});
-$$('[data-p]').forEach(function(b){b.onclick=function(){load(WonderFX.presets[b.dataset.p]);fire();toast(b.textContent.trim()+' preset loaded')}});
-$$('[data-t]').forEach(function(b){b.onclick=function(){$$('[data-t]').forEach(function(x){x.classList.toggle('on',x===b)});$$('.pane').forEach(function(p){p.classList.toggle('show',p.id===b.dataset.t)})}});
-$('#fire').onclick=function(){fire(Math.random()*eng.w*.6+eng.w*.2,Math.random()*eng.h*.4+eng.h*.15)};
-$('#auto').onclick=function(){var on=!autoT;this.classList.toggle('on',on);this.setAttribute('aria-pressed',on);if(on){autoT=setInterval(function(){$('#fire').click()},1500);$('#fire').click()}else{clearInterval(autoT);autoT=0}};
-$('#rnd').onclick=function(){var k=['confetti','firework','sparkles'];load(WonderFX.presets[k[Math.floor(Math.random()*3)]]);cfg.pattern=['random','ring','heart'][Math.floor(Math.random()*3)];cfg.double=Math.random()>.6;cfg.colors=cfg.colors.map(function(){return 'hsl(0,0%,0%)'&&('#'+('00000'+Math.floor(Math.random()*16777215).toString(16)).slice(-6))});ui();fire();toast('Surprise! Tweak it in the Lab.')};
+function tab(t){$$('#tabs .btn').forEach(function(x){x.classList.toggle('on',x.dataset.t===t)});$$('.pane').forEach(function(p){p.classList.toggle('show',p.id===t)})}
+$$('#tabs .btn').forEach(function(b){b.onclick=function(){tab(b.dataset.t)}});
+$('#fire').onclick=function(){fire(eng.w*(.25+R()*.5),eng.h*(.25+R()*.3))};
+$('#auto').onclick=function(){var on=!autoT;this.classList.toggle('on',on);this.setAttribute('aria-pressed',on);if(on){autoT=setInterval(function(){$('#fire').click()},2200);$('#fire').click()}else{clearInterval(autoT);autoT=0}};
+function undo(){if(!hist.length)return toast('Nothing to undo yet.',1);var s=JSON.parse(hist.pop());L=s.L;sel=Math.min(s.sel,L.length-1);ui();prev()}
+$('#undo').onclick=undo;
+addEventListener('keydown',function(e){var t=e.target.tagName;if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();undo()}else if(e.code==='Space'&&t!=='INPUT'&&t!=='TEXTAREA'&&!e.target.closest('[role=switch],button')){e.preventDefault();$('#fire').click()}});
+$('#mut').onclick=function(){snap();var c=cur(),m=function(v,a,b){return Math.min(b,Math.max(a,v*(.7+R()*.6)))};c.speed=+m(c.speed,1,14).toFixed(1);c.size=+m(c.size,1,14).toFixed(1);c.count=Math.round(m(c.count,10,300)/5)*5;c.life=Math.round(m(c.life,30,220)/5)*5;var h=R()*360;c.colors=c.colors.map(function(_,i){return hex(h+i*40)});ui();fire();toast('Mutated! Undo if you prefer the old one.')};
+$('#rnd').onclick=function(){snap();var n=2+Math.floor(R()*3);L=[];for(var i=0;i<n;i++){var c=LIB[Math.floor(R()*LIB.length)],l=mk(c[0],c[1],c[3]);l.delay=i*(300+R()*500)|0;l.dx=Math.round((R()-.5)*30)*10;l.rocket=R()>.4;var h=R()*360;l.colors=[hex(h),hex(h+60),hex(h+180)];L.push(l)}sel=0;ui();fire();toast('Random stack of '+n+' layers')};
 $('#cp').onclick=function(){var t=$('#code').value;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Code copied')},function(){toast('Copy blocked. Select the text and copy manually.',1)});else{$('#code').select();toast('Press Ctrl+C to copy.',1)}};
-$('#dl').onclick=function(){try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(cfg,null,2)],{type:'application/json'}));a.download='my-effect.json';a.click();toast('Effect saved as JSON')}catch(e){toast('Download failed: '+e.message,1)}};
-$('#imp').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onerror=function(){toast('Could not read that file.',1)};r.onload=function(){try{var o=JSON.parse(r.result);if(typeof o!=='object'||!Array.isArray(o.colors)||!isFinite(o.count))throw new Error('Not a Firework Lab effect');load(Object.assign({},WonderFX.presets.firework,o));fire();toast('Effect imported')}catch(e){toast('Invalid effect file: '+e.message,1)}};r.readAsText(f);this.value=''};
-$('#tour').onclick=function(){if(window.introJs)introJs().setOptions({showProgress:true,exitOnOverlayClick:false}).start();else toast('Tour could not load. Check your internet connection.',1)};
+$('#dl').onclick=function(){try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(clean(),null,2)],{type:'application/json'}));a.download='my-firework.json';a.click();toast('Saved as JSON')}catch(e){toast('Download failed: '+e.message,1)}};
+$('#imp').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onerror=function(){toast('Could not read that file.',1)};r.onload=function(){try{var o=JSON.parse(r.result),ls=Array.isArray(o.layers)?o.layers:(Array.isArray(o.colors)?[o]:null);if(!ls||!ls.length||ls.length>8)throw new Error('Not a Firework Lab file');snap();L=ls.map(function(x,i){if(!Array.isArray(x.colors)||!isFinite(x.count))throw new Error('Layer '+(i+1)+' is invalid');return mk(x.name||'Layer '+(i+1),x.icon||'🎆',x)});sel=0;ui();fire();toast('Imported '+L.length+' layer(s)')}catch(e){toast('Invalid file: '+e.message,1)}};r.readAsText(f);this.value=''};
+$('#theme').onclick=function(){var d=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=d;this.textContent=d==='dark'?'☀️':'🌙';try{localStorage.setItem('wfx_theme',d)}catch(e){}};
+function tour(){if(!window.introJs)return toast('Tour could not load. Check your internet connection.',1);var S=[{e:'#stage',t:'Welcome 🎆',i:'This is your sky. Tap anywhere to fire your effect exactly there.'},{e:'#rail',t:'Your stack',i:'Every layer fires together. Tap one to edit it, mute 👁, duplicate ⧉ or delete 🗑.'},{e:'#lib',tab:'b',t:'Components',i:'Tap a component to add it as a new layer. Mix rockets, hearts, rings and confetti.'},{e:'#rcp',tab:'b',t:'Recipes',i:'Load a ready-made recipe, or tap ＋ to merge it into what you already built.'},{e:'#sl',tab:'t',t:'Tune',i:'Sliders for speed, size, gravity and more, plus colours, for the selected layer.'},{e:'#tg',tab:'l',t:'Lab',i:'Switch abilities on and off, set timing and offsets, or press Mutate to experiment.'},{e:'#code',tab:'e',t:'Export',i:'Copy this snippet into Tiny\'s festival pages. Every tap fires your whole stack.'},{e:'#fire',tab:'b',t:'All set!',i:'Press Fire or Space any time. Made a mess? Ctrl+Z undoes it.'}];
+ var it=introJs().setOptions({steps:S.map(function(s){return {element:s.e,title:s.t,intro:s.i}}),showProgress:true,showBullets:false,exitOnOverlayClick:false,nextLabel:'Next →',prevLabel:'← Back',doneLabel:'Done 🎉',scrollToElement:true});
+ it.onbeforechange(function(){var s=S[it.currentStep()];if(s&&s.tab)tab(s.tab);return true});it.start()}
+$('#tour').onclick=tour;
 var dp;addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;$('#inst').hidden=false});
 $('#inst').onclick=function(){if(dp){dp.prompt();dp=null;$('#inst').hidden=true}};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
-build();load(WonderFX.presets.firework);
-try{if(!localStorage.getItem('wfx_tour')){localStorage.setItem('wfx_tour','1');setTimeout(function(){window.introJs&&$('#tour').click()},900)}}catch(e){}
-setTimeout(function(){fire()},400);
+try{var th=localStorage.getItem('wfx_theme');if(th==='dark'){document.documentElement.dataset.theme='dark';$('#theme').textContent='☀️'}}catch(e){}
+build();L=[mk('Rocket Burst','🚀',LIB[0][3]),mk('Crackle','💥',Object.assign({delay:900},LIB[6][3]))];ui();
+try{if(!localStorage.getItem('wfx_tour2')){localStorage.setItem('wfx_tour2','1');setTimeout(tour,1000)}}catch(e){}
+setTimeout(function(){fire()},500);
 })();
 </script></body></html>

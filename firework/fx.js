@@ -9,8 +9,9 @@ function merge(a,b){var o={},k;for(k in a)o[k]=a[k];for(k in b)o[k]=b[k];return 
 function R(){return Math.random()}
 function Engine(c){var s=this;this.c=c;this.x=c.getContext('2d');this.p=[];this.run=false;this.t=function(){s.tick()};this.rs()}
 Engine.prototype.rs=function(){var d=Math.min(g.devicePixelRatio||1,2),r=this.c.getBoundingClientRect();this.w=r.width;this.h=r.height;this.c.width=r.width*d;this.c.height=r.height*d;this.x.setTransform(d,0,0,d,0,0)};
-Engine.prototype.play=function(cfg,x,y){var s=this;cfg=merge(P.firework,cfg||{});
- x=x==null?this.w/2:x;y=y==null?this.h*.4:y;
+Engine.prototype.play=function(cfg,x,y){var s=this;x=x==null?this.w/2:x;y=y==null?this.h*.4:y;
+ if(cfg&&cfg.layers){cfg.layers.forEach(function(l){if(l.on===false)return;var f=function(){s.play(merge(l,{layers:null}),x+(l.dx||0),y+(l.dy||0))};l.delay>0?setTimeout(f,l.delay):f()});return}
+ cfg=merge(P.firework,cfg||{});
  if(cfg.rocket)this.p.push({rk:1,x:x,y:this.h,vx:0,vy:-Math.sqrt(2*.25*Math.max(this.h-y,40)),g:.25,cfg:cfg,col:'#fff'});
  else this.burst(cfg,x,y);
  if(cfg.double)setTimeout(function(){s.p.push(0);s.p.pop();if(cfg.rocket)s.p.push({rk:1,x:x+40,y:s.h,vx:0,vy:-Math.sqrt(2*.25*Math.max(s.h-y+30,40)),g:.25,cfg:merge(cfg,{count:Math.round(cfg.count*.6),double:false}),col:'#fff'});else s.burst(merge(cfg,{count:Math.round(cfg.count*.6)}),x,y);s.go()},cfg.rocket?500:350);
