@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /3d-room/
+Sitemap: https://3d.wondermayank.in/3d-room/sitemap.xml

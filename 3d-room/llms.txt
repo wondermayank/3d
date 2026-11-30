@@ -1,0 +1,16 @@
+# Room Designer 3D
+
+> Free browser-based 3D room designer by Wondermayank. Draw and drag walls, place furniture from a catalog of 600 elements, orbit the room in 3D and walk through the plan in first person. Installable as a PWA and works offline after the first visit.
+
+URL: https://3d.wondermayank.in/3d-room/
+Author: Wondermayank (https://wondermayank.in)
+
+## Features
+- 2D plan editor: drag furniture, drag wall ends or whole walls, draw new walls, rotate, copy, delete
+- 600 elements: 50 furniture and fixture types in 12 finishes (seating, tables, bedroom, storage, kitchen, bath, living, decor, fixtures)
+- 3D View (orbit) and Walk mode (W A S D, arrow keys, drag to look, on-screen buttons on touch devices)
+- Neumorphic interface, error and warning toasts, Intro.js guided tour
+- Plans save locally in the browser (localStorage). No account, no upload.
+
+## Pages
+- [Room Designer 3D](https://3d.wondermayank.in/3d-room/): the application
