@@ -22,6 +22,15 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="vendor/intro/introjs.min.css">
+<!-- importmap: resolves bare 'three' specifier used by OrbitControls.js -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/three.module.min.js",
+    "three/addons/": "./vendor/three/jsm/"
+  }
+}
+</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Physics Sandbox","url":"https://3d.wondermayank.in/physics-sandbox/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"wondermayank","url":"https://wondermayank.in"}}</script>
 <style>
 /* ═══════════════════════════════ VARIABLES ══════════════════════════════ */
@@ -312,8 +321,8 @@ footer a{color:var(--ac);font-weight:800;text-decoration:none;pointer-events:aut
    Site   : https://3d.wondermayank.in/physics-sandbox
    ══════════════════════════════════════════════════════════════════════*/
 
-import * as THREE from './vendor/three/three.module.min.js';
-import { OrbitControls } from './vendor/three/jsm/controls/OrbitControls.js';
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { PhysicsWorld } from './physics.js';
 
 /* ── Persist theme early ───────────────────────────────────────────────*/
@@ -1294,9 +1303,10 @@ if ('serviceWorker' in navigator) {
   // Cloth
   spawnColor = '#0ea5e9';
   addCloth({ x: 2, y: 7.5, z: -3 });
-  // Reset to default color
+  // Reset to default color — sync the swatch selection safely
   spawnColor = '#3b82f6';
-  document.querySelector('.swatch').classList.add('sel');
+  const firstSwatch = document.querySelector('.swatch');
+  if (firstSwatch) firstSwatch.classList.add('sel');
   updateChips();
 })();
 
