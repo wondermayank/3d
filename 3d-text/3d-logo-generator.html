@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D Logo Generator - Extrude an SVG Logo and Export GLB</title>
+<meta name="description" content="Free 3D logo generator. Upload an SVG logo or type text, extrude it, choose materials and colours, and export GLB, STL, OBJ or PNG.">
+<link rel="canonical" href="https://3d.wondermayank.in/3d-text/3d-logo-generator.html">
+<meta name="theme-color" content="#70a1fc">
+<meta property="og:type" content="website">
+<meta property="og:title" content="3D Logo Generator by wondermayank">
+<meta property="og:description" content="Free 3D logo generator. Upload an SVG logo or type text, extrude it, choose materials and colours, and export GLB, STL, OBJ or PNG.">
+<meta property="og:url" content="https://3d.wondermayank.in/3d-text/3d-logo-generator.html">
+<meta property="og:image" content="https://3d.wondermayank.in/3d-text/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3D Text & Logo Maker by wondermayank">
+<meta name="twitter:description" content="Type a name, extrude it, add materials and export a GLB.">
+<meta name="twitter:image" content="https://3d.wondermayank.in/3d-text/og-image.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intro.js@7.2.0/minified/introjs.min.css">
+<script>try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"3D Logo Generator","url":"https://3d.wondermayank.in/3d-text/3d-logo-generator.html","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Person","name":"wondermayank","url":"https://wondermayank.in"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I export my 3D text as a GLB file?","acceptedAnswer":{"@type":"Answer","text":"Type your text, adjust depth, material and colour, then press Export GLB. The file downloads instantly and opens in Blender, Unity, Three.js and most 3D tools."}},{"@type":"Question","name":"Is the 3D Text & Logo Maker free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free, needs no account and runs entirely in your browser, so your text never leaves your device."}},{"@type":"Question","name":"Can I use it offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. Install it as an app from your browser menu. After the first visit it loads offline, though fonts you have not used yet need a connection."}}]}]}</script>
+<style>
+:root{--pr:#70a1fc;--pa:#5D79B3;--bg:#EEF3FF;--ink:#26324A;--mu:#667085;--sl:#fff;--sd:#c9d4ec;--er:#dc2626;--ok:#22c55e}
+[data-theme=dark]{--pr:#9A7AFB;--pa:#7E64CE;--bg:#1d1d22;--ink:#F4F1FF;--mu:#A9A4B8;--sl:#2a2a31;--sd:#121215}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);transition:background .3s}
+.raise{box-shadow:8px 8px 18px var(--sd),-8px -8px 18px var(--sl)}
+.inset{box-shadow:inset 6px 6px 12px var(--sd),inset -6px -6px 12px var(--sl)}
+header,main,footer,.faq{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:22px;padding-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:44px;height:44px;border-radius:12px}
+h1{font-size:22px;font-weight:700;letter-spacing:-.2px;line-height:1.2}.sub{font-size:13px;color:var(--mu)}
+.btn,.chip,.sw{font:600 14px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:0;border-radius:9999px;min-height:44px;padding:0 20px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:5px 5px 11px var(--sd),-5px -5px 11px var(--sl);transition:transform .15s,box-shadow .15s,color .15s}
+.btn:active,.chip:active{transform:scale(.95)}
+.btn:focus-visible,.chip:focus-visible,.sw:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--pr);outline-offset:3px}
+.chip[aria-pressed=true]{box-shadow:inset 4px 4px 9px var(--sd),inset -4px -4px 9px var(--sl);color:var(--pr)}
+.btn.pri{background:var(--pr);color:#fff;box-shadow:5px 5px 11px var(--sd),-5px -5px 11px var(--sl)}.btn.pri:active{background:var(--pa)}
+.icon{width:44px;padding:0}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[data-theme=dark] .sun,:root:not([data-theme=dark]) .moon{display:none}
+main{display:grid;grid-template-columns:1fr 360px;gap:28px;flex:1;padding-bottom:28px}
+.stage{border-radius:28px;min-height:min(68vh,620px);position:relative;overflow:hidden;background:var(--bg)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.hint{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:12px;color:var(--mu);pointer-events:none}
+.panel{border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:18px;background:var(--bg)}
+.f{display:flex;flex-direction:column;gap:8px}
+label,.lb{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--mu);display:flex;justify-content:space-between}
+textarea,select,input[type=text]{font:400 16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:0;border-radius:8px;padding:12px 14px;width:100%;resize:none}
+textarea,select{box-shadow:inset 5px 5px 10px var(--sd),inset -5px -5px 10px var(--sl)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+input[type=range]{width:100%;accent-color:var(--pr);min-height:28px}
+input[type=color]{width:44px;height:44px;border:0;border-radius:9999px;padding:4px;background:var(--bg);cursor:pointer;box-shadow:5px 5px 11px var(--sd),-5px -5px 11px var(--sl)}
+.sw{width:34px;min-height:34px;padding:0}
+.acts{display:flex;gap:12px}.acts .btn{flex:1}
+.faq{padding-bottom:26px}.faq h2{font-size:20px;margin-bottom:12px}
+details{border-radius:18px;padding:14px 18px;margin-bottom:12px;background:var(--bg)}
+summary{cursor:pointer;font-weight:600;min-height:24px}details p{margin-top:10px;color:var(--mu);font-weight:300;line-height:1.55}
+footer{text-align:center;padding-top:16px;padding-bottom:26px;font-size:14px;color:var(--mu)}
+footer a{color:var(--pr);font-weight:600;text-decoration:none}footer a:hover{text-decoration:underline}
+#toasts{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9998;display:flex;flex-direction:column;gap:10px;width:min(92vw,420px)}
+.toast{background:var(--bg);color:var(--ink);border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.4;border-left:5px solid var(--er);box-shadow:6px 6px 14px var(--sd),-6px -6px 14px var(--sl);animation:in .25s ease}
+.toast.ok{border-color:var(--ok)}.toast svg{flex:none;margin-top:1px;color:var(--er)}.toast.ok svg{color:var(--ok)}
+.toast button{margin-left:auto;background:none;border:0;color:var(--mu);cursor:pointer;font-size:18px;line-height:1;min-width:24px;min-height:24px}
+@keyframes in{from{opacity:0;transform:translateY(-10px)}}
+#load{position:fixed;inset:0;z-index:9999;background:var(--bg);display:grid;place-items:center;transition:opacity .4s}
+#load.off{opacity:0;pointer-events:none}
+.sc{width:70px;height:70px;perspective:400px}.cb{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:sp 2.2s linear infinite}
+.cb i{position:absolute;inset:0;border-radius:10px;background:var(--pr);opacity:.85;border:2px solid var(--bg)}
+.cb i:nth-child(1){transform:translateZ(35px)}.cb i:nth-child(2){transform:rotateY(180deg) translateZ(35px)}.cb i:nth-child(3){transform:rotateY(90deg) translateZ(35px)}.cb i:nth-child(4){transform:rotateY(-90deg) translateZ(35px)}.cb i:nth-child(5){transform:rotateX(90deg) translateZ(35px)}.cb i:nth-child(6){transform:rotateX(-90deg) translateZ(35px)}
+@keyframes sp{to{transform:rotateX(360deg) rotateY(360deg)}}
+@media(max-width:900px){main{grid-template-columns:1fr}.stage{min-height:52vh}h1{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+[hidden]{display:none!important}
+#status{position:absolute;top:14px;left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:9999px;font-size:13px;color:var(--mu);background:var(--bg);box-shadow:4px 4px 9px var(--sd),-4px -4px 9px var(--sl);z-index:2}#status:empty{display:none}
+canvas:focus-visible{outline:2px solid var(--pr);outline-offset:-4px}
+.panel{max-height:calc(100vh - 120px);overflow-y:auto;position:sticky;top:12px}
+.row select{width:auto;flex:1;min-width:90px}.note{font-size:12px;color:var(--mu);min-height:0}
+.toast.warn{border-color:#f59e0b}.toast.warn svg{color:#f59e0b}
+footer nav a{margin:0 6px}footer nav{margin-bottom:8px}
+@media(max-width:900px){.stage{position:sticky;top:0;z-index:5;min-height:0;height:46vh}.panel{max-height:none;position:static}}
+</style>
+</head>
+<body data-def="Brand">
+<div id="load" aria-hidden="true"><div class="sc"><div class="cb"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div id="toasts" role="region" aria-live="assertive" aria-label="Notifications"></div>
+<header>
+  <div class="brand"><img src="favicon.svg" alt="3D Text Maker logo" width="44" height="44"><div><h1>3D Logo Generator</h1><div class="sub">Type, extrude, style, export GLB</div></div></div>
+  <div class="row" style="flex-wrap:nowrap"><button class="btn" id="inst" hidden>Install app</button>
+    <button class="btn icon" id="help" aria-label="Start guided tour" data-intro="Need a refresher? Press here any time to replay this tour." data-step="11"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4M12 17.5h.01"/></svg></button>
+    <button class="btn icon" id="theme" aria-label="Toggle light and dark theme" data-intro="Switch between light and dark neumorphic themes." data-step="10"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+<main><section class="stage inset" aria-label="3D preview" data-intro="This is your live 3D preview. Drag to rotate, scroll or pinch to zoom, or focus it and use the arrow keys." data-step="1"><canvas id="cv" tabindex="0" aria-label="3D preview. Arrow keys pan, scroll or pinch to zoom."></canvas><div id="status" role="status"></div><div class="hint">Drag to rotate - scroll to zoom</div></section><section class="panel raise" id="panel" aria-label="Controls"></section></main>
+<section class="faq" aria-labelledby="fq">
+  <h2 id="fq">Frequently asked questions</h2>
+  <details class="raise"><summary>How do I export my 3D text as a GLB file?</summary><p>Type your text, adjust depth, material and colour, then press Export GLB. The file opens in Blender, Unity, Three.js and most 3D tools.</p></details>
+  <details class="raise"><summary>Is the 3D Text &amp; Logo Maker free?</summary><p>Yes. It needs no account and runs in your browser, so your text never leaves your device.</p></details>
+  <details class="raise"><summary>Can I use it offline?</summary><p>Yes. Install it from your browser menu. After the first visit it loads offline, but fonts you have not used yet need a connection.</p></details>
+</section>
+<footer><nav aria-label="More tools"><a href="./">3D Text Maker</a><a href="3d-name-maker.html">3D Name Maker</a><a href="3d-logo-generator.html">3D Logo Generator</a></nav>Made by <a href="https://wondermayank.in" rel="noopener">wondermayank</a> &middot; wondermayank.in</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/intro.js@7.2.0/minified/intro.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# 3D Text & Logo Maker
+> Free browser-based tool by wondermayank (https://wondermayank.in) to type a name, extrude it into 3D, choose font, colour and material, and export a GLB model. No sign-up, runs fully on the device.
+
+URL: https://3d.wondermayank.in/3d-text/
+
+## Features
+- Extruded 3D text with adjustable depth, bevel and smoothness
+- 12 fonts (Google Fonts via opentype.js), italic, letter and line spacing, SVG logo upload
+- Materials: matte, glossy, metal, gold, glass, neon, marble, wood, toon, wireframe
+- Custom colours, auto-spin preview
+- Gradient, base plate, ground shadow, light controls
+- Export GLB, STL, OBJ and PNG (1x-4x, transparent or solid)
+- Share links and saved designs
+- Installable PWA, works offline after first visit
+
+## Pages
+- https://3d.wondermayank.in/3d-text/ : the tool, guided tour and FAQ
+- https://3d.wondermayank.in/3d-text/3d-name-maker.html : 3D name maker
+- https://3d.wondermayank.in/3d-text/3d-logo-generator.html : 3D logo generator (SVG upload)
