@@ -886,12 +886,43 @@ function pickBody(uv) {
   return null;
 }
 
-/* Pick a point on a horizontal plane at given y for throwing */
-function getPlanePoint(uv, y = 3) {
+/* ── Plane helpers ──────────────────────────────────────────────────── */
+
+/* Horizontal floor plane at y — used for throw-start spawn point */
+function getFloorPoint(uv, y = 0) {
   raycaster.setFromCamera(uv, camera);
   const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -y);
   const pt = new THREE.Vector3();
-  raycaster.ray.intersectPlane(plane, pt);
+  if (!raycaster.ray.intersectPlane(plane, pt)) {
+    // fallback: project along ray to a fixed depth
+    pt.copy(raycaster.ray.origin).addScaledVector(raycaster.ray.direction, 10);
+  }
+  return pt;
+}
+
+/*
+ * Camera-facing plane at a world anchor position.
+ * The plane's normal points straight toward the camera, so dragging
+ * the mouse in ANY direction (including up/down) moves the object in
+ * full 3-D — not just along the floor.
+ */
+function getDragPoint(uv, anchorWorld) {
+  raycaster.setFromCamera(uv, camera);
+
+  // Normal = unit vector from anchor toward camera
+  const toCamera = new THREE.Vector3()
+    .subVectors(camera.position, anchorWorld)
+    .normalize();
+
+  // Fallback: if anchor is behind camera, just use camera-forward plane
+  if (toCamera.lengthSq() < 0.0001) toCamera.set(0, 0, 1);
+
+  const plane = new THREE.Plane(toCamera, -toCamera.dot(anchorWorld));
+  const pt = new THREE.Vector3();
+  if (!raycaster.ray.intersectPlane(plane, pt)) {
+    // Should rarely happen; fall back to fixed distance along ray
+    pt.copy(raycaster.ray.origin).addScaledVector(raycaster.ray.direction, 8);
+  }
   return pt;
 }
 
@@ -933,7 +964,8 @@ canvas.addEventListener('pointerdown', e => {
 
   if (currentTool === 'throw') {
     orbit.enabled = false;
-    throwStart = getPlanePoint(pointerDownUV, 3);
+    // For throw: spawn on a ~waist-height floor plane so the arrow has clear aim
+    throwStart = getFloorPoint(pointerDownUV, 1.5);
     throwPointer = { x: throwStart.x, y: throwStart.y, z: throwStart.z };
     throwArrow.position.copy(throwStart);
     throwArrow.visible = true;
@@ -965,7 +997,10 @@ canvas.addEventListener('pointermove', e => {
   const uv = getCanvasUV(e);
 
   if (currentTool === 'throw') {
-    const pt = getPlanePoint(uv, 3);
+    // Throw drag: use camera-facing plane anchored at throwStart so vertical
+    // mouse movement also changes the throw angle (up = loft, down = flat)
+    const anchor = new THREE.Vector3(throwStart.x, throwStart.y, throwStart.z);
+    const pt = getDragPoint(uv, anchor);
     throwPointer = { x: pt.x, y: pt.y, z: pt.z };
     const dir = new THREE.Vector3(pt.x - throwStart.x, pt.y - throwStart.y, pt.z - throwStart.z);
     const len = dir.length();
@@ -978,9 +1013,19 @@ canvas.addEventListener('pointermove', e => {
   }
 
   if (phys._grab) {
-    const pt = getPlanePoint(uv, phys._grab.kind === 'body' && phys._grab.body
-      ? phys._grab.body.pos.y
-      : (phys._grab.node ? phys._grab.node.pos.y : 2));
+    // Grab drag: camera-facing plane anchored at the grabbed object's current position
+    // → mouse up = object goes up, mouse left = object goes left, etc.
+    let anchor;
+    if (phys._grab.kind === 'body' && phys._grab.body) {
+      const b = phys._grab.body;
+      anchor = new THREE.Vector3(b.pos.x, b.pos.y, b.pos.z);
+    } else if (phys._grab.kind === 'node' && phys._grab.node) {
+      const n = phys._grab.node;
+      anchor = new THREE.Vector3(n.pos.x, n.pos.y, n.pos.z);
+    } else {
+      anchor = new THREE.Vector3(0, 2, 0);
+    }
+    const pt = getDragPoint(uv, anchor);
     phys.moveGrab({ x: pt.x, y: pt.y, z: pt.z });
   }
 }, { passive: true });
@@ -1036,16 +1081,10 @@ canvas.addEventListener('pointerup', e => {
   phys.endGrab();
   orbit.enabled = true;
 
-  // Tap without drag → spawn body at floor under cursor
+  // Tap without drag — no auto-spawn (toolbar buttons / keyboard only)
   if (!pointerMoved && currentTool === 'grab') {
     const uv = getCanvasUV(e);
-    const pt = getPlanePoint(uv, 0);
-    const spawnY = 4 + Math.random() * 1.5;
-    const spawnPt = { x: pt.x, y: spawnY, z: pt.z };
-    // No click through floor
-    if (pt && Math.abs(pt.x) < 11 && Math.abs(pt.z) < 11) {
-      // Don't auto-spawn on tap — only toolbar buttons / keyboard do that
-    }
+    getFloorPoint(uv, 0); // resolved but unused — kept for future click-to-spawn
   }
 }, { passive: true });
 
