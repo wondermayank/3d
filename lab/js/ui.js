@@ -30,10 +30,120 @@ export class LabUI {
     this.theme = storage.getPref('theme', 'light');
     this.soundOn = storage.getPref('sound', true);
     this.photoMode = false;
+    this.minimapOpen = false;
+    this.toastTimer = null;
+    this.tourStep = 0;
 
     this.applyTheme(this.theme);
     this.applySound(this.soundOn);
     this.bindButtons();
+  }
+
+  showToast(msg, duration = 2400) {
+    const el = document.getElementById('toast-pill');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    if (this.toastTimer) clearTimeout(this.toastTimer);
+    this.toastTimer = setTimeout(() => el.classList.add('hidden'), duration);
+  }
+
+  toggleMinimap() {
+    this.minimapOpen = !this.minimapOpen;
+    document.getElementById('minimap-box')?.classList.toggle('hidden', !this.minimapOpen);
+    document.getElementById('btn-minimap')?.classList.toggle('active', this.minimapOpen);
+    labAudio.click();
+  }
+
+  renderMinimap(playerPos, yaw) {
+    if (!this.minimapOpen) return;
+    const c = document.getElementById('minimap-canvas');
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    const W = c.width, H = c.height;
+    const isDark = this.theme === 'dark';
+
+    ctx.fillStyle = isDark ? '#111318' : '#F4F5F7';
+    ctx.fillRect(0, 0, W, H);
+
+    // Room bounds: X [-12, 12], Z [-9, 9]
+    const toX = (x) => ((x + 12) / 24) * (W - 16) + 8;
+    const toY = (z) => ((z + 9) / 18) * (H - 16) + 8;
+
+    ctx.strokeStyle = isDark ? '#2E3340' : '#CBD0DA';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(8, 8, W - 16, H - 16);
+
+    // Draw all 10 stations
+    for (const z of ZONE_DEFS) {
+      const grp = this.sceneMgr.stationGroups.get(z.id);
+      const sx = toX(grp ? grp.position.x : z.pos.x);
+      const sy = toY(grp ? grp.position.z : z.pos.z);
+      ctx.fillStyle = z.id === 'chemistry' ? '#573AFC' : (isDark ? '#64748B' : '#475569');
+      ctx.beginPath();
+      ctx.arc(sx, sy, z.id === 'chemistry' ? 5 : 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Draw player arrow
+    const px = toX(playerPos.x);
+    const py = toY(playerPos.z);
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.rotate(-yaw);
+    ctx.fillStyle = '#573AFC';
+    ctx.beginPath();
+    ctx.moveTo(0, -7);
+    ctx.lineTo(5, 5);
+    ctx.lineTo(0, 2);
+    ctx.lineTo(-5, 5);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    const posEl = document.getElementById('minimap-pos');
+    if (posEl) posEl.textContent = `${playerPos.x.toFixed(0)}, ${playerPos.z.toFixed(0)}`;
+  }
+
+  startTour(force = false) {
+    if (!force && storage.getPref('tour_done', false)) return;
+    const steps = [
+      { title: '1. Walk Around the Lab', desc: 'Click the 3D viewport to look around and move with WASD (or the touch joystick on mobile).' },
+      { title: '2. Approach Chemistry Table', desc: 'Walk to the center Chemistry Table and press E (or click it) to open the Mixing Lab.' },
+      { title: '3. Mix HCl + NaHCO₃ or Pour in 3D', desc: 'Grab any labeled reagent bottle with F and press E near the beaker to pour, or click Mix & React!' },
+      { title: '4. Toggle Anti-Gravity (G)', desc: 'Press G anytime to toggle Zero-G and watch glassware and liquid droplets float across the room.' },
+    ];
+    this.tourStep = 0;
+    const card = document.getElementById('tour-card');
+    if (!card) return;
+
+    const showStep = () => {
+      const s = steps[this.tourStep];
+      document.getElementById('tour-step-badge').textContent = `STEP ${this.tourStep + 1}/4`;
+      document.getElementById('tour-title').textContent = s.title;
+      document.getElementById('tour-desc').textContent = s.desc;
+      document.getElementById('tour-progress').textContent = `${this.tourStep + 1} of 4`;
+      document.getElementById('tour-next').textContent = this.tourStep === 3 ? 'Finish ✓' : 'Next →';
+      card.classList.remove('hidden');
+    };
+
+    const finish = () => {
+      card.classList.add('hidden');
+      storage.setPref('tour_done', true);
+    };
+
+    document.getElementById('tour-skip').onclick = finish;
+    document.getElementById('tour-next').onclick = () => {
+      labAudio.click();
+      if (this.tourStep < 3) {
+        this.tourStep++;
+        showStep();
+      } else {
+        finish();
+        this.showToast('Tour complete! Press M anytime for the Lab Map.');
+      }
+    };
+    showStep();
   }
 
   isOpen() {
@@ -84,6 +194,7 @@ export class LabUI {
     });
 
     document.getElementById('btn-gravity-toggle').onclick = () => this.gravityCtrl.toggleAntiGravity();
+    document.getElementById('btn-minimap').onclick = () => this.toggleMinimap();
     document.getElementById('gravity-pill').onclick = () => this.openPanel('gravity');
     document.getElementById('btn-camera-mode').onclick = () => this.controls.toggleCameraMode();
     document.getElementById('btn-sound').onclick = () => this.applySound(!this.soundOn);
@@ -195,7 +306,7 @@ export class LabUI {
     else if (id === 'space') this.zones.renderSpace(this.panelBody);
     else if (id === 'gravity') this.gravityCtrl.renderConsole(this.panelBody);
     else if (id === 'notebook') this.notebook.renderPanel(this.panelBody);
-    else if (id === 'settings') this.extras.renderSettingsAndExtras(this.panelBody, () => this.setPhotoMode(true));
+    else if (id === 'settings') this.extras.renderSettingsAndExtras(this.panelBody, () => this.setPhotoMode(true), () => { this.closeAll(); this.startTour(true); });
     else if (id === 'zones') this.renderZoneJump(this.panelBody);
   }
 

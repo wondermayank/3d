@@ -23,10 +23,11 @@ async function boot() {
 
   try {
     statusEl.textContent = 'Loading scientific datasets…';
-    const [elements, compounds, reactions, chapters, equipment] = await Promise.all([
+    const [elements, compounds, reactions, chemRef, chapters, equipment] = await Promise.all([
       loadJSON('./data/elements.json'),
       loadJSON('./data/compounds.json'),
       loadJSON('./data/reactions.json'),
+      loadJSON('./data/chemistry_ref.json'),
       loadJSON('./data/book.json'),
       loadJSON('./data/equipment.json'),
     ]);
@@ -44,10 +45,11 @@ async function boot() {
 
     const gravityCtrl = new GravityController(physics, sceneMgr, (ctrl) => {
       ui?.updateGravityHUD(ctrl);
+      ui?.showToast(ctrl.antiGravity ? 'Anti-Gravity Enabled (Zero-G)' : `Gravity: ${ctrl.getPresetLabel()}`);
     });
 
-    const chemLab = new ChemistryLab(elements, compounds, reactions, sceneMgr, () => {
-      // Optional hook when reaction logs
+    const chemLab = new ChemistryLab(elements, compounds, reactions, chemRef, sceneMgr, (entry) => {
+      ui?.showToast(`Reaction: ${entry.type.toUpperCase()}`);
     });
 
     const periodic = new PeriodicExplorer(elements, (symbol) => {
@@ -96,9 +98,29 @@ async function boot() {
       onOpenZone: (zoneId) => ui?.openZone(zoneId),
       onSelectElement: (num) => {
         periodic.selectElement(num);
+        const el = elements.find(x => x.number === num);
+        if (el) ui?.showToast(`Explored ${el.name} (${el.symbol})`);
         ui?.openModal('periodic');
       },
       onToggleGravity: () => gravityCtrl.toggleAntiGravity(),
+      onToggleMinimap: () => ui?.toggleMinimap(),
+      onPourBottle: (chemId, bottleMesh) => {
+        chemLab.addIngredient(chemId, 25, 'mL');
+        sceneMgr.triggerChemAction('pour');
+        const res = chemLab.evaluateReaction();
+        if (res.ok) {
+          chemLab.lastResult = res;
+          sceneMgr.setChemistryColor(res.rxn.observations.colorAfter, chemLab.temperatureC >= 180);
+          sceneMgr.triggerParticleBurst(res.rxn.observations.colorAfter || '#573AFC', { x: 0, y: 1.4, z: 0.5 });
+          ui?.showToast(`Poured ${chemId} → ${res.rxn.type.toUpperCase()}!`);
+        } else {
+          ui?.showToast(`Poured ${chemId} into beaker`);
+        }
+        if (bottleMesh) {
+          bottleMesh.rotation.z = 0.6;
+          setTimeout(() => { bottleMesh.rotation.z = 0; }, 350);
+        }
+      },
       onModeChange: (m) => ui?.updateModeHUD(m),
       onFirstAction: () => ui?.fadeHintBar(),
     });
@@ -111,6 +133,7 @@ async function boot() {
     });
     ui.updateGravityHUD(gravityCtrl);
     ui.updateModeHUD(controls.mode);
+    ui.startTour(false);
 
     window.addEventListener('resize', () => sceneMgr.resize());
 
@@ -129,6 +152,7 @@ async function boot() {
 
       const localPhysG = Math.abs(physics.effectiveGravityAt(-7.5, -2.5));
       sceneMgr.animate(now * 0.001, physics.timeScale, localPhysG);
+      ui.renderMinimap(controls.playerPos, controls.yaw);
 
       simTimer += dt;
       if (simTimer >= 0.032) {

@@ -43,7 +43,9 @@ export class LabZones {
     };
 
     // Zone 7 Reaction Observation state
-    this.obsPreset = 'combustion';
+    this.obsPreset = 'h2pop';
+    this.obsIntensity = 1.5;
+    this.obsShake = true;
     this.obsStats = { tempC: 850, pressureAtm: 2.8, energyKJ: 890, waveSpeed: 420 };
 
     // Zone 8 Biology state
@@ -286,15 +288,30 @@ export class LabZones {
     };
   }
 
-  // --- ZONE 7: REACTION OBSERVATION CHAMBER (Safe Visual-Only) ---
+  // --- ZONE 7: REACTION OBSERVATION CHAMBER (Safe Visual-Only Blast & Shockwave) ---
   renderReactionChamber(container) {
     const presets = {
-      combustion: { name: 'Clean Methane Flame', color: '#3B82F6', tempC: 950, pres: 1.6, energy: 890, wave: 360, note: 'Steady blue thermal convection inside sealed glass.' },
-      gas: { name: 'Rapid CO2 Effervescence', color: '#10B981', tempC: 35, pres: 3.4, energy: 18, wave: 345, note: 'Pressurized gas expansion pulse without combustion.' },
-      precipitate: { name: 'Golden Rain Crystallization', color: '#FACC15', tempC: 25, pres: 1.0, energy: 46, wave: 340, note: 'Instant color & crystal nucleation wave.' },
-      plasma: { name: 'Argon Plasma Discharge', color: '#573AFC', tempC: 1400, pres: 0.4, energy: 420, wave: 520, note: 'Low-pressure electrical discharge shockwave ring.' },
+      h2pop: { name: 'H₂ + O₂ Squeaky-Pop', color: '#3B82F6', tempC: 1150, pres: 3.8, energy: 572, wave: 485, note: 'Safe micro-scale hydrogen ignition pop inside sealed glass.' },
+      foam: { name: 'Elephant Toothpaste Surge', color: '#10B981', tempC: 72, pres: 2.9, energy: 196, wave: 345, note: 'Rapid KI-catalyzed O₂ gas expansion from dilute H₂O₂.' },
+      co2burst: { name: 'Compressed CO₂ Burst', color: '#573AFC', tempC: 18, pres: 5.4, energy: 42, wave: 340, note: 'Non-combustible physical pressure-wave release.' },
+      naflash: { name: 'Sodium + Water Flash', color: '#FACC15', tempC: 920, pres: 3.2, energy: 368, wave: 440, note: 'Tiny rice-grain alkali metal rapid hydrogen flash behind safety shield.' },
+      precipitate: { name: 'Golden Rain Pulse', color: '#F59E0B', tempC: 25, pres: 1.0, energy: 46, wave: 335, note: 'Instant color & PbI₂ crystal nucleation wave.' },
+      plasma: { name: 'Argon Plasma Discharge', color: '#EC4899', tempC: 1450, pres: 0.5, energy: 420, wave: 540, note: 'Low-pressure electrical discharge shockwave ring.' },
     };
-    const cur = presets[this.obsPreset];
+    const cur = presets[this.obsPreset] || presets.h2pop;
+    const peakPres = (cur.pres * this.obsIntensity).toFixed(1);
+    const overpressureKpa = Math.max(0, Math.round((cur.pres * this.obsIntensity - 1) * 101.3));
+    const decibels = Math.min(145, Math.round(92 + 14 * Math.log10(Math.max(1, overpressureKpa))));
+
+    // Blast Radius / Overpressure Decay SVG Graph (0.5m to 5.0m)
+    let wavePts = '';
+    for (let i = 0; i <= 10; i++) {
+      const r = 0.5 + i * 0.45;
+      const x = 20 + i * 21;
+      const pDecay = overpressureKpa / (r * r);
+      const y = 85 - Math.min(72, pDecay * 0.35);
+      wavePts += `${x},${y.toFixed(1)} `;
+    }
 
     // Flat discrete 5x5 thermal heat-map grid (ZERO gradients)
     const heatCells = [];
@@ -309,22 +326,38 @@ export class LabZones {
     container.innerHTML = `
       <div class="card">
         <span class="tag tag-success">Safe Visual-Only Sealed Chamber</span>
-        <strong>Select Observation Scenario</strong>
+        <strong>Select Rapid Reaction / Blast Scenario</strong>
         <div class="grid-2">
           ${Object.entries(presets).map(([k, v]) => `
             <button class="btn btn-sm ${this.obsPreset === k ? 'btn-primary' : ''}" data-obs="${k}">${v.name}</button>
           `).join('')}
         </div>
-        <button id="obs-trigger" class="btn btn-primary">Trigger Virtual Shockwave &amp; Pulse</button>
+        <label class="label"><span>Simulated Pulse Intensity</span><span>${this.obsIntensity.toFixed(1)}x</span></label>
+        <input id="obs-int" type="range" min="0.8" max="3.0" step="0.2" value="${this.obsIntensity}" />
+        <label class="row" style="font-size:12px;cursor:pointer;">
+          <input id="obs-shake" type="checkbox" ${this.obsShake ? 'checked' : ''} />
+          <span>Camera Shockwave Shake &amp; Chain-Reaction Push</span>
+        </label>
+        <div class="grid-2">
+          <button id="obs-trigger" class="btn btn-primary">Trigger Blast</button>
+          <button id="obs-slowmo" class="btn">0.1x Slow-Mo Blast</button>
+        </div>
       </div>
       <div class="card">
-        <strong>Chamber Sensors</strong>
+        <strong>Chamber Sensors &amp; Shockwave Decay</strong>
         <div class="grid-2">
-          <div class="tag">Peak Temp: ${cur.tempC} °C</div>
-          <div class="tag">Pressure Peak: ${cur.pres} atm</div>
-          <div class="tag">Energy Release: ${cur.energy} kJ</div>
+          <div class="tag">Peak Temp: ${Math.round(cur.tempC * (0.7 + this.obsIntensity * 0.25))} °C</div>
+          <div class="tag">Peak: ${peakPres} atm (${overpressureKpa} kPa)</div>
+          <div class="tag">Acoustic Peak: ~${decibels} dB</div>
           <div class="tag">Wave Speed: ${cur.wave} m/s</div>
         </div>
+        <svg viewBox="0 0 250 100" width="100%" height="95" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;">
+          <line x1="20" y1="85" x2="235" y2="85" stroke="var(--border-strong)" stroke-width="1.5"/>
+          <line x1="20" y1="10" x2="20" y2="85" stroke="var(--border-strong)" stroke-width="1.5"/>
+          <polyline fill="none" stroke="#EF4444" stroke-width="2.5" points="${wavePts.trim()}"/>
+          <text x="24" y="18" font-size="9" fill="var(--text-muted)">Overpressure (kPa)</text>
+          <text x="155" y="96" font-size="9" fill="var(--text-muted)">Distance (0.5–5 m)</text>
+        </svg>
         <p class="muted">${cur.note}</p>
       </div>
       <div class="card">
@@ -339,9 +372,20 @@ export class LabZones {
         this.renderReactionChamber(container);
       };
     });
+    container.querySelector('#obs-int').oninput = (e) => {
+      this.obsIntensity = Number(e.target.value);
+      this.renderReactionChamber(container);
+    };
+    container.querySelector('#obs-shake').onchange = (e) => {
+      this.obsShake = e.target.checked;
+    };
     container.querySelector('#obs-trigger').onclick = () => {
-      this.sceneMgr?.triggerReactionPulse(cur.color, 1.75);
-      labAudio.reaction(true);
+      this.sceneMgr?.triggerChamberBlast(cur.color, this.obsIntensity, this.obsShake, false);
+      labAudio.blast(this.obsIntensity);
+    };
+    container.querySelector('#obs-slowmo').onclick = () => {
+      this.sceneMgr?.triggerChamberBlast(cur.color, this.obsIntensity, this.obsShake, true);
+      labAudio.blast(this.obsIntensity);
     };
   }
 

@@ -440,7 +440,7 @@ export class LabScene {
     stirPlate.position.set(0, 1.025, 0);
     group.add(stirPlate);
 
-    // Labeled Reagent Bottles along the back of the Chemistry Table (from Maroon Titration assets)
+    // Labeled Reagent Bottles along the back of the Chemistry Table (grabbable F & pourable E)
     const labelSpecs = [
       ['HCl', './assets/labels/HCl.png', '#E2E8F0'],
       ['NaOH', './assets/labels/NaOH.png', '#CBD5E1'],
@@ -457,12 +457,24 @@ export class LabScene {
         new THREE.CylinderGeometry(0.065, 0.065, 0.22, 14),
         [new THREE.MeshBasicMaterial({ map: tex }), this.mat(col), this.mat(col)]
       );
-      btl.position.set(-1.35 + idx * 0.44, 1.11, -0.68);
+      btl.position.set(-1.35 + idx * 0.44, 1.11, -0.18);
       const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.05, 10), this.mat('#573AFC'));
       cap.position.y = 0.13;
       btl.add(cap);
-      this.tagInteractable(btl, { zoneId: 'chemistry', label: `Reagent Bottle: ${chemId} · E mix` });
-      group.add(btl);
+      this.scene.add(btl);
+      this.tagInteractable(btl, {
+        grabbable: true,
+        chemId,
+        zoneId: 'chemistry',
+        label: `Reagent ${chemId} · F grab & pour into beaker`,
+      });
+      this.physics.addDynamicObject(btl, {
+        shape: 'cylinder',
+        halfExtents: { x: 0.065, y: 0.11, z: 0.065 },
+        radius: 0.065,
+        mass: 0.22,
+        tableZone: 'chemistry',
+      });
     });
 
     // Erlenmeyer Flask
@@ -806,17 +818,92 @@ export class LabScene {
     this.tagInteractable(ped, { zoneId: 'reaction', label: 'Press E · Open Reaction Observation Chamber' });
     this.tagInteractable(shield, { zoneId: 'reaction', label: 'Press E · Open Reaction Observation Chamber' });
     this.registerStation('reaction', group);
+
+    // Loose Chain-Reaction Domino Cylinders near the chamber for Blast Impulse demo
+    for (let i = 0; i < 3; i++) {
+      const domino = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.07, 0.07, 0.34, 12),
+        this.mat(['#573AFC', '#0EA5E9', '#10B981'][i])
+      );
+      domino.position.set(5.95, 0.18, -0.3 + i * 0.5);
+      this.scene.add(domino);
+      this.tagInteractable(domino, { grabbable: true, label: 'Shockwave Test Cylinder · F grab' });
+      this.physics.addDynamicObject(domino, {
+        shape: 'cylinder', halfExtents: { x: 0.07, y: 0.17, z: 0.07 }, radius: 0.07, mass: 0.2,
+      });
+    }
   }
 
   triggerReactionPulse(color = '#EF4444', scalePeak = 1.6) {
+    this.triggerChamberBlast(color, scalePeak / 1.4, false, false);
+  }
+
+  triggerChamberBlast(color = '#EF4444', intensity = 1.5, shakeCam = true, slowMo = false) {
     if (!this.reactionMesh || !this.shockwaveRing) return;
+    const grp = this.stationGroups.get('reaction');
+    const worldCenter = grp
+      ? { x: grp.position.x, y: 1.45, z: grp.position.z }
+      : { x: 7.5, y: 1.45, z: 0.2 };
+
+    if (slowMo) {
+      this.physics.setTimeScale(0.1);
+      gsap.globalTimeline.timeScale(0.2);
+      setTimeout(() => {
+        this.physics.setTimeScale(1.0);
+        gsap.globalTimeline.timeScale(1.0);
+      }, 2200);
+    }
+
+    // Physical Rapier shockwave push on nearby loose objects (domino cylinders/beakers)
+    this.physics.applyRadialBlast(worldCenter, 4.2, 1.4 * intensity);
+
     this.reactionMesh.material.color.set(color);
-    gsap.fromTo(this.reactionMesh.scale, { x: 0.7, y: 0.7, z: 0.7 }, { x: scalePeak, y: scalePeak, z: scalePeak, duration: 0.35, yoyo: true, repeat: 1 });
+    const peak = 1.2 + intensity * 0.65;
+    gsap.fromTo(this.reactionMesh.scale, { x: 0.65, y: 0.65, z: 0.65 }, { x: peak, y: peak, z: peak, duration: 0.28, yoyo: true, repeat: 1 });
+
+    // Expanding horizontal shockwave ring
     this.shockwaveRing.visible = true;
-    gsap.fromTo(this.shockwaveRing.scale, { x: 0.4, y: 0.4, z: 1 }, {
-      x: 2.8, y: 2.8, z: 1, duration: 0.7, ease: 'power2.out',
+    this.shockwaveRing.material.color.set(color);
+    gsap.fromTo(this.shockwaveRing.scale, { x: 0.35, y: 0.35, z: 1 }, {
+      x: 1.9 + intensity * 0.9, y: 1.9 + intensity * 0.9, z: 1, duration: 0.55, ease: 'power2.out',
       onComplete: () => { this.shockwaveRing.visible = false; }
     });
+
+    // Expanding pressure-wave sphere inside sealed glass shield
+    if (grp) {
+      const waveSphere = new THREE.Mesh(
+        new THREE.SphereGeometry(0.24, 14, 14),
+        new THREE.MeshBasicMaterial({ color, wireframe: true })
+      );
+      waveSphere.position.set(0, 1.45, 0);
+      grp.add(waveSphere);
+      gsap.to(waveSphere.scale, {
+        x: 3.2 + intensity, y: 3.2 + intensity, z: 3.2 + intensity,
+        duration: 0.5, ease: 'power2.out',
+        onComplete: () => grp.remove(waveSphere),
+      });
+    }
+
+    // Pulse discrete thermal heat-map tiles from center outward
+    for (const ht of this.heatTiles) {
+      const origCol = ht.dist < 1 ? '#EF4444' : ht.dist < 1.8 ? '#FACC15' : ht.dist < 2.5 ? '#10B981' : '#3B82F6';
+      ht.tile.material.color.set(ht.dist < 1.9 ? '#EF4444' : '#FACC15');
+      setTimeout(() => ht.tile.material.color.set(origCol), 450 + ht.dist * 90);
+    }
+
+    // Radial flat-color particle burst inside sealed chamber
+    this.triggerParticleBurst(color, worldCenter);
+
+    // Optional gentle camera shake
+    if (shakeCam) {
+      const cam = this.camera;
+      gsap.fromTo(cam.position, { y: cam.position.y }, {
+        y: cam.position.y + 0.04 * intensity,
+        duration: 0.06,
+        yoyo: true,
+        repeat: 4,
+      });
+    }
   }
 
   buildBiologyCorner() {

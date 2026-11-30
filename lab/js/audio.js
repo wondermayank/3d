@@ -71,6 +71,22 @@ class LabAudio {
     osc.start();
     osc.stop(ctx.currentTime + 0.28);
   }
+
+  blast(intensity = 1.0) {
+    const ctx = this.ensureCtx();
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(160, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(38, ctx.currentTime + 0.35);
+    gain.gain.setValueAtTime(Math.min(0.18, 0.08 * intensity), ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.38);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.4);
+  }
 }
 
 export const labAudio = new LabAudio();

@@ -146,6 +146,31 @@ export class LabPhysics {
     this.timeScale = scale;
   }
 
+  applyRadialBlast(origin, radius = 4.2, strength = 2.2) {
+    for (const item of this.dynamicBodies) {
+      if (item === this.grabbedItem) continue;
+      const p = item.body.translation();
+      const dx = p.x - origin.x;
+      const dy = (p.y - origin.y) + 0.35;
+      const dz = p.z - origin.z;
+      const dist = Math.hypot(dx, dy, dz);
+      if (dist > 0.05 && dist < radius) {
+        const falloff = (1 - dist / radius) * strength * item.body.mass();
+        item.body.wakeUp();
+        item.body.applyImpulse({
+          x: (dx / dist) * falloff,
+          y: Math.max(0.2, (dy / dist) * falloff * 0.7),
+          z: (dz / dist) * falloff,
+        }, true);
+        item.body.applyTorqueImpulse({
+          x: (Math.random() - 0.5) * 0.12,
+          y: (Math.random() - 0.5) * 0.12,
+          z: (Math.random() - 0.5) * 0.12,
+        }, true);
+      }
+    }
+  }
+
   grab(record) {
     if (!record) return;
     this.grabbedItem = record;

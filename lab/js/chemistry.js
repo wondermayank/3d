@@ -12,10 +12,11 @@ const CPK_COLORS = {
 };
 
 export class ChemistryLab {
-  constructor(elements, compounds, reactions, sceneMgr, onReactionLogged) {
+  constructor(elements, compounds, reactions, chemRef, sceneMgr, onReactionLogged) {
     this.elements = elements;
     this.compounds = compounds;
     this.reactions = reactions;
+    this.chemRef = chemRef;
     this.sceneMgr = sceneMgr;
     this.onReactionLogged = onReactionLogged;
 
@@ -28,7 +29,13 @@ export class ChemistryLab {
     this.catalyst = 'none';
     this.speedMult = 1.0;
     this.viewerMode = 'ball-stick'; // 'ball-stick' | 'space-filling'
-    this.chemTab = 'mix'; // 'mix' | 'titration' | 'spectra'
+    this.chemTab = 'mix'; // 'mix' | 'titration' | 'spectra' | 'ref'
+    this.searchQuery = '';
+    this.refSubTab = 'solubility';
+    this.solCation = 'Pb2+';
+    this.solAnion = 'I-';
+    this.cellAnode = 'Zn';
+    this.cellCathode = 'Cu';
     this.selectedMoleculeId = 'H2O';
     this.lastResult = null;
     this.history = [];
@@ -441,8 +448,9 @@ export class ChemistryLab {
     container.innerHTML = `
       <div class="tabs">
         <button class="tab-btn" data-chem-tab="mix">Mix &amp; React</button>
-        <button class="tab-btn active" data-chem-tab="titration">Titration Lab</button>
-        <button class="tab-btn" data-chem-tab="spectra">Flame &amp; Spectra</button>
+        <button class="tab-btn active" data-chem-tab="titration">Titration</button>
+        <button class="tab-btn" data-chem-tab="spectra">Spectra</button>
+        <button class="tab-btn" data-chem-tab="ref">Reference DB</button>
       </div>
       <div class="card">
         <div class="row between">
@@ -527,8 +535,9 @@ export class ChemistryLab {
     container.innerHTML = `
       <div class="tabs">
         <button class="tab-btn" data-chem-tab="mix">Mix &amp; React</button>
-        <button class="tab-btn" data-chem-tab="titration">Titration Lab</button>
-        <button class="tab-btn active" data-chem-tab="spectra">Flame &amp; Spectra</button>
+        <button class="tab-btn" data-chem-tab="titration">Titration</button>
+        <button class="tab-btn active" data-chem-tab="spectra">Spectra</button>
+        <button class="tab-btn" data-chem-tab="ref">Reference DB</button>
       </div>
       <div class="card">
         <strong>Atomic Emission Flame Test (Bunsen Burner ON)</strong>
@@ -558,6 +567,156 @@ export class ChemistryLab {
     });
   }
 
+  getCompatibleReactants() {
+    const activeIds = this.slots.map(s => s.id);
+    if (activeIds.length === 0) return [];
+    const hints = new Set();
+    for (const r of this.reactions) {
+      const reqs = r.reactants.map(x => x.id);
+      if (activeIds.some(id => reqs.includes(id))) {
+        for (const id of reqs) {
+          if (!activeIds.includes(id)) hints.add(id);
+        }
+      }
+    }
+    return [...hints].slice(0, 8);
+  }
+
+  renderReferenceTab(container) {
+    const ref = this.chemRef || {};
+    const sol = ref.solubility || { cations: [], anions: [], insolubleMap: {} };
+    const pkas = ref.pkaTable || [];
+    const pots = ref.electrodePotentials || [];
+    const orgs = ref.organicGroups || [];
+
+    const pairKey = `${this.solCation}|${this.solAnion}`;
+    const precip = sol.insolubleMap?.[pairKey];
+    const anionRule = sol.anions?.find(a => a.ion === this.solAnion)?.rule || '';
+
+    const anodeObj = pots.find(p => p.id === this.cellAnode) || { id: 'Zn', half: 'Zn²⁺ + 2e⁻ → Zn', e0: -0.76 };
+    const cathodeObj = pots.find(p => p.id === this.cellCathode) || { id: 'Cu', half: 'Cu²⁺ + 2e⁻ → Cu', e0: 0.34 };
+    const eCell = Number((cathodeObj.e0 - anodeObj.e0).toFixed(2));
+
+    container.innerHTML = `
+      <div class="tabs">
+        <button class="tab-btn" data-chem-tab="mix">Mix &amp; React</button>
+        <button class="tab-btn" data-chem-tab="titration">Titration</button>
+        <button class="tab-btn" data-chem-tab="spectra">Spectra</button>
+        <button class="tab-btn active" data-chem-tab="ref">Reference DB</button>
+      </div>
+
+      <div class="tabs">
+        ${[
+          ['solubility', 'Solubility'],
+          ['galvanic', 'Galvanic E°'],
+          ['pka', 'pKa Table'],
+          ['organic', 'Organic & Isomers'],
+        ].map(([id, lbl]) => `<button class="tab-btn ${this.refSubTab === id ? 'active' : ''}" data-ref-sub="${id}">${lbl}</button>`).join('')}
+      </div>
+
+      ${this.refSubTab === 'solubility' ? `
+        <div class="card">
+          <strong>Solubility Rules Matrix</strong>
+          <div class="grid-2">
+            <div>
+              <label class="label"><span>Cation (+)</span></label>
+              <select id="ref-cat" class="select">
+                ${sol.cations.map(c => `<option value="${c}" ${this.solCation === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="label"><span>Anion (-)</span></label>
+              <select id="ref-an" class="select">
+                ${sol.anions.map(a => `<option value="${a.ion}" ${this.solAnion === a.ion ? 'selected' : ''}>${a.ion}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="row between">
+            <span class="tag ${precip ? 'tag-warn' : 'tag-success'}">
+              ${precip ? `Insoluble Precipitate: ${precip.formula}(s)` : 'Soluble Aqueous Ions (aq)'}
+            </span>
+            ${precip ? `<span style="width:18px;height:18px;border-radius:4px;background:${precip.color};border:1px solid var(--border-strong);"></span>` : ''}
+          </div>
+          <p class="muted">${precip ? precip.note : 'No precipitate forms under standard aqueous conditions.'} (${anionRule})</p>
+        </div>
+      ` : ''}
+
+      ${this.refSubTab === 'galvanic' ? `
+        <div class="card">
+          <strong>Galvanic Cell Battery Calculator (E°cell)</strong>
+          <div class="grid-2">
+            <div>
+              <label class="label"><span>Anode (Oxidation)</span></label>
+              <select id="ref-anode" class="select">
+                ${pots.map(p => `<option value="${p.id}" ${this.cellAnode === p.id ? 'selected' : ''}>${p.id} (${p.e0 >= 0 ? '+' : ''}${p.e0} V)</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="label"><span>Cathode (Reduction)</span></label>
+              <select id="ref-cathode" class="select">
+                ${pots.map(p => `<option value="${p.id}" ${this.cellCathode === p.id ? 'selected' : ''}>${p.id} (${p.e0 >= 0 ? '+' : ''}${p.e0} V)</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="tag ${eCell > 0 ? 'tag-success' : 'tag-warn'}">
+            E°cell = ${eCell >= 0 ? '+' : ''}${eCell} V · ${eCell > 0 ? 'Spontaneous Battery' : 'Non-spontaneous (Needs external voltage)'}
+          </div>
+          <p class="muted">${this.cellAnode} | ${this.cellAnode}ⁿ⁺ || ${this.cellCathode}ⁿ⁺ | ${this.cellCathode}</p>
+        </div>
+      ` : ''}
+
+      ${this.refSubTab === 'pka' ? `
+        <div class="card">
+          <strong>Acid-Base Strength &amp; pKa Table</strong>
+          ${pkas.map(p => `
+            <div class="row between" style="font-size:12px;padding:4px 0;border-bottom:1px solid var(--border);">
+              <span><strong>${p.formula}</strong> (${p.name})</span>
+              <span class="tag">pKa ${p.pka}</span>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+
+      ${this.refSubTab === 'organic' ? `
+        <div class="card">
+          <strong>Organic Functional Groups &amp; Isomers</strong>
+          ${orgs.map(o => `
+            <div style="padding:6px 0;border-bottom:1px solid var(--border);">
+              <div class="row between">
+                <strong style="font-size:13px;">${o.name} (${o.suffix})</strong>
+                <button class="btn btn-sm" data-org-mol="${o.molId}">View 3D</button>
+              </div>
+              <div class="muted">${o.group} · ${o.example}</div>
+              <div class="muted">${o.note}</div>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+    `;
+
+    container.querySelectorAll('[data-chem-tab]').forEach(b => {
+      b.onclick = () => { this.chemTab = b.dataset.chemTab; this.renderPanel(container); };
+    });
+    container.querySelectorAll('[data-ref-sub]').forEach(b => {
+      b.onclick = () => { this.refSubTab = b.dataset.refSub; this.renderPanel(container); };
+    });
+    const rCat = container.querySelector('#ref-cat');
+    if (rCat) rCat.onchange = (e) => { this.solCation = e.target.value; this.renderPanel(container); };
+    const rAn = container.querySelector('#ref-an');
+    if (rAn) rAn.onchange = (e) => { this.solAnion = e.target.value; this.renderPanel(container); };
+    const rAno = container.querySelector('#ref-anode');
+    if (rAno) rAno.onchange = (e) => { this.cellAnode = e.target.value; this.renderPanel(container); };
+    const rCath = container.querySelector('#ref-cathode');
+    if (rCath) rCath.onchange = (e) => { this.cellCathode = e.target.value; this.renderPanel(container); };
+    container.querySelectorAll('[data-org-mol]').forEach(b => {
+      b.onclick = () => {
+        this.selectedMoleculeId = b.dataset.orgMol;
+        this.chemTab = 'mix';
+        this.renderPanel(container);
+      };
+    });
+  }
+
   renderPanel(container) {
     if (this.chemTab === 'titration') {
       this.renderTitrationTab(container);
@@ -565,6 +724,10 @@ export class ChemistryLab {
     }
     if (this.chemTab === 'spectra') {
       this.renderSpectraTab(container);
+      return;
+    }
+    if (this.chemTab === 'ref') {
+      this.renderReferenceTab(container);
       return;
     }
     const livePH = this.lastResult?.ok ? this.lastResult.finalPH : this.computeLivePH();
@@ -659,12 +822,41 @@ export class ChemistryLab {
     `).join('');
 
     const ions = this.getDissociatedIons();
+    const compatHints = this.getCompatibleReactants();
+
+    // Searchable combobox matches (across 118 elements + 81 compounds)
+    const sq = this.searchQuery.trim().toLowerCase();
+    const searchHits = sq
+      ? [
+          ...this.compounds.filter(c => c.formula.toLowerCase().includes(sq) || c.name.toLowerCase().includes(sq)).map(c => ({ id: c.id, label: `${c.formula} (${c.name})` })),
+          ...this.elements.filter(e => e.symbol.toLowerCase().includes(sq) || e.name.toLowerCase().includes(sq)).map(e => ({ id: e.symbol, label: `${e.symbol} (${e.name})` })),
+        ].slice(0, 8)
+      : [];
+
+    const famousChips = [
+      ['hcl_nahco3', 'Volcano Fizz'],
+      ['pbno3_ki', 'Golden Rain'],
+      ['fe_cuso4', 'Cu Displacement'],
+      ['h2o2_decomp', 'O₂ Foam'],
+      ['h2o_electrolysis', 'Electrolysis'],
+      ['caoh2_co2', 'Limewater CO₂'],
+    ];
 
     container.innerHTML = `
       <div class="tabs">
         <button class="tab-btn active" data-chem-tab="mix">Mix &amp; React</button>
-        <button class="tab-btn" data-chem-tab="titration">Titration Lab</button>
-        <button class="tab-btn" data-chem-tab="spectra">Flame &amp; Spectra</button>
+        <button class="tab-btn" data-chem-tab="titration">Titration</button>
+        <button class="tab-btn" data-chem-tab="spectra">Spectra</button>
+        <button class="tab-btn" data-chem-tab="ref">Reference DB</button>
+      </div>
+
+      <div class="card">
+        <div class="row between">
+          <strong>1-Click Famous Experiments</strong>
+        </div>
+        <div class="row">
+          ${famousChips.map(([rid, lbl]) => `<button class="btn btn-sm" data-famous-rxn="${rid}">${lbl}</button>`).join('')}
+        </div>
       </div>
 
       <div class="card">
@@ -673,12 +865,14 @@ export class ChemistryLab {
           <button id="chem-clear" class="btn btn-sm">Clear</button>
         </div>
         <div class="row">${quickReagents}</div>
+        <input id="chem-search" class="input" placeholder="Search 118 elements & 81 compounds (e.g. Copper, Pb, H2O2)…" value="${this.searchQuery}" />
+        ${searchHits.length ? `<div class="row">${searchHits.map(h => `<button class="btn btn-sm btn-primary" data-search-add="${h.id}">+ ${h.label}</button>`).join('')}</div>` : ''}
         <div class="grid-2">
-          <select id="chem-add-compound" class="select">
+          <select id="chem-add-compound" class="select" aria-label="Add Compound">
             <option value="">+ Add Compound…</option>
             ${compOpts}
           </select>
-          <select id="chem-add-element" class="select">
+          <select id="chem-add-element" class="select" aria-label="Add Element">
             <option value="">+ Add Element (118)…</option>
             ${elOpts}
           </select>
@@ -686,6 +880,7 @@ export class ChemistryLab {
         <div style="display:flex;flex-direction:column;gap:6px;">
           ${slotHTML || '<p class="muted">No ingredients selected.</p>'}
         </div>
+        ${compatHints.length ? `<div class="row"><span class="muted">Pairs well with:</span>${compatHints.map(id => `<button class="btn btn-sm" data-search-add="${id}">+ ${id}</button>`).join('')}</div>` : ''}
         ${ions.length ? `<div class="muted"><strong>Active Ions:</strong> ${ions.join(' · ')}</div>` : ''}
         <div class="row">
           <button id="chem-act-pour" class="btn btn-sm">Pour</button>
@@ -758,6 +953,30 @@ export class ChemistryLab {
     // Wire events
     container.querySelectorAll('[data-chem-tab]').forEach(b => {
       b.onclick = () => { this.chemTab = b.dataset.chemTab; labAudio.click(); this.renderPanel(container); };
+    });
+    container.querySelectorAll('[data-famous-rxn]').forEach(b => {
+      b.onclick = () => {
+        this.loadPreset(b.dataset.famousRxn);
+        this.runExperiment(container, true);
+      };
+    });
+    const searchInp = container.querySelector('#chem-search');
+    if (searchInp) {
+      searchInp.oninput = (e) => {
+        this.searchQuery = e.target.value;
+        this.renderPanel(container);
+        const refocus = container.querySelector('#chem-search');
+        if (refocus) { refocus.focus(); refocus.setSelectionRange(refocus.value.length, refocus.value.length); }
+      };
+    }
+    container.querySelectorAll('[data-search-add]').forEach(b => {
+      b.onclick = () => {
+        this.addIngredient(b.dataset.searchAdd);
+        this.searchQuery = '';
+        this.sceneMgr?.triggerChemAction('pour');
+        labAudio.click();
+        this.renderPanel(container);
+      };
     });
     container.querySelectorAll('[data-quick-reagent]').forEach(b => {
       b.onclick = () => { this.addIngredient(b.dataset.quickReagent, 25, 'mL'); this.sceneMgr?.triggerChemAction('pour'); labAudio.click(); this.renderPanel(container); };

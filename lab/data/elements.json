@@ -16,7 +16,12 @@
     "color": "#2F855A",
     "uses": "Fuel cells, ammonia production, hydrogenation",
     "safety": "Flammable gas; keep away from sparks",
-    "fact": "Makes up ~75% of all normal matter in the universe."
+    "fact": "Makes up ~75% of all normal matter in the universe.",
+    "meltK": 13.99,
+    "boilK": 20.271,
+    "density": 0.08988,
+    "discoveredBy": "Henry Cavendish",
+    "ionizationEnergy": 1312
   },
   {
     "number": 2,
@@ -35,7 +40,12 @@
     "color": "#573AFC",
     "uses": "Cryogenics, MRI cooling, weather balloons",
     "safety": "Inert asphyxiant in confined spaces",
-    "fact": "First discovered in the Sun's spectrum in 1868 before Earth."
+    "fact": "First discovered in the Sun's spectrum in 1868 before Earth.",
+    "meltK": 0.95,
+    "boilK": 4.222,
+    "density": 0.1786,
+    "discoveredBy": "Pierre Janssen",
+    "ionizationEnergy": 2372.3
   },
   {
     "number": 3,
@@ -55,7 +65,12 @@
     "color": "#D64545",
     "uses": "Rechargeable batteries, ceramics, alloys",
     "safety": "Reacts vigorously with water; store under oil",
-    "fact": "Lightest solid element; floats on water while reacting."
+    "fact": "Lightest solid element; floats on water while reacting.",
+    "meltK": 453.65,
+    "boilK": 1603,
+    "density": 0.534,
+    "discoveredBy": "Johan August Arfwedson",
+    "ionizationEnergy": 520.2
   },
   {
     "number": 4,
@@ -75,7 +90,12 @@
     "color": "#D97706",
     "uses": "Aerospace alloys, X-ray windows",
     "safety": "Toxic dust; handle in sealed enclosures",
-    "fact": "Transparent to X-rays due to low atomic number."
+    "fact": "Transparent to X-rays due to low atomic number.",
+    "meltK": 1560,
+    "boilK": 2742,
+    "density": 1.85,
+    "discoveredBy": "Louis Nicolas Vauquelin",
+    "ionizationEnergy": 899.5
   },
   {
     "number": 5,
@@ -95,7 +115,12 @@
     "color": "#0D9488",
     "uses": "Borosilicate lab glass, fiberglass, semiconductors",
     "safety": "Low toxicity in elemental form",
-    "fact": "Borosilicate glass (Pyrex) resists thermal shock."
+    "fact": "Borosilicate glass (Pyrex) resists thermal shock.",
+    "meltK": 2349,
+    "boilK": 4200,
+    "density": 2.08,
+    "discoveredBy": "Joseph Louis Gay-Lussac",
+    "ionizationEnergy": 800.6
   },
   {
     "number": 6,
@@ -115,7 +140,12 @@
     "color": "#2F855A",
     "uses": "Organic molecules, graphite electrodes, steel",
     "safety": "Dust can be a mild irritant",
-    "fact": "Forms nearly 10 million known compounds."
+    "fact": "Forms nearly 10 million known compounds.",
+    "meltK": 3915,
+    "boilK": 3915,
+    "density": 1.821,
+    "discoveredBy": "Ancient Egypt",
+    "ionizationEnergy": 1086.5
   },
   {
     "number": 7,
@@ -135,7 +165,12 @@
     "color": "#2F855A",
     "uses": "Inert atmosphere, fertilizers, liquid cooling",
     "safety": "Liquid nitrogen causes severe frostbite",
-    "fact": "Makes up 78% of Earth's atmosphere."
+    "fact": "Makes up 78% of Earth's atmosphere.",
+    "meltK": 63.15,
+    "boilK": 77.355,
+    "density": 1.251,
+    "discoveredBy": "Daniel Rutherford",
+    "ionizationEnergy": 1402.3
   },
   {
     "number": 8,
@@ -155,7 +190,12 @@
     "color": "#2F855A",
     "uses": "Respiration, oxidation reactions, steelmaking",
     "safety": "Supports vigorous combustion; keep oils away",
-    "fact": "Makes up ~46% of Earth's crust by mass."
+    "fact": "Makes up ~46% of Earth's crust by mass.",
+    "meltK": 54.36,
+    "boilK": 90.188,
+    "density": 1.429,
+    "discoveredBy": "Carl Wilhelm Scheele",
+    "ionizationEnergy": 1313.9
   },
   {
     "number": 9,
@@ -175,7 +215,12 @@
     "color": "#2563EB",
     "uses": "Fluoropolymers (PTFE), toothpaste fluoride salts",
     "safety": "Extremely corrosive and toxic gas",
-    "fact": "Most electronegative element on the periodic table."
+    "fact": "Most electronegative element on the periodic table.",
+    "meltK": 53.48,
+    "boilK": 85.03,
+    "density": 1.696,
+    "discoveredBy": "Andr\u00e9-Marie Amp\u00e8re",
+    "ionizationEnergy": 1681
   },
   {
     "number": 10,
@@ -195,7 +240,12 @@
     "color": "#573AFC",
     "uses": "Discharge signs, high-voltage indicators, lasers",
     "safety": "Inert compressed gas",
-    "fact": "Glows bright red-orange in high-voltage discharge tubes."
+    "fact": "Glows bright red-orange in high-voltage discharge tubes.",
+    "meltK": 24.56,
+    "boilK": 27.104,
+    "density": 0.9002,
+    "discoveredBy": "Morris Travers",
+    "ionizationEnergy": 2080.7
   },
   {
     "number": 11,
@@ -216,7 +266,12 @@
     "color": "#D64545",
     "uses": "Table salt (NaCl), street lamps, lab reagent",
     "safety": "Reacts explosively with water; store in mineral oil",
-    "fact": "Soft enough to cut with a butter knife."
+    "fact": "Soft enough to cut with a butter knife.",
+    "meltK": 370.944,
+    "boilK": 1156.09,
+    "density": 0.968,
+    "discoveredBy": "Humphry Davy",
+    "ionizationEnergy": 495.8
   },
   {
     "number": 12,
@@ -237,7 +292,12 @@
     "color": "#D97706",
     "uses": "Lightweight alloys, flares, antacids",
     "safety": "Burning ribbon produces intense UV light",
-    "fact": "Central atom in every chlorophyll molecule."
+    "fact": "Central atom in every chlorophyll molecule.",
+    "meltK": 923,
+    "boilK": 1363,
+    "density": 1.738,
+    "discoveredBy": "Joseph Black",
+    "ionizationEnergy": 737.7
   },
   {
     "number": 13,
@@ -258,7 +318,12 @@
     "color": "#64748B",
     "uses": "Aircraft frames, foil, heat sinks, wiring",
     "safety": "Fine powder is flammable",
-    "fact": "Most abundant metal in Earth's crust."
+    "fact": "Most abundant metal in Earth's crust.",
+    "meltK": 933.47,
+    "boilK": 2743,
+    "density": 2.7,
+    "discoveredBy": null,
+    "ionizationEnergy": 577.5
   },
   {
     "number": 14,
@@ -279,7 +344,12 @@
     "color": "#0D9488",
     "uses": "Microchips, solar cells, glass, silicone",
     "safety": "Fine dust irritant",
-    "fact": "Basis of modern semiconductor electronics."
+    "fact": "Basis of modern semiconductor electronics.",
+    "meltK": 1687,
+    "boilK": 3538,
+    "density": 2.329,
+    "discoveredBy": "J\u00f6ns Jacob Berzelius",
+    "ionizationEnergy": 786.5
   },
   {
     "number": 15,
@@ -300,7 +370,12 @@
     "color": "#2F855A",
     "uses": "Fertilizers, safety matches, ATP in biology",
     "safety": "White phosphorus ignites spontaneously in air",
-    "fact": "Essential for DNA, RNA, and cellular energy (ATP)."
+    "fact": "Essential for DNA, RNA, and cellular energy (ATP).",
+    "meltK": 317.3,
+    "boilK": 553.7,
+    "density": 1.823,
+    "discoveredBy": "Hennig Brand",
+    "ionizationEnergy": 1011.8
   },
   {
     "number": 16,
@@ -321,7 +396,12 @@
     "color": "#2F855A",
     "uses": "Sulfuric acid, vulcanized rubber, fungicides",
     "safety": "Burning sulfur produces irritating SO2 gas",
-    "fact": "Burns with a pale blue flame."
+    "fact": "Burns with a pale blue flame.",
+    "meltK": 388.36,
+    "boilK": 717.8,
+    "density": 2.07,
+    "discoveredBy": "Ancient china",
+    "ionizationEnergy": 999.6
   },
   {
     "number": 17,
@@ -342,7 +422,12 @@
     "color": "#2563EB",
     "uses": "Water disinfection, PVC plastics, bleach",
     "safety": "Toxic greenish-yellow gas; use fume hood",
-    "fact": "Essential in NaCl for nerve signaling in living organisms."
+    "fact": "Essential in NaCl for nerve signaling in living organisms.",
+    "meltK": 171.6,
+    "boilK": 239.11,
+    "density": 3.2,
+    "discoveredBy": "Carl Wilhelm Scheele",
+    "ionizationEnergy": 1251.2
   },
   {
     "number": 18,
@@ -363,7 +448,12 @@
     "color": "#573AFC",
     "uses": "Welding shield gas, incandescent bulbs, gloveboxes",
     "safety": "Inert asphyxiant in unventilated spaces",
-    "fact": "Third most abundant gas in Earth's atmosphere (~0.93%)."
+    "fact": "Third most abundant gas in Earth's atmosphere (~0.93%).",
+    "meltK": 83.81,
+    "boilK": 87.302,
+    "density": 1.784,
+    "discoveredBy": "Lord Rayleigh",
+    "ionizationEnergy": 1520.6
   },
   {
     "number": 19,
@@ -385,7 +475,12 @@
     "color": "#D64545",
     "uses": "Fertilizers, soap making, nerve function",
     "safety": "Reacts violently with water with a lilac flame",
-    "fact": "Slightly radioactive due to natural K-40 isotope."
+    "fact": "Slightly radioactive due to natural K-40 isotope.",
+    "meltK": 336.7,
+    "boilK": 1032,
+    "density": 0.862,
+    "discoveredBy": "Humphry Davy",
+    "ionizationEnergy": 418.8
   },
   {
     "number": 20,
@@ -407,7 +502,12 @@
     "color": "#D97706",
     "uses": "Cement, limestone, bones and teeth",
     "safety": "Reacts steadily with water releasing H2",
-    "fact": "Fifth most abundant element in Earth's crust."
+    "fact": "Fifth most abundant element in Earth's crust.",
+    "meltK": 1115,
+    "boilK": 1757,
+    "density": 1.55,
+    "discoveredBy": "Humphry Davy",
+    "ionizationEnergy": 589.8
   },
   {
     "number": 21,
@@ -429,7 +529,12 @@
     "color": "#4F46E5",
     "uses": "Aerospace aluminum-scandium alloys, stadium lamps",
     "safety": "Low toxicity solid",
-    "fact": "Predicted by Mendeleev as 'eka-boron' in 1869."
+    "fact": "Predicted by Mendeleev as 'eka-boron' in 1869.",
+    "meltK": 1814,
+    "boilK": 3109,
+    "density": 2.985,
+    "discoveredBy": "Lars Fredrik Nilson",
+    "ionizationEnergy": 633.1
   },
   {
     "number": 22,
@@ -451,7 +556,12 @@
     "color": "#4F46E5",
     "uses": "Implants, spacecraft, white TiO2 pigment",
     "safety": "Biocompatible solid; powder can burn",
-    "fact": "As strong as steel while ~45% lighter."
+    "fact": "As strong as steel while ~45% lighter.",
+    "meltK": 1941,
+    "boilK": 3560,
+    "density": 4.506,
+    "discoveredBy": "William Gregor",
+    "ionizationEnergy": 658.8
   },
   {
     "number": 23,
@@ -473,7 +583,12 @@
     "color": "#4F46E5",
     "uses": "High-strength tool steel, redox flow batteries",
     "safety": "Compounds can be toxic if inhaled",
-    "fact": "Aqueous ions display four vivid oxidation-state colors."
+    "fact": "Aqueous ions display four vivid oxidation-state colors.",
+    "meltK": 2183,
+    "boilK": 3680,
+    "density": 6,
+    "discoveredBy": "Andr\u00e9s Manuel del R\u00edo",
+    "ionizationEnergy": 650.9
   },
   {
     "number": 24,
@@ -495,7 +610,12 @@
     "color": "#4F46E5",
     "uses": "Stainless steel, chrome plating, pigments",
     "safety": "Hexavalent chromium salts are toxic",
-    "fact": "Gives rubies red color and emeralds green color."
+    "fact": "Gives rubies red color and emeralds green color.",
+    "meltK": 2180,
+    "boilK": 2944,
+    "density": 7.19,
+    "discoveredBy": "Louis Nicolas Vauquelin",
+    "ionizationEnergy": 652.9
   },
   {
     "number": 25,
@@ -517,7 +637,12 @@
     "color": "#4F46E5",
     "uses": "Steelmaking, alkaline batteries, KMnO4 oxidizer",
     "safety": "Dust exposure hazard",
-    "fact": "Essential trace mineral for photosynthesis."
+    "fact": "Essential trace mineral for photosynthesis.",
+    "meltK": 1519,
+    "boilK": 2334,
+    "density": 7.21,
+    "discoveredBy": "Torbern Olof Bergman",
+    "ionizationEnergy": 717.3
   },
   {
     "number": 26,
@@ -539,7 +664,12 @@
     "color": "#4F46E5",
     "uses": "Structural steel, magnets, hemoglobin",
     "safety": "Rusts in moist air; safe solid",
-    "fact": "Carries oxygen in red blood cells via hemoglobin."
+    "fact": "Carries oxygen in red blood cells via hemoglobin.",
+    "meltK": 1811,
+    "boilK": 3134,
+    "density": 7.874,
+    "discoveredBy": "5000 BC",
+    "ionizationEnergy": 762.5
   },
   {
     "number": 27,
@@ -561,7 +691,12 @@
     "color": "#4F46E5",
     "uses": "Lithium-ion cathodes, superalloys, blue glass",
     "safety": "Dust and salts can sensitize skin",
-    "fact": "Produces deep cobalt blue ceramic glazes."
+    "fact": "Produces deep cobalt blue ceramic glazes.",
+    "meltK": 1768,
+    "boilK": 3200,
+    "density": 8.9,
+    "discoveredBy": "Georg Brandt",
+    "ionizationEnergy": 760.4
   },
   {
     "number": 28,
@@ -583,7 +718,12 @@
     "color": "#4F46E5",
     "uses": "Stainless steel, coins, rechargeable batteries",
     "safety": "May cause contact allergy in sensitive skin",
-    "fact": "Earth's inner core is mostly iron and nickel."
+    "fact": "Earth's inner core is mostly iron and nickel.",
+    "meltK": 1728,
+    "boilK": 3003,
+    "density": 8.908,
+    "discoveredBy": "Axel Fredrik Cronstedt",
+    "ionizationEnergy": 737.1
   },
   {
     "number": 29,
@@ -605,7 +745,12 @@
     "color": "#4F46E5",
     "uses": "Electrical wiring, plumbing, brass and bronze",
     "safety": "Copper salts are toxic if ingested",
-    "fact": "One of only two non-silvery pure metals (with gold)."
+    "fact": "One of only two non-silvery pure metals (with gold).",
+    "meltK": 1357.77,
+    "boilK": 2835,
+    "density": 8.96,
+    "discoveredBy": "Middle East",
+    "ionizationEnergy": 745.5
   },
   {
     "number": 30,
@@ -627,7 +772,12 @@
     "color": "#4F46E5",
     "uses": "Galvanizing steel, brass, dry-cell batteries",
     "safety": "Safe solid; fume hazard only when molten",
-    "fact": "Used in school labs to generate hydrogen from acids."
+    "fact": "Used in school labs to generate hydrogen from acids.",
+    "meltK": 692.68,
+    "boilK": 1180,
+    "density": 7.14,
+    "discoveredBy": "India",
+    "ionizationEnergy": 906.4
   },
   {
     "number": 31,
@@ -649,7 +799,12 @@
     "color": "#64748B",
     "uses": "LEDs, GaAs semiconductors, thermometers",
     "safety": "Mild irritant; attacks aluminum alloys",
-    "fact": "Melts at 29.8 C \u2014 right in the palm of your hand."
+    "fact": "Melts at 29.8 C \u2014 right in the palm of your hand.",
+    "meltK": 302.9146,
+    "boilK": 2673,
+    "density": 5.91,
+    "discoveredBy": "Lecoq de Boisbaudran",
+    "ionizationEnergy": 578.8
   },
   {
     "number": 32,
@@ -671,7 +826,12 @@
     "color": "#0D9488",
     "uses": "Fiber optics, infrared lenses, transistors",
     "safety": "Low toxicity",
-    "fact": "Used in the very first working transistor in 1947."
+    "fact": "Used in the very first working transistor in 1947.",
+    "meltK": 1211.4,
+    "boilK": 3106,
+    "density": 5.323,
+    "discoveredBy": "Clemens Winkler",
+    "ionizationEnergy": 762
   },
   {
     "number": 33,
@@ -693,7 +853,12 @@
     "color": "#0D9488",
     "uses": "GaAs semiconductors, wood preservatives",
     "safety": "Toxic metalloid; strict lab containment",
-    "fact": "Sublimes directly from solid to gas at 615 C."
+    "fact": "Sublimes directly from solid to gas at 615 C.",
+    "meltK": 887,
+    "boilK": 887,
+    "density": 5.727,
+    "discoveredBy": "Bronze Age",
+    "ionizationEnergy": 947
   },
   {
     "number": 34,
@@ -715,7 +880,12 @@
     "color": "#2F855A",
     "uses": "Photocopiers, solar cells, glass decolorizer",
     "safety": "Toxic in excess; trace nutrient",
-    "fact": "Electrical conductivity increases dramatically in light."
+    "fact": "Electrical conductivity increases dramatically in light.",
+    "meltK": 494,
+    "boilK": 958,
+    "density": 4.81,
+    "discoveredBy": "J\u00f6ns Jakob Berzelius",
+    "ionizationEnergy": 941
   },
   {
     "number": 35,
@@ -737,7 +907,12 @@
     "color": "#2563EB",
     "uses": "Flame retardants, organic synthesis",
     "safety": "Corrosive fuming red-brown liquid",
-    "fact": "Only nonmetallic element that is liquid at room temperature."
+    "fact": "Only nonmetallic element that is liquid at room temperature.",
+    "meltK": 265.8,
+    "boilK": 332,
+    "density": 3.1028,
+    "discoveredBy": "Antoine J\u00e9r\u00f4me Balard",
+    "ionizationEnergy": 1139.9
   },
   {
     "number": 36,
@@ -759,7 +934,12 @@
     "color": "#573AFC",
     "uses": "High-speed photography flashes, insulating windows",
     "safety": "Inert compressed gas",
-    "fact": "Once defined the meter via its orange-red spectral line."
+    "fact": "Once defined the meter via its orange-red spectral line.",
+    "meltK": 115.78,
+    "boilK": 119.93,
+    "density": 3.749,
+    "discoveredBy": "William Ramsay",
+    "ionizationEnergy": 1350.8
   },
   {
     "number": 37,
@@ -782,7 +962,12 @@
     "color": "#D64545",
     "uses": "Atomic clocks, laser cooling, photocells",
     "safety": "Ignites spontaneously in air/water",
-    "fact": "Used in ultra-precise GPS atomic clocks."
+    "fact": "Used in ultra-precise GPS atomic clocks.",
+    "meltK": 312.45,
+    "boilK": 961,
+    "density": 1.532,
+    "discoveredBy": "Robert Bunsen",
+    "ionizationEnergy": 403
   },
   {
     "number": 38,
@@ -805,7 +990,12 @@
     "color": "#D97706",
     "uses": "Crimson signal flares, ferrite magnets",
     "safety": "Reacts with water; keep dry",
-    "fact": "Gives fireworks and flame tests a bright crimson color."
+    "fact": "Gives fireworks and flame tests a bright crimson color.",
+    "meltK": 1050,
+    "boilK": 1650,
+    "density": 2.64,
+    "discoveredBy": "William Cruickshank (chemist)",
+    "ionizationEnergy": 549.5
   },
   {
     "number": 39,
@@ -828,7 +1018,12 @@
     "color": "#4F46E5",
     "uses": "YAG lasers, LED phosphors, superconductors",
     "safety": "Powder can be flammable",
-    "fact": "Key component of YBCO high-temperature superconductors."
+    "fact": "Key component of YBCO high-temperature superconductors.",
+    "meltK": 1799,
+    "boilK": 3203,
+    "density": 4.472,
+    "discoveredBy": "Johan Gadolin",
+    "ionizationEnergy": 600
   },
   {
     "number": 40,
@@ -851,7 +1046,12 @@
     "color": "#4F46E5",
     "uses": "Nuclear fuel cladding, ceramics, cubic zirconia",
     "safety": "Fine powder is pyrophoric",
-    "fact": "Resists corrosion and lets neutrons pass easily."
+    "fact": "Resists corrosion and lets neutrons pass easily.",
+    "meltK": 2128,
+    "boilK": 4650,
+    "density": 6.52,
+    "discoveredBy": "Martin Heinrich Klaproth",
+    "ionizationEnergy": 640.1
   },
   {
     "number": 41,
@@ -874,7 +1074,12 @@
     "color": "#4F46E5",
     "uses": "Superconducting MRI magnets, jet superalloys",
     "safety": "Low toxicity metal",
-    "fact": "Used in particle accelerator superconducting cavities."
+    "fact": "Used in particle accelerator superconducting cavities.",
+    "meltK": 2750,
+    "boilK": 5017,
+    "density": 8.57,
+    "discoveredBy": "Charles Hatchett",
+    "ionizationEnergy": 652.1
   },
   {
     "number": 42,
@@ -897,7 +1102,12 @@
     "color": "#4F46E5",
     "uses": "High-strength steel, lubricants (MoS2)",
     "safety": "Low toxicity",
-    "fact": "Essential cofactor in nitrogen-fixing plant enzymes."
+    "fact": "Essential cofactor in nitrogen-fixing plant enzymes.",
+    "meltK": 2896,
+    "boilK": 4912,
+    "density": 10.28,
+    "discoveredBy": "Carl Wilhelm Scheele",
+    "ionizationEnergy": 684.3
   },
   {
     "number": 43,
@@ -920,7 +1130,12 @@
     "color": "#4F46E5",
     "uses": "Medical diagnostic imaging (Tc-99m)",
     "safety": "Radioactive; licensed handling only",
-    "fact": "Lightest element with no stable isotopes."
+    "fact": "Lightest element with no stable isotopes.",
+    "meltK": 2430,
+    "boilK": 4538,
+    "density": 11,
+    "discoveredBy": "Emilio Segr\u00e8",
+    "ionizationEnergy": 702
   },
   {
     "number": 44,
@@ -943,7 +1158,12 @@
     "color": "#4F46E5",
     "uses": "Hard electrical contacts, catalysts, solar dyes",
     "safety": "Oxide RuO4 is toxic and volatile",
-    "fact": "Hardens platinum and palladium alloys."
+    "fact": "Hardens platinum and palladium alloys.",
+    "meltK": 2607,
+    "boilK": 4423,
+    "density": 12.45,
+    "discoveredBy": "Karl Ernst Claus",
+    "ionizationEnergy": 710.2
   },
   {
     "number": 45,
@@ -966,7 +1186,12 @@
     "color": "#4F46E5",
     "uses": "Catalytic converters, reflective mirrors",
     "safety": "Inert solid metal",
-    "fact": "Highly reflective and resistant to tarnishing."
+    "fact": "Highly reflective and resistant to tarnishing.",
+    "meltK": 2237,
+    "boilK": 3968,
+    "density": 12.41,
+    "discoveredBy": "William Hyde Wollaston",
+    "ionizationEnergy": 719.7
   },
   {
     "number": 46,
@@ -988,7 +1213,12 @@
     "color": "#4F46E5",
     "uses": "Catalytic converters, hydrogen purification, electronics",
     "safety": "Safe solid",
-    "fact": "Can absorb up to 900 times its own volume of hydrogen."
+    "fact": "Can absorb up to 900 times its own volume of hydrogen.",
+    "meltK": 1828.05,
+    "boilK": 3236,
+    "density": 12.023,
+    "discoveredBy": "William Hyde Wollaston",
+    "ionizationEnergy": 804.4
   },
   {
     "number": 47,
@@ -1011,7 +1241,12 @@
     "color": "#4F46E5",
     "uses": "Conductors, mirrors, photography salts, antimicrobial",
     "safety": "Silver nitrate stains skin dark brown",
-    "fact": "Highest electrical and thermal conductivity of any element."
+    "fact": "Highest electrical and thermal conductivity of any element.",
+    "meltK": 1234.93,
+    "boilK": 2435,
+    "density": 10.49,
+    "discoveredBy": "unknown, before 5000 BC",
+    "ionizationEnergy": 731
   },
   {
     "number": 48,
@@ -1034,7 +1269,12 @@
     "color": "#4F46E5",
     "uses": "NiCd batteries, quantum dots, pigments",
     "safety": "Toxic heavy metal; avoid dust/fumes",
-    "fact": "Absorbs neutrons effectively in nuclear control rods."
+    "fact": "Absorbs neutrons effectively in nuclear control rods.",
+    "meltK": 594.22,
+    "boilK": 1040,
+    "density": 8.65,
+    "discoveredBy": "Karl Samuel Leberecht Hermann",
+    "ionizationEnergy": 867.8
   },
   {
     "number": 49,
@@ -1057,7 +1297,12 @@
     "color": "#64748B",
     "uses": "ITO touchscreens, low-melt solders",
     "safety": "Low toxicity solid",
-    "fact": "Emits a high-pitched 'tin cry' when bent."
+    "fact": "Emits a high-pitched 'tin cry' when bent.",
+    "meltK": 429.7485,
+    "boilK": 2345,
+    "density": 7.31,
+    "discoveredBy": "Ferdinand Reich",
+    "ionizationEnergy": 558.3
   },
   {
     "number": 50,
@@ -1080,7 +1325,12 @@
     "color": "#64748B",
     "uses": "Lead-free solder, tinplate cans, bronze",
     "safety": "Safe metallic solid",
-    "fact": "Has 10 stable isotopes \u2014 the most of any element."
+    "fact": "Has 10 stable isotopes \u2014 the most of any element.",
+    "meltK": 505.08,
+    "boilK": 2875,
+    "density": 7.365,
+    "discoveredBy": "unknown, before 3500 BC",
+    "ionizationEnergy": 708.6
   },
   {
     "number": 51,
@@ -1103,7 +1353,12 @@
     "color": "#0D9488",
     "uses": "Flame-retardant oxides, lead-acid battery grids",
     "safety": "Compounds are toxic; handle carefully",
-    "fact": "Expands slightly when freezing, ideal for casting type."
+    "fact": "Expands slightly when freezing, ideal for casting type.",
+    "meltK": 903.78,
+    "boilK": 1908,
+    "density": 6.697,
+    "discoveredBy": "unknown, before 3000 BC",
+    "ionizationEnergy": 834
   },
   {
     "number": 52,
@@ -1126,7 +1381,12 @@
     "color": "#0D9488",
     "uses": "CdTe solar panels, thermoelectric coolers",
     "safety": "Mildly toxic; causes garlic-like breath",
-    "fact": "Rare in Earth's crust yet common in space."
+    "fact": "Rare in Earth's crust yet common in space.",
+    "meltK": 722.66,
+    "boilK": 1261,
+    "density": 6.24,
+    "discoveredBy": "Franz-Joseph M\u00fcller von Reichenstein",
+    "ionizationEnergy": 869.3
   },
   {
     "number": 53,
@@ -1149,7 +1409,12 @@
     "color": "#2563EB",
     "uses": "Starch test, antiseptics, thyroid hormones",
     "safety": "Vapor irritates eyes; stains skin",
-    "fact": "Sublimes into a striking violet vapor when warmed."
+    "fact": "Sublimes into a striking violet vapor when warmed.",
+    "meltK": 386.85,
+    "boilK": 457.4,
+    "density": 4.933,
+    "discoveredBy": "Bernard Courtois",
+    "ionizationEnergy": 1008.4
   },
   {
     "number": 54,
@@ -1172,7 +1437,12 @@
     "color": "#573AFC",
     "uses": "Ion thrusters on spacecraft, flash lamps, anesthesia",
     "safety": "Inert asphyxiant at high concentration",
-    "fact": "First noble gas discovered to form true chemical compounds."
+    "fact": "First noble gas discovered to form true chemical compounds.",
+    "meltK": 161.4,
+    "boilK": 165.051,
+    "density": 5.894,
+    "discoveredBy": "William Ramsay",
+    "ionizationEnergy": 1170.4
   },
   {
     "number": 55,
@@ -1196,7 +1466,12 @@
     "color": "#D64545",
     "uses": "Cesium atomic clocks, photoelectric cells",
     "safety": "Explodes on contact with water; melts at 28.5 C",
-    "fact": "Defines the SI second via 9,192,631,770 Hz transitions."
+    "fact": "Defines the SI second via 9,192,631,770 Hz transitions.",
+    "meltK": 301.7,
+    "boilK": 944,
+    "density": 1.93,
+    "discoveredBy": "Robert Bunsen",
+    "ionizationEnergy": 375.7
   },
   {
     "number": 56,
@@ -1220,7 +1495,12 @@
     "color": "#D97706",
     "uses": "BaSO4 medical X-ray contrast, green flares",
     "safety": "Soluble barium salts (BaCl2) are toxic",
-    "fact": "Insoluble BaSO4 blocks X-rays safely in medical imaging."
+    "fact": "Insoluble BaSO4 blocks X-rays safely in medical imaging.",
+    "meltK": 1000,
+    "boilK": 2118,
+    "density": 3.51,
+    "discoveredBy": "Carl Wilhelm Scheele",
+    "ionizationEnergy": 502.9
   },
   {
     "number": 57,
@@ -1244,7 +1524,12 @@
     "color": "#9333EA",
     "uses": "Camera lenses, NiMH batteries, catalysts",
     "safety": "Reacts slowly with water",
-    "fact": "Names the lanthanide series of rare-earth elements."
+    "fact": "Names the lanthanide series of rare-earth elements.",
+    "meltK": 1193,
+    "boilK": 3737,
+    "density": 6.162,
+    "discoveredBy": "Carl Gustaf Mosander",
+    "ionizationEnergy": 538.1
   },
   {
     "number": 58,
@@ -1268,7 +1553,12 @@
     "color": "#9333EA",
     "uses": "Catalytic converters, glass polishing, flint sparks",
     "safety": "Filings spark easily when struck",
-    "fact": "Most abundant of the rare-earth elements."
+    "fact": "Most abundant of the rare-earth elements.",
+    "meltK": 1068,
+    "boilK": 3716,
+    "density": 6.77,
+    "discoveredBy": "Martin Heinrich Klaproth",
+    "ionizationEnergy": 534.4
   },
   {
     "number": 59,
@@ -1292,7 +1582,12 @@
     "color": "#9333EA",
     "uses": "Welder's goggles, high-strength magnets",
     "safety": "Store away from moisture",
-    "fact": "Colors glass a vivid yellow-green."
+    "fact": "Colors glass a vivid yellow-green.",
+    "meltK": 1208,
+    "boilK": 3403,
+    "density": 6.77,
+    "discoveredBy": "Carl Auer von Welsbach",
+    "ionizationEnergy": 527
   },
   {
     "number": 60,
@@ -1316,7 +1611,12 @@
     "color": "#9333EA",
     "uses": "Strongest permanent magnets (NdFeB), lasers",
     "safety": "Strong magnets can pinch fingers",
-    "fact": "Powers headphones, EV motors, and wind turbines."
+    "fact": "Powers headphones, EV motors, and wind turbines.",
+    "meltK": 1297,
+    "boilK": 3347,
+    "density": 7.01,
+    "discoveredBy": "Carl Auer von Welsbach",
+    "ionizationEnergy": 533.1
   },
   {
     "number": 61,
@@ -1340,7 +1640,12 @@
     "color": "#9333EA",
     "uses": "Miniature nuclear beta batteries",
     "safety": "Radioactive; shielded containment",
-    "fact": "Only radioactive lanthanide with no stable isotopes."
+    "fact": "Only radioactive lanthanide with no stable isotopes.",
+    "meltK": 1315,
+    "boilK": 3273,
+    "density": 7.26,
+    "discoveredBy": "Chien Shiung Wu",
+    "ionizationEnergy": 540
   },
   {
     "number": 62,
@@ -1364,7 +1669,12 @@
     "color": "#9333EA",
     "uses": "High-temperature SmCo magnets, neutron absorbers",
     "safety": "Low toxicity solid",
-    "fact": "SmCo magnets stay magnetic at high temperatures."
+    "fact": "SmCo magnets stay magnetic at high temperatures.",
+    "meltK": 1345,
+    "boilK": 2173,
+    "density": 7.52,
+    "discoveredBy": "Lecoq de Boisbaudran",
+    "ionizationEnergy": 544.5
   },
   {
     "number": 63,
@@ -1388,7 +1698,12 @@
     "color": "#9333EA",
     "uses": "Red/blue LED phosphors, Euro banknote security",
     "safety": "Reacts quickly in air and water",
-    "fact": "Fluoresces bright red or blue under UV light."
+    "fact": "Fluoresces bright red or blue under UV light.",
+    "meltK": 1099,
+    "boilK": 1802,
+    "density": 5.264,
+    "discoveredBy": "Eug\u00e8ne-Anatole Demar\u00e7ay",
+    "ionizationEnergy": 547.1
   },
   {
     "number": 64,
@@ -1412,7 +1727,12 @@
     "color": "#9333EA",
     "uses": "MRI contrast agents, magnetic refrigeration",
     "safety": "Chelated only in medical use",
-    "fact": "Has the highest neutron-capture cross section of stable elements."
+    "fact": "Has the highest neutron-capture cross section of stable elements.",
+    "meltK": 1585,
+    "boilK": 3273,
+    "density": 7.9,
+    "discoveredBy": "Jean Charles Galissard de Marignac",
+    "ionizationEnergy": 593.4
   },
   {
     "number": 65,
@@ -1436,7 +1756,12 @@
     "color": "#9333EA",
     "uses": "Green phosphors, solid-state magnetostrictors",
     "safety": "Low toxicity solid",
-    "fact": "Glows bright emerald green under UV excitation."
+    "fact": "Glows bright emerald green under UV excitation.",
+    "meltK": 1629,
+    "boilK": 3396,
+    "density": 8.23,
+    "discoveredBy": "Carl Gustaf Mosander",
+    "ionizationEnergy": 565.8
   },
   {
     "number": 66,
@@ -1460,7 +1785,12 @@
     "color": "#9333EA",
     "uses": "EV motor magnets, nuclear control rods",
     "safety": "Fine powder is flammable",
-    "fact": "Added to NdFeB magnets to prevent demagnetization when hot."
+    "fact": "Added to NdFeB magnets to prevent demagnetization when hot.",
+    "meltK": 1680,
+    "boilK": 2840,
+    "density": 8.54,
+    "discoveredBy": "Lecoq de Boisbaudran",
+    "ionizationEnergy": 573
   },
   {
     "number": 67,
@@ -1484,7 +1814,12 @@
     "color": "#9333EA",
     "uses": "Magnetic flux concentrators, medical lasers",
     "safety": "Low toxicity solid",
-    "fact": "Has the highest magnetic moment of any naturally occurring element."
+    "fact": "Has the highest magnetic moment of any naturally occurring element.",
+    "meltK": 1734,
+    "boilK": 2873,
+    "density": 8.79,
+    "discoveredBy": "Marc Delafontaine",
+    "ionizationEnergy": 581
   },
   {
     "number": 68,
@@ -1508,7 +1843,12 @@
     "color": "#9333EA",
     "uses": "Fiber-optic amplifiers, pink glass",
     "safety": "Low toxicity solid",
-    "fact": "Amplifies light signals directly inside undersea internet cables."
+    "fact": "Amplifies light signals directly inside undersea internet cables.",
+    "meltK": 1802,
+    "boilK": 3141,
+    "density": 9.066,
+    "discoveredBy": "Carl Gustaf Mosander",
+    "ionizationEnergy": 589.3
   },
   {
     "number": 69,
@@ -1532,7 +1872,12 @@
     "color": "#9333EA",
     "uses": "Portable X-ray sources, surgical lasers",
     "safety": "Low toxicity solid",
-    "fact": "Rarest non-radioactive rare-earth metal."
+    "fact": "Rarest non-radioactive rare-earth metal.",
+    "meltK": 1818,
+    "boilK": 2223,
+    "density": 9.32,
+    "discoveredBy": "Per Teodor Cleve",
+    "ionizationEnergy": 596.7
   },
   {
     "number": 70,
@@ -1556,7 +1901,12 @@
     "color": "#9333EA",
     "uses": "Optical lattice clocks, fiber lasers",
     "safety": "Powder irritant",
-    "fact": "Powers next-generation optical atomic clocks."
+    "fact": "Powers next-generation optical atomic clocks.",
+    "meltK": 1097,
+    "boilK": 1469,
+    "density": 6.9,
+    "discoveredBy": "Jean Charles Galissard de Marignac",
+    "ionizationEnergy": 603.4
   },
   {
     "number": 71,
@@ -1580,7 +1930,12 @@
     "color": "#9333EA",
     "uses": "PET scan scintillators, petroleum catalysts",
     "safety": "Low toxicity solid",
-    "fact": "Densest and hardest of the lanthanide elements."
+    "fact": "Densest and hardest of the lanthanide elements.",
+    "meltK": 1925,
+    "boilK": 3675,
+    "density": 9.841,
+    "discoveredBy": "Georges Urbain",
+    "ionizationEnergy": 523.5
   },
   {
     "number": 72,
@@ -1604,7 +1959,12 @@
     "color": "#4F46E5",
     "uses": "Processor gate insulators, reactor control rods",
     "safety": "Powder can ignite",
-    "fact": "Chemically almost identical to zirconium."
+    "fact": "Chemically almost identical to zirconium.",
+    "meltK": 2506,
+    "boilK": 4876,
+    "density": 13.31,
+    "discoveredBy": "Dirk Coster",
+    "ionizationEnergy": 658.5
   },
   {
     "number": 73,
@@ -1628,7 +1988,12 @@
     "color": "#4F46E5",
     "uses": "Micro-capacitors, surgical implants",
     "safety": "Biocompatible; impervious to most acids",
-    "fact": "Almost completely immune to chemical attack below 150 C."
+    "fact": "Almost completely immune to chemical attack below 150 C.",
+    "meltK": 3290,
+    "boilK": 5731,
+    "density": 16.69,
+    "discoveredBy": "Anders Gustaf Ekeberg",
+    "ionizationEnergy": 761
   },
   {
     "number": 74,
@@ -1652,7 +2017,12 @@
     "color": "#4F46E5",
     "uses": "Lamp filaments, TIG electrodes, carbide tools",
     "safety": "Safe solid",
-    "fact": "Highest melting point of all pure metals (3422 C)."
+    "fact": "Highest melting point of all pure metals (3422 C).",
+    "meltK": 3695,
+    "boilK": 6203,
+    "density": 19.25,
+    "discoveredBy": "Carl Wilhelm Scheele",
+    "ionizationEnergy": 770
   },
   {
     "number": 75,
@@ -1676,7 +2046,12 @@
     "color": "#4F46E5",
     "uses": "Jet engine turbine blades, catalysts",
     "safety": "Safe solid",
-    "fact": "One of the rarest elements in Earth's crust."
+    "fact": "One of the rarest elements in Earth's crust.",
+    "meltK": 3459,
+    "boilK": 5869,
+    "density": 21.02,
+    "discoveredBy": "Masataka Ogawa",
+    "ionizationEnergy": 760
   },
   {
     "number": 76,
@@ -1700,7 +2075,12 @@
     "color": "#4F46E5",
     "uses": "Fountain-pen nibs, instrument pivots",
     "safety": "Osmium tetroxide (OsO4) is highly toxic",
-    "fact": "Densest naturally occurring element (22.59 g/cm3)."
+    "fact": "Densest naturally occurring element (22.59 g/cm3).",
+    "meltK": 3306,
+    "boilK": 5285,
+    "density": 22.59,
+    "discoveredBy": "Smithson Tennant",
+    "ionizationEnergy": 840
   },
   {
     "number": 77,
@@ -1724,7 +2104,12 @@
     "color": "#4F46E5",
     "uses": "Spark plugs, crucibles, standard meter history",
     "safety": "Corrosion-proof solid",
-    "fact": "An iridium-rich clay layer marks the dinosaur asteroid impact."
+    "fact": "An iridium-rich clay layer marks the dinosaur asteroid impact.",
+    "meltK": 2719,
+    "boilK": 4403,
+    "density": 22.56,
+    "discoveredBy": "Smithson Tennant",
+    "ionizationEnergy": 880
   },
   {
     "number": 78,
@@ -1748,7 +2133,12 @@
     "color": "#4F46E5",
     "uses": "Catalytic converters, lab electrodes, jewelry",
     "safety": "Inert solid metal",
-    "fact": "Resists oxidation even at extreme temperatures."
+    "fact": "Resists oxidation even at extreme temperatures.",
+    "meltK": 2041.4,
+    "boilK": 4098,
+    "density": 21.45,
+    "discoveredBy": "Antonio de Ulloa",
+    "ionizationEnergy": 870
   },
   {
     "number": 79,
@@ -1772,7 +2162,12 @@
     "color": "#4F46E5",
     "uses": "Microchip contacts, reflective visors, bullion",
     "safety": "Inert non-toxic metal",
-    "fact": "A single gram can be beaten into a 1 square meter sheet."
+    "fact": "A single gram can be beaten into a 1 square meter sheet.",
+    "meltK": 1337.33,
+    "boilK": 3243,
+    "density": 19.3,
+    "discoveredBy": "Middle East",
+    "ionizationEnergy": 890.1
   },
   {
     "number": 80,
@@ -1796,7 +2191,12 @@
     "color": "#4F46E5",
     "uses": "Legacy barometers, fluorescent lamps",
     "safety": "Toxic liquid metal and vapor; sealed use only",
-    "fact": "Only metal that is liquid at standard room temperature."
+    "fact": "Only metal that is liquid at standard room temperature.",
+    "meltK": 234.321,
+    "boilK": 629.88,
+    "density": 13.534,
+    "discoveredBy": "unknown, before 2000 BCE",
+    "ionizationEnergy": 1007.1
   },
   {
     "number": 81,
@@ -1820,7 +2220,12 @@
     "color": "#64748B",
     "uses": "Infrared optics, gamma detectors",
     "safety": "Highly toxic heavy metal",
-    "fact": "Named from Greek 'thallos' for its bright green spectral line."
+    "fact": "Named from Greek 'thallos' for its bright green spectral line.",
+    "meltK": 577,
+    "boilK": 1746,
+    "density": 11.85,
+    "discoveredBy": "William Crookes",
+    "ionizationEnergy": 589.4
   },
   {
     "number": 82,
@@ -1844,7 +2249,12 @@
     "color": "#64748B",
     "uses": "Radiation shielding, car batteries",
     "safety": "Toxic heavy metal; wash hands after handling",
-    "fact": "Final stable stop for several radioactive decay chains."
+    "fact": "Final stable stop for several radioactive decay chains.",
+    "meltK": 600.61,
+    "boilK": 2022,
+    "density": 11.34,
+    "discoveredBy": "Middle East",
+    "ionizationEnergy": 715.6
   },
   {
     "number": 83,
@@ -1868,7 +2278,12 @@
     "color": "#64748B",
     "uses": "Low-melt fuses, Pepto-Bismol, diamagnetic levitation",
     "safety": "Very low toxicity for a heavy metal",
-    "fact": "Forms iridescent hopper crystals and is strongly diamagnetic."
+    "fact": "Forms iridescent hopper crystals and is strongly diamagnetic.",
+    "meltK": 544.7,
+    "boilK": 1837,
+    "density": 9.78,
+    "discoveredBy": "Claude Fran\u00e7ois Geoffroy",
+    "ionizationEnergy": 703
   },
   {
     "number": 84,
@@ -1892,7 +2307,12 @@
     "color": "#64748B",
     "uses": "Anti-static brushes, space RTG heat sources",
     "safety": "Intensely radioactive alpha emitter",
-    "fact": "Discovered by Marie and Pierre Curie in 1898."
+    "fact": "Discovered by Marie and Pierre Curie in 1898.",
+    "meltK": 527,
+    "boilK": 1235,
+    "density": 9.196,
+    "discoveredBy": "Pierre Curie",
+    "ionizationEnergy": 812.1
   },
   {
     "number": 85,
@@ -1916,7 +2336,12 @@
     "color": "#0D9488",
     "uses": "Targeted alpha-particle cancer research",
     "safety": "Extremely radioactive and short-lived",
-    "fact": "Rarest naturally occurring element in Earth's crust."
+    "fact": "Rarest naturally occurring element in Earth's crust.",
+    "meltK": 575,
+    "boilK": 610,
+    "density": 6.35,
+    "discoveredBy": "Dale R. Corson",
+    "ionizationEnergy": 899.003
   },
   {
     "number": 86,
@@ -1940,7 +2365,12 @@
     "color": "#573AFC",
     "uses": "Geological fault tracing",
     "safety": "Radioactive gas; monitor basement ventilation",
-    "fact": "Densest noble gas, formed from natural uranium decay."
+    "fact": "Densest noble gas, formed from natural uranium decay.",
+    "meltK": 202,
+    "boilK": 211.5,
+    "density": 9.73,
+    "discoveredBy": "Friedrich Ernst Dorn",
+    "ionizationEnergy": 1037
   },
   {
     "number": 87,
@@ -1965,7 +2395,12 @@
     "color": "#D64545",
     "uses": "Fundamental atomic physics research",
     "safety": "Extremely radioactive (half-life 22 min)",
-    "fact": "Last element first discovered in nature rather than synthesized."
+    "fact": "Last element first discovered in nature rather than synthesized.",
+    "meltK": 300,
+    "boilK": 950,
+    "density": 1.87,
+    "discoveredBy": "Marguerite Perey",
+    "ionizationEnergy": 380
   },
   {
     "number": 88,
@@ -1990,7 +2425,12 @@
     "color": "#D97706",
     "uses": "Historical luminescence, nuclear research",
     "safety": "Intensely radioactive; bone-seeking hazard",
-    "fact": "Glowed faint blue in the dark when isolated by the Curies."
+    "fact": "Glowed faint blue in the dark when isolated by the Curies.",
+    "meltK": 1233,
+    "boilK": 2010,
+    "density": 5.5,
+    "discoveredBy": "Pierre Curie",
+    "ionizationEnergy": 509.3
   },
   {
     "number": 89,
@@ -2015,7 +2455,12 @@
     "color": "#BE185D",
     "uses": "Neutron sources, medical radioisotope research",
     "safety": "Highly radioactive",
-    "fact": "Glows pale blue in the dark due to Cherenkov/air ionization."
+    "fact": "Glows pale blue in the dark due to Cherenkov/air ionization.",
+    "meltK": 1500,
+    "boilK": 3500,
+    "density": 10,
+    "discoveredBy": "Friedrich Oskar Giesel",
+    "ionizationEnergy": 499
   },
   {
     "number": 90,
@@ -2040,7 +2485,12 @@
     "color": "#BE185D",
     "uses": "High-temp ceramics, TIG welding electrodes, nuclear research",
     "safety": "Low-level radioactive alpha emitter",
-    "fact": "Has a half-life of 14 billion years \u2014 older than Earth."
+    "fact": "Has a half-life of 14 billion years \u2014 older than Earth.",
+    "meltK": 2023,
+    "boilK": 5061,
+    "density": 11.724,
+    "discoveredBy": "J\u00f6ns Jakob Berzelius",
+    "ionizationEnergy": 587
   },
   {
     "number": 91,
@@ -2065,7 +2515,12 @@
     "color": "#BE185D",
     "uses": "Radiometric ocean-sediment dating",
     "safety": "Highly radioactive and toxic",
-    "fact": "Rare intermediate between thorium and uranium."
+    "fact": "Rare intermediate between thorium and uranium.",
+    "meltK": 1841,
+    "boilK": 4300,
+    "density": 15.37,
+    "discoveredBy": "William Crookes",
+    "ionizationEnergy": 568
   },
   {
     "number": 92,
@@ -2090,7 +2545,12 @@
     "color": "#BE185D",
     "uses": "Nuclear power fuel, depleted shielding, glass tint",
     "safety": "Radioactive heavy metal",
-    "fact": "Uranyl glass glows bright green under ultraviolet light."
+    "fact": "Uranyl glass glows bright green under ultraviolet light.",
+    "meltK": 1405.3,
+    "boilK": 4404,
+    "density": 19.1,
+    "discoveredBy": "Martin Heinrich Klaproth",
+    "ionizationEnergy": 597.6
   },
   {
     "number": 93,
@@ -2115,7 +2575,12 @@
     "color": "#BE185D",
     "uses": "Plutonium-238 production for deep space probes",
     "safety": "Radioactive; strict facility control",
-    "fact": "First synthetic transuranium element (1940)."
+    "fact": "First synthetic transuranium element (1940).",
+    "meltK": 912,
+    "boilK": 4447,
+    "density": 20.45,
+    "discoveredBy": "Edwin McMillan",
+    "ionizationEnergy": 604.5
   },
   {
     "number": 94,
@@ -2140,7 +2605,12 @@
     "color": "#BE185D",
     "uses": "Pu-238 RTG power for Voyager & Mars rovers",
     "safety": "Radioactive; strict facility control",
-    "fact": "Pu-238 powers NASA's Curiosity and Perseverance rovers."
+    "fact": "Pu-238 powers NASA's Curiosity and Perseverance rovers.",
+    "meltK": 912.5,
+    "boilK": 3505,
+    "density": 19.816,
+    "discoveredBy": "Glenn T. Seaborg",
+    "ionizationEnergy": 584.7
   },
   {
     "number": 95,
@@ -2165,7 +2635,12 @@
     "color": "#BE185D",
     "uses": "Ionization smoke detectors (microgram sealed source)",
     "safety": "Radioactive alpha emitter inside sealed source",
-    "fact": "Tiny shielded Am-241 sources protect homes in smoke alarms."
+    "fact": "Tiny shielded Am-241 sources protect homes in smoke alarms.",
+    "meltK": 1449,
+    "boilK": 2880,
+    "density": 12,
+    "discoveredBy": "Glenn T. Seaborg",
+    "ionizationEnergy": 578
   },
   {
     "number": 96,
@@ -2190,7 +2665,12 @@
     "color": "#BE185D",
     "uses": "Alpha-particle X-ray spectrometers on Mars rovers",
     "safety": "Intensely radioactive",
-    "fact": "Named after Marie and Pierre Curie."
+    "fact": "Named after Marie and Pierre Curie.",
+    "meltK": 1613,
+    "boilK": 3383,
+    "density": 13.51,
+    "discoveredBy": "Glenn T. Seaborg",
+    "ionizationEnergy": 581
   },
   {
     "number": 97,
@@ -2215,7 +2695,12 @@
     "color": "#BE185D",
     "uses": "Target for synthesizing heavier superheavy elements",
     "safety": "Radioactive research isotope",
-    "fact": "Helped synthesize tennessine (element 117)."
+    "fact": "Helped synthesize tennessine (element 117).",
+    "meltK": 1259,
+    "boilK": 2900,
+    "density": 14.78,
+    "discoveredBy": "Lawrence Berkeley National Laboratory",
+    "ionizationEnergy": 601
   },
   {
     "number": 98,
@@ -2240,7 +2725,12 @@
     "color": "#BE185D",
     "uses": "Portable neutron startup sources, mineral analysis",
     "safety": "Strong neutron emitter; heavy shielding required",
-    "fact": "A microgram emits over 100 million neutrons per minute."
+    "fact": "A microgram emits over 100 million neutrons per minute.",
+    "meltK": 1173,
+    "boilK": 1743,
+    "density": 15.1,
+    "discoveredBy": "Lawrence Berkeley National Laboratory",
+    "ionizationEnergy": 608
   },
   {
     "number": 99,
@@ -2265,7 +2755,12 @@
     "color": "#BE185D",
     "uses": "Basic nuclear chemistry research",
     "safety": "Intensely radioactive",
-    "fact": "First discovered in 1952 thermonuclear test debris."
+    "fact": "First discovered in 1952 thermonuclear test debris.",
+    "meltK": 1133,
+    "boilK": 1269,
+    "density": 8.84,
+    "discoveredBy": "Lawrence Berkeley National Laboratory",
+    "ionizationEnergy": 619
   },
   {
     "number": 100,
@@ -2290,7 +2785,12 @@
     "color": "#BE185D",
     "uses": "Nuclear physics research only",
     "safety": "Intensely radioactive; microgram quantities",
-    "fact": "Heaviest element achievable by neutron bombardment."
+    "fact": "Heaviest element achievable by neutron bombardment.",
+    "meltK": 1800,
+    "boilK": null,
+    "density": null,
+    "discoveredBy": "Lawrence Berkeley National Laboratory",
+    "ionizationEnergy": 627
   },
   {
     "number": 101,
@@ -2315,7 +2815,12 @@
     "color": "#BE185D",
     "uses": "Atom-at-a-time heavy-element chemistry",
     "safety": "Short-lived radioactive",
-    "fact": "Named in honor of periodic table creator Dmitri Mendeleev."
+    "fact": "Named in honor of periodic table creator Dmitri Mendeleev.",
+    "meltK": 1100,
+    "boilK": null,
+    "density": null,
+    "discoveredBy": "Lawrence Berkeley National Laboratory",
+    "ionizationEnergy": 635
   },
   {
     "number": 102,
@@ -2340,7 +2845,12 @@
     "color": "#BE185D",
     "uses": "Nuclear structure studies",
     "safety": "Short-lived radioactive",
-    "fact": "Named after Alfred Nobel."
+    "fact": "Named after Alfred Nobel.",
+    "meltK": 1100,
+    "boilK": null,
+    "density": null,
+    "discoveredBy": "Joint Institute for Nuclear Research",
+    "ionizationEnergy": 642
   },
   {
     "number": 103,
@@ -2365,7 +2875,12 @@
     "color": "#BE185D",
     "uses": "Superheavy chemistry research",
     "safety": "Short-lived radioactive",
-    "fact": "Named after cyclotron inventor Ernest Lawrence."
+    "fact": "Named after cyclotron inventor Ernest Lawrence.",
+    "meltK": 1900,
+    "boilK": null,
+    "density": null,
+    "discoveredBy": "Lawrence Berkeley National Laboratory",
+    "ionizationEnergy": 470
   },
   {
     "number": 104,
@@ -2390,7 +2905,12 @@
     "color": "#4F46E5",
     "uses": "Heavy-ion nuclear physics research",
     "safety": "Synthesized atom-by-atom; seconds half-life",
-    "fact": "First transactinide element."
+    "fact": "First transactinide element.",
+    "meltK": 2400,
+    "boilK": 5800,
+    "density": 23.2,
+    "discoveredBy": "Joint Institute for Nuclear Research",
+    "ionizationEnergy": 580
   },
   {
     "number": 105,
@@ -2415,7 +2935,12 @@
     "color": "#4F46E5",
     "uses": "Nuclear physics research",
     "safety": "Short-lived radioactive",
-    "fact": "Named after the Joint Institute for Nuclear Research in Dubna."
+    "fact": "Named after the Joint Institute for Nuclear Research in Dubna.",
+    "meltK": null,
+    "boilK": null,
+    "density": 29.3,
+    "discoveredBy": "Joint Institute for Nuclear Research",
+    "ionizationEnergy": null
   },
   {
     "number": 106,
@@ -2440,7 +2965,12 @@
     "color": "#4F46E5",
     "uses": "Single-atom gas-phase chemistry studies",
     "safety": "Short-lived radioactive",
-    "fact": "Named after Glenn T. Seaborg while he was still alive."
+    "fact": "Named after Glenn T. Seaborg while he was still alive.",
+    "meltK": null,
+    "boilK": null,
+    "density": 35,
+    "discoveredBy": "Lawrence Berkeley National Laboratory",
+    "ionizationEnergy": null
   },
   {
     "number": 107,
@@ -2465,7 +2995,12 @@
     "color": "#4F46E5",
     "uses": "Nuclear physics research",
     "safety": "Short-lived radioactive",
-    "fact": "Named after quantum pioneer Niels Bohr."
+    "fact": "Named after quantum pioneer Niels Bohr.",
+    "meltK": null,
+    "boilK": null,
+    "density": 37.1,
+    "discoveredBy": "Gesellschaft f\u00fcr Schwerionenforschung",
+    "ionizationEnergy": null
   },
   {
     "number": 108,
@@ -2490,7 +3025,12 @@
     "color": "#4F46E5",
     "uses": "Volatile tetroxide single-atom experiments",
     "safety": "Short-lived radioactive",
-    "fact": "Forms volatile HsO4 similar to osmium."
+    "fact": "Forms volatile HsO4 similar to osmium.",
+    "meltK": null,
+    "boilK": null,
+    "density": 40.7,
+    "discoveredBy": "Gesellschaft f\u00fcr Schwerionenforschung",
+    "ionizationEnergy": null
   },
   {
     "number": 109,
@@ -2515,7 +3055,12 @@
     "color": "#4F46E5",
     "uses": "Nuclear physics research",
     "safety": "Extremely short-lived",
-    "fact": "Named in honor of nuclear fission pioneer Lise Meitner."
+    "fact": "Named in honor of nuclear fission pioneer Lise Meitner.",
+    "meltK": null,
+    "boilK": null,
+    "density": 37.4,
+    "discoveredBy": "Gesellschaft f\u00fcr Schwerionenforschung",
+    "ionizationEnergy": null
   },
   {
     "number": 110,
@@ -2540,7 +3085,12 @@
     "color": "#4F46E5",
     "uses": "Superheavy nuclear physics",
     "safety": "Extremely short-lived",
-    "fact": "Created at GSI Darmstadt in 1994."
+    "fact": "Created at GSI Darmstadt in 1994.",
+    "meltK": null,
+    "boilK": null,
+    "density": 34.8,
+    "discoveredBy": "Gesellschaft f\u00fcr Schwerionenforschung",
+    "ionizationEnergy": null
   },
   {
     "number": 111,
@@ -2565,7 +3115,12 @@
     "color": "#4F46E5",
     "uses": "Superheavy nuclear physics",
     "safety": "Extremely short-lived",
-    "fact": "Named after Wilhelm Rontgen, discoverer of X-rays."
+    "fact": "Named after Wilhelm Rontgen, discoverer of X-rays.",
+    "meltK": null,
+    "boilK": null,
+    "density": 28.7,
+    "discoveredBy": "Gesellschaft f\u00fcr Schwerionenforschung",
+    "ionizationEnergy": null
   },
   {
     "number": 112,
@@ -2590,7 +3145,12 @@
     "color": "#4F46E5",
     "uses": "Relativistic chemistry experiments",
     "safety": "Extremely short-lived",
-    "fact": "Named after Nicolaus Copernicus; predicted to be volatile."
+    "fact": "Named after Nicolaus Copernicus; predicted to be volatile.",
+    "meltK": 283,
+    "boilK": 340,
+    "density": 14.0,
+    "discoveredBy": "Gesellschaft f\u00fcr Schwerionenforschung",
+    "ionizationEnergy": null
   },
   {
     "number": 113,
@@ -2615,7 +3175,12 @@
     "color": "#64748B",
     "uses": "Superheavy nuclear research",
     "safety": "Extremely short-lived",
-    "fact": "First element discovered in Asia (RIKEN, Japan)."
+    "fact": "First element discovered in Asia (RIKEN, Japan).",
+    "meltK": 700,
+    "boilK": 1430,
+    "density": 16,
+    "discoveredBy": "RIKEN",
+    "ionizationEnergy": null
   },
   {
     "number": 114,
@@ -2640,7 +3205,12 @@
     "color": "#64748B",
     "uses": "Relativistic noble-metal behavior studies",
     "safety": "Extremely short-lived",
-    "fact": "Near the predicted 'island of stability'."
+    "fact": "Near the predicted 'island of stability'.",
+    "meltK": 340,
+    "boilK": 420,
+    "density": 14,
+    "discoveredBy": "Joint Institute for Nuclear Research",
+    "ionizationEnergy": null
   },
   {
     "number": 115,
@@ -2665,7 +3235,12 @@
     "color": "#64748B",
     "uses": "Superheavy decay-chain research",
     "safety": "Extremely short-lived",
-    "fact": "Decays quickly into nihonium."
+    "fact": "Decays quickly into nihonium.",
+    "meltK": 670,
+    "boilK": 1400,
+    "density": 13.5,
+    "discoveredBy": "Joint Institute for Nuclear Research",
+    "ionizationEnergy": null
   },
   {
     "number": 116,
@@ -2690,7 +3265,12 @@
     "color": "#64748B",
     "uses": "Superheavy nuclear research",
     "safety": "Extremely short-lived",
-    "fact": "Named for Lawrence Livermore National Laboratory."
+    "fact": "Named for Lawrence Livermore National Laboratory.",
+    "meltK": 709,
+    "boilK": 1085,
+    "density": 12.9,
+    "discoveredBy": "Joint Institute for Nuclear Research",
+    "ionizationEnergy": null
   },
   {
     "number": 117,
@@ -2715,7 +3295,12 @@
     "color": "#0D9488",
     "uses": "Superheavy nuclear research",
     "safety": "Extremely short-lived",
-    "fact": "Second-heaviest element; may behave more like a metalloid."
+    "fact": "Second-heaviest element; may behave more like a metalloid.",
+    "meltK": 723,
+    "boilK": 883,
+    "density": 7.17,
+    "discoveredBy": "Joint Institute for Nuclear Research",
+    "ionizationEnergy": null
   },
   {
     "number": 118,
@@ -2740,6 +3325,11 @@
     "color": "#573AFC",
     "uses": "Superheavy relativistic physics",
     "safety": "Extremely short-lived (<1 ms)",
-    "fact": "Named after nuclear physicist Yuri Oganessian; relativistic effects may make it a solid."
+    "fact": "Named after nuclear physicist Yuri Oganessian; relativistic effects may make it a solid.",
+    "meltK": null,
+    "boilK": 350,
+    "density": 4.95,
+    "discoveredBy": "Joint Institute for Nuclear Research",
+    "ionizationEnergy": null
   }
 ]

@@ -179,6 +179,10 @@ export class PeriodicExplorer {
             <div><strong>State (STP):</strong> ${el.state}</div>
             <div><strong>Group / Period:</strong> ${el.group} / ${el.period}</div>
             <div><strong>Electronegativity:</strong> ${el.electronegativity ?? '—'}</div>
+            <div><strong>Melt / Boil:</strong> ${el.meltK ? `${el.meltK} K` : '—'} / ${el.boilK ? `${el.boilK} K` : '—'}</div>
+            <div><strong>Density:</strong> ${el.density ? `${el.density} g/cm³` : '—'}</div>
+            <div><strong>1st Ionization:</strong> ${el.ionizationEnergy ? `${el.ionizationEnergy} kJ/mol` : '—'}</div>
+            <div><strong>Discovered By:</strong> ${el.discoveredBy || 'Ancient / Unknown'}</div>
           </div>
           <div style="font-size:12px;"><strong>Electron Config:</strong> <code>${el.config}</code> (Shells: ${el.shells.join(', ')})</div>
           <div style="font-size:12px;"><strong>Uses:</strong> ${el.uses}</div>

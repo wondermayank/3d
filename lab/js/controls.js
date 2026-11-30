@@ -120,6 +120,8 @@ export class LabControls {
         this.callbacks.onOpenZone('periodic');
       } else if (code === 'KeyN') {
         this.callbacks.onOpenZone('notebook');
+      } else if (code === 'KeyM') {
+        this.callbacks.onToggleMinimap?.();
       } else if (code === 'KeyC') {
         this.toggleCameraMode();
       }
@@ -256,7 +258,7 @@ export class LabControls {
 
   raycastCenter() {
     this.raycaster.setFromCamera(new THREE.Vector2(0, 0), this.camera);
-    this.raycaster.far = 7.5;
+    this.raycaster.far = 14.0;
     const hits = this.raycaster.intersectObjects(this.sceneMgr.interactables, true);
     this.currentTarget = this.findTaggedObject(hits);
     return this.currentTarget;
@@ -289,6 +291,16 @@ export class LabControls {
   }
 
   triggerInteract(fromClick) {
+    // Direct 3D Pouring: if holding a labeled reagent bottle near the Chemistry Table, pour it!
+    const held = this.physics.grabbedItem?.mesh?.userData;
+    if (held?.chemId) {
+      const distToChem = Math.hypot(this.playerPos.x - 0, this.playerPos.z - 0.5);
+      if (distToChem < 3.4) {
+        this.callbacks.onPourBottle?.(held.chemId, this.physics.grabbedItem.mesh);
+        return;
+      }
+    }
+
     if (this.mode === 'walk') this.raycastCenter();
     const target = this.currentTarget?.obj;
     if (target?.userData?.elementNumber) {
@@ -376,10 +388,17 @@ export class LabControls {
     }
     const hit = this.raycastCenter();
     if (this.physics.grabbedItem) {
-      promptEl.textContent = 'Holding object · Press F to throw/release';
+      const heldChem = this.physics.grabbedItem.mesh?.userData?.chemId;
+      const nearChem = Math.hypot(this.playerPos.x - 0, this.playerPos.z - 0.5) < 3.4;
+      promptEl.textContent = (heldChem && nearChem)
+        ? `Holding ${heldChem} · Press E to Pour into Beaker · F release`
+        : 'Holding object · Press F to throw/release';
       promptEl.classList.remove('hidden');
     } else if (hit?.obj?.userData?.label) {
-      promptEl.textContent = hit.obj.userData.label;
+      const d = hit.distance;
+      promptEl.textContent = d > 3.5
+        ? `${hit.obj.userData.label} · ${d.toFixed(1)} m`
+        : hit.obj.userData.label;
       promptEl.classList.remove('hidden');
     } else {
       const near = this.sceneMgr.getNearestZoneLabel(this.playerPos, 3.0);

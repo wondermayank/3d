@@ -24,6 +24,7 @@ const ASSETS = [
   './data/elements.json',
   './data/compounds.json',
   './data/reactions.json',
+  './data/chemistry_ref.json',
   './data/book.json',
   './data/equipment.json',
 ];

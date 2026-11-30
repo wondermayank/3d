@@ -1,0 +1,82 @@
+{
+  "solubility": {
+    "cations": ["Na+", "K+", "NH4+", "Ag+", "Pb2+", "Ca2+", "Ba2+", "Mg2+", "Cu2+", "Fe2+", "Fe3+", "Zn2+", "Al3+"],
+    "anions": [
+      { "ion": "NO3-", "rule": "All nitrates are soluble" },
+      { "ion": "CH3COO-", "rule": "All acetates are soluble (Ag+ sparingly)" },
+      { "ion": "Cl-", "rule": "Soluble except AgCl (white), PbCl2 (white)" },
+      { "ion": "Br-", "rule": "Soluble except AgBr (cream), PbBr2 (white)" },
+      { "ion": "I-", "rule": "Soluble except AgI (yellow), PbI2 (bright yellow)" },
+      { "ion": "SO4^2-", "rule": "Soluble except BaSO4 (white), PbSO4 (white), CaSO4 (sparingly)" },
+      { "ion": "CO3^2-", "rule": "Insoluble except Na+, K+, NH4+" },
+      { "ion": "OH-", "rule": "Insoluble except Na+, K+, Ba2+ (Ca2+ slightly)" },
+      { "ion": "S^2-", "rule": "Insoluble except Group 1, Group 2, NH4+" },
+      { "ion": "PO4^3-", "rule": "Insoluble except Na+, K+, NH4+" }
+    ],
+    "insolubleMap": {
+      "Ag+|Cl-": { "formula": "AgCl", "color": "#FFFFFF", "note": "Curdy white precipitate" },
+      "Pb2+|Cl-": { "formula": "PbCl2", "color": "#FFFFFF", "note": "White crystals (soluble in hot water)" },
+      "Ag+|Br-": { "formula": "AgBr", "color": "#FEF3C7", "note": "Cream-yellow precipitate" },
+      "Pb2+|Br-": { "formula": "PbBr2", "color": "#FFFFFF", "note": "White solid" },
+      "Ag+|I-": { "formula": "AgI", "color": "#FDE047", "note": "Pale yellow precipitate" },
+      "Pb2+|I-": { "formula": "PbI2", "color": "#FACC15", "note": "Golden Rain bright yellow crystals" },
+      "Ba2+|SO4^2-": { "formula": "BaSO4", "color": "#FFFFFF", "note": "Heavy acid-insoluble white solid" },
+      "Pb2+|SO4^2-": { "formula": "PbSO4", "color": "#FFFFFF", "note": "White precipitate" },
+      "Ca2+|SO4^2-": { "formula": "CaSO4", "color": "#F8FAFC", "note": "Sparingly soluble white solid" },
+      "Ca2+|OH-": { "formula": "Ca(OH)2", "color": "#F8FAFC", "note": "Sparingly soluble (limewater)" },
+      "Mg2+|OH-": { "formula": "Mg(OH)2", "color": "#FFFFFF", "note": "White gelatinous solid" },
+      "Cu2+|OH-": { "formula": "Cu(OH)2", "color": "#0EA5E9", "note": "Sky-blue gelatinous precipitate" },
+      "Fe2+|OH-": { "formula": "Fe(OH)2", "color": "#86EFAC", "note": "Pale green precipitate (oxidizes to rust)" },
+      "Fe3+|OH-": { "formula": "Fe(OH)3", "color": "#9A3412", "note": "Rust-brown gelatinous precipitate" },
+      "Zn2+|OH-": { "formula": "Zn(OH)2", "color": "#FFFFFF", "note": "White amphoteric precipitate" },
+      "Al3+|OH-": { "formula": "Al(OH)3", "color": "#FFFFFF", "note": "White amphoteric gel" },
+      "Ag+|OH-": { "formula": "Ag2O", "color": "#475569", "note": "Decomposes instantly to brown-grey Ag2O" },
+      "Pb2+|OH-": { "formula": "Pb(OH)2", "color": "#FFFFFF", "note": "White amphoteric solid" },
+      "Cu2+|S^2-": { "formula": "CuS", "color": "#111827", "note": "Jet-black precipitate" },
+      "Pb2+|S^2-": { "formula": "PbS", "color": "#1E293B", "note": "Metallic black galena precipitate" },
+      "Ag+|S^2-": { "formula": "Ag2S", "color": "#111827", "note": "Black silver tarnish" },
+      "Fe2+|S^2-": { "formula": "FeS", "color": "#334155", "note": "Black iron(II) sulfide" },
+      "Fe3+|S^2-": { "formula": "Fe2S3", "color": "#334155", "note": "Dark sulfide precipitate" },
+      "Zn2+|S^2-": { "formula": "ZnS", "color": "#FFFFFF", "note": "Unique white metal sulfide" }
+    }
+  },
+  "pkaTable": [
+    { "name": "Hydrochloric Acid", "formula": "HCl", "pka": -6.3, "strength": "Strong Acid", "conjugate": "Cl⁻" },
+    { "name": "Sulfuric Acid (1st)", "formula": "H2SO4", "pka": -3.0, "strength": "Strong Acid", "conjugate": "HSO₄⁻" },
+    { "name": "Nitric Acid", "formula": "HNO3", "pka": -1.4, "strength": "Strong Acid", "conjugate": "NO₃⁻" },
+    { "name": "Oxalic Acid (1st)", "formula": "H2C2O4", "pka": 1.25, "strength": "Moderate Weak Acid", "conjugate": "HC₂O₄⁻" },
+    { "name": "Phosphoric Acid (1st)", "formula": "H3PO4", "pka": 2.15, "strength": "Weak Acid", "conjugate": "H₂PO₄⁻" },
+    { "name": "Acetic Acid", "formula": "CH3COOH", "pka": 4.76, "strength": "Weak Acid", "conjugate": "CH₃COO⁻" },
+    { "name": "Carbonic Acid (1st)", "formula": "H2CO3", "pka": 6.35, "strength": "Weak Acid", "conjugate": "HCO₃⁻" },
+    { "name": "Ammonium Ion", "formula": "NH4+", "pka": 9.25, "strength": "Very Weak Acid", "conjugate": "NH₃" },
+    { "name": "Bicarbonate Ion", "formula": "HCO3-", "pka": 10.33, "strength": "Very Weak Acid", "conjugate": "CO₃²⁻" },
+    { "name": "Water", "formula": "H2O", "pka": 15.7, "strength": "Amphoteric Neutral", "conjugate": "OH⁻" }
+  ],
+  "electrodePotentials": [
+    { "id": "Li", "half": "Li⁺ + e⁻ → Li", "e0": -3.04 },
+    { "id": "K", "half": "K⁺ + e⁻ → K", "e0": -2.93 },
+    { "id": "Ca", "half": "Ca²⁺ + 2e⁻ → Ca", "e0": -2.87 },
+    { "id": "Na", "half": "Na⁺ + e⁻ → Na", "e0": -2.71 },
+    { "id": "Mg", "half": "Mg²⁺ + 2e⁻ → Mg", "e0": -2.37 },
+    { "id": "Al", "half": "Al³⁺ + 3e⁻ → Al", "e0": -1.66 },
+    { "id": "Zn", "half": "Zn²⁺ + 2e⁻ → Zn", "e0": -0.76 },
+    { "id": "Fe", "half": "Fe²⁺ + 2e⁻ → Fe", "e0": -0.44 },
+    { "id": "Ni", "half": "Ni²⁺ + 2e⁻ → Ni", "e0": -0.25 },
+    { "id": "Sn", "half": "Sn²⁺ + 2e⁻ → Sn", "e0": -0.14 },
+    { "id": "Pb", "half": "Pb²⁺ + 2e⁻ → Pb", "e0": -0.13 },
+    { "id": "H2", "half": "2H⁺ + 2e⁻ → H₂ (SHE)", "e0": 0.00 },
+    { "id": "Cu", "half": "Cu²⁺ + 2e⁻ → Cu", "e0": 0.34 },
+    { "id": "I2", "half": "I₂ + 2e⁻ → 2I⁻", "e0": 0.54 },
+    { "id": "Ag", "half": "Ag⁺ + e⁻ → Ag", "e0": 0.80 },
+    { "id": "Br2", "half": "Br₂ + 2e⁻ → 2Br⁻", "e0": 1.07 },
+    { "id": "Cl2", "half": "Cl₂ + 2e⁻ → 2Cl⁻", "e0": 1.36 },
+    { "id": "Au", "half": "Au³⁺ + 3e⁻ → Au", "e0": 1.50 }
+  ],
+  "organicGroups": [
+    { "name": "Alkane", "suffix": "-ane", "group": "C–C single bond", "example": "Methane (CH₄), Propane (C₃H₈)", "molId": "CH4", "note": "Saturated hydrocarbons; undergo clean combustion." },
+    { "name": "Alcohol", "suffix": "-ol", "group": "–OH (Hydroxyl)", "example": "Methanol (CH₃OH), Ethanol (C₂H₅OH)", "molId": "C2H5OH", "note": "Polar hydrogen bonding raises boiling point; isomer of dimethyl ether." },
+    { "name": "Carboxylic Acid", "suffix": "-oic acid", "group": "–COOH", "example": "Acetic Acid (CH₃COOH), Oxalic Acid", "molId": "CH3COOH", "note": "Weak organic acids that fizz with NaHCO₃." },
+    { "name": "Ester", "suffix": "-oate", "group": "–COO–", "example": "Ethyl Acetate (CH₃COOC₂H₅)", "molId": "CH3COOH", "note": "Pleasant fruity aromas formed from carboxylic acid + alcohol." },
+    { "name": "Isomer Pair: C₂H₆O", "suffix": "Structural Isomers", "group": "Ethanol vs Dimethyl Ether", "example": "CH₃CH₂OH (bp 78 °C) vs CH₃OCH₃ (bp -24 °C)", "molId": "C2H5OH", "note": "Same molecular formula C₂H₆O, totally different physical properties!" }
+  ]
+}

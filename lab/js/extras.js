@@ -20,7 +20,11 @@ export class LabExtras {
     this.weatherPres = 101.3;
   }
 
-  renderSettingsAndExtras(container, onCloseForPhoto) {
+  renderSettingsAndExtras(container, onCloseForPhoto, onReplayTour) {
+    if (onCloseForPhoto) this._onCloseForPhoto = onCloseForPhoto;
+    if (onReplayTour) this._onReplayTour = onReplayTour;
+    onCloseForPhoto = this._onCloseForPhoto;
+    onReplayTour = this._onReplayTour;
     container.innerHTML = `
       <div class="tabs">
         ${[
@@ -46,6 +50,7 @@ export class LabExtras {
           <div class="row">
             <button id="ext-xray" class="btn btn-sm ${this.xray ? 'btn-primary' : ''}">X-Ray Vision: ${this.xray ? 'ON' : 'OFF'}</button>
             <button id="ext-photo" class="btn btn-sm">Photo Mode &amp; Screenshot</button>
+            <button id="ext-tour" class="btn btn-sm">Replay Guided Tour</button>
             <button id="ext-reset" class="btn btn-sm btn-danger">Reset All Objects</button>
           </div>
         </div>
@@ -96,6 +101,11 @@ export class LabExtras {
     const photoBtn = container.querySelector('#ext-photo');
     if (photoBtn) {
       photoBtn.onclick = () => onCloseForPhoto?.();
+    }
+
+    const tourBtn = container.querySelector('#ext-tour');
+    if (tourBtn) {
+      tourBtn.onclick = () => onReplayTour?.();
     }
 
     const resetBtn = container.querySelector('#ext-reset');
