@@ -8,3 +8,8 @@
 
 ## Author
 - [wondermayank](https://wondermayank.in): student developer from Indore, India
+
+## Usage
+- Layered effects: WonderFX.play({layers:[...], seed:0}, x, y). Layers support physics (wind, turbulence, drag, bounce), life curves, glow, chain reactions, text/image bursts, emoji particles and synthesized sound.
+- No-JS trigger: WonderFX.define("name", config) then <button data-wfx="name">. Triggers: WonderFX.bind(config, "click"|"load"|"scroll"|"timer").
+- Respects prefers-reduced-motion, caps particles on phones, pauses when the tab is hidden.

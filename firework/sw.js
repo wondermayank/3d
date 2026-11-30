@@ -1,4 +1,4 @@
-var V='wfx-v2',F=['./','index.html','fx.js','manifest.webmanifest','favicon.svg','icon-192.png','icon-512.png'];
+var V='wfx-v3',F=['./','index.html','fx.js','manifest.webmanifest','favicon.svg','icon-192.png','icon-512.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(F)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n!==V}).map(function(n){return caches.delete(n)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(function(r){if(r.ok&&new URL(e.request.url).origin===location.origin){var c=r.clone();caches.open(V).then(function(h){h.put(e.request,c)})}return r}).catch(function(){return caches.match(e.request).then(function(m){return m||caches.match('index.html')})}))});
