@@ -1,0 +1,30 @@
+# Pixel Avatar Maker
+
+> A free, browser-based pixel character creator by wondermayank. Mix 570+ parts (faces, hair, eyes, brows, noses, mouths, beards, glasses, outfits, hats, accessories, companions, backdrops and frames) and export the result as PNG (256 to 2048 px) or SVG. Runs fully on the device, needs no account, and works offline as a PWA.
+
+Canonical URL: https://3d.wondermayank.in/3d-avatar/
+Author: wondermayank (https://wondermayank.in)
+License of generated avatars: yours to use, personal or commercial.
+
+## What it does
+- Live 32 x 32 pixel avatar preview with neumorphic studio interface
+- 10 part categories, 570+ selectable parts, light and dark themes
+- Randomize, undo, redo, reset and keyboard shortcuts (R, Ctrl+Z, Ctrl+Y, Ctrl+S, D, H)
+- Save up to 12 avatars to a local gallery (stored in the browser only)
+- Export PNG in 4 sizes, SVG, copy image to clipboard, or copy a share link that reopens the exact avatar
+- Optional transparent background, pixel outline and left-right flip
+- Guided tour built with Intro.js, error and success toasts, install as an app
+
+## Privacy
+No data is sent to a server. Avatars, settings and the gallery live in the browser's local storage.
+
+## Files
+- /3d-avatar/index.html : the app
+- /3d-avatar/engine.js : avatar rendering engine
+- /3d-avatar/app.js : interface logic
+- /3d-avatar/style.css : neumorphic theme
+- /3d-avatar/manifest.webmanifest and /3d-avatar/sw.js : PWA support
+- /3d-avatar/sitemap.xml and /3d-avatar/robots.txt : crawler files
+
+## Contact
+https://wondermayank.in

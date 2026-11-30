@@ -1,0 +1,21 @@
+# Turntable Recorder
+
+> Free browser tool by wondermayank that spins any 3D model 360 degrees and exports a looping GIF or MP4. Runs fully client-side, no upload, no sign up.
+
+URL: https://3d.wondermayank.in/turntable/
+Author: wondermayank (https://wondermayank.in)
+
+## What it does
+- Load GLB, GLTF (embedded), OBJ or STL files up to 150 MB
+- Adjust duration (2-10 s), camera tilt, zoom, aspect ratio (1:1, 16:9, 9:16), size (360/480/720), fps and background colour
+- Export as GIF (frame-by-frame, loops perfectly) or MP4 (WebM fallback where MP4 recording is unsupported)
+- Installable as a PWA and works offline after first visit
+
+## FAQ
+- Are files uploaded? No. All processing happens locally in the browser.
+- Which browsers? Current Chrome, Edge, Safari and Firefox. MP4 needs Chrome 126+ or Safari.
+
+## Links
+- App: https://3d.wondermayank.in/turntable/
+- Sitemap: https://3d.wondermayank.in/turntable/sitemap.xml
+- Author: https://wondermayank.in

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Turntable Recorder - Spin any 3D model and save a GIF or MP4</title>
+<meta name="description" content="Free online Turntable Recorder. Upload a GLB, GLTF, OBJ or STL model, spin it 360 degrees and export a smooth looping GIF or MP4 in your browser. No sign up.">
+<meta name="theme-color" content="#e6e0d6">
+<link rel="canonical" href="https://3d.wondermayank.in/turntable/">
+<link rel="icon" type="image/svg+xml" href="https://3d.wondermayank.in/turntable/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="https://3d.wondermayank.in/turntable/favicon-32.png">
+<link rel="apple-touch-icon" href="https://3d.wondermayank.in/turntable/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Turntable Recorder">
+<meta property="og:title" content="Turntable Recorder - Spin any 3D model and save a GIF or MP4">
+<meta property="og:description" content="Upload a 3D model, spin it 360 degrees and export a looping GIF or MP4 right in your browser.">
+<meta property="og:url" content="https://3d.wondermayank.in/turntable/">
+<meta property="og:image" content="https://3d.wondermayank.in/turntable/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Turntable Recorder by wondermayank">
+<meta name="twitter:description" content="Spin any 3D model and save a GIF or MP4. Free, private, in your browser.">
+<meta name="twitter:image" content="https://3d.wondermayank.in/turntable/og-image.png">
+<meta name="author" content="wondermayank">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Turntable Recorder","url":"https://3d.wondermayank.in/turntable/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"wondermayank","url":"https://wondermayank.in"},"image":"https://3d.wondermayank.in/turntable/og-image.png","description":"Spin any 3D model and save the rotation as a GIF or MP4."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Which 3D formats are supported?","acceptedAnswer":{"@type":"Answer","text":"GLB, GLTF with embedded data, OBJ and STL files."}},
+{"@type":"Question","name":"Are my models uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs locally in your browser, so your files stay on your device."}},
+{"@type":"Question","name":"Why did I get WebM instead of MP4?","acceptedAnswer":{"@type":"Answer","text":"Some browsers cannot record MP4 directly. Update Chrome or Safari, or use GIF."}}]}]}
+</script>
+<script>try{var t=localStorage.getItem('tt_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intro.js/7.2.0/introjs.min.css">
+<style>
+:root{--bg:#e6e0d6;--sd:#c4bdb0;--sl:#fffaf0;--ink:#2d2b35;--mut:#6b6773;--ac:#ff6b4a;--ac2:#1f9e8f;--onac:#2d2b35;--err:#c9302c;--ok:#1f8a4c;--warn:#b7791f}
+[data-theme=dark]{--bg:#25242b;--sd:#18171c;--sl:#33323b;--ink:#efecf5;--mut:#a5a2b0;--ac:#ff8a6b;--ac2:#4fd1c1;--err:#ff7b72;--ok:#5fd68f;--warn:#f0c060}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--ink);font-family:'Sora',system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.mono,label,.lbl{font-family:'DM Mono',ui-monospace,monospace}
+.raise{box-shadow:7px 7px 15px var(--sd),-7px -7px 15px var(--sl)}
+.inset{box-shadow:inset 5px 5px 10px var(--sd),inset -5px -5px 10px var(--sl)}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font:inherit;color:inherit;border:0;background:var(--bg);cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:14px;box-shadow:5px 5px 11px var(--sd),-5px -5px 11px var(--sl);transition:box-shadow .15s,transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active,.btn[aria-pressed=true]{box-shadow:inset 4px 4px 8px var(--sd),inset -4px -4px 8px var(--sl);transform:none}
+.btn[aria-pressed=true]{color:var(--ac2)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--ac2);outline-offset:3px}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.go{background:linear-gradient(145deg,var(--ac),color-mix(in srgb,var(--ac) 80%,#fff));color:var(--onac);width:100%;min-height:54px;font-size:16px}
+.btn.go:active{box-shadow:inset 3px 3px 8px rgba(0,0,0,.25)}
+.btn.icon{width:46px;padding:0}
+header{display:flex;align-items:center;gap:14px;max-width:1180px;margin:0 auto;padding:22px 20px 8px}
+header img{width:46px;height:46px;border-radius:14px}
+header .t{flex:1;min-width:0}
+h1{font-size:22px;font-weight:700;letter-spacing:-.3px;line-height:1.15}
+.sub{font-size:12px;color:var(--mut)}
+.layout{display:grid;grid-template-columns:1fr 340px;gap:28px;max-width:1180px;margin:0 auto;padding:18px 20px 30px}
+.stage{position:relative;border-radius:28px;aspect-ratio:4/3;overflow:hidden;background:var(--bg)}
+#cv{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.drop{position:absolute;inset:14px;border:2px dashed var(--ac2);border-radius:20px;display:none;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:color-mix(in srgb,var(--bg) 85%,transparent);font-weight:600;color:var(--ac2);z-index:3}
+.stage.over .drop{display:flex}
+.badge{position:absolute;left:16px;top:16px;font-size:12px;padding:6px 14px;border-radius:999px;background:var(--bg);box-shadow:3px 3px 7px var(--sd),-3px -3px 7px var(--sl);z-index:2;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.panel{border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:18px;height:fit-content}
+.f{display:flex;flex-direction:column;gap:8px}
+.f>label,.lbl{font-size:12px;color:var(--mut);display:flex;justify-content:space-between;text-transform:uppercase;letter-spacing:1px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+select{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:0;border-radius:14px;padding:12px 14px;min-height:46px;box-shadow:inset 4px 4px 8px var(--sd),inset -4px -4px 8px var(--sl);appearance:none;width:100%}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:99px;background:var(--bg);box-shadow:inset 3px 3px 6px var(--sd),inset -3px -3px 6px var(--sl);margin:6px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--bg);box-shadow:3px 3px 7px var(--sd),-3px -3px 7px var(--sl),inset 0 0 0 7px var(--ac);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:var(--ac);cursor:pointer}
+input[type=color]{width:100%;height:46px;border:0;border-radius:14px;padding:6px;background:var(--bg);box-shadow:inset 4px 4px 8px var(--sd),inset -4px -4px 8px var(--sl);cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bar{height:14px;border-radius:99px;overflow:hidden;display:none}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac2),var(--ac));border-radius:99px;transition:width .15s}
+.pl{font-size:12px;color:var(--mut);display:none;justify-content:space-between}
+.busy .bar{display:block}.busy .pl{display:flex}
+#res{display:none;flex-direction:column;gap:12px;padding:14px;border-radius:20px}
+#res.show{display:flex}
+#res img,#res video{width:100%;border-radius:14px;display:block;background:#000}
+.hint{font-size:12px;color:var(--mut)}
+.faq{max-width:1180px;margin:0 auto;padding:10px 20px 20px}
+.faq h2{font-size:18px;margin-bottom:14px}
+details{border-radius:18px;padding:14px 18px;margin-bottom:14px;background:var(--bg);box-shadow:5px 5px 11px var(--sd),-5px -5px 11px var(--sl)}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+details p{margin-top:8px;color:var(--mut);font-size:14px}
+footer{text-align:center;padding:26px 20px calc(30px + env(safe-area-inset-bottom));font-size:13px;color:var(--mut)}
+footer a{color:var(--ac2);font-weight:600;text-decoration:none}
+footer a:hover{text-decoration:underline}
+#toasts{position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:12px;z-index:9999;width:min(420px,92vw)}
+.toast{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:18px;background:var(--bg);border-left:5px solid var(--c);box-shadow:7px 7px 15px var(--sd),-7px -7px 15px var(--sl);animation:in .25s ease;font-size:14px}
+.toast svg{color:var(--c)}.toast p{flex:1}.toast b{display:block;font-size:13px}
+.toast button{width:28px;height:28px;border-radius:50%;padding:0;display:grid;place-items:center}
+.toast.error{--c:var(--err)}.toast.ok{--c:var(--ok)}.toast.warn{--c:var(--warn)}.toast.info{--c:var(--ac2)}
+@keyframes in{from{opacity:0;transform:translateY(-12px)}}
+#loader{position:fixed;inset:0;z-index:10000;background:var(--bg);display:grid;place-items:center;transition:opacity .4s}
+#loader.hide{opacity:0;pointer-events:none}
+.lw{perspective:600px;text-align:center}
+.disc{width:150px;height:150px;margin:0 auto;transform:rotateX(68deg);border-radius:50%;box-shadow:8px 8px 16px var(--sd),-8px -8px 16px var(--sl);background:var(--bg);position:relative}
+.cube{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;transform-style:preserve-3d;animation:sp 1.6s linear infinite}
+.cube s{position:absolute;inset:0;background:var(--ac);opacity:.92;border:2px solid var(--bg)}
+.cube s:nth-child(1){transform:translateZ(28px)}.cube s:nth-child(2){transform:rotateY(90deg) translateZ(28px);background:var(--ac2)}.cube s:nth-child(3){transform:rotateY(180deg) translateZ(28px)}.cube s:nth-child(4){transform:rotateY(-90deg) translateZ(28px);background:var(--ac2)}.cube s:nth-child(5){transform:rotateX(90deg) translateZ(28px)}.cube s:nth-child(6){transform:rotateX(-90deg) translateZ(28px)}
+@keyframes sp{to{transform:rotateZ(360deg)}}
+.lw p{margin-top:30px;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--mut)}
+.introjs-tooltip{font-family:'Sora',sans-serif;border-radius:20px;background:var(--bg);color:var(--ink)}
+.introjs-button{border-radius:999px;font-family:'Sora',sans-serif;text-shadow:none}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.stage{aspect-ratio:1/1}}
+@media(max-width:480px){h1{font-size:18px}.sub{display:none}.btn{padding:0 14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="lw"><div class="disc"><div class="cube"><s></s><s></s><s></s><s></s><s></s><s></s></div></div><p>Warming up the turntable</p></div></div>
+<div id="toasts" aria-live="assertive"></div>
+
+<header>
+  <img src="favicon.svg" alt="Turntable Recorder logo" width="46" height="46">
+  <div class="t"><h1>Turntable Recorder</h1><div class="sub">Spin any 3D model. Save a GIF or MP4.</div></div>
+  <button class="btn icon" id="help" aria-label="Start guided tour"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4M12 17.5h.01"/></svg></button>
+  <button class="btn icon" id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+
+<main class="layout">
+  <section>
+    <div class="stage inset" id="stage" data-step="1" data-intro="This is your live preview. Drag a model file anywhere on it, or use the buttons below.">
+      <canvas id="cv" aria-label="3D model preview"></canvas>
+      <div class="badge mono" id="name">Sample knot</div>
+      <div class="drop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Drop your model to load it</div>
+    </div>
+    <div class="row">
+      <button class="btn" id="pick" data-step="2" data-intro="Choose a GLB, GLTF, OBJ or STL file from your device."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Upload model</button>
+      <button class="btn" id="sample"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg>Sample</button>
+      <button class="btn" id="play" aria-pressed="true" data-step="3" data-intro="Pause or resume the live preview spin."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>Live spin</button>
+      <input type="file" id="file" accept=".glb,.gltf,.obj,.stl" hidden>
+    </div>
+  </section>
+
+  <aside class="panel raise" aria-label="Recording settings">
+    <div class="f" data-step="4" data-intro="Pick your export format. GIF works everywhere, MP4 is smaller and sharper.">
+      <span class="lbl">Format</span>
+      <div class="seg"><button class="btn" id="fgif" aria-pressed="true">GIF</button><button class="btn" id="fmp4" aria-pressed="false">MP4</button></div>
+    </div>
+    <div class="f" data-step="5" data-intro="Set how long one full rotation takes, and adjust the camera angle and zoom.">
+      <label for="dur"><span>Duration</span><span id="durv">4 s</span></label>
+      <input type="range" id="dur" min="2" max="10" step="1" value="4">
+      <label for="tilt"><span>Camera tilt</span><span id="tiltv">12 deg</span></label>
+      <input type="range" id="tilt" min="-30" max="60" value="12">
+      <label for="zoom"><span>Zoom</span><span id="zoomv">1.0x</span></label>
+      <input type="range" id="zoom" min="50" max="180" value="100">
+    </div>
+    <div class="two">
+      <div class="f"><label for="ratio">Shape</label><select id="ratio"><option value="1">Square</option><option value="1.7778">Wide 16:9</option><option value="0.5625">Tall 9:16</option></select></div>
+      <div class="f"><label for="size">Size</label><select id="size"><option>360</option><option selected>480</option><option>720</option></select></div>
+      <div class="f"><label for="fps">Frames</label><select id="fps"><option value="15">15 fps</option><option value="24" selected>24 fps</option><option value="30">30 fps</option></select></div>
+      <div class="f"><label for="dir">Direction</label><select id="dir"><option value="1">Clockwise</option><option value="-1">Counter</option></select></div>
+    </div>
+    <div class="f"><label for="bg">Background</label><input type="color" id="bg" value="#e6e0d6"></div>
+    <div data-step="6" data-intro="Press record. We capture one perfect loop and give you a download.">
+      <button class="btn go" id="rec"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg><span id="reclbl">Record turntable</span></button>
+    </div>
+    <div class="pl mono"><span id="pt">Working</span><span id="pp">0%</span></div>
+    <div class="bar inset"><i id="bf"></i></div>
+    <button class="btn" id="cancel" hidden>Cancel</button>
+    <div id="res" class="inset">
+      <div id="media"></div>
+      <div class="hint mono" id="info"></div>
+      <a class="btn go" id="dl" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg>Download</a>
+    </div>
+    <p class="hint">Your files never leave this device.</p>
+  </aside>
+</main>
+
+<section class="faq" aria-labelledby="fq">
+  <h2 id="fq">Questions, answered</h2>
+  <details><summary>Which 3D formats are supported?</summary><p>GLB, GLTF with embedded data, OBJ and STL files up to 150 MB.</p></details>
+  <details><summary>Are my models uploaded to a server?</summary><p>No. Rendering and encoding happen locally in your browser.</p></details>
+  <details><summary>Why did I get WebM instead of MP4?</summary><p>Some browsers cannot record MP4 directly. Update Chrome or Safari, or pick GIF.</p></details>
+</section>
+
+<footer><p>Made with care by <a href="https://wondermayank.in" target="_blank" rel="noopener">wondermayank</a> &middot; wondermayank.in</p></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/intro.js/7.2.0/intro.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const ICO={error:'<circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16.5h.01"/>',warn:'<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/>',ok:'<circle cx="12" cy="12" r="10"/><path d="M8 12.5l3 3 5-6"/>',info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>'};
+function toast(msg,type='error',title){
+  const t=document.createElement('div');t.className='toast '+type;t.setAttribute('role',type==='error'?'alert':'status');
+  const ttl=title||{error:'Something went wrong',warn:'Heads up',ok:'Done',info:'Note'}[type];
+  t.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICO[type]+'</svg><p><b></b><span></span></p><button aria-label="Dismiss"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+  t.querySelector('b').textContent=ttl;t.querySelector('span').textContent=msg;
+  const kill=()=>t.remove();t.querySelector('button').onclick=kill;setTimeout(kill,6000);
+  $('#toasts').appendChild(t);while($('#toasts').children.length>3)$('#toasts').firstChild.remove();
+}
+window.addEventListener('error',e=>toast(e.message||'Unexpected error'));
+window.addEventListener('unhandledrejection',e=>toast((e.reason&&e.reason.message)||'Unexpected error'));
+const hideLoader=()=>$('#loader').classList.add('hide');
+addEventListener('DOMContentLoaded',()=>setTimeout(hideLoader,900));setTimeout(hideLoader,1500);
+
+// theme
+$('#theme').onclick=()=>{const d=document.documentElement,n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('tt_theme',n)}catch(e){}};
+
+// three
+let renderer,scene,camera,pivot,wrap,radius=1.7,busy=false,cancel=false,playing=true,resultURL;
+const S={fmt:'gif'};
+try{
+  if(!window.THREE)throw new Error('3D engine failed to load. Check your internet connection and reload.');
+  renderer=new THREE.WebGLRenderer({canvas:$('#cv'),antialias:true,preserveDrawingBuffer:true});
+}catch(e){toast(e.message.includes('engine')?e.message:'WebGL is not available in this browser, so the preview cannot start.');$('#rec').disabled=true}
+if(renderer){
+  scene=new THREE.Scene();scene.background=new THREE.Color($('#bg').value);
+  camera=new THREE.PerspectiveCamera(35,4/3,.1,200);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x887766,.9));
+  const k=new THREE.DirectionalLight(0xffffff,1.1);k.position.set(3,5,4);scene.add(k);
+  const r=new THREE.DirectionalLight(0xffd9c8,.5);r.position.set(-4,2,-3);scene.add(r);
+  pivot=new THREE.Group();scene.add(pivot);
+  renderer.outputEncoding=THREE.sRGBEncoding;
+}
+function updateCam(){
+  if(!camera)return;
+  const el=THREE.MathUtils.degToRad(+$('#tilt').value),zoom=+$('#zoom').value/100;
+  const v=THREE.MathUtils.degToRad(camera.fov)/2,h=Math.atan(Math.tan(v)*camera.aspect);
+  const d=radius/Math.sin(Math.min(v,h))*1.08/zoom;
+  camera.position.set(0,Math.sin(el)*d,Math.cos(el)*d);camera.lookAt(0,0,0);
+}
+function fit(){
+  if(!renderer||busy)return;
+  const st=$('#stage'),w=st.clientWidth,h=st.clientHeight;
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(w,h,false);
+  camera.aspect=w/h;camera.updateProjectionMatrix();updateCam();
+}
+new ResizeObserver(fit).observe($('#stage'));
+
+function setModel(obj,label){
+  if(wrap){pivot.remove(wrap);wrap.traverse(o=>{if(o.geometry)o.geometry.dispose()})}
+  const box=new THREE.Box3().setFromObject(obj);
+  if(box.isEmpty())throw new Error('This file has no visible geometry.');
+  const c=box.getCenter(new THREE.Vector3()),s=box.getSize(new THREE.Vector3()),m=Math.max(s.x,s.y,s.z)||1;
+  obj.position.sub(c);wrap=new THREE.Group();wrap.add(obj);wrap.scale.setScalar(2/m);pivot.add(wrap);
+  radius=s.length()/2*(2/m);pivot.rotation.set(0,0,0);updateCam();
+  $('#name').textContent=label;
+}
+function sample(){
+  const g=new THREE.TorusKnotGeometry(.8,.28,200,32);
+  setModel(new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0xff6b4a,roughness:.35,metalness:.25})),'Sample knot');
+}
+function loadFile(f){
+  if(!f)return;
+  const ext=(f.name.split('.').pop()||'').toLowerCase();
+  if(!['glb','gltf','obj','stl'].includes(ext))return toast('"'+f.name+'" is not supported. Use GLB, GLTF, OBJ or STL.');
+  if(f.size>150*1024*1024)return toast('That file is over 150 MB. Try a lighter version of the model.');
+  if(!renderer)return toast('The 3D preview is not running, so models cannot be loaded.');
+  const url=URL.createObjectURL(f),fail=e=>{URL.revokeObjectURL(url);toast((e&&e.message?e.message:'The file could not be read')+'. If it is a GLTF with separate textures, export it as GLB instead.')};
+  const done=o=>{try{setModel(o,f.name);toast(f.name+' is ready to spin.','ok','Model loaded')}catch(e){fail(e)}URL.revokeObjectURL(url)};
+  const mat=()=>new THREE.MeshStandardMaterial({color:0xcfc8bd,roughness:.5,metalness:.1});
+  try{
+    if(ext==='glb'||ext==='gltf')new THREE.GLTFLoader().load(url,g=>done(g.scene),null,fail);
+    else if(ext==='obj')new THREE.OBJLoader().load(url,o=>{o.traverse(m=>{if(m.isMesh)m.material=mat()});done(o)},null,fail);
+    else new THREE.STLLoader().load(url,g=>{g.computeVertexNormals();done(new THREE.Mesh(g,mat()))},null,fail);
+  }catch(e){fail(e)}
+}
+$('#pick').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{loadFile(e.target.files[0]);e.target.value=''};
+$('#sample').onclick=()=>renderer&&sample();
+const st=$('#stage');
+['dragenter','dragover'].forEach(n=>addEventListener(n,e=>{e.preventDefault();st.classList.add('over')}));
+['dragleave','drop'].forEach(n=>addEventListener(n,e=>{e.preventDefault();if(n==='drop'||e.target===document||!e.relatedTarget)st.classList.remove('over')}));
+addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));
+
+// controls
+$('#play').onclick=e=>{playing=!playing;e.currentTarget.setAttribute('aria-pressed',playing)};
+const bind=(id,out,fmt)=>$(id).oninput=()=>{$(out).textContent=fmt($(id).value);updateCam()};
+bind('#dur','#durv',v=>v+' s');bind('#tilt','#tiltv',v=>v+' deg');bind('#zoom','#zoomv',v=>(v/100).toFixed(1)+'x');
+$('#bg').oninput=()=>{if(scene)scene.background=new THREE.Color($('#bg').value)};
+function fmtBtn(f){S.fmt=f;$('#fgif').setAttribute('aria-pressed',f==='gif');$('#fmp4').setAttribute('aria-pressed',f==='mp4');$('#reclbl').textContent='Record turntable'}
+$('#fgif').onclick=()=>fmtBtn('gif');$('#fmp4').onclick=()=>fmtBtn('mp4');
+
+let last=performance.now();
+(function loop(t){
+  requestAnimationFrame(loop);const dt=Math.min((t-last)/1000,.1);last=t;
+  if(!renderer||busy)return;
+  if(playing)pivot.rotation.y+=dt*Math.PI*2/(+$('#dur').value)*(+$('#dir').value);
+  renderer.render(scene,camera);
+})(last);
+
+// recording
+function prog(p,txt){$('#bf').style.width=Math.round(p*100)+'%';$('#pp').textContent=Math.round(p*100)+'%';if(txt)$('#pt').textContent=txt}
+function setBusy(b){busy=b;document.body.classList.toggle('busy',b);$('#rec').disabled=b;$('#cancel').hidden=!b;if(b)prog(0,'Preparing');else fit()}
+const nextTick=()=>new Promise(r=>setTimeout(r));
+let workerURL;
+async function getWorker(){
+  if(workerURL)return workerURL;
+  const r=await fetch('https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.worker.js');
+  if(!r.ok)throw new Error('GIF encoder could not be downloaded');
+  return workerURL=URL.createObjectURL(await r.blob());
+}
+async function recordGif(W,H,fps,dur,dir){
+  if(!window.GIF)throw new Error('GIF encoder failed to load. Check your connection.');
+  const gif=new GIF({workers:2,quality:8,width:W,height:H,workerScript:await getWorker()});
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});
+  const n=Math.round(fps*dur);
+  for(let i=0;i<n;i++){
+    if(cancel)throw new Error('cancel');
+    pivot.rotation.y=dir*Math.PI*2*i/n;renderer.render(scene,camera);
+    x.drawImage(renderer.domElement,0,0,W,H);
+    gif.addFrame(x.getImageData(0,0,W,H),{delay:Math.round(1000/fps)});
+    prog(i/n*.5,'Capturing frames');await nextTick();
+  }
+  return new Promise((res,rej)=>{
+    gif.on('progress',p=>prog(.5+p*.5,'Encoding GIF'));gif.on('finished',b=>res({blob:b,ext:'gif'}));
+    gif.on('abort',()=>rej(new Error('cancel')));
+    const iv=setInterval(()=>{if(cancel){clearInterval(iv);gif.abort()}},200);gif.on('finished',()=>clearInterval(iv));
+    gif.render();
+  });
+}
+async function recordVideo(fps,dur,dir){
+  if(!window.MediaRecorder||!renderer.domElement.captureStream)throw new Error('Video recording is not supported here. Try Chrome, Edge or Safari, or use GIF.');
+  const list=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm'];
+  const mime=list.find(m=>MediaRecorder.isTypeSupported(m));
+  if(!mime)throw new Error('No supported video format was found. Use GIF instead.');
+  const isMp4=mime.startsWith('video/mp4');
+  if(!isMp4)toast('This browser cannot record MP4, so the clip will be saved as WebM.','warn','MP4 unavailable');
+  const rec=new MediaRecorder(renderer.domElement.captureStream(fps),{mimeType:mime,videoBitsPerSecond:8e6}),parts=[];
+  rec.ondataavailable=e=>e.data.size&&parts.push(e.data);
+  const stopped=new Promise((res,rej)=>{rec.onstop=res;rec.onerror=()=>rej(new Error('Recording failed'))});
+  rec.start();const t0=performance.now();
+  await new Promise(res=>{(function step(){
+    const e=(performance.now()-t0)/1000;
+    if(cancel||e>=dur){res();return}
+    pivot.rotation.y=dir*Math.PI*2*e/dur;renderer.render(scene,camera);prog(e/dur,'Recording');requestAnimationFrame(step);
+  })()});
+  rec.stop();await stopped;
+  if(cancel)throw new Error('cancel');
+  return{blob:new Blob(parts,{type:mime.split(';')[0]}),ext:isMp4?'mp4':'webm'};
+}
+$('#cancel').onclick=()=>{cancel=true};
+$('#rec').onclick=async()=>{
+  if(busy)return;if(!wrap)return toast('Load a model or tap Sample first.','warn','No model yet');
+  const dur=+$('#dur').value,fps=+$('#fps').value,dir=+$('#dir').value,ratio=+$('#ratio').value,size=+$('#size').value;
+  let W=ratio>=1?Math.round(size*ratio):size,H=ratio>=1?size:Math.round(size/ratio);
+  W-=W%2;H-=H%2;
+  const keep=pivot.rotation.y;cancel=false;setBusy(true);
+  try{
+    renderer.setPixelRatio(1);renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();updateCam();
+    const out=S.fmt==='gif'?await recordGif(W,H,fps,dur,dir):await recordVideo(fps,dur,dir);
+    if(!out.blob.size)throw new Error('The recording came out empty. Please try again.');
+    showResult(out,W,H);toast('Your turntable is ready to download.','ok','Recorded');
+  }catch(e){
+    if(e.message==='cancel')toast('Recording cancelled.','info');else toast(e.message||'Recording failed. Try a smaller size or shorter duration.');
+  }finally{pivot.rotation.y=keep;setBusy(false)}
+};
+function showResult({blob,ext},W,H){
+  if(resultURL)URL.revokeObjectURL(resultURL);resultURL=URL.createObjectURL(blob);
+  const m=$('#media');m.innerHTML='';
+  const el=document.createElement(ext==='gif'?'img':'video');el.src=resultURL;
+  if(ext==='gif')el.alt='Recorded turntable preview';else{el.autoplay=el.loop=el.muted=el.controls=true;el.playsInline=true}
+  m.appendChild(el);
+  const base=($('#name').textContent||'model').replace(/\.[^.]+$/,'').replace(/[^\w-]+/g,'-').toLowerCase();
+  $('#dl').href=resultURL;$('#dl').setAttribute('download','turntable-'+base+'.'+ext);
+  $('#info').textContent=ext.toUpperCase()+'  '+W+'x'+H+'  '+(blob.size/1048576).toFixed(2)+' MB';
+  $('#res').classList.add('show');$('#res').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// intro.js
+function tour(){if(window.introJs)introJs().setOptions({nextLabel:'Next',prevLabel:'Back',doneLabel:'Done',showProgress:true,exitOnOverlayClick:false,scrollToElement:true}).start();else toast('Guided tour could not load.','warn')}
+$('#help').onclick=tour;
+try{if(!localStorage.getItem('tt_intro')){localStorage.setItem('tt_intro','1');setTimeout(tour,1700)}}catch(e){}
+
+if(renderer){sample();fit()}
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>

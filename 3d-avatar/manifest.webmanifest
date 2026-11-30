@@ -1,0 +1,24 @@
+{
+  "id": "/3d-avatar/",
+  "name": "Pixel Avatar Maker",
+  "short_name": "Avatar Maker",
+  "description": "Build a custom pixel character from 570+ parts and export it as PNG or SVG.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/3d-avatar/?source=pwa",
+  "scope": "/3d-avatar/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#dde8e1",
+  "theme_color": "#dde8e1",
+  "categories": ["graphics", "entertainment", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Random avatar", "short_name": "Random", "url": "/3d-avatar/?source=shortcut", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

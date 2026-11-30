@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pixel Avatar Maker - Build and Export a Custom Pixel Character | wondermayank</title>
+<meta name="description" content="Free pixel avatar maker with 570+ parts: faces, hair, eyes, outfits, hats, accessories and backdrops. Build a custom pixel character and export it as PNG or SVG. Works offline as an app.">
+<meta name="author" content="wondermayank">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#dde8e1">
+<link rel="canonical" href="https://3d.wondermayank.in/3d-avatar/">
+<link rel="manifest" href="/3d-avatar/manifest.webmanifest">
+<link rel="icon" href="/3d-avatar/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/3d-avatar/favicon.ico" sizes="48x48">
+<link rel="icon" href="/3d-avatar/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/3d-avatar/icons/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" href="/3d-avatar/llms.txt" title="llms.txt">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Avatar Maker">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="wondermayank">
+<meta property="og:title" content="Pixel Avatar Maker - build a custom pixel character">
+<meta property="og:description" content="570+ pixel parts, neumorphic studio, instant PNG and SVG export. Free, private, works offline.">
+<meta property="og:url" content="https://3d.wondermayank.in/3d-avatar/">
+<meta property="og:image" content="https://3d.wondermayank.in/3d-avatar/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pixel Avatar Maker showing a row of custom pixel characters">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pixel Avatar Maker">
+<meta name="twitter:description" content="Build a custom pixel character from 570+ parts and export it as PNG or SVG.">
+<meta name="twitter:image" content="https://3d.wondermayank.in/3d-avatar/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;700&family=Silkscreen&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intro.js/7.2.0/introjs.min.css">
+<link rel="stylesheet" href="style.css">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Pixel Avatar Maker","url":"https://3d.wondermayank.in/3d-avatar/","description":"Build a custom pixel character from 570+ parts and export it as PNG or SVG.","applicationCategory":"DesignApplication","operatingSystem":"Any","browserRequirements":"Requires a modern browser with JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://3d.wondermayank.in/3d-avatar/og-image.png","author":{"@type":"Person","name":"wondermayank","url":"https://wondermayank.in"}}
+</script>
+</head>
+<body>
+<a class="sr" href="#panel">Skip to part picker</a>
+<header>
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><canvas id="logo" width="24" height="24"></canvas></div>
+    <div>
+      <h1>Pixel Avatar Maker</h1>
+      <p class="sub">Build a custom pixel character and export it</p>
+    </div>
+  </div>
+  <div class="tools">
+    <button class="btn" id="btn-install" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Install app</button>
+    <button class="btn" id="btn-tour" type="button" title="Replay the guided tour (H)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 115 .6c0 1.7-2.5 2-2.5 3.6M12 17v.3"/></svg>Guide</button>
+    <button class="btn ibtn" id="btn-theme" type="button" aria-label="Toggle light or dark theme" title="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <section class="left" aria-label="Avatar preview and export">
+    <div class="card" id="stage">
+      <div class="well"><canvas id="view" width="32" height="32" role="img" aria-label="Your pixel avatar preview"></canvas></div>
+      <div class="namebar" id="namebar">
+        <input class="field" id="name" type="text" maxlength="60" placeholder="Name your avatar" aria-label="Avatar name" autocomplete="off">
+        <button class="btn pri" id="btn-save" type="button" title="Save to gallery (Ctrl+S)">Save</button>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn pri" id="btn-random" type="button" title="Random avatar (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 8.5h.1M15.5 8.5h.1M12 12h.1M8.5 15.5h.1M15.5 15.5h.1"/></svg>Randomize</button>
+      <span class="row" id="hist" style="flex:1 1 150px;flex-wrap:nowrap">
+        <button class="btn ibtn" id="btn-undo" type="button" aria-label="Undo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
+        <button class="btn ibtn" id="btn-redo" type="button" aria-label="Redo" title="Redo (Ctrl+Y)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg></button>
+        <button class="btn" id="btn-reset" type="button" title="Back to starter avatar">Reset</button>
+      </span>
+    </div>
+    <div class="card export" id="export">
+      <h2>Export</h2>
+      <div class="sizes" role="group" aria-label="PNG size">
+        <button class="chip" type="button" data-size="256" aria-pressed="false">256 px</button>
+        <button class="chip" type="button" data-size="512" aria-pressed="true">512 px</button>
+        <button class="chip" type="button" data-size="1024" aria-pressed="false">1024 px</button>
+        <button class="chip" type="button" data-size="2048" aria-pressed="false">2048 px</button>
+      </div>
+      <div class="row">
+        <button class="btn pri" id="btn-png" type="button" title="Download PNG (D)">Download PNG</button>
+        <button class="btn" id="btn-svg" type="button">Download SVG</button>
+      </div>
+      <div class="row">
+        <button class="btn" id="btn-copy" type="button">Copy image</button>
+        <button class="btn" id="btn-link" type="button">Copy share link</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="right" aria-label="Part picker">
+    <div class="card">
+      <h2 style="margin-bottom:12px">Parts <span class="count" style="margin-left:8px"><b id="total">570</b> to mix</span></h2>
+      <div class="tabs well" id="tabs" role="tablist" aria-label="Part categories"></div>
+    </div>
+    <div class="card panel" id="panel" role="tabpanel" tabindex="-1"></div>
+    <div class="card" id="display">
+      <h2 style="margin-bottom:14px">Display options</h2>
+      <div style="display:grid;gap:14px">
+        <div class="switch"><span id="l1">Pixel outline</span><button class="tg" type="button" role="switch" data-opt="outline" aria-labelledby="l1" aria-checked="true"></button></div>
+        <div class="switch"><span id="l2">Flip left and right</span><button class="tg" type="button" role="switch" data-opt="flip" aria-labelledby="l2" aria-checked="false"></button></div>
+        <div class="switch"><span id="l3">Transparent background (export)</span><button class="tg" type="button" role="switch" data-opt="transparent" aria-labelledby="l3" aria-checked="false"></button></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 style="margin-bottom:14px">Saved avatars</h2>
+      <div id="gallery" class="empty"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="credit"><i aria-hidden="true"></i><span>by <a href="https://wondermayank.in" target="_blank" rel="noopener">wondermayank</a> (<a href="https://wondermayank.in" target="_blank" rel="noopener">wondermayank.in</a>)</span><i aria-hidden="true"></i></div>
+</footer>
+
+<div id="net" role="status">Offline mode</div>
+<div id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<noscript><p style="padding:24px;text-align:center">Pixel Avatar Maker needs JavaScript. Please enable it to build your avatar.</p></noscript>
+
+<script src="engine.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/intro.js/7.2.0/intro.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
