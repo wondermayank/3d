@@ -15,6 +15,10 @@
 - Save as JSON (re-loadable) or export glTF; load JSON, glTF and GLB files
 - Light and dark neumorphism interface, guided tour (Intro.js), error toasts
 
+- Lights (point, spot, sun), materials (metalness, roughness, opacity, emissive, wireframe), shadows, fog, background color
+- Autosave in the browser, drag and drop of JSON/glTF/GLB files and images, copy/paste, lock objects, drop to floor, measurements
+- Export GLB, OBJ, STL and PNG screenshots (transparent option); example scenes
+
 ## Creator
 - [Wondermayank](https://wondermayank.in): student developer from India building free tools for students and creators.
 
