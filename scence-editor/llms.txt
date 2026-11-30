@@ -3,7 +3,7 @@
 > A free, browser-based 3D scene editor. Add primitives, then move, rotate and scale them with gizmos. Includes an object list, undo/redo, snap to grid, camera presets, and save/load as JSON or glTF. Installable as a PWA and works offline. No sign-up, nothing is uploaded: all work stays in the browser.
 
 ## Main page
-- [3D Scene Editor](https://3d.wondermayank.in/scence-editor): the editor itself.
+- [3D Scene Editor](https://3d.wondermayank.in/scence-editor/): the editor itself.
 
 ## Features
 - Primitives: cube, sphere, cylinder, cone, torus, plane
@@ -19,4 +19,4 @@
 - [Wondermayank](https://wondermayank.in): student developer from India building free tools for students and creators.
 
 ## Optional
-- [Sitemap](https://3d.wondermayank.in/sitemap.xml)
+- [Sitemap](https://3d.wondermayank.in/scence-editor/sitemap.xml)

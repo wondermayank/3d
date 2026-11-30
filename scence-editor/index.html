@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>
+if(/^https?:$/.test(location.protocol)&&!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash);
 (function(){try{var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})();
 window.toast=function(m,t){var b=document.getElementById('toasts');if(!b)return;var d=document.createElement('div');d.className='toast '+(t||'error');d.setAttribute('role','alert');d.textContent=m;b.appendChild(d);setTimeout(function(){d.classList.add('out');setTimeout(function(){d.remove()},300)},4800)};
 addEventListener('error',function(e){if(e.message)toast('Something went wrong: '+e.message)});
@@ -13,22 +14,22 @@ addEventListener('unhandledrejection',function(e){toast('Error: '+((e.reason&&e.
 <meta name="description" content="Free browser-based 3D scene editor with move, rotate and scale gizmos, object list, undo/redo, snap to grid, camera presets, and JSON/glTF save and load. Works offline as a PWA.">
 <meta name="theme-color" content="#573AFC">
 <meta name="author" content="Wondermayank">
-<link rel="canonical" href="https://3d.wondermayank.in/scence-editor">
-<link rel="icon" type="image/svg+xml" href="https://3d.wondermayank.in/favicon.svg">
-<link rel="apple-touch-icon" href="https://3d.wondermayank.in/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="canonical" href="https://3d.wondermayank.in/scence-editor/">
+<link rel="icon" type="image/svg+xml" href="https://3d.wondermayank.in/scence-editor/favicon.svg">
+<link rel="apple-touch-icon" href="https://3d.wondermayank.in/scence-editor/apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wondermayank 3D">
 <meta property="og:title" content="Free Online 3D Scene Editor – Gizmos, Undo/Redo, glTF Export">
 <meta property="og:description" content="Build 3D scenes in your browser: move, rotate, scale, snap to grid, camera presets, save and load JSON or glTF.">
-<meta property="og:url" content="https://3d.wondermayank.in/scence-editor">
-<meta property="og:image" content="https://3d.wondermayank.in/og-image.png">
+<meta property="og:url" content="https://3d.wondermayank.in/scence-editor/">
+<meta property="og:image" content="https://3d.wondermayank.in/scence-editor/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Free Online 3D Scene Editor">
 <meta name="twitter:description" content="Move, rotate, scale, snap, undo/redo and export glTF – right in your browser.">
-<meta name="twitter:image" content="https://3d.wondermayank.in/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"3D Scene Editor","url":"https://3d.wondermayank.in/scence-editor","applicationCategory":"DesignApplication","operatingSystem":"Any","browserRequirements":"Requires WebGL","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Person","name":"Wondermayank","url":"https://wondermayank.in"},"image":"https://3d.wondermayank.in/og-image.png","description":"Browser-based 3D scene editor with transform gizmos, undo/redo, snap to grid, camera presets and JSON/glTF save and load."}</script>
+<meta name="twitter:image" content="https://3d.wondermayank.in/scence-editor/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"3D Scene Editor","url":"https://3d.wondermayank.in/scence-editor/","applicationCategory":"DesignApplication","operatingSystem":"Any","browserRequirements":"Requires WebGL","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Person","name":"Wondermayank","url":"https://wondermayank.in"},"image":"https://3d.wondermayank.in/scence-editor/og-image.png","description":"Browser-based 3D scene editor with transform gizmos, undo/redo, snap to grid, camera presets and JSON/glTF save and load."}</script>
 <link rel="stylesheet" href="./vendor/intro/introjs.min.css">
 <style>
 :root{--canvas:#F4F1FC;--canvas-deep:#ECE6FB;--surface:#FAF8FE;--ink:#2B2640;--body-c:#5C5575;--muted:#8B84A0;--primary:#573AFC;--primary-active:#4527E0;--primary-soft:#E4DEFF;--on-primary:#fff;--clay-light:rgba(255,255,255,.9);--clay-dark:rgba(120,108,180,.5);--font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
@@ -111,7 +112,7 @@ h2{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:v
 </defs></svg>
 
 <header>
-  <div class="brand"><img src="https://3d.wondermayank.in/favicon.svg" alt="" width="36" height="36"><span>3D Scene Editor</span></div>
+  <div class="brand"><img src="./favicon.svg" alt="" width="36" height="36"><span>3D Scene Editor</span></div>
   <div class="grp" id="tools" role="group" aria-label="Transform tools">
     <button class="btn on" data-mode="translate" title="Move (W)"><svg class="i"><use href="#i-move"/></svg>Move</button>
     <button class="btn" data-mode="rotate" title="Rotate (E)"><svg class="i"><use href="#i-rotate"/></svg>Rotate</button>
@@ -308,7 +309,7 @@ function tour(){introJs().setOptions({showProgress:true,exitOnOverlayClick:false
 $('#help').onclick=tour;
 let dip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('#install').hidden=false});
 $('#install').onclick=async()=>{if(!dip)return;dip.prompt();await dip.userChoice;dip=null;$('#install').hidden=true};
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 
 /* start */
 applyTheme();resize();commit();

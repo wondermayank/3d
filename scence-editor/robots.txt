@@ -13,4 +13,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://3d.wondermayank.in/sitemap.xml
+Sitemap: https://3d.wondermayank.in/scence-editor/sitemap.xml
