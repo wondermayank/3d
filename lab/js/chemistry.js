@@ -21,13 +21,37 @@ export class ChemistryLab {
     this.onReactionLogged = onReactionLogged;
     this.onIncompatibleBlast = onIncompatibleBlast;
 
-    this.slots = [
-      { id: 'HCl', qty: 50, unit: 'mL' },
-      { id: 'NaHCO3', qty: 10, unit: 'g' },
-    ];
-    this.temperatureC = 25;
-    this.pressureAtm = 1.0;
-    this.catalyst = 'none';
+    const makeVessel = (id, name, maxMl, initSlots = []) => ({
+      id, name, maxMl,
+      slots: initSlots,
+      temperatureC: 25,
+      pressureAtm: 1.0,
+      catalyst: 'none',
+      lastResult: null,
+      progress: 0,
+      reacting: false,
+      gasActive: false,
+      precipitateColor: null,
+      liquidColor: '#3B82F6',
+      tempHistory: [25, 25, 25, 25, 25],
+    });
+
+    this.vessels = {
+      beaker: makeVessel('beaker', 'Beaker (250 mL)', 250, [
+        { id: 'HCl', qty: 50, unit: 'mL' },
+        { id: 'NaHCO3', qty: 10, unit: 'g' },
+      ]),
+      flask: makeVessel('flask', 'Erlenmeyer Flask', 250, [{ id: 'H2O', qty: 50, unit: 'mL' }]),
+      tube1: makeVessel('tube1', 'Tube 1', 30, [{ id: 'CuSO4', qty: 15, unit: 'mL' }]),
+      tube2: makeVessel('tube2', 'Tube 2', 30, [{ id: 'KMnO4', qty: 10, unit: 'mL' }]),
+      tube3: makeVessel('tube3', 'Tube 3', 30, [{ id: 'AgNO3', qty: 10, unit: 'mL' }]),
+    };
+    this.activeVesselId = 'beaker';
+    this.burnerMode = 0; // 0: Off, 1: Yellow 500C, 2: Blue 1400C
+    this.hotPlateLevel = 0; // 0: Off, 1: 80C, 2: 250C, 3: 350C
+    this.stirrerOn = false;
+    this.pipetteChemId = 'NaOH';
+    this.kineticsAccum = 0;
     this.speedMult = 1.0;
     this.viewerMode = 'ball-stick'; // 'ball-stick' | 'space-filling'
     this.chemTab = 'mix'; // 'mix' | 'titration' | 'spectra' | 'ref'
@@ -38,7 +62,6 @@ export class ChemistryLab {
     this.cellAnode = 'Zn';
     this.cellCathode = 'Cu';
     this.selectedMoleculeId = 'H2O';
-    this.lastResult = null;
     this.history = [];
     this.miniRenderer = null;
     this.miniAnimId = null;
@@ -51,6 +74,166 @@ export class ChemistryLab {
 
     // Flame & Spectra state (from Chemistry3D spectra2color)
     this.flameElement = 'Na';
+  }
+
+  get activeVessel() { return this.vessels[this.activeVesselId] || this.vessels.beaker; }
+  get slots() { return this.activeVessel.slots; }
+  set slots(v) { this.activeVessel.slots = v; }
+  get temperatureC() { return this.activeVessel.temperatureC; }
+  set temperatureC(v) { this.activeVessel.temperatureC = v; }
+  get pressureAtm() { return this.activeVessel.pressureAtm; }
+  set pressureAtm(v) { this.activeVessel.pressureAtm = v; }
+  get catalyst() { return this.activeVessel.catalyst; }
+  set catalyst(v) { this.activeVessel.catalyst = v; }
+  get lastResult() { return this.activeVessel.lastResult; }
+  set lastResult(v) { this.activeVessel.lastResult = v; }
+
+  getVesselMassG(v = this.activeVessel) {
+    let g = 0;
+    for (const s of v.slots) {
+      const info = this.getSpeciesInfo(s.id);
+      if (s.unit === 'g') g += s.qty;
+      else if (s.unit === 'mol') g += s.qty * (info.molarMass || 40);
+      else g += s.qty * 1.02; // aqueous ~1.02 g/mL
+    }
+    if (v.lastResult?.ok && v.lastResult.rxn?.observations?.gas) {
+      // Open vessel loses evolved gas mass proportionally to reaction progress
+      g = Math.max(0, g - (v.progress / 100) * Math.min(g * 0.25, 4.4));
+    }
+    return Number(g.toFixed(2));
+  }
+
+  getVesselFillRatio(v = this.activeVessel) {
+    let vol = 0;
+    for (const s of v.slots) {
+      vol += s.unit === 'mL' ? s.qty : s.unit === 'g' ? s.qty * 0.6 : s.qty * 25;
+    }
+    return Math.max(0.06, Math.min(1.0, vol / v.maxMl));
+  }
+
+  syncAll3DVessels() {
+    if (!this.sceneMgr) return;
+    for (const v of Object.values(this.vessels)) {
+      this.sceneMgr.updateVesselVisual(v.id, {
+        color: v.liquidColor,
+        fillRatio: this.getVesselFillRatio(v),
+        gasActive: v.gasActive,
+        steamActive: v.temperatureC >= 100,
+        precipitateColor: v.precipitateColor,
+      });
+    }
+    const cur = this.activeVessel;
+    const ph = cur.lastResult?.ok ? cur.lastResult.finalPH : this.computeLivePH();
+    this.sceneMgr.updateScaleLCD(this.getVesselMassG(cur));
+    this.sceneMgr.updateSensorLCD(ph, cur.temperatureC);
+    this.sceneMgr.updateLitmusColor(ph);
+    this.sceneMgr.setBurnerVisual(this.burnerMode, this.hotPlateLevel, this.stirrerOn);
+  }
+
+  pourActiveIntoBeaker() {
+    if (this.activeVesselId === 'beaker') return;
+    const src = this.activeVessel;
+    const dst = this.vessels.beaker;
+    for (const s of src.slots) {
+      const ex = dst.slots.find(x => x.id === s.id);
+      if (ex) ex.qty = Number((ex.qty + s.qty).toFixed(2));
+      else if (dst.slots.length < 4) dst.slots.push({ ...s });
+    }
+    src.slots = [];
+    src.gasActive = false;
+    src.precipitateColor = null;
+    src.lastResult = null;
+    this.activeVesselId = 'beaker';
+    this.sceneMgr?.triggerChemAction('pour');
+    this.syncAll3DVessels();
+  }
+
+  handleToolAction(action) {
+    if (action === 'cycleBurner') {
+      this.burnerMode = (this.burnerMode + 1) % 3;
+      this.syncAll3DVessels();
+      return ['Burner OFF', 'Burner: Yellow Safety Flame (~500 °C)', 'Burner: Blue Cone (~1400 °C)'][this.burnerMode];
+    }
+    if (action === 'cycleHotPlate') {
+      this.hotPlateLevel = (this.hotPlateLevel + 1) % 4;
+      this.syncAll3DVessels();
+      return ['Hot Plate OFF', 'Hot Plate: Warm (80 °C)', 'Hot Plate: Boil (250 °C)', 'Hot Plate: High (350 °C)'][this.hotPlateLevel];
+    }
+    if (action === 'toggleStirrer') {
+      this.stirrerOn = !this.stirrerOn;
+      this.syncAll3DVessels();
+      return `Magnetic Stirrer ${this.stirrerOn ? 'ON (2x kinetics)' : 'OFF'}`;
+    }
+    if (action === 'dropPipette') {
+      this.addIngredient(this.pipetteChemId, 0.05, 'mL');
+      this.sceneMgr?.triggerChemAction('pour');
+      this.syncAll3DVessels();
+      return `Added 1 drop (0.05 mL) of ${this.pipetteChemId}`;
+    }
+    if (action === 'dipLitmus') {
+      const ph = this.lastResult?.ok ? this.lastResult.finalPH : this.computeLivePH();
+      this.sceneMgr?.updateLitmusColor(ph);
+      return `Litmus Paper Test: pH ${ph} (${ph < 6.5 ? 'Acidic' : ph > 7.5 ? 'Basic' : 'Neutral'})`;
+    }
+    return null;
+  }
+
+  stepKinetics(dt, onUIUpdate = null) {
+    const v = this.vessels.beaker;
+    // Heater targets
+    const burnerTarget = this.burnerMode === 2 ? 1400 : this.burnerMode === 1 ? 500 : null;
+    const hpTargets = [null, 80, 250, 350];
+    const hpTarget = hpTargets[this.hotPlateLevel];
+    const heatTarget = Math.max(burnerTarget ?? -999, hpTarget ?? -999);
+
+    if (heatTarget > -900 && v.temperatureC < heatTarget) {
+      v.temperatureC = Math.min(heatTarget, v.temperatureC + (heatTarget - v.temperatureC) * 0.22 * dt + 8 * dt);
+    } else if (heatTarget < -900 && v.temperatureC > 25) {
+      // Newton cooling back toward ambient 25 C
+      v.temperatureC = Math.max(25, v.temperatureC - (v.temperatureC - 25) * 0.08 * dt);
+    }
+
+    // Auto-trigger thermal reactions when heating crosses threshold
+    if (!v.reacting && v.slots.length > 0 && (this.burnerMode > 0 || this.hotPlateLevel > 0)) {
+      const probe = this.evaluateReaction();
+      if (probe.ok && (!v.lastResult?.ok || v.lastResult.rxn.id !== probe.rxn.id)) {
+        v.lastResult = probe;
+        v.reacting = true;
+        v.progress = 5;
+        labAudio.reaction(probe.rxn.enthalpyKJ < 0);
+      }
+    }
+
+    // Advance reaction kinetics (rate depends on temperature, stirring, catalyst, speed)
+    if (v.reacting && v.lastResult?.ok) {
+      const rxn = v.lastResult.rxn;
+      const tempFactor = 0.7 + Math.max(0, (v.temperatureC - 10) / 100);
+      const stirFactor = this.stirrerOn ? 2.0 : 1.0;
+      const catFactor = v.catalyst !== 'none' ? 2.2 : 1.0;
+      const rate = 28 * tempFactor * stirFactor * catFactor * this.speedMult;
+      v.progress = Math.min(100, v.progress + rate * dt);
+
+      // Thermal effect during active reaction
+      const deltaT = Math.max(-18, Math.min(95, -rxn.enthalpyKJ * 0.08));
+      v.temperatureC = Math.max(-50, Math.min(1500, v.temperatureC + deltaT * (rate * dt / 100)));
+
+      v.liquidColor = rxn.observations.colorAfter || v.liquidColor;
+      v.gasActive = Boolean(rxn.observations.gas);
+      v.precipitateColor = rxn.observations.precipitateColor || null;
+
+      if (v.progress >= 100) {
+        v.reacting = false;
+      }
+    }
+
+    this.kineticsAccum += dt;
+    if (this.kineticsAccum >= 0.45) {
+      this.kineticsAccum = 0;
+      v.tempHistory.push(Number(v.temperatureC.toFixed(1)));
+      if (v.tempHistory.length > 24) v.tempHistory.shift();
+      this.syncAll3DVessels();
+      onUIUpdate?.();
+    }
   }
 
   getSpeciesInfo(id) {
@@ -92,6 +275,7 @@ export class ChemistryLab {
       this.slots[this.slots.length - 1] = { id, qty, unit: chosenUnit };
     }
     this.selectedMoleculeId = id;
+    this.syncAll3DVessels();
   }
 
   loadPreset(rxnIdOrCompoundId) {
@@ -269,12 +453,14 @@ export class ChemistryLab {
     this.lastResult = res;
 
     if (res.ok) {
+      const v = this.activeVessel;
+      v.reacting = true;
+      v.progress = 15;
+      v.liquidColor = res.rxn.observations.colorAfter || '#3B82F6';
+      v.gasActive = Boolean(res.rxn.observations.gas);
+      v.precipitateColor = res.rxn.observations.precipitateColor || null;
       labAudio.reaction(res.rxn.enthalpyKJ < 0);
-      this.sceneMgr?.setChemistryColor(
-        res.rxn.observations.colorAfter,
-        this.temperatureC >= 180,
-        res.rxn.observations.flameColor || '#3B82F6'
-      );
+      this.syncAll3DVessels();
       this.sceneMgr?.triggerParticleBurst(res.rxn.observations.colorAfter || '#573AFC', { x: 0, y: 1.4, z: 0.5 });
       if (saveToHistory) {
         const entry = {
@@ -300,7 +486,10 @@ export class ChemistryLab {
       this.onIncompatibleBlast?.(res.reason, container);
     } else {
       labAudio.click();
-      this.sceneMgr?.setChemistryColor('#94A3B8', this.temperatureC >= 180);
+      this.activeVessel.gasActive = false;
+      this.activeVessel.precipitateColor = null;
+      this.activeVessel.liquidColor = '#94A3B8';
+      this.syncAll3DVessels();
     }
 
     this.renderPanel(container);
@@ -867,12 +1056,52 @@ export class ChemistryLab {
       ['caoh2_co2', 'Limewater CO₂'],
     ];
 
+    const vesselTabs = Object.values(this.vessels).map(v => `
+      <button class="tab-btn ${this.activeVesselId === v.id ? 'active' : ''}" data-vessel-sel="${v.id}">${v.id === 'beaker' ? 'Beaker' : v.id === 'flask' ? 'Flask' : v.name}</button>
+    `).join('');
+
+    const curV = this.activeVessel;
+    const massG = this.getVesselMassG(curV);
+    const histPts = curV.tempHistory.map((t, i) => {
+      const x = 10 + (i / Math.max(1, curV.tempHistory.length - 1)) * 220;
+      const y = 52 - Math.min(44, Math.max(0, ((t + 20) / 350) * 44));
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(' ');
+
     container.innerHTML = `
       <div class="tabs">
         <button class="tab-btn active" data-chem-tab="mix">Mix &amp; React</button>
         <button class="tab-btn" data-chem-tab="titration">Titration</button>
         <button class="tab-btn" data-chem-tab="spectra">Spectra</button>
         <button class="tab-btn" data-chem-tab="ref">Reference DB</button>
+      </div>
+
+      <div class="card">
+        <div class="row between">
+          <strong>Active Vessel &amp; 3D Sensors</strong>
+          <span class="tag">${massG} g</span>
+        </div>
+        <div class="tabs">${vesselTabs}</div>
+        <div class="row">
+          <button id="chem-tool-burner" class="btn btn-sm ${this.burnerMode > 0 ? 'btn-primary' : ''}">Burner: ${['Off','Yellow','Blue'][this.burnerMode]}</button>
+          <button id="chem-tool-hp" class="btn btn-sm ${this.hotPlateLevel > 0 ? 'btn-primary' : ''}">Hot Plate: ${['Off','80°C','250°C','350°C'][this.hotPlateLevel]}</button>
+          <button id="chem-tool-stir" class="btn btn-sm ${this.stirrerOn ? 'btn-primary' : ''}">Stirrer: ${this.stirrerOn ? 'ON' : 'OFF'}</button>
+        </div>
+        <div class="row">
+          <button id="chem-tool-drop" class="btn btn-sm">Pipette +1 Drop (${this.pipetteChemId})</button>
+          <button id="chem-tool-litmus" class="btn btn-sm">Dip Litmus Strip</button>
+          ${this.activeVesselId !== 'beaker' ? `<button id="chem-pour-beaker" class="btn btn-sm btn-primary">Pour → Beaker</button>` : ''}
+        </div>
+        <div class="row between" style="font-size:11px;">
+          <span class="muted">Kinetics Progress: <strong>${Math.round(curV.progress)}%</strong></span>
+          <span class="muted">Temp Curve (°C)</span>
+        </div>
+        <div style="height:6px;background:var(--surface);border:1px solid var(--border);border-radius:4px;overflow:hidden;">
+          <div style="height:100%;width:${Math.round(curV.progress)}%;background:#573AFC;"></div>
+        </div>
+        <svg viewBox="0 0 240 58" width="100%" height="52" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;">
+          <polyline fill="none" stroke="#573AFC" stroke-width="2" points="${histPts}" />
+        </svg>
       </div>
 
       <div class="card">
@@ -979,6 +1208,16 @@ export class ChemistryLab {
     container.querySelectorAll('[data-chem-tab]').forEach(b => {
       b.onclick = () => { this.chemTab = b.dataset.chemTab; labAudio.click(); this.renderPanel(container); };
     });
+    container.querySelectorAll('[data-vessel-sel]').forEach(b => {
+      b.onclick = () => { this.activeVesselId = b.dataset.vesselSel; this.syncAll3DVessels(); labAudio.click(); this.renderPanel(container); };
+    });
+    container.querySelector('#chem-tool-burner').onclick = () => { this.handleToolAction('cycleBurner'); labAudio.click(); this.renderPanel(container); };
+    container.querySelector('#chem-tool-hp').onclick = () => { this.handleToolAction('cycleHotPlate'); labAudio.click(); this.renderPanel(container); };
+    container.querySelector('#chem-tool-stir').onclick = () => { this.handleToolAction('toggleStirrer'); labAudio.click(); this.renderPanel(container); };
+    container.querySelector('#chem-tool-drop').onclick = () => { this.handleToolAction('dropPipette'); labAudio.click(); this.renderPanel(container); };
+    container.querySelector('#chem-tool-litmus').onclick = () => { this.handleToolAction('dipLitmus'); labAudio.click(); this.renderPanel(container); };
+    const pourB = container.querySelector('#chem-pour-beaker');
+    if (pourB) pourB.onclick = () => { this.pourActiveIntoBeaker(); labAudio.click(); this.renderPanel(container); };
     container.querySelectorAll('[data-famous-rxn]').forEach(b => {
       b.onclick = () => {
         this.loadPreset(b.dataset.famousRxn);
@@ -1023,6 +1262,12 @@ export class ChemistryLab {
     container.querySelector('#chem-clear').onclick = () => {
       this.slots = [];
       this.lastResult = null;
+      this.activeVessel.gasActive = false;
+      this.activeVessel.precipitateColor = null;
+      this.activeVessel.reacting = false;
+      this.activeVessel.progress = 0;
+      this.activeVessel.liquidColor = '#3B82F6';
+      this.syncAll3DVessels();
       this.renderPanel(container);
     };
 

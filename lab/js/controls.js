@@ -122,6 +122,8 @@ export class LabControls {
         this.callbacks.onOpenZone('notebook');
       } else if (code === 'KeyM') {
         this.callbacks.onToggleMinimap?.();
+      } else if (code === 'KeyT') {
+        this.callbacks.onToggleTablet?.();
       } else if (code === 'KeyC') {
         this.toggleCameraMode();
       }
@@ -171,6 +173,14 @@ export class LabControls {
     }, { passive: true });
 
     this.setupMobileControls();
+
+    // Drag-and-drop reagent onto 3D viewport to pour directly into the active beaker
+    canvas.addEventListener('dragover', (e) => e.preventDefault());
+    canvas.addEventListener('drop', (e) => {
+      e.preventDefault();
+      const chemId = e.dataTransfer?.getData('text/plain');
+      if (chemId) this.callbacks.onPourBottle?.(chemId, null);
+    });
   }
 
   setupMobileControls() {
@@ -281,7 +291,7 @@ export class LabControls {
     for (const hit of hits) {
       let obj = hit.object;
       while (obj) {
-        if (obj.userData && (obj.userData.zoneId || obj.userData.grabbable || obj.userData.elementNumber)) {
+        if (obj.userData && (obj.userData.toolAction || obj.userData.zoneId || obj.userData.grabbable || obj.userData.elementNumber)) {
           return { obj, distance: hit.distance };
         }
         obj = obj.parent;
@@ -303,6 +313,10 @@ export class LabControls {
 
     if (this.mode === 'walk') this.raycastCenter();
     const target = this.currentTarget?.obj;
+    if (target?.userData?.toolAction) {
+      this.callbacks.onToolAction?.(target.userData.toolAction);
+      return;
+    }
     if (target?.userData?.elementNumber) {
       if (document.pointerLockElement) document.exitPointerLock();
       this.callbacks.onSelectElement(target.userData.elementNumber);

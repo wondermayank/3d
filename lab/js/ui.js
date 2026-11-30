@@ -225,6 +225,8 @@ export class LabUI {
     document.getElementById('btn-settings').onclick = () => this.openPanel('settings');
 
     document.getElementById('btn-chemistry').onclick = () => this.openPanel('chemistry');
+    document.getElementById('btn-tablet').onclick = () => this.toggleTablet();
+    document.getElementById('tablet-close').onclick = () => this.toggleTablet();
     document.getElementById('btn-inventory').onclick = () => this.openPanel('almari');
     document.getElementById('btn-periodic').onclick = () => this.openModal('periodic');
     document.getElementById('btn-book').onclick = () => this.openModal('book');
@@ -234,10 +236,99 @@ export class LabUI {
     document.getElementById('btn-exit-photo').onclick = () => this.setPhotoMode(false);
   }
 
+  toggleTablet() {
+    this.tabletOpen = !this.tabletOpen;
+    document.getElementById('lab-tablet')?.classList.toggle('hidden', !this.tabletOpen);
+    document.getElementById('btn-tablet')?.classList.toggle('active', this.tabletOpen);
+    if (this.tabletOpen) this.renderTablet();
+    labAudio.click();
+  }
+
+  refreshLiveMonitor() {
+    if (this.tabletOpen) this.renderTablet();
+  }
+
+  renderTablet() {
+    const body = document.getElementById('tablet-body');
+    if (!body) return;
+    const v = this.chemLab.activeVessel;
+    const ph = v.lastResult?.ok ? v.lastResult.finalPH : this.chemLab.computeLivePH();
+    const massG = this.chemLab.getVesselMassG(v);
+    const ions = this.chemLab.getDissociatedIons();
+
+    body.innerHTML = `
+      <div class="row between">
+        <strong style="font-size:12px;">${v.name}</strong>
+        <span class="tag tag-accent">${Math.round(v.progress)}% rxn</span>
+      </div>
+      <div class="grid-3">
+        <div class="card" style="padding:6px;text-align:center;">
+          <span class="muted" style="font-size:10px;">pH</span>
+          <strong style="font-size:14px;">${ph}</strong>
+        </div>
+        <div class="card" style="padding:6px;text-align:center;">
+          <span class="muted" style="font-size:10px;">Temp</span>
+          <strong style="font-size:14px;">${v.temperatureC.toFixed(0)}°C</strong>
+        </div>
+        <div class="card" style="padding:6px;text-align:center;">
+          <span class="muted" style="font-size:10px;">Mass</span>
+          <strong style="font-size:14px;">${massG}g</strong>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn btn-sm ${this.chemLab.burnerMode > 0 ? 'btn-primary' : ''}" data-tab-act="cycleBurner">Burner</button>
+        <button class="btn btn-sm ${this.chemLab.hotPlateLevel > 0 ? 'btn-primary' : ''}" data-tab-act="cycleHotPlate">Hot Plate</button>
+        <button class="btn btn-sm ${this.chemLab.stirrerOn ? 'btn-primary' : ''}" data-tab-act="toggleStirrer">Stir</button>
+        <button class="btn btn-sm" data-tab-act="dropPipette">+1 Drop</button>
+      </div>
+      <div class="row">
+        <button id="tab-mix-btn" class="btn btn-sm btn-primary" style="flex:1;">Mix &amp; React</button>
+        <button id="tab-grav-btn" class="btn btn-sm">${this.gravityCtrl.antiGravity ? 'Zero-G ON' : 'Zero-G'}</button>
+      </div>
+      <div>
+        <span class="muted" style="font-size:10px;">Drag onto 3D Beaker or Tap to Pour:</span>
+        <div class="row" style="margin-top:4px;">
+          ${['HCl', 'NaOH', 'CuSO4', 'NaHCO3', 'KI'].map(c => `
+            <button class="btn btn-sm" draggable="true" data-tab-pour="${c}">${c}</button>
+          `).join('')}
+        </div>
+      </div>
+      ${ions.length ? `<div class="muted" style="font-size:11px;">Ions: ${ions.join(' · ')}</div>` : ''}
+    `;
+
+    body.querySelectorAll('[data-tab-act]').forEach(b => {
+      b.onclick = () => {
+        const msg = this.chemLab.handleToolAction(b.dataset.tabAct);
+        if (msg) this.showToast(msg);
+        this.renderTablet();
+      };
+    });
+    body.querySelector('#tab-mix-btn').onclick = () => {
+      this.openPanel('chemistry');
+      this.chemLab.runExperiment(this.panelBody, true);
+      this.renderTablet();
+    };
+    body.querySelector('#tab-grav-btn').onclick = () => {
+      this.gravityCtrl.toggleAntiGravity();
+      this.renderTablet();
+    };
+    body.querySelectorAll('[data-tab-pour]').forEach(b => {
+      b.onclick = () => {
+        this.chemLab.addIngredient(b.dataset.tabPour, 20, 'mL');
+        this.sceneMgr?.triggerChemAction('pour');
+        this.showToast(`Poured ${b.dataset.tabPour} into ${this.chemLab.activeVessel.name}`);
+        this.renderTablet();
+      };
+      b.ondragstart = (e) => {
+        e.dataTransfer?.setData('text/plain', b.dataset.tabPour);
+      };
+    });
+  }
+
   setPhotoMode(on) {
     this.photoMode = on;
     if (on) this.closeAll();
-    const hideIds = ['hud-top-left', 'hud-top-right', 'hud-left-rail', 'crosshair', 'hint-bar', 'target-prompt'];
+    const hideIds = ['hud-top-left', 'hud-top-right', 'hud-left-rail', 'crosshair', 'hint-bar', 'target-prompt', 'lab-tablet', 'minimap-box'];
     for (const id of hideIds) {
       document.getElementById(id)?.classList.toggle('hidden', on);
     }

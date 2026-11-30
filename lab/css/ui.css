@@ -764,6 +764,38 @@ input[type="range"] {
   gap: 12px;
 }
 
+/* Handheld Lab Tablet */
+.lab-tablet {
+  position: fixed;
+  left: 64px;
+  top: 64px;
+  width: min(320px, calc(100vw - 80px));
+  max-height: calc(100vh - 125px);
+  background: var(--surface);
+  border: 2px solid var(--border-strong);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 55;
+}
+
+/* Tablet Split-Screen & Touch Ergonomics (768px - 1180px) */
+@media (min-width: 768px) and (max-width: 1180px) {
+  .context-panel {
+    width: 375px;
+    bottom: 48px;
+  }
+  .btn, .tab-btn, .input, .select {
+    min-height: 38px;
+    font-size: 13px;
+  }
+  .icon-btn {
+    width: 42px;
+    height: 42px;
+  }
+}
+
 /* Fixed Footer Credit — always visible bottom center, above canvas, never blocked */
 .footer-credit {
   position: fixed;

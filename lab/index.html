@@ -113,6 +113,9 @@
       <button id="btn-chemistry" class="icon-btn" title="Chemistry Mixing Panel (E near table)" aria-label="Chemistry Bench">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7 15h10"/></svg>
       </button>
+      <button id="btn-tablet" class="icon-btn" title="Handheld Lab Tablet (T)" aria-label="Handheld Lab Tablet">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+      </button>
       <button id="btn-inventory" class="icon-btn" title="Component Almari (I)" aria-label="Component Almari">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
       </button>
@@ -159,6 +162,18 @@
         <div id="modal-body" class="modal-body"></div>
       </div>
     </div>
+
+    <!-- In-World Handheld Lab Tablet (T key / HUD toggle) -->
+    <aside id="lab-tablet" class="lab-tablet hidden" role="region" aria-label="Handheld Lab Tablet">
+      <div class="panel-header" style="padding:10px 12px;">
+        <div class="panel-title-wrap">
+          <span class="panel-badge">TABLET</span>
+          <strong style="font-size:13px;">Live Lab Monitor</strong>
+        </div>
+        <button id="tablet-close" class="icon-btn-sm" title="Close Tablet (T)" aria-label="Close Tablet">×</button>
+      </div>
+      <div id="tablet-body" class="panel-body" style="padding:10px 12px;gap:8px;"></div>
+    </aside>
 
     <!-- Bottom Hint Bar -->
     <div id="hint-bar" class="hint-bar">

@@ -96,6 +96,14 @@ export class LabScene {
     this.chemLiquidMesh = null;
     this.chemBeakerMesh = null;
     this.chemStirBar = null;
+    this.stirrerActive = false;
+    this.vesselVisuals = new Map();
+    this.scaleCanvas = null;
+    this.scaleTex = null;
+    this.sensorCanvas = null;
+    this.sensorTex = null;
+    this.hotPlateTop = null;
+    this.litmusStrip = null;
     this.chemBurstGroup = null;
     this.chemBubbles = [];
     this.texLoader = new THREE.TextureLoader();
@@ -410,27 +418,57 @@ export class LabScene {
       return m;
     };
 
-    // Main Reaction Beaker (with animated liquid mesh & magnetic stir bar inside)
+    // Helper to attach liquid volume, bottom precipitate crystal layer & continuous rising bubbles to any vessel
+    const attachVesselInternals = (vesselId, parentMesh, rTop, rBot, hMax, baseY) => {
+      const liquid = new THREE.Mesh(
+        new THREE.CylinderGeometry(rTop, rBot, hMax, 14),
+        new THREE.MeshBasicMaterial({ color: '#3B82F6', transparent: true, opacity: 0.85 })
+      );
+      liquid.position.y = baseY;
+      const precip = new THREE.Mesh(
+        new THREE.CylinderGeometry(rBot * 0.94, rBot * 0.92, 0.035, 14),
+        new THREE.MeshBasicMaterial({ color: '#FACC15' })
+      );
+      precip.position.y = baseY - hMax * 0.5 + 0.018;
+      precip.visible = false;
+      const bubbles = [];
+      for (let b = 0; b < 8; b++) {
+        const bMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(Math.min(0.014, rBot * 0.14), 6, 6),
+          new THREE.MeshBasicMaterial({ color: '#FFFFFF' })
+        );
+        bMesh.visible = false;
+        bMesh.userData.phase = Math.random();
+        bMesh.userData.rx = (Math.random() - 0.5) * rBot * 1.1;
+        bMesh.userData.rz = (Math.random() - 0.5) * rBot * 1.1;
+        parentMesh.add(bMesh);
+        bubbles.push(bMesh);
+      }
+      parentMesh.add(liquid, precip);
+      this.vesselVisuals.set(vesselId, {
+        mesh: parentMesh, liquidMesh: liquid, precipMesh: precip, bubbles,
+        baseY, hMax, gasActive: false, steamActive: false,
+      });
+      return liquid;
+    };
+
+    // Main Reaction Beaker (with dynamic liquid, precipitate, bubbles & magnetic stir bar inside)
     const mainBeaker = addGlass(
       new THREE.CylinderGeometry(0.16, 0.15, 0.34, 18), '#CBD5E1',
       0, 1.22, 0.5, 'cylinder', { x: 0.16, y: 0.17, z: 0.16 }, 0.16,
       'Reaction Beaker · E mix / F grab'
     );
     this.chemBeakerMesh = mainBeaker;
-    this.chemLiquidMesh = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.135, 0.13, 0.18, 16),
-      new THREE.MeshBasicMaterial({ color: '#3B82F6' })
-    );
-    this.chemLiquidMesh.position.y = -0.05;
+    this.chemLiquidMesh = attachVesselInternals('beaker', mainBeaker, 0.135, 0.13, 0.24, -0.03);
     this.chemStirBar = new THREE.Mesh(
       new THREE.CapsuleGeometry(0.015, 0.06, 4, 8),
       new THREE.MeshBasicMaterial({ color: '#FFFFFF' })
     );
     this.chemStirBar.rotation.z = Math.PI / 2;
-    this.chemStirBar.position.y = -0.12;
-    mainBeaker.add(this.chemLiquidMesh, this.chemStirBar);
+    this.chemStirBar.position.y = -0.14;
+    mainBeaker.add(this.chemStirBar);
 
-    // Magnetic Stirrer Plate under Main Beaker (with extracted Plate.png texture)
+    // Magnetic Stirrer Plate under Main Beaker (clickable E to toggle spinning!)
     const stirPlateTex = this.texLoader.load('./assets/images/Plate.png');
     stirPlateTex.colorSpace = THREE.SRGBColorSpace;
     const stirPlate = new THREE.Mesh(
@@ -438,6 +476,7 @@ export class LabScene {
       [this.mat('#334155'), new THREE.MeshBasicMaterial({ map: stirPlateTex }), this.mat('#334155')]
     );
     stirPlate.position.set(0, 1.025, 0);
+    this.tagInteractable(stirPlate, { zoneId: 'chemistry', toolAction: 'toggleStirrer', label: 'Magnetic Stirrer · E toggle spin' });
     group.add(stirPlate);
 
     // Labeled Reagent Bottles along the back of the Chemistry Table (grabbable F & pourable E)
@@ -477,33 +516,40 @@ export class LabScene {
       });
     });
 
-    // Erlenmeyer Flask
-    addGlass(
+    // Erlenmeyer Flask (active independent vessel)
+    const flaskMesh = addGlass(
       new THREE.CylinderGeometry(0.06, 0.16, 0.34, 16), '#93C5FD',
       -0.85, 1.22, 0.35, 'cylinder', { x: 0.14, y: 0.17, z: 0.14 }, 0.15,
-      'Erlenmeyer Flask · F grab'
+      'Erlenmeyer Flask · E mix / F grab'
     );
+    attachVesselInternals('flask', flaskMesh, 0.09, 0.13, 0.2, -0.04);
 
-    // Measuring Cylinder
+    // Measuring Cylinder + Dropper Pipette (clickable E to add 1 drop!)
     addGlass(
       new THREE.CylinderGeometry(0.06, 0.06, 0.42, 14), '#E2E8F0',
       0.85, 1.26, 0.35, 'cylinder', { x: 0.06, y: 0.21, z: 0.06 }, 0.06,
       'Measuring Cylinder · F grab'
     );
+    const pipetteMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.006, 0.26, 8), this.mat('#60A5FA'));
+    pipetteMesh.position.set(0.26, 1.15, 0.32);
+    pipetteMesh.rotation.z = Math.PI / 2.2;
+    this.tagInteractable(pipetteMesh, { zoneId: 'chemistry', toolAction: 'dropPipette', label: 'Pipette · E add 1 drop (0.05 mL)' });
+    group.add(pipetteMesh);
 
-    // Test Tube Rack (static visual) + Test Tubes
+    // Test Tube Rack (static visual) + 3 Active Independent Test Tubes
     const rack = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.08, 0.16), this.mat('#94A3B8'));
     rack.position.set(-1.35, 1.04, 0.65);
     group.add(rack);
     for (let i = 0; i < 3; i++) {
-      addGlass(
+      const tubeMesh = addGlass(
         new THREE.CylinderGeometry(0.032, 0.032, 0.28, 10), ['#0EA5E9', '#7E22CE', '#10B981'][i],
         -1.5 + i * 0.15, 1.18, 0.65, 'cylinder', { x: 0.035, y: 0.14, z: 0.035 }, 0.035,
-        'Test Tube · F grab'
+        `Test Tube ${i + 1} · E mix / F grab`
       );
+      attachVesselInternals(`tube${i + 1}`, tubeMesh, 0.025, 0.025, 0.18, -0.03);
     }
 
-    // Bunsen Burner & Hot Plate
+    // Interactive Bunsen Burner (clickable E to cycle Off -> Yellow -> Blue!)
     const burner = new THREE.Group();
     burner.position.set(1.35, 1.0, 0.65);
     const bBase = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 0.05, 14), this.mat('#475569', 0.4, 0.6));
@@ -516,11 +562,47 @@ export class LabScene {
     this.burnerFlame.position.y = 0.32;
     this.burnerFlame.visible = false;
     burner.add(bBase, bTube, this.burnerFlame);
+    this.tagInteractable(bBase, { zoneId: 'chemistry', toolAction: 'cycleBurner', label: 'Bunsen Burner · E cycle flame' });
+    this.tagInteractable(bTube, { zoneId: 'chemistry', toolAction: 'cycleBurner', label: 'Bunsen Burner · E cycle flame' });
     group.add(burner);
 
+    // Interactive Hot Plate (clickable E to cycle heat)
     const hotPlate = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.07, 0.36), this.mat('#334155'));
     hotPlate.position.set(0.45, 1.04, 0.78);
-    group.add(hotPlate);
+    this.hotPlateTop = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.015, 16), new THREE.MeshBasicMaterial({ color: '#475569' }));
+    this.hotPlateTop.position.set(0.45, 1.08, 0.78);
+    this.tagInteractable(hotPlate, { zoneId: 'chemistry', toolAction: 'cycleHotPlate', label: 'Hot Plate · E cycle heat' });
+    this.tagInteractable(this.hotPlateTop, { zoneId: 'chemistry', toolAction: 'cycleHotPlate', label: 'Hot Plate · E cycle heat' });
+    group.add(hotPlate, this.hotPlateTop);
+
+    // 3D Digital Mass Balance (Scale) with live LCD display
+    const scaleBase = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.06, 0.36), this.mat('#E2E8F0'));
+    scaleBase.position.set(-1.55, 1.03, 0.05);
+    const scalePad = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.02, 16), this.mat('#94A3B8', 0.3, 0.7));
+    scalePad.position.set(-1.55, 1.07, 0.05);
+    this.scaleCanvas = document.createElement('canvas');
+    this.scaleCanvas.width = 256; this.scaleCanvas.height = 64;
+    this.scaleTex = new THREE.CanvasTexture(this.scaleCanvas);
+    this.scaleTex.colorSpace = THREE.SRGBColorSpace;
+    const scaleScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.06), new THREE.MeshBasicMaterial({ map: this.scaleTex }));
+    scaleScreen.position.set(-1.55, 1.04, 0.235);
+    group.add(scaleBase, scalePad, scaleScreen);
+    this.updateScaleLCD(52.0);
+
+    // 3D Live pH & Temperature Sensor Stand + Litmus Strip
+    const sensorBox = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.2, 0.1), this.mat('#1E293B'));
+    sensorBox.position.set(0.52, 1.1, -0.35);
+    this.sensorCanvas = document.createElement('canvas');
+    this.sensorCanvas.width = 256; this.sensorCanvas.height = 128;
+    this.sensorTex = new THREE.CanvasTexture(this.sensorCanvas);
+    this.sensorTex.colorSpace = THREE.SRGBColorSpace;
+    const sensorFace = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.15), new THREE.MeshBasicMaterial({ map: this.sensorTex }));
+    sensorFace.position.set(0.52, 1.11, -0.295);
+    this.litmusStrip = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.14, 0.008), new THREE.MeshBasicMaterial({ color: '#10B981' }));
+    this.litmusStrip.position.set(-0.26, 1.14, 0.32);
+    this.tagInteractable(this.litmusStrip, { zoneId: 'chemistry', toolAction: 'dipLitmus', label: 'pH Litmus Strip · E dip test' });
+    group.add(sensorBox, sensorFace, this.litmusStrip);
+    this.updateSensorLCD(7.0, 25.0);
 
     // Floating Liquid Droplets (visible & active in Zero-G!)
     for (let i = 0; i < 5; i++) {
@@ -1105,6 +1187,70 @@ export class LabScene {
     }
   }
 
+  updateScaleLCD(grams) {
+    if (!this.scaleCanvas || !this.scaleTex) return;
+    const ctx = this.scaleCanvas.getContext('2d');
+    ctx.fillStyle = '#111318';
+    ctx.fillRect(0, 0, 256, 64);
+    ctx.fillStyle = '#22C55E';
+    ctx.font = '700 32px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`${Number(grams).toFixed(2)} g`, 128, 32);
+    this.scaleTex.needsUpdate = true;
+  }
+
+  updateSensorLCD(ph, tempC) {
+    if (!this.sensorCanvas || !this.sensorTex) return;
+    const ctx = this.sensorCanvas.getContext('2d');
+    ctx.fillStyle = '#111318';
+    ctx.fillRect(0, 0, 256, 128);
+    ctx.fillStyle = ph < 6 ? '#EF4444' : ph > 8 ? '#818CF8' : '#22C55E';
+    ctx.font = '700 30px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(`pH ${Number(ph).toFixed(2)}`, 128, 44);
+    ctx.fillStyle = tempC > 60 ? '#F59E0B' : '#93C5FD';
+    ctx.fillText(`${Number(tempC).toFixed(1)} °C`, 128, 92);
+    this.sensorTex.needsUpdate = true;
+  }
+
+  updateLitmusColor(ph) {
+    if (!this.litmusStrip) return;
+    const col = ph < 4.5 ? '#EF4444' : ph < 6.5 ? '#F97316' : ph <= 7.5 ? '#10B981' : ph <= 10 ? '#3B82F6' : '#573AFC';
+    this.litmusStrip.material.color.set(col);
+  }
+
+  updateVesselVisual(vesselId, { color, fillRatio = 0.5, gasActive = false, steamActive = false, precipitateColor = null }) {
+    const v = this.vesselVisuals.get(vesselId);
+    if (!v) return;
+    const clamped = Math.max(0.06, Math.min(1.0, fillRatio));
+    v.liquidMesh.material.color.set(color || '#3B82F6');
+    gsap.to(v.liquidMesh.scale, { y: clamped, duration: 0.35, ease: 'power2.out' });
+    const bot = v.baseY - v.hMax * 0.5;
+    gsap.to(v.liquidMesh.position, { y: bot + (v.hMax * clamped) * 0.5, duration: 0.35, ease: 'power2.out' });
+    v.gasActive = gasActive;
+    v.steamActive = steamActive;
+    if (precipitateColor) {
+      v.precipMesh.material.color.set(precipitateColor);
+      v.precipMesh.visible = true;
+    } else {
+      v.precipMesh.visible = false;
+    }
+  }
+
+  setBurnerVisual(mode, hotPlateLevel = 0, stirrerOn = false) {
+    this.stirrerActive = stirrerOn;
+    if (this.burnerFlame) {
+      this.burnerFlame.visible = mode > 0;
+      this.burnerFlame.material.color.set(mode === 1 ? '#FACC15' : '#3B82F6');
+      this.burnerFlame.scale.setScalar(mode === 2 ? 1.25 : 0.95);
+    }
+    if (this.hotPlateTop) {
+      const hpCols = ['#475569', '#D97706', '#EA580C', '#EF4444'];
+      this.hotPlateTop.material.color.set(hpCols[hotPlateLevel] || '#475569');
+    }
+  }
+
   setChemistryColor(hex, showFlame = false, flameHex = '#3B82F6') {
     if (this.chemLiquidMesh) {
       this.chemLiquidMesh.material.color.set(hex || '#3B82F6');
@@ -1287,7 +1433,28 @@ export class LabScene {
     // Burner flame flicker
     if (this.burnerFlame && this.burnerFlame.visible) {
       const s = 0.92 + Math.sin(t * 24) * 0.12;
-      this.burnerFlame.scale.set(1, s, 1);
+      this.burnerFlame.scale.y = s;
+    }
+    // Magnetic stirrer bar spin
+    if (this.chemStirBar && this.stirrerActive) {
+      this.chemStirBar.rotation.y += 0.28 * ts;
+    }
+    // Continuous rising gas bubbles & steam inside active chemistry vessels
+    for (const v of this.vesselVisuals.values()) {
+      const active = v.gasActive || v.steamActive;
+      for (const b of v.bubbles) {
+        b.visible = active;
+        if (!active) continue;
+        b.userData.phase = (b.userData.phase + 0.018 * ts) % 1;
+        const topOffset = v.steamActive ? 0.16 : 0.02;
+        const bot = v.baseY - v.hMax * 0.45;
+        b.position.set(
+          b.userData.rx,
+          bot + b.userData.phase * (v.hMax * v.liquidMesh.scale.y + topOffset),
+          b.userData.rz
+        );
+        b.material.color.set(v.steamActive && !v.gasActive ? '#E2E8F0' : '#FFFFFF');
+      }
     }
   }
 

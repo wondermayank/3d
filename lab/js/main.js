@@ -118,6 +118,15 @@ async function boot() {
       },
       onToggleGravity: () => gravityCtrl.toggleAntiGravity(),
       onToggleMinimap: () => ui?.toggleMinimap(),
+      onToggleTablet: () => ui?.toggleTablet(),
+      onToolAction: (action) => {
+        const msg = chemLab.handleToolAction(action);
+        if (msg) ui?.showToast(msg);
+        ui?.refreshLiveMonitor();
+        if (ui?.activeZone === 'chemistry') {
+          chemLab.renderPanel(document.getElementById('panel-body'));
+        }
+      },
       onPourBottle: (chemId, bottleMesh) => {
         chemLab.addIngredient(chemId, 25, 'mL');
         sceneMgr.triggerChemAction('pour');
@@ -154,6 +163,7 @@ async function boot() {
     });
     ui.updateGravityHUD(gravityCtrl);
     ui.updateModeHUD(controls.mode);
+    chemLab.syncAll3DVessels();
     ui.startTour(false);
 
     window.addEventListener('resize', () => sceneMgr.resize());
@@ -173,6 +183,7 @@ async function boot() {
 
       const localPhysG = Math.abs(physics.effectiveGravityAt(-7.5, -2.5));
       sceneMgr.animate(now * 0.001, physics.timeScale, localPhysG);
+      chemLab.stepKinetics(dt, () => ui?.refreshLiveMonitor());
       ui.renderMinimap(controls.playerPos, controls.yaw);
 
       simTimer += dt;
