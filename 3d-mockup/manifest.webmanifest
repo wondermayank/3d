@@ -1,0 +1,18 @@
+{
+  "id": "/3d-mockup/",
+  "name": "Mockup3D by wondermayank",
+  "short_name": "Mockup3D",
+  "description": "Put your design on a mug, phone, box or T-shirt in 3D and save a PNG.",
+  "start_url": "/3d-mockup/",
+  "scope": "/3d-mockup/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#d9e4dd",
+  "theme_color": "#d9e4dd",
+  "categories": ["design", "productivity", "graphics"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

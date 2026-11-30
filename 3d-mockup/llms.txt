@@ -1,0 +1,17 @@
+# Mockup3D - Product Mockup 3D
+
+> Free browser-based 3D product mockup tool by wondermayank. Upload a design, preview it on a mug, phone case, box or T-shirt, rotate it in 3D and download a PNG. Installable as a PWA and usable offline.
+
+## Main page
+- [Mockup3D](https://3d.wondermayank.in/3d-mockup/): the full app. No sign-up. Images stay in the browser and are never uploaded to a server.
+
+## Features
+- Products: 40 mug and cup styles, 40 phone case styles, 40 T-shirt styles (120 in total), plus name chain and locket pendants, rings, pillows, live clocks, tumblers, photo keychains, box, poster, business card, laptop screen
+- Design controls: size, rotation, horizontal and vertical position, product colour
+- Input: file upload, drag and drop, paste. PNG, JPG, WebP, GIF, SVG up to 10 MB
+- Tools: text design, mirror, repeat pattern, fill, remove white background, undo and redo, drag to place, print area guide, dark mode, autosave
+- Output: PNG, JPG or WebP, social size presets, copy to clipboard. PNG download in standard, high or ultra quality, optional transparent background
+- Guided tour with Intro.js, error messages as toasts
+
+## Author
+- [wondermayank](https://wondermayank.in)
