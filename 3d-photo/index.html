@@ -85,6 +85,8 @@ footer a{color:var(--ac);font-weight:700;text-decoration:none}footer a:hover{tex
 .faq{max-width:900px;margin:0 auto;padding:0 24px 16px}.faq h2{font-size:18px}.faq details{padding:12px 16px;margin:12px 0}.faq summary{cursor:pointer;font-weight:600}.faq p{margin:8px 0 0;color:var(--mu)}
 .more{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:8px 16px}.more a{text-decoration:none}
 @media(max-width:820px){#dl{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5}}
+#empty[hidden]{display:none}
+.chips .dot{width:38px;height:38px;padding:0;border-radius:50%;min-height:0}
 </style>
 </head>
 <body>
@@ -104,8 +106,9 @@ footer a{color:var(--ac);font-weight:700;text-decoration:none}footer a:hover{tex
       <input type="file" id="file" accept="image/*" hidden>
     </div>
     <button class="btn" id="sample">✨ Try a sample</button>
-    <div class="chips" aria-label="Presets"><button class="btn" data-p="lamp">💡 Lamp</button><button class="btn" data-p="key">🔑 Keychain</button><button class="btn" data-p="wall">🖼️ Wall art</button><button class="btn" data-p="terrain">⛰️ Terrain</button></div>
+    <div class="chips" aria-label="Presets"><button class="btn" data-p="lamp">💡 Lamp</button><button class="btn" data-p="key">🔑 Keychain</button><button class="btn" data-p="wall">🖼️ Wall art</button><button class="btn" data-p="terrain">⛰️ Terrain</button><button class="btn" data-p="tactile">♿ Tactile</button></div>
     <div class="chips"><button class="btn" id="rot">⟳ Rotate</button><button class="btn" id="flp">⇋ Flip</button><button class="btn" id="rst">↺ Reset</button><button class="btn" id="share">🔗 Link</button></div>
+    <div class="chips" aria-label="Filament colour"><b style="font-size:12px;align-self:center;color:var(--mu)">Filament</b><button class="btn dot" data-c="f4f1ea" style="background:#f4f1ea" aria-label="White filament"></button><button class="btn dot" data-c="70a1fc" style="background:#70a1fc" aria-label="Blue filament"></button><button class="btn dot" data-c="9A7AFB" style="background:#9A7AFB" aria-label="Purple filament"></button><button class="btn dot" data-c="ff9d5c" style="background:#ff9d5c" aria-label="Orange filament"></button><button class="btn dot" data-c="8d93a8" style="background:#8d93a8" aria-label="Grey filament"></button></div>
 
     <div class="seg" data-intro="Pick a style. Lithophane: dark areas are thicker so light glows through. Heightmap: bright areas rise up like terrain." data-step="2">
       <button class="btn on" id="m-litho" data-mode="litho">Lithophane</button>
@@ -122,8 +125,11 @@ footer a{color:var(--ac);font-weight:700;text-decoration:none}footer a:hover{tex
       <label class="row"><span>Brightness <output id="o-gamma"></output></span><input type="range" id="gamma" min=".5" max="2" step=".05" value="1"></label>
       <label class="row"><span>Frame <output id="o-frame"></output></span><input type="range" id="frame" min="0" max="10" step=".5" value="0"></label>
       <label class="row"><span>Curve (lamp) <output id="o-curve"></output></span><input type="range" id="curve" min="0" max="270" step="5" value="0"></label>
+      <label class="row"><span>Dome (vertical) <output id="o-dome"></output></span><input type="range" id="dome" min="0" max="120" step="5" value="0"></label>
       <label class="sw">Invert heights <input type="checkbox" id="invert"><i></i></label>
       <label class="sw">Backlit preview <input type="checkbox" id="back"><i></i></label>
+      <label class="sw">Hanging loop (flat only) <input type="checkbox" id="hang"><i></i></label>
+      <label class="sw">Stand base (flat only) <input type="checkbox" id="stand"><i></i></label>
     </div>
   </section>
 
@@ -133,6 +139,7 @@ footer a{color:var(--ac);font-weight:700;text-decoration:none}footer a:hover{tex
     </div>
     <div class="stats" id="stats"></div>
     <button class="btn pri" id="dl" disabled data-intro="Happy? Download the STL and slice it in Cura, PrusaSlicer or Bambu Studio." data-step="5">⬇ Download STL</button>
+    <button class="btn" id="dl3" disabled>⬇ Download 3MF</button>
     <p class="hint">Tip: for lithophanes print upright in white filament with 100% infill and ~0.12 mm layers. Everything runs locally in your browser.</p>
   </section>
 </main>
@@ -175,8 +182,8 @@ try{
   renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));stage.prepend(renderer.domElement);
   scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(40,1,.1,5000);
-  scene.add(new THREE.HemisphereLight(0xffffff,0x8899aa,1.1));
-  const dl=new THREE.DirectionalLight(0xffffff,2.2);dl.position.set(-.6,.8,1);camera.add(dl);scene.add(camera);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x556070,.55));
+  const dl=new THREE.DirectionalLight(0xffffff,2.8);dl.position.set(-1,.7,.5);camera.add(dl);scene.add(camera);
   controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;
   const rs=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
   new ResizeObserver(rs).observe(stage);rs();
@@ -185,19 +192,19 @@ try{
 
 /* ---------- state & inputs ---------- */
 let img=null,tris=null,mode='litho',stl=null;
-const ids=['width','maxT','minT','detail','contrast','smooth','gamma','frame','curve'],units={width:' mm',maxT:' mm',minT:' mm',detail:' px',contrast:'×',smooth:'',gamma:'×',frame:' mm',curve:'°'};
+const ids=['width','maxT','minT','detail','contrast','smooth','gamma','frame','curve','dome'],units={width:' mm',maxT:' mm',minT:' mm',detail:' px',contrast:'×',smooth:'',gamma:'×',frame:' mm',curve:'°',dome:'°'};
 const val=id=>+$('#'+id).value;
 const label=()=>ids.forEach(i=>$('#o-'+i).textContent=val(i)+units[i]);
 let timer;const queue=()=>{label();save();clearTimeout(timer);timer=setTimeout(update,140)};
-ids.forEach(i=>$('#'+i).addEventListener('input',queue));$('#invert').onchange=queue;$('#back').onchange=paint;label();
+ids.forEach(i=>$('#'+i).addEventListener('input',queue));$('#invert').onchange=queue;$('#back').onchange=paint;$('#hang').onchange=$('#stand').onchange=queue;label();
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',x===b));update()});
 
 /* ---------- presets, transforms, settings ---------- */
-let th;const DEF={width:100,maxT:3.5,minT:.8,detail:180,contrast:1.2,smooth:1,gamma:1,frame:0,curve:0,invert:false};
-const P={lamp:{mode:'litho',width:120,detail:200,curve:200},key:{mode:'litho',width:50,minT:1,detail:120,frame:2},wall:{mode:'litho',width:150,maxT:4,detail:260,frame:3},terrain:{mode:'height',width:120,maxT:10,minT:1,detail:160,smooth:2}};
+let th,fil=0xf4f1ea;const DEF={width:100,maxT:3.5,minT:.8,detail:180,contrast:1.2,smooth:1,gamma:1,frame:0,curve:0,dome:0,invert:false,hang:false,stand:false};
+const P={lamp:{mode:'litho',width:120,detail:200,curve:200},key:{mode:'litho',width:50,minT:1,detail:120,frame:2},wall:{mode:'litho',width:150,maxT:4,detail:260,frame:3},tactile:{mode:'height',width:100,maxT:6,minT:2,detail:120,contrast:1.8,smooth:2,frame:2},terrain:{mode:'height',width:120,maxT:10,minT:1,detail:160,smooth:2}};
 const setMode=m=>{mode=m;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',x.dataset.mode===m))};
-function apply(o){for(const k in o){if(k==='mode')setMode(o[k]);else if(k==='invert')$('#invert').checked=o[k];else $('#'+k).value=o[k]}queue()}
-function save(){const o={mode,invert:$('#invert').checked};ids.forEach(k=>o[k]=val(k));ls.set('3dp-set',JSON.stringify(o));return o}
+function apply(o){for(const k in o){if(k==='mode')setMode(o[k]);else if(typeof o[k]==='boolean')$('#'+k).checked=o[k];else $('#'+k).value=o[k]}queue()}
+function save(){const o={mode,invert:$('#invert').checked,hang:$('#hang').checked,stand:$('#stand').checked};ids.forEach(k=>o[k]=val(k));ls.set('3dp-set',JSON.stringify(o));return o}
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{apply({...DEF,...P[b.dataset.p]});toast('Preset applied: '+b.textContent.trim(),'success',2500)});
 $('#rst').onclick=()=>{apply({...DEF,mode:'litho'});toast('Reset to recommended values.','success',2500)};
 $('#minT').addEventListener('change',()=>{if(val('minT')<.6)toast('Min thickness under 0.6 mm may print poorly with a 0.4 mm nozzle. 0.8 mm is safe.','warn',6000)});
@@ -209,12 +216,58 @@ function xf(r){
   if(r){c.width=h;c.height=w;x.translate(h,0);x.rotate(Math.PI/2)}else{c.width=w;c.height=h;x.translate(w,0);x.scale(-1,1)}
   x.drawImage(img,0,0);img=c;fitted=false;update();
 }
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{fil=parseInt(b.dataset.c,16);$('#back').checked=false;paint()});
 $('#rot').onclick=()=>xf(1);$('#flp').onclick=()=>xf(0);
-function bend(w){
+function bend(w,hh){
   th=new Float32Array(tris.length/3);for(let i=0;i<th.length;i++)th[i]=tris[i*3+2];
+  const B=val('dome')*Math.PI/180;if(B){const R2=hh/B;for(let k=0;k<tris.length;k+=3){const f=(tris[k+1]-hh/2)/R2,r=R2+tris[k+2];tris[k+1]=r*Math.sin(f);tris[k+2]=r*Math.cos(f)-R2}}
   const A=val('curve')*Math.PI/180;if(!A)return;const R=w/A;
   for(let k=0;k<tris.length;k+=3){const t=(tris[k]-w/2)/R,r=R+tris[k+2];tris[k]=r*Math.sin(t);tris[k+2]=r*Math.cos(t)-R}
 }
+
+function box(a,x0,x1,y0,y1,z0,z1){
+  const v=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]];
+  [[0,3,2],[0,2,1],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[2,3,7],[2,7,6],[1,2,6],[1,6,5],[3,0,4],[3,4,7]].forEach(t=>t.forEach(i=>a.push(...v[i])));
+}
+let warned=0;
+function addOns(w,hh){
+  const e=[],c=w/2;
+  if($('#hang').checked){box(e,c-7,c-4,hh-.5,hh+9,0,1.6);box(e,c+4,c+7,hh-.5,hh+9,0,1.6);box(e,c-7,c+7,hh+6,hh+9,0,1.6)}
+  if($('#stand').checked)box(e,0,w,0,4,-20,.5);
+  if(!e.length)return;
+  const n=tris.length,o=new Float32Array(n+e.length);o.set(tris);o.set(e,n);tris=o;
+  const t=new Float32Array(th.length+e.length/3).fill(val('maxT'));t.set(th);th=t;
+}
+const CT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c}return t})();
+const crc=u=>{let c=-1;for(let i=0;i<u.length;i++)c=CT[(c^u[i])&255]^(c>>>8);return(c^-1)>>>0};
+function zip(files){
+  const P=[],C=[];let off=0;const enc=new TextEncoder();
+  for(const f of files){
+    const nm=enc.encode(f.n),c=crc(f.d),h=new DataView(new ArrayBuffer(30)),g=new DataView(new ArrayBuffer(46));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint32(14,c,true);h.setUint32(18,f.d.length,true);h.setUint32(22,f.d.length,true);h.setUint16(26,nm.length,true);
+    g.setUint32(0,0x02014b50,true);g.setUint16(4,20,true);g.setUint16(6,20,true);g.setUint32(16,c,true);g.setUint32(20,f.d.length,true);g.setUint32(24,f.d.length,true);g.setUint16(28,nm.length,true);g.setUint32(42,off,true);
+    P.push(h.buffer,nm,f.d);C.push(g.buffer,nm);off+=30+nm.length+f.d.length;
+  }
+  let cs=0;C.forEach(x=>cs+=x.byteLength);
+  const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...P,...C,e.buffer],{type:'model/3mf'});
+}
+function mk3mf(){
+  const m=new Map(),V=[],T=[],n=tris.length/3;
+  const id=k=>{const x=Math.round(tris[k]*1e3),y=Math.round(tris[k+1]*1e3),z=Math.round(tris[k+2]*1e3),key=x+','+y+','+z;let i=m.get(key);if(i===undefined){i=V.length;m.set(key,i);V.push(`<vertex x="${x/1e3}" y="${y/1e3}" z="${z/1e3}"/>`)}return i};
+  for(let t=0;t<n;t+=3)T.push(`<triangle v1="${id(t*3)}" v2="${id(t*3+3)}" v3="${id(t*3+6)}"/>`);
+  const X='<?xml version="1.0" encoding="UTF-8"?>',e=new TextEncoder(),f=(a,b)=>({n:a,d:e.encode(b)});
+  return zip([
+    f('[Content_Types].xml',X+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>'),
+    f('_rels/.rels',X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>'),
+    f('3D/3dmodel.model',X+'<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Title">Photo to 3D Relief</metadata><metadata name="Designer">wondermayank.in</metadata><resources><object id="1" type="model"><mesh><vertices>'+V.join('')+'</vertices><triangles>'+T.join('')+'</triangles></mesh></object></resources><build><item objectid="1"/></build></model>')
+  ]);
+}
+$('#dl3').onclick=()=>{
+  if(!tris)return toast('Upload a photo first, then download your 3MF.','error');
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(mk3mf());a.download=`relief-${mode==='litho'?'lithophane':'heightmap'}-${val('width')}mm.3mf`;document.body.append(a);a.click();a.remove();toast('3MF downloaded! Open it in Bambu Studio, Orca or PrusaSlicer.','success')}
+  catch(x){toast('3MF export failed – try lowering the Detail slider.','error',6000)}
+};
 
 /* ---------- load image ---------- */
 function load(src,name){
@@ -253,7 +306,7 @@ function heights(){
   const k=val('contrast'),g=1/val('gamma');
   for(let i=0;i<n;i++){let v=(.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2])/255;l[i]=Math.min(1,Math.max(0,(Math.pow(v,g)-.5)*k+.5))}
   for(let p=0;p<val('smooth');p++){const o=new Float32Array(n);
-    for(let j=0;j<H;j++)for(let i=0;i<W;i++){let s=0,c=0;for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const a=i+di,b=j+dj;if(a>=0&&b>=0&&a<W&&b<H){s+=l[b*W+a];c++}}o[j*W+i]=s/c}l=o}
+    for(let j=0;j<H;j++)for(let i=0;i<W;i++){let s=0,c=0;for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const a=i+di,b=j+dj;if(a>=0&&b>=0&&a<W&&b<H){const q=l[b*W+a],wt=Math.exp(-((q-l[j*W+i])**2)/.03);s+=wt*q;c+=wt}}o[j*W+i]=s/c}l=o}
   let minT=val('minT'),maxT=val('maxT');
   if(minT>=maxT){minT=maxT-.2;toast('Min thickness must be lower than max thickness – adjusted automatically.','warn')}
   const inv=$('#invert').checked,h=new Float32Array(n);
@@ -277,11 +330,13 @@ function build({h,W,H,s}){
 function update(){
   if(!img)return;
   try{
-    const g=heights();tris=build(g);bend(val('width'));stl=null;
+    const g=heights();tris=build(g);const w0=val('width'),h0=w0*(g.H-1)/(g.W-1);bend(w0,h0);
+    if(!val('curve')&&!val('dome'))addOns(w0,h0);else if(($('#hang').checked||$('#stand').checked)&&!warned){warned=1;toast('Hanging loop and stand base only work on flat plates (Curve and Dome at 0).','warn',6000)}
+    stl=null;
     const w=val('width'),hh=w*(g.H-1)/(g.W-1),nt=tris.length/9;
     $('#stats').innerHTML='';
     [`📐 ${w.toFixed(0)} × ${hh.toFixed(0)} × ${val('maxT')} mm`,`🔺 ${nt.toLocaleString()} triangles`,`💾 ≈ ${(nt*50/1048576).toFixed(1)} MB`].forEach(t=>{const e=document.createElement('span');e.className='inset';e.textContent=t;$('#stats').append(e)});
-    $('#dl').disabled=false;paint();
+    $('#dl').disabled=$('#dl3').disabled=false;paint();
   }catch(e){toast('Could not build the 3D model. Try lowering the Detail slider.','error',6000)}
 }
 function paint(){
@@ -293,7 +348,7 @@ function paint(){
   if(bk){const n=th.length,c=new Float32Array(n*3),a=val('minT'),b=Math.max(.1,val('maxT')-a);
     for(let i=0;i<n;i++){const t=Math.min(1,Math.max(0,(th[i]-a)/b)),L=1-.88*t;c[i*3]=L;c[i*3+1]=.92*L;c[i*3+2]=.72*L}
     geo.setAttribute('color',new THREE.BufferAttribute(c,3));mat=new THREE.MeshBasicMaterial({vertexColors:true})}
-  else mat=new THREE.MeshStandardMaterial({color:dark?0xd9dcea:0xf4f1ea,roughness:.85,metalness:0});
+  else mat=new THREE.MeshStandardMaterial({color:fil,roughness:.85,metalness:0});
   mesh=new THREE.Mesh(geo,mat);
   scene.add(mesh);
   if(!fitted){geo.computeBoundingSphere();const r=geo.boundingSphere.radius;camera.position.set(0,-r*.35,r*2.6);controls.target.set(0,0,0);controls.update();fitted=true}
