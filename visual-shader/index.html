@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shader Studio – Free Visual Shader Node Editor with Live 3D Preview</title>
+<meta name="description" content="Build materials by connecting Color, Noise, Fresnel and Time nodes. Live 3D sphere preview, one-click Clay, Glass and Glow presets, and export to Three.js or GLSL code. Free, in your browser.">
+<meta name="keywords" content="shader editor, node shader editor, visual shader, GLSL generator, Three.js shader, material editor, fresnel, noise shader, WebGL, free online shader tool, wondermayank">
+<meta name="author" content="wondermayank">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://3d.wondermayank.in/visual-shader/">
+<meta name="theme-color" content="#e0e5ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2d35" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/visual-shader/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/visual-shader/favicon-32.png">
+<link rel="shortcut icon" href="/visual-shader/favicon.ico">
+<link rel="apple-touch-icon" href="/visual-shader/apple-touch-icon.png">
+<link rel="manifest" href="/visual-shader/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shader Studio by wondermayank">
+<meta property="og:title" content="Shader Studio – Free Visual Shader Node Editor with Live 3D Preview">
+<meta property="og:description" content="Build materials by connecting Color, Noise, Fresnel and Time nodes. Live 3D sphere preview, one-click Clay, Glass and Glow presets, and export to Three.js or GLSL code. Free, in your browser.">
+<meta property="og:url" content="https://3d.wondermayank.in/visual-shader/">
+<meta property="og:image" content="https://3d.wondermayank.in/visual-shader/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shader Studio: a neumorphic node editor with a glowing 3D sphere preview">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shader Studio – Free Visual Shader Node Editor with Live 3D Preview">
+<meta name="twitter:description" content="Build materials by connecting Color, Noise, Fresnel and Time nodes. Live 3D sphere preview, one-click Clay, Glass and Glow presets, and export to Three.js or GLSL code. Free, in your browser.">
+<meta name="twitter:image" content="https://3d.wondermayank.in/visual-shader/og-image.png">
+<meta name="twitter:image:alt" content="Shader Studio: a neumorphic node editor with a glowing 3D sphere preview">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Shader Studio",
+  "url": "https://3d.wondermayank.in/visual-shader/",
+  "description": "Build materials by connecting Color, Noise, Fresnel and Time nodes. Live 3D sphere preview, one-click Clay, Glass and Glow presets, and export to Three.js or GLSL code. Free, in your browser.",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires WebGL",
+  "image": "https://3d.wondermayank.in/visual-shader/og-image.png",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "wondermayank",
+    "url": "https://wondermayank.in"
+  }
+}
+</script>
+<style>
+:root{--bg:#e0e5ec;--sh1:#a3b1c6;--sh2:#fff;--tx:#3d4468;--mut:#6f7898;--ac:#6c63ff;--er:#e5484d}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a2d35;--sh1:#1b1d22;--sh2:#393d48;--tx:#dfe3f1;--mut:#8b93ab;--ac:#9a8cff;--er:#ff6b70}}
+:root[data-theme="dark"]{--bg:#2a2d35;--sh1:#1b1d22;--sh2:#393d48;--tx:#dfe3f1;--mut:#8b93ab;--ac:#9a8cff;--er:#ff6b70}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;gap:12px;padding:12px}
+[hidden]{display:none!important}
+.raise{box-shadow:6px 6px 12px var(--sh1),-6px -6px 12px var(--sh2)}
+.inset{box-shadow:inset 4px 4px 9px var(--sh1),inset -4px -4px 9px var(--sh2)}
+.top{display:flex;align-items:center;gap:10px}
+h1{margin:0;font-size:20px;letter-spacing:-.01em}
+.sub{color:var(--mut);font-size:13px}.sp{flex:1}
+.pill{padding:6px 12px;border-radius:99px;font-size:12px;font-weight:600}
+.pill.ok{color:#2e9d6a}.pill.bad{color:var(--er)}
+.btn{border:0;background:var(--bg);color:var(--tx);border-radius:14px;padding:9px 13px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:4px 4px 9px var(--sh1),-4px -4px 9px var(--sh2);white-space:nowrap}
+.btn:active{box-shadow:inset 3px 3px 6px var(--sh1),inset -3px -3px 6px var(--sh2)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.acc{color:var(--ac)}.btn.danger{color:var(--er)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,.port:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.hl{outline:3px solid var(--ac);outline-offset:4px;border-radius:16px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 320px;gap:14px}
+.gw{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px}
+.grp{display:flex;gap:8px}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:22px;touch-action:none;cursor:grab}
+#world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
+#wsvg{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
+.w{fill:none;stroke:var(--ac);stroke-width:3;stroke-linecap:round;opacity:.85}
+.hint{position:absolute;left:14px;bottom:10px;font-size:12px;color:var(--mut);pointer-events:none;max-width:70%}
+.empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mut);pointer-events:none;padding:30px}
+.zc{position:absolute;right:10px;top:10px;display:flex;gap:8px;z-index:3}
+.zc .btn{padding:7px 12px}
+.node{position:absolute;width:200px;background:var(--bg);border-radius:16px;padding:8px 0 6px;user-select:none;touch-action:none;box-shadow:6px 6px 12px var(--sh1),-6px -6px 12px var(--sh2)}
+.node.sel{outline:2px solid var(--ac);outline-offset:2px}
+.nh{display:flex;justify-content:space-between;align-items:center;padding:0 12px 6px;cursor:grab;font-size:13px;font-weight:700;color:var(--ac)}
+.nh .x{border:0;background:none;color:var(--mut);font-size:20px;line-height:1;cursor:pointer;padding:0 4px}
+.nh .x:hover{color:var(--er)}
+.row{position:relative;display:flex;align-items:center;gap:6px;padding:3px 12px;font-size:12px;color:var(--mut);min-height:28px}
+.row.r{justify-content:flex-end}
+.ctl{margin-left:auto;display:flex;gap:4px;align-items:center}
+.row input[type=range]{width:56px;accent-color:var(--ac)}
+.row input[type=color]{width:38px;height:22px;border:0;padding:0;background:none;border-radius:6px;cursor:pointer}
+.nv,select{border:0;background:var(--bg);color:var(--tx);border-radius:8px;font:12px system-ui;box-shadow:inset 2px 2px 4px var(--sh1),inset -2px -2px 4px var(--sh2)}
+.nv{width:48px;padding:3px 4px}
+.port{position:absolute;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;cursor:crosshair;background:radial-gradient(circle,var(--bg) 0 4px,var(--ac) 5px 7px,transparent 8px)}
+.port.on{background:radial-gradient(circle,var(--ac) 0 7px,transparent 8px)}
+.port.pend{background:radial-gradient(circle,var(--ac) 0 7px,var(--bg) 8px 9px,var(--ac) 10px)}
+.port::after{content:"";position:absolute;inset:-4px}
+@media(pointer:coarse){.port::after{inset:-10px}.node{width:210px}.row{min-height:34px}}
+.port.i{left:-10px}.port.o{right:-10px}
+aside{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;padding:4px}
+.pv{flex:1;min-height:200px;border-radius:26px;overflow:hidden;position:relative;background:transparent}
+.pv.b1{background:#14161c}.pv.b2{background:linear-gradient(160deg,#ffb199,#6c63ff)}.pv.b3{background:#fff}
+#cv{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.fps{position:absolute;right:12px;top:8px;font-size:11px;color:var(--mut);pointer-events:none}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;font-size:12px;color:var(--mut);padding:2px}
+.pc label{display:flex;flex-direction:column;gap:4px}.pc select{padding:7px;font-size:13px}.pc .wide{grid-column:1/3}
+.pc input[type=range]{accent-color:var(--ac);width:100%}
+.b3g{grid-column:1/3;display:flex;gap:8px}.b3g .btn{flex:1;padding:9px 4px}
+footer{text-align:center;font-size:13px;color:var(--mut)}
+footer a{color:var(--ac);text-decoration:none;font-weight:600}
+#toasts{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);display:flex;flex-direction:column;gap:10px;z-index:60;width:max-content;max-width:92vw}
+.toast{background:var(--bg);padding:10px 16px;border-radius:14px;font-weight:600;font-size:13px;border-left:4px solid #2e9d6a;animation:in .25s ease}
+.toast.err{border-left-color:var(--er);color:var(--er)}.toast.out{opacity:0;transition:opacity .4s}
+@keyframes in{from{transform:translateY(-10px);opacity:0}}
+.ov{position:fixed;inset:0;background:rgba(20,22,30,.5);display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
+.ov.show{display:flex}
+.modal{background:var(--bg);border-radius:24px;padding:18px;width:min(680px,100%);max-height:88vh;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.modal h2{margin:0;font-size:18px}.modal p{margin:0;color:var(--mut)}
+.modal textarea{min-height:300px;border:0;border-radius:16px;background:var(--bg);color:var(--tx);font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:14px;resize:none;box-shadow:inset 4px 4px 9px var(--sh1),inset -4px -4px 9px var(--sh2)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.mg h3{grid-column:1/-1;margin:6px 0 0;font-size:13px;color:var(--mut)}
+.card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px}
+.card i{width:64px;height:64px;border-radius:50%;box-shadow:3px 3px 8px var(--sh1),-3px -3px 8px var(--sh2)}
+.kt{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:13px}.kt b{color:var(--ac)}
+.tour{position:fixed;left:50%;transform:translateX(-50%);width:min(460px,92vw);background:var(--bg);border-radius:20px;padding:16px;z-index:50;display:flex;flex-direction:column;gap:8px;bottom:60px}
+.tour p{margin:0;color:var(--mut)}.tb{display:flex;justify-content:space-between;align-items:center;gap:8px}.tb span{display:flex;gap:8px;align-items:center}
+@media(max-width:860px){main{grid-template-columns:1fr;grid-template-rows:auto minmax(440px,1fr);overflow:auto}aside{order:-1;overflow:visible}.pv{flex:none;height:230px}.stage{min-height:400px}.sub{display:none}
+.bar{order:2;flex-wrap:nowrap;overflow-x:auto;position:sticky;bottom:0;background:var(--bg);padding:8px 4px 10px;z-index:5}.hint{display:none}}
+@media(prefers-reduced-motion:reduce){.toast{animation:none}}
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px;font:16px system-ui">Shader Studio needs JavaScript and WebGL. Please enable JavaScript to build shaders at 3d.wondermayank.in.</p></noscript>
+<header class="top">
+  <h1>Shader Studio</h1><span class="sub">Connect nodes, build a material</span><div class="sp"></div>
+  <span id="status" class="pill inset ok">Compiled</span>
+  <button id="tourb" class="btn" title="Start the guided tour">Tour</button>
+  <button id="keys" class="btn" title="Keyboard shortcuts" aria-label="Keyboard shortcuts">?</button>
+  <button id="theme" class="btn" title="Switch light or dark">Theme</button>
+</header>
+<main>
+  <section class="gw">
+    <div class="bar" id="bar">
+      <div class="grp"><button class="btn acc" id="add">+ Add node</button><button class="btn acc" id="gal">Gallery</button></div>
+      <div class="grp" id="ug"><button class="btn" id="undo" title="Undo (Ctrl+Z)">Undo</button><button class="btn" id="redo" title="Redo (Ctrl+Y)">Redo</button></div>
+      <div class="grp" id="fg"><button class="btn" id="save">Save</button><button class="btn" id="open">Open</button><button class="btn" id="sh">Share</button><button class="btn danger" id="clr">Clear</button></div>
+    </div>
+    <div id="stage" class="stage inset">
+      <div id="world"><svg id="wsvg"><g id="ws"></g><path id="tmp" class="w" d=""/></svg></div>
+      <div id="empty" class="empty" hidden>The graph is empty. Use + Add node, or pick a ready-made material from Gallery.</div>
+      <div class="zc"><button class="btn" id="zo" aria-label="Zoom out">−</button><button class="btn" id="zi" aria-label="Zoom in">+</button><button class="btn" id="zf">Fit</button></div>
+      <div class="hint">Drag from a port to connect, or tap an output and then an input. Scroll or pinch to zoom.</div>
+    </div>
+  </section>
+  <aside>
+    <div class="pv inset" id="pv"><canvas id="cv"></canvas><span class="fps" id="fps"></span></div>
+    <div class="pc" id="pvc">
+      <label>Shape<select id="shape"><option value="sphere">Sphere</option><option value="cube">Cube</option><option value="torus">Torus</option><option value="plane">Plane</option><option value="knot">Knot</option></select></label>
+      <label>Backdrop<select id="bg"><option value="">Panel</option><option value="b1">Dark</option><option value="b2">Sunset</option><option value="b3">White</option></select></label>
+      <label class="wide">Light direction<input id="lt" type="range" min="0" max="360" value="40"></label>
+      <div class="b3g"><button class="btn" id="pz">Pause</button><button class="btn" id="ph">Photo</button><button class="btn" id="fs">Full</button></div>
+    </div>
+    <button id="exp" class="btn acc">Export code</button>
+  </aside>
+</main>
+<footer>by <a href="https://wondermayank.in" target="_blank" rel="noopener">wondermayank</a> &nbsp;|&nbsp; <a href="https://3d.wondermayank.in" target="_blank" rel="noopener">3d.wondermayank.in</a></footer>
+<div id="toasts" aria-live="polite"></div>
+<div id="ov" class="ov"><div class="modal raise" id="mb" role="dialog" aria-modal="true"></div></div>
+<div id="tour" class="tour raise" hidden><b id="tt"></b><p id="td"></p><div class="tb"><small id="tc"></small><span><button class="btn" id="tk">Skip</button><button class="btn" id="tp">Back</button><button class="btn acc" id="tn">Next</button></span></div></div>
+<input type="file" id="fi" accept=".json,application/json" hidden>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),BT="`";
+const f=(n,d,min,max,s)=>({n,t:"f",d,min,max,s:s||.01}),c=(n,d,ns)=>({n,t:"c",d,ns});
+const T={
+ color:{t:"Color",gr:"Input",in:[c("Color","#ff8a65",1)],g:a=>a[0]},
+ value:{t:"Value",gr:"Input",in:[Object.assign(f("Value",1,-10,10),{ns:1})],g:a=>a[0]},
+ pos:{t:"Position",gr:"Input",in:[],g:()=>"vPos"},
+ nrm:{t:"Normal",gr:"Input",in:[],g:()=>"N"},
+ time:{t:"Time",gr:"Input",in:[f("Speed",1,0,5,.05)],g:a=>`vec3(uTime*${a[0]}.x)`},
+ sine:{t:"Sine",gr:"Math",in:[f("X",0,-10,10),f("Freq",1,0,20,.1)],g:a=>`vec3(sin(${a[0]}.x*${a[1]}.x)*0.5+0.5)`},
+ smooth:{t:"Smoothstep",gr:"Math",in:[f("Edge0",.3,0,1),f("Edge1",.7,0,1),f("X",.5,0,1)],g:a=>`smoothstep(vec3(${a[0]}.x),vec3(${a[1]}.x),${a[2]})`},
+ pow:{t:"Power",gr:"Math",in:[f("X",.5,0,1),f("Power",2,.1,8,.1)],g:a=>`pow(max(${a[0]},vec3(0.0001)),${a[1]})`},
+ inv:{t:"Invert",gr:"Math",in:[c("X","#000000")],g:a=>`vec3(1.0)-${a[0]}`},
+ clamp:{t:"Clamp",gr:"Math",in:[f("X",.5,-1,2),f("Min",0,-1,1),f("Max",1,0,2)],g:a=>`clamp(${a[0]},vec3(${a[1]}.x),vec3(${a[2]}.x))`},
+ noise:{t:"Noise",gr:"Pattern",in:[f("Scale",5,.5,30,.5),f("Offset",0,-10,10,.1)],g:a=>`vec3(vnoise(vPos*${a[0]}.x+vec3(${a[1]}.x))*0.65+vnoise(vPos*${a[0]}.x*2.1+vec3(${a[1]}.x))*0.35)`},
+ fresnel:{t:"Fresnel",gr:"Pattern",in:[f("Power",3,.2,8,.1)],g:a=>`vec3(pow(1.0-max(dot(N,V),0.0),${a[0]}.x))`},
+ grad:{t:"Gradient",gr:"Pattern",in:[f("Scale",1,.2,4,.1)],g:a=>`vec3(clamp(vPos.y*0.5*${a[0]}.x+0.5,0.0,1.0))`},
+ check:{t:"Checker",gr:"Pattern",in:[f("Scale",4,1,20,.5)],g:a=>`vec3(mod(floor(vPos.x*${a[0]}.x)+floor(vPos.y*${a[0]}.x)+floor(vPos.z*${a[0]}.x),2.0))`},
+ stripe:{t:"Stripes",gr:"Pattern",in:[f("Scale",8,1,40,.5),f("Offset",0,-10,10,.1)],g:a=>`vec3(smoothstep(0.35,0.65,sin((vPos.y*${a[0]}.x+${a[1]}.x)*3.14159)*0.5+0.5))`},
+ mix:{t:"Mix",gr:"Color",in:[c("A","#000000"),c("B","#ffffff"),f("Factor",.5,0,1)],g:a=>`mix(${a[0]},${a[1]},${a[2]}.x)`},
+ mul:{t:"Multiply",gr:"Color",in:[c("A","#ffffff"),c("B","#ffffff")],g:a=>`${a[0]}*${a[1]}`},
+ add:{t:"Add",gr:"Color",in:[c("A","#000000"),c("B","#000000")],g:a=>`${a[0]}+${a[1]}`},
+ hue:{t:"Hue shift",gr:"Color",in:[c("Color","#ff8a65"),f("Shift",.2,0,1)],g:a=>`hue(${a[0]},${a[1]}.x)`},
+ out:{t:"Material",in:[c("Color","#cccccc"),c("Emission","#000000"),f("Alpha",1,0,1),f("Roughness",.5,0,1),f("Displace",0,-.5,.5)]}
+};
+const FN="float hs(vec3 p){p=fract(p*0.3183099+0.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}\nfloat vnoise(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.0-2.0*f);\n  return mix(mix(mix(hs(i),hs(i+vec3(1,0,0)),f.x),mix(hs(i+vec3(0,1,0)),hs(i+vec3(1,1,0)),f.x),f.y),\n             mix(mix(hs(i+vec3(0,0,1)),hs(i+vec3(1,0,1)),f.x),mix(hs(i+vec3(0,1,1)),hs(i+vec3(1,1,1)),f.x),f.y),f.z);}\nvec3 hue(vec3 c,float h){vec3 k=vec3(0.57735);float a=cos(h*6.28318);return c*a+cross(k,c)*sin(h*6.28318)+k*dot(k,c)*(1.0-a);}\n";
+let N={},L=[],uid=0,Z=1,pan={x:0,y:0},drag=null,code={frag:"",vert:""},tab="js",sel=null,pend=null,H=[],hi=-1,mat=null,mesh=null,raf=0;
+const world=$("#world"),stage=$("#stage"),ws=$("#ws"),tmp=$("#tmp"),ptrs=new Map();let pd=0;
+
+function toast(m,k){const e=document.createElement("div");e.className="toast raise "+(k==="e"?"err":"ok");e.textContent=(k==="e"?"⚠ ":"✓ ")+m;$("#toasts").appendChild(e);setTimeout(()=>e.classList.add("out"),2800);setTimeout(()=>e.remove(),3300)}
+function mk(type,x,y,v,id){id=id||++uid;uid=Math.max(uid,id);const n={id,type,x:+x||0,y:+y||0,v:{}};v=v||{};T[type].in.forEach(i=>{let q=v[i.n];if(i.t==="c")n.v[i.n]=/^#[0-9a-f]{6}$/i.test(q)?q:i.d;else{q=parseFloat(q);n.v[i.n]=isFinite(q)?Math.min(i.max,Math.max(i.min,q)):i.d}});N[id]=n;return n}
+function ok(p){try{if(!p||!Array.isArray(p.n)||!Array.isArray(p.l))return 0;const ids={};let o=0;for(const a of p.n){if(!Number.isInteger(a[0])||!T[a[1]]||ids[a[0]]||isNaN(+a[2])||isNaN(+a[3]))return 0;ids[a[0]]=a[1];if(a[1]==="out")o++}if(o!==1)return 0;for(const l of p.l)if(!ids[l[0]]||ids[l[0]]==="out"||!ids[l[1]]||!T[ids[l[1]]].in.some(i=>i.n===l[2]&&!i.ns))return 0;return 1}catch(e){return 0}}
+const snap=()=>({n:Object.values(N).map(n=>[n.id,n.type,Math.round(n.x),Math.round(n.y),n.v]),l:L.map(l=>[l.from,l.to,l.input])});
+function setGraph(p){N={};L=[];uid=0;sel=null;pend=null;p.n.forEach(a=>mk(a[1],a[2],a[3],a[4],a[0]));p.l.forEach(a=>L.push({from:a[0],to:a[1],input:a[2]}))}
+function commit(){H=H.slice(0,hi+1);H.push(JSON.stringify(snap()));if(H.length>60)H.shift();hi=H.length-1;try{localStorage.setItem("ss-graph",H[hi])}catch(e){}btns()}
+function btns(){$("#undo").disabled=hi<1;$("#redo").disabled=hi>=H.length-1}
+function go(d){const j=hi+d;if(j<0||j>=H.length)return toast(d<0?"Nothing to undo":"Nothing to redo","e");hi=j;setGraph(JSON.parse(H[hi]));render();apply(true);btns();toast(d<0?"Undone":"Redone")}
+function loadP(p,msg){if(!ok(p))return toast("That project is not valid, so it was not loaded","e");setGraph(p);render();apply();fit();commit();toast(msg)}
+
+function build(){
+ const out=Object.values(N).find(n=>n.type==="out");
+ const lit=(n,i)=>{const v=n.v[i.n];if(i.t==="c"){const h=v.replace("#","");return "vec3("+[0,2,4].map(k=>(parseInt(h.substr(k,2),16)/255).toFixed(3))+")"}return "vec3("+(+v).toFixed(3)+")"};
+ const mkv=(p,ls)=>{const dn={},st={};const arg=(n,i)=>{const l=L.find(l=>l.to===n.id&&l.input===i.n);return l?ev(N[l.from]):lit(n,i)};const ev=n=>{if(dn[n.id])return p+n.id;if(st[n.id])throw Error("Cycle found. A node feeds back into itself, so unplug that link.");st[n.id]=1;const D=T[n.type];const a=D.in.map(i=>arg(n,i));ls.push("  vec3 "+p+n.id+" = "+D.g(a)+";");st[n.id]=0;dn[n.id]=1;return p+n.id};return arg};
+ const fl=[],vl=[],fa=mkv("n",fl),va=mkv("d",vl);
+ const a=T.out.in.map(i=>fa(out,i)),dsp=va(out,T.out.in[4]);
+ const pre="precision highp float;\nuniform float uTime;\nvarying vec3 vPos;\nvarying vec3 vN;\nvarying vec3 vV;\n"+FN;
+ const vert=pre+"void main(){\n  vPos=position;\n  vec3 N=normalize(normal);\n  vec3 V=vec3(0.0,0.0,1.0);\n"+vl.join("\n")+"\n  vec3 p=position+normal*("+dsp+").x;\n  vN=normalize(normalMatrix*normal);\n  vec4 mv=modelViewMatrix*vec4(p,1.0);\n  vV=-mv.xyz;\n  gl_Position=projectionMatrix*mv;\n}";
+ const frag=pre.replace("varying vec3 vPos;","uniform vec3 uLight;\nvarying vec3 vPos;")+"void main(){\n  vec3 N=normalize(vN);\n  vec3 V=normalize(vV);\n"+fl.join("\n")+"\n  vec3 base = "+a[0]+";\n  vec3 em = "+a[1]+";\n  float al = clamp("+a[2]+".x,0.0,1.0);\n  float ro = clamp("+a[3]+".x,0.0,1.0);\n  vec3 Ld = normalize(uLight);\n  vec3 H = normalize(Ld+V);\n  float df = max(dot(N,Ld),0.0)*0.7+0.3;\n  float sp = pow(max(dot(N,H),0.0),mix(128.0,4.0,ro))*(1.0-ro)*0.8;\n  gl_FragColor = vec4(base*df+vec3(sp)+em, al);\n}";
+ return{frag,vert};
+}
+const cg=document.createElement("canvas").getContext("webgl");
+function check(src,vt){if(!cg)return "";const s=cg.createShader(vt?cg.VERTEX_SHADER:cg.FRAGMENT_SHADER);cg.shaderSource(s,(vt?"attribute vec3 position;attribute vec3 normal;uniform mat4 modelViewMatrix;uniform mat4 projectionMatrix;uniform mat3 normalMatrix;\n":"")+src);cg.compileShader(s);const k=cg.getShaderParameter(s,cg.COMPILE_STATUS),lg=cg.getShaderInfoLog(s)||"";cg.deleteShader(s);return k?"":"Shader error: "+lg.split("\n")[0]}
+function apply(silent){
+ const st=$("#status");
+ try{const b=build(),er=check(b.frag)||check(b.vert,1);if(er)throw Error(er);code=b;if(mat){mat.fragmentShader=b.frag;mat.vertexShader=b.vert;mat.needsUpdate=true}st.textContent="Compiled";st.className="pill inset ok";return true}
+ catch(e){st.textContent="Error";st.className="pill inset bad";if(!silent)toast(e.message,"e");return false}
+}
+const sched=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>apply())};
+
+function render(){
+ world.querySelectorAll(".node").forEach(e=>e.remove());
+ for(const n of Object.values(N)){
+  const D=T[n.type],e=document.createElement("div");e.className="node"+(n.id===sel?" sel":"")+(n.type==="out"?" outn":"");e.style.left=n.x+"px";e.style.top=n.y+"px";e.dataset.id=n.id;
+  let h='<div class="nh"><span>'+D.t+"</span>"+(n.type==="out"?"":'<button class="x" title="Delete node" aria-label="Delete node">×</button>')+"</div>";
+  if(n.type!=="out")h+='<div class="row r"><span>Output</span><i class="port o'+(pend===n.id?" pend":"")+'" data-id="'+n.id+'"></i></div>';
+  for(const i of D.in){
+   const lk=L.some(l=>l.to===n.id&&l.input===i.n);let q="";
+   if(i.ns||!lk)q=i.t==="c"?'<input type="color" value="'+n.v[i.n]+'" data-k="'+i.n+'" aria-label="'+i.n+'">':'<input type="range" min="'+i.min+'" max="'+i.max+'" step="'+i.s+'" value="'+n.v[i.n]+'" data-k="'+i.n+'" aria-label="'+i.n+'"><input type="number" class="nv" min="'+i.min+'" max="'+i.max+'" step="'+i.s+'" value="'+n.v[i.n]+'" data-k="'+i.n+'" aria-label="'+i.n+' value">';
+   h+='<div class="row">'+(i.ns?"":'<i class="port i'+(lk?" on":"")+'" data-id="'+n.id+'" data-in="'+i.n+'"></i>')+"<span>"+i.n+'</span><span class="ctl">'+q+"</span></div>";
+  }
+  e.innerHTML=h;world.appendChild(e);
+ }
+ $("#empty").hidden=Object.keys(N).length>1;wires();
+}
+const pp=s=>{const e=world.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect(),w=world.getBoundingClientRect();return[(r.left+r.width/2-w.left)/Z,(r.top+r.height/2-w.top)/Z]};
+const bz=(a,b)=>{const d=Math.max(40,Math.abs(b[0]-a[0])/2);return "M"+a+" C"+(a[0]+d)+","+a[1]+" "+(b[0]-d)+","+b[1]+" "+b};
+function wires(){ws.innerHTML=L.map(l=>{const a=pp('.port.o[data-id="'+l.from+'"]'),b=pp('.port.i[data-id="'+l.to+'"][data-in="'+l.input+'"]');return a&&b?'<path class="w" d="'+bz(a,b)+'"/>':""}).join("")}
+const view=()=>{world.style.transform="translate("+pan.x+"px,"+pan.y+"px) scale("+Z+")"};
+function zoomAt(cx,cy,k){const s=stage.getBoundingClientRect(),nz=Math.min(2,Math.max(.3,Z*k)),x=cx-s.left,y=cy-s.top;pan.x=x-(x-pan.x)*nz/Z;pan.y=y-(y-pan.y)*nz/Z;Z=nz;view()}
+function fit(){const es=world.querySelectorAll(".node");if(!es.length)return;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;es.forEach(e=>{x0=Math.min(x0,e.offsetLeft);y0=Math.min(y0,e.offsetTop);x1=Math.max(x1,e.offsetLeft+e.offsetWidth);y1=Math.max(y1,e.offsetTop+e.offsetHeight)});const s=stage.getBoundingClientRect();Z=Math.min(1.1,Math.max(.3,Math.min((s.width-50)/(x1-x0),(s.height-70)/(y1-y0))));pan.x=(s.width-(x1-x0)*Z)/2-x0*Z;pan.y=(s.height-(y1-y0)*Z)/2-y0*Z;view()}
+const zc=k=>{const s=stage.getBoundingClientRect();zoomAt(s.left+s.width/2,s.top+s.height/2,k)};
+
+function pick(id){sel=id;$$(".node").forEach(e=>e.classList.toggle("sel",+e.dataset.id===id))}
+function connect(f,t,i){
+ if(f===t)return toast("A node cannot connect to itself","e");
+ const old=L.slice();L=L.filter(l=>!(l.to===t&&l.input===i));L.push({from:f,to:t,input:i});pend=null;
+ if(!apply()){L=old;apply(true);render();return}
+ render();commit();
+}
+function del(id){if(N[id].type==="out")return toast("The Material node cannot be deleted","e");delete N[id];L=L.filter(l=>l.from!==id&&l.to!==id);sel=null;render();apply();commit();toast("Node deleted. Ctrl+Z brings it back")}
+function addNode(type){const s=stage.getBoundingClientRect(),k=Object.keys(N).length%6;const n=mk(type,(s.width/2-pan.x)/Z-100+k*22,(s.height/2-pan.y)/Z-60+k*22);sel=n.id;render();commit();toast(T[type].t+" node added")}
+function askDel(id){if(id==null||!N[id])return toast("Click a node first, then press Delete","e");if(N[id].type==="out")return toast("The Material node cannot be deleted","e");M('<h2>Delete this node?</h2><p>The '+T[N[id].type].t+' node and its links will be removed. You can undo this with Ctrl+Z.</p><div class="tabs"><button class="btn" data-a="x">Cancel</button><button class="btn danger" data-a="del" data-v="'+id+'">Delete</button></div>')}
+function clearG(){setGraph({n:[[1,"out",300,60,{}]],l:[]});render();apply();fit();commit();toast("Graph cleared. Ctrl+Z undoes it")}
+
+stage.addEventListener("input",e=>{const t=e.target,k=t.dataset.k;if(!k)return;const nd=t.closest(".node"),n=N[nd.dataset.id],i=T[n.type].in.find(i=>i.n===k);let v=t.value;if(t.type!=="color"){if(v===""||!isFinite(+v))return;v=Math.min(i.max,Math.max(i.min,+v))}n.v[k]=v;nd.querySelectorAll('[data-k="'+k+'"]').forEach(x=>{if(x!==t&&x.type!=="color")x.value=v});sched()});
+stage.addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.type==="number"){const n=N[e.target.closest(".node").dataset.id];e.target.value=n.v[k]}commit()});
+const pdist=()=>{const a=[...ptrs.values()];return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])||1};
+stage.addEventListener("pointerdown",e=>{
+ const t=e.target;if(t.closest(".zc")||t.matches("input"))return;
+ ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===2){drag=null;pd=pdist();return}
+ const nd=t.closest(".node");if(nd)pick(+nd.dataset.id);
+ if(t.classList.contains("o")){drag={k:"w",from:+t.dataset.id,el:t};return}
+ if(t.classList.contains("i")){const id=+t.dataset.id,k=t.dataset.in;
+  if(pend!=null){connect(pend,id,k);return}
+  const l=L.find(l=>l.to===id&&l.input===k);if(l){L=L.filter(x=>x!==l);render();apply(true);commit();toast("Link removed");drag={k:"w",from:l.from}}return}
+ if(t.classList.contains("x")){askDel(+nd.dataset.id);return}
+ const nh=t.closest(".nh");
+ if(nh){const el=nh.parentNode,n=N[el.dataset.id];drag={k:"n",n,el,x:e.clientX,y:e.clientY,ox:n.x,oy:n.y,mv:0};return}
+ pick(null);pend=null;$$(".pend").forEach(x=>x.classList.remove("pend"));drag={k:"p",x:e.clientX,y:e.clientY,ox:pan.x,oy:pan.y};
+});
+window.addEventListener("pointermove",e=>{
+ if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+ if(ptrs.size===2){const d=pdist(),a=[...ptrs.values()];zoomAt((a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2,d/pd);pd=d;return}
+ if(!drag)return;
+ if(drag.k==="n"){drag.mv=1;drag.n.x=drag.ox+(e.clientX-drag.x)/Z;drag.n.y=drag.oy+(e.clientY-drag.y)/Z;drag.el.style.left=drag.n.x+"px";drag.el.style.top=drag.n.y+"px";wires()}
+ else if(drag.k==="p"){pan.x=drag.ox+e.clientX-drag.x;pan.y=drag.oy+e.clientY-drag.y;view()}
+ else{const a=pp('.port.o[data-id="'+drag.from+'"]'),w=world.getBoundingClientRect();if(a)tmp.setAttribute("d",bz(a,[(e.clientX-w.left)/Z,(e.clientY-w.top)/Z]))}
+});
+window.addEventListener("pointerup",e=>{
+ ptrs.delete(e.pointerId);if(!drag)return;
+ if(drag.k==="w"){tmp.setAttribute("d","");const el=document.elementFromPoint(e.clientX,e.clientY);
+  if(el&&el===drag.el){pend=drag.from;el.classList.add("pend");toast("Now tap an input port to connect")}
+  else if(el&&el.classList&&el.classList.contains("i"))connect(drag.from,+el.dataset.id,el.dataset.in);
+  else if(el&&el.classList&&el.classList.contains("o"))toast("Plug an output into an input port","e")}
+ else if(drag.k==="n"&&drag.mv)commit();
+ drag=null;
+});
+window.addEventListener("pointercancel",e=>{ptrs.delete(e.pointerId);drag=null;tmp.setAttribute("d","")});
+stage.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*.0015))},{passive:false});
+$("#zi").onclick=()=>zc(1.2);$("#zo").onclick=()=>zc(1/1.2);$("#zf").onclick=fit;
+
+const P={
+ clay:{n:[[1,"color",20,20,{Color:"#e8a58c"}],[2,"color",20,120,{Color:"#b9694f"}],[3,"noise",20,220,{Scale:14}],[4,"mix",260,80,{}],[5,"out",500,60,{Roughness:1}]],l:[[1,4,"A"],[2,4,"B"],[3,4,"Factor"],[4,5,"Color"]]},
+ glass:{n:[[1,"color",20,20,{Color:"#a9e4ff"}],[2,"fresnel",20,120,{Power:2.5}],[3,"mix",260,230,{A:"#404040",B:"#ffffff"}],[4,"mul",260,20,{}],[5,"out",500,60,{Roughness:.05}]],l:[[2,3,"Factor"],[1,4,"A"],[2,4,"B"],[1,5,"Color"],[4,5,"Emission"],[3,5,"Alpha"]]},
+ glow:{n:[[1,"color",20,20,{Color:"#2b1b6b"}],[2,"color",20,120,{Color:"#37e6ff"}],[3,"time",20,240,{Speed:.6}],[4,"fresnel",250,20,{Power:2}],[5,"noise",250,120,{Scale:3}],[6,"mix",480,20,{}],[7,"mul",480,230,{}],[8,"out",710,60,{Roughness:.3}]],l:[[1,6,"A"],[2,6,"B"],[3,5,"Offset"],[5,6,"Factor"],[6,7,"A"],[4,7,"B"],[6,8,"Color"],[7,8,"Emission"]]},
+ lava:{n:[[1,"time",20,20,{Speed:.4}],[2,"noise",20,120,{Scale:3}],[3,"smooth",250,150,{Edge0:.35,Edge1:.75}],[4,"color",250,20,{Color:"#2a0800"}],[5,"color",480,20,{Color:"#ffb21e"}],[6,"mix",480,120,{}],[7,"mul",250,330,{B:"#404040"}],[8,"out",710,80,{Roughness:.6}]],l:[[1,2,"Offset"],[2,3,"X"],[4,6,"A"],[5,6,"B"],[3,6,"Factor"],[6,8,"Color"],[6,8,"Emission"],[2,7,"A"],[7,8,"Displace"]]},
+ marble:{n:[[1,"stripe",250,20,{Scale:3}],[2,"noise",20,60,{Scale:4}],[3,"mul",20,230,{B:"#aaaaaa"}],[4,"smooth",480,20,{Edge0:.4,Edge1:.6}],[5,"mix",480,170,{A:"#f4f1ee",B:"#3b3b4a"}],[6,"out",710,60,{Roughness:.15}]],l:[[2,3,"A"],[3,1,"Offset"],[1,4,"X"],[4,5,"Factor"],[5,6,"Color"]]}
+};
+const TH={clay:"radial-gradient(circle at 35% 30%,#f3b9a3,#b9694f)",glass:"radial-gradient(circle at 35% 30%,#fff,#a9e4ff 55%,#7fb6d6)",glow:"radial-gradient(circle at 35% 30%,#37e6ff,#2b1b6b)",lava:"radial-gradient(circle at 40% 35%,#ffd23f,#ff4d00 55%,#2a0a00)",marble:"linear-gradient(135deg,#f4f1ee 40%,#3b3b4a 48%,#f4f1ee 56%)"};
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+
+function M(h){$("#mb").innerHTML=h;$("#ov").classList.add("show");const b=$("#mb .btn");if(b)b.focus()}
+const close=()=>$("#ov").classList.remove("show");
+async function copy(t,m){try{await navigator.clipboard.writeText(t);toast(m)}catch(_){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();let k=0;try{k=document.execCommand("copy")}catch(e){}a.remove();k?toast(m):toast("Copy failed. Select the text and copy it by hand","e")}}
+function dl(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function showCode(){
+ const c=code,L3=$("#lt").value*Math.PI/180;
+ $("#code").value=tab==="glsl"?"// Vertex shader\n"+c.vert+"\n\n// Fragment shader\n"+c.frag:
+ "import * as THREE from 'three';\n\nconst vertexShader = "+BT+"\n"+c.vert+"\n"+BT+";\n\nconst fragmentShader = "+BT+"\n"+c.frag+"\n"+BT+";\n\nconst material = new THREE.ShaderMaterial({\n  uniforms: {\n    uTime: { value: 0 },\n    uLight: { value: new THREE.Vector3("+Math.cos(L3).toFixed(2)+", 0.8, "+Math.sin(L3).toFixed(2)+") }\n  },\n  vertexShader,\n  fragmentShader,\n  transparent: true\n});\n\n// Inside your render loop:\n// material.uniforms.uTime.value = clock.getElapsedTime();\n";
+ $$("[data-v=js],[data-v=glsl]").forEach(b=>b.classList.toggle("acc",b.dataset.v===tab));
+}
+const A={x:close,
+ add:v=>{close();addNode(v)},pre:v=>{close();loadP(P[v],cap(v)+" preset loaded. Ctrl+Z undoes it")},del:v=>{close();del(+v)},clr:()=>{close();clearG()},
+ cp:()=>copy($("#code").value,"Code copied"),dl:()=>{dl(tab==="glsl"?"material.glsl":"material.js",$("#code").value,"text/plain");toast("Download started")},tab:v=>{tab=v;showCode()}};
+$("#ov").addEventListener("click",e=>{if(e.target.id==="ov")return close();const b=e.target.closest("[data-a]");if(b)A[b.dataset.a](b.dataset.v)});
+$("#add").onclick=()=>{let h='<h2>Add a node</h2><div class="mg">',g="";for(const k in T){if(!T[k].gr)continue;if(T[k].gr!==g){g=T[k].gr;h+="<h3>"+g+"</h3>"}h+='<button class="btn" data-a="add" data-v="'+k+'">'+T[k].t+"</button>"}M(h+'</div><div class="tabs"><button class="btn" data-a="x">Close</button></div>')};
+$("#gal").onclick=()=>{let h='<h2>Gallery</h2><p>Loading a material replaces the current graph. You can undo it.</p><div class="mg">';for(const k in P)h+='<button class="btn card" data-a="pre" data-v="'+k+'"><i style="background:'+TH[k]+'"></i>'+cap(k)+"</button>";M(h+'</div><div class="tabs"><button class="btn" data-a="x">Close</button></div>')};
+$("#clr").onclick=()=>M('<h2>Clear the graph?</h2><p>Every node except the Material node will be removed. You can undo this with Ctrl+Z.</p><div class="tabs"><button class="btn" data-a="x">Cancel</button><button class="btn danger" data-a="clr">Clear</button></div>');
+$("#exp").onclick=()=>{if(!apply(true)){toast("Fix the shader error before exporting","e");return}M('<h2>Export code</h2><div class="tabs"><button class="btn acc" data-a="tab" data-v="js">Three.js</button><button class="btn" data-a="tab" data-v="glsl">GLSL only</button><span class="sp"></span><button class="btn" data-a="cp">Copy</button><button class="btn" data-a="dl">Download</button><button class="btn" data-a="x">Close</button></div><textarea id="code" readonly spellcheck="false"></textarea>');showCode()};
+$("#keys").onclick=()=>M('<h2>Keyboard shortcuts</h2><div class="kt"><b>Ctrl+Z</b><span>Undo</span><b>Ctrl+Y or Ctrl+Shift+Z</b><span>Redo</span><b>Delete</b><span>Delete the selected node (asks first)</span><b>F</b><span>Fit the graph to the screen</span><b>+ and −</b><span>Zoom in and out</span><b>Esc</b><span>Close a window, cancel a pending connection, end the tour</span><b>?</b><span>Show this list</span></div><div class="tabs"><button class="btn" data-a="x">Close</button></div>');
+$("#save").onclick=()=>{dl("shader-studio-project.json",JSON.stringify(snap()),"application/json");toast("Project saved as a JSON file")};
+$("#open").onclick=()=>$("#fi").click();
+$("#fi").onchange=async e=>{const fl=e.target.files[0];e.target.value="";if(!fl)return;try{loadP(JSON.parse(await fl.text()),"Project loaded")}catch(x){toast("That file is not a valid project","e")}};
+$("#sh").onclick=()=>copy(location.href.split("#")[0]+"#s="+btoa(JSON.stringify(snap())),"Share link copied");
+$("#undo").onclick=()=>go(-1);$("#redo").onclick=()=>go(1);
+$("#theme").onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){close();if(pend!=null){pend=null;render()}tour(-1);return}
+ if(e.target.matches("input,select,textarea")||$("#ov").classList.contains("show"))return;
+ const k=e.key.toLowerCase(),m=e.ctrlKey||e.metaKey;
+ if(m&&k==="z"){e.preventDefault();go(e.shiftKey?1:-1)}else if(m&&k==="y"){e.preventDefault();go(1)}
+ else if(k==="delete"||k==="backspace"){e.preventDefault();askDel(sel)}
+ else if(k==="f"&&!m)fit();else if(k==="+"||k==="=")zc(1.2);else if(k==="-")zc(1/1.2);else if(e.key==="?")$("#keys").click();
+});
+
+const TS=[[null,"Welcome to Shader Studio","You build a 3D material by connecting nodes. This page starts with the Glow material. The tour covers every tool in about a minute."],
+["#stage","The node graph","Each box is a node. Drag a node by its title to move it, drag empty space to pan, and scroll or pinch to zoom. The corner buttons zoom and Fit frames everything. Tap a node to select it."],
+[".node","Nodes and ports","Drag from a round output port on the right to an input port on the left. On a phone you can tap the output, then tap the input. Drag from a connected input to unplug it. When nothing is plugged in, use the slider or type a number. The x button deletes a node after asking."],
+["#add","Add node","Opens the node list. Input: Color, Value, Position, Normal, Time. Math: Sine, Smoothstep, Power, Invert, Clamp. Pattern: Noise, Fresnel, Gradient, Checker, Stripes. Color: Mix, Multiply, Add, Hue shift."],
+[".outn","The Material node","Everything ends here. Color is the surface color, Emission makes it glow, Alpha is transparency, Roughness softens the highlight, and Displace pushes the surface in and out so noise can bend the shape."],
+["#gal","Gallery","Ready-made materials: Clay, Glass, Glow, Lava and Marble. Loading one replaces your graph, and Undo brings yours back."],
+["#ug","Undo and Redo","Step back and forward through your changes with these buttons or Ctrl+Z and Ctrl+Y. Select a node and press Delete to remove it."],
+["#fg","Save, Open, Share, Clear","Save downloads your project as a JSON file and Open loads one. Share copies a link that contains your graph. Clear empties the graph after asking. Your work also autosaves in this browser."],
+["#pv","Live preview","This sphere updates as you edit. Drag it to rotate. The FPS counter in the corner shows how fast it renders."],
+["#pvc","Preview controls","Choose a shape and a backdrop, and move the light direction. Pause freezes time, Photo saves a PNG, and Full opens full screen."],
+["#exp","Export code","Gives you the Three.js code or the plain GLSL for your material. Copy it or download it."],
+["#keys","Help","Press ? any time for keyboard shortcuts. Theme switches light and dark. The Tour button replays this guide."]];
+let ti=-1;
+function tour(i){
+ $$(".hl").forEach(e=>e.classList.remove("hl"));const tc=$("#tour");
+ if(i<0||i>=TS.length){if(ti>=0)try{localStorage.setItem("ss-tour","1")}catch(e){}ti=-1;tc.hidden=true;return}
+ ti=i;const s=TS[i],el=s[0]&&$(s[0]);tc.hidden=false;$("#tt").textContent=s[1];$("#td").textContent=s[2];$("#tc").textContent=(i+1)+" of "+TS.length;$("#tn").textContent=i===TS.length-1?"Done":"Next";$("#tp").hidden=i===0;
+ tc.style.top=tc.style.bottom="";
+ if(el){el.classList.add("hl");el.scrollIntoView({block:"nearest",inline:"nearest"});const r=el.getBoundingClientRect();if(r.top+r.height/2>innerHeight/2)tc.style.top="70px";else tc.style.bottom="60px"}else tc.style.bottom="60px";
+}
+$("#tn").onclick=()=>tour(ti+1);$("#tp").onclick=()=>tour(ti-1);$("#tk").onclick=()=>tour(-1);$("#tourb").onclick=()=>tour(0);
+
+if(window.THREE){
+ const cv=$("#cv"),r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true}),sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,50);cam.position.z=3.4;
+ mat=new THREE.ShaderMaterial({uniforms:{uTime:{value:0},uLight:{value:new THREE.Vector3(.77,.8,.64)}},vertexShader:"void main(){gl_Position=vec4(0.0);}",fragmentShader:"void main(){gl_FragColor=vec4(1.0);}",transparent:true});
+ const G={sphere:()=>new THREE.SphereGeometry(1,96,64),cube:()=>new THREE.BoxGeometry(1.5,1.5,1.5,40,40,40),torus:()=>new THREE.TorusGeometry(.75,.34,72,144),plane:()=>new THREE.PlaneGeometry(2.2,2.2,120,120),knot:()=>new THREE.TorusKnotGeometry(.65,.22,220,40)};
+ mesh=new THREE.Mesh(G.sphere(),mat);sc.add(mesh);
+ const fitr=()=>{const b=cv.parentNode.getBoundingClientRect();r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(b.width,b.height,false);cam.aspect=b.width/b.height;cam.updateProjectionMatrix()};
+ new ResizeObserver(fitr).observe(cv.parentNode);fitr();
+ $("#shape").onchange=e=>{mesh.geometry.dispose();mesh.geometry=G[e.target.value]();mat.side=e.target.value==="plane"?THREE.DoubleSide:THREE.FrontSide;mat.needsUpdate=true};
+ $("#bg").onchange=e=>{$("#pv").className="pv inset "+e.target.value};
+ $("#lt").oninput=e=>{const a=e.target.value*Math.PI/180;mat.uniforms.uLight.value.set(Math.cos(a),.8,Math.sin(a))};
+ let paused=false;$("#pz").onclick=e=>{paused=!paused;e.target.textContent=paused?"Play":"Pause"};
+ $("#ph").onclick=()=>{r.render(sc,cam);const a=document.createElement("a");a.href=cv.toDataURL("image/png");a.download="shader-preview.png";a.click();toast("Photo saved")};
+ $("#fs").onclick=()=>{const p=$("#pv");(p.requestFullscreen?p.requestFullscreen():Promise.reject()).catch(()=>toast("Full screen is not available here","e"))};
+ let dg=null;cv.addEventListener("pointerdown",e=>{dg=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",e=>{if(!dg)return;mesh.rotation.y+=(e.clientX-dg[0])*.01;mesh.rotation.x+=(e.clientY-dg[1])*.01;dg=[e.clientX,e.clientY]});
+ cv.addEventListener("pointerup",()=>dg=null);
+ let tm=0,last=performance.now(),fr=0,f0=last;
+ (function loop(now){requestAnimationFrame(loop);const dt=(now-last)/1000;last=now;if(!paused){tm+=dt;if(!dg)mesh.rotation.y+=.004}mat.uniforms.uTime.value=tm;r.render(sc,cam);fr++;if(now-f0>500){$("#fps").textContent=Math.round(fr*1000/(now-f0))+" FPS";fr=0;f0=now}})(last);
+}else toast("3D preview could not load. Check your connection and reload","e");
+
+(function init(){
+ let p=null,msg="";
+ try{if(location.hash.startsWith("#s=")){p=JSON.parse(atob(location.hash.slice(3)));if(ok(p))msg="Shared material loaded";else{p=null;toast("That share link is not valid. Showing the default material","e")}}}catch(e){toast("That share link is broken. Showing the default material","e")}
+ if(!p)try{const s=localStorage.getItem("ss-graph");if(s){const q=JSON.parse(s);if(ok(q)){p=q;msg="Your last project was restored"}}}catch(e){}
+ if(!p)p=P.glow;
+ setGraph(p);render();apply();fit();commit();if(msg)toast(msg);
+ try{if(!localStorage.getItem("ss-tour"))setTimeout(()=>tour(0),700)}catch(e){}
+})();
+</script>
+</body>
+</html>
