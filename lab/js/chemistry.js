@@ -12,13 +12,14 @@ const CPK_COLORS = {
 };
 
 export class ChemistryLab {
-  constructor(elements, compounds, reactions, chemRef, sceneMgr, onReactionLogged) {
+  constructor(elements, compounds, reactions, chemRef, sceneMgr, onReactionLogged, onIncompatibleBlast = null) {
     this.elements = elements;
     this.compounds = compounds;
     this.reactions = reactions;
     this.chemRef = chemRef;
     this.sceneMgr = sceneMgr;
     this.onReactionLogged = onReactionLogged;
+    this.onIncompatibleBlast = onIncompatibleBlast;
 
     this.slots = [
       { id: 'HCl', qty: 50, unit: 'mL' },
@@ -79,6 +80,7 @@ export class ChemistryLab {
   }
 
   addIngredient(id, qty = 10, unit = null) {
+    this.chemTab = 'mix';
     const info = this.getSpeciesInfo(id);
     const chosenUnit = unit || (info.state === 'liquid' || info.state === 'aqueous' ? 'mL' : 'g');
     const existing = this.slots.find(s => s.id === id);
@@ -93,6 +95,7 @@ export class ChemistryLab {
   }
 
   loadPreset(rxnIdOrCompoundId) {
+    this.chemTab = 'mix';
     const rxn = this.reactions.find(r => r.id === rxnIdOrCompoundId);
     if (rxn) {
       this.slots = rxn.reactants.map(r => ({
@@ -159,6 +162,24 @@ export class ChemistryLab {
         const el = this.elements.find(e => e.symbol === id);
         return el && el.category === 'noble-gas';
       });
+      const oxidizers = new Set(['KMnO4', 'KClO3', 'HNO3', 'K2Cr2O7', 'Cl2', 'Br2', 'H2O2']);
+      const reactives = new Set(['Na', 'K', 'Li', 'Rb', 'Cs', 'P', 'S', 'Na2S', 'FeS', 'C2H5OH', 'CH3OH', 'CH4', 'C3H8', 'C4H10']);
+      const acids = new Set(['HCl', 'H2SO4', 'HNO3', 'CH3COOH', 'H3PO4']);
+      const alkalis = new Set(['Na', 'K', 'Li', 'Rb', 'Cs']);
+      const incompatibleHazard = !hasNoble && uniqueIds.length >= 2 && (
+        uniqueIds.length >= 3 ||
+        (uniqueIds.some(x => oxidizers.has(x)) && uniqueIds.some(x => reactives.has(x))) ||
+        (uniqueIds.some(x => oxidizers.has(x)) && uniqueIds.some(x => acids.has(x))) ||
+        (uniqueIds.some(x => acids.has(x)) && uniqueIds.some(x => alkalis.has(x)))
+      );
+      if (incompatibleHazard) {
+        return {
+          ok: false,
+          blast: true,
+          reason: `Incompatible mixture (${uniqueIds.join(' + ')}) should not be combined! Triggered virtual containment blast & lab blackout.`,
+          tested: uniqueIds,
+        };
+      }
       const reason = hasNoble
         ? 'Noble gases have full outer valence shells and are chemically inert under standard lab conditions.'
         : `No validated textbook reaction exists for ${uniqueIds.join(' + ')} in the reaction database under safe laboratory conditions.`;
@@ -273,6 +294,10 @@ export class ChemistryLab {
         storage.unlockDiscovery(`rxn_${res.rxn.id}`, res.rxn.equation);
         this.onReactionLogged?.(entry);
       }
+    } else if (res.blast) {
+      this.sceneMgr?.setChemistryColor('#EF4444', true, '#EF4444');
+      this.sceneMgr?.triggerParticleBurst('#EF4444', { x: 0, y: 1.45, z: 0.5 });
+      this.onIncompatibleBlast?.(res.reason, container);
     } else {
       labAudio.click();
       this.sceneMgr?.setChemistryColor('#94A3B8', this.temperatureC >= 180);

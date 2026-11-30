@@ -48,6 +48,25 @@ export class LabUI {
     this.toastTimer = setTimeout(() => el.classList.add('hidden'), duration);
   }
 
+  triggerBlackout(reason, onRecover) {
+    const overlay = document.getElementById('blackout-overlay');
+    const reasonEl = document.getElementById('blackout-reason');
+    const recBtn = document.getElementById('btn-blackout-recover');
+    if (!overlay) return;
+    if (document.pointerLockElement) document.exitPointerLock();
+    labAudio.blast(2.2);
+    this.sceneMgr?.triggerChamberBlast('#EF4444', 2.4, true, false);
+    if (reasonEl) reasonEl.textContent = reason;
+    overlay.classList.remove('hidden');
+
+    const recover = () => {
+      overlay.classList.add('hidden');
+      labAudio.click();
+      onRecover?.();
+    };
+    if (recBtn) recBtn.onclick = recover;
+  }
+
   toggleMinimap() {
     this.minimapOpen = !this.minimapOpen;
     document.getElementById('minimap-box')?.classList.toggle('hidden', !this.minimapOpen);
@@ -228,7 +247,7 @@ export class LabUI {
       const dataUrl = this.sceneMgr.canvas.toDataURL('image/png');
       const a = document.createElement('a');
       a.href = dataUrl;
-      a.download = `antigravity-lab-${Date.now()}.png`;
+      a.download = `wonderlab-${Date.now()}.png`;
       a.click();
     }
   }

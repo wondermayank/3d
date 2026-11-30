@@ -1,14 +1,14 @@
 import { labAudio } from './audio.js';
-import { storage } from './storage.js';
 
 export class LabZones {
-  constructor({ sceneMgr, physics, gravityCtrl, elements, compounds, reactions, chapters }) {
+  constructor({ sceneMgr, physics, gravityCtrl, elements, compounds, reactions, chemRef, chapters }) {
     this.sceneMgr = sceneMgr;
     this.physics = physics;
     this.gravityCtrl = gravityCtrl;
     this.elements = elements;
     this.compounds = compounds;
     this.reactions = reactions;
+    this.chemRef = chemRef;
     this.chapters = chapters;
 
     // Zone 3 Physics state
@@ -55,7 +55,7 @@ export class LabZones {
 
     // Zone 9 AI Terminal state
     this.aiLog = [
-      { role: 'sys', text: 'Anti-Gravity Lab Knowledge Terminal ready. Ask any chemistry, physics, biology, or astronomy question.' },
+      { role: 'sys', text: 'WonderLab Knowledge Terminal ready. Ask any chemistry, physics, biology, or astronomy question.' },
     ];
 
     // Zone 10 Space state
@@ -508,6 +508,22 @@ export class LabZones {
       return `Reaction [${rxnMatch.type}]: ${rxnMatch.equation}. ${rxnMatch.observations.summary} (${rxnMatch.explanation})`;
     }
 
+    // Search Reference DB (pKa, Electrode Potentials, Organic Groups)
+    if (this.chemRef) {
+      const pkaMatch = this.chemRef.pkaTable?.find(p => q.includes(p.formula.toLowerCase()) || q.includes(p.name.toLowerCase()));
+      if (pkaMatch && q.includes('pka')) {
+        return `${pkaMatch.name} (${pkaMatch.formula}): pKa = ${pkaMatch.pka} (${pkaMatch.strength}), conjugate base ${pkaMatch.conjugate}.`;
+      }
+      const potMatch = this.chemRef.electrodePotentials?.find(p => q.includes('e0') || q.includes('potential') || q.includes('voltage') ? q.includes(p.id.toLowerCase()) : false);
+      if (potMatch) {
+        return `Standard Electrode Potential: ${potMatch.half}, E° = ${potMatch.e0 >= 0 ? '+' : ''}${potMatch.e0} V.`;
+      }
+      const orgMatch = this.chemRef.organicGroups?.find(o => q.includes(o.name.toLowerCase()));
+      if (orgMatch) {
+        return `${orgMatch.name} (${orgMatch.suffix}): Functional group ${orgMatch.group}. Example: ${orgMatch.example}. ${orgMatch.note}`;
+      }
+    }
+
     // Search Book Chapters
     const chapMatch = this.chapters.find(c =>
       q.includes(c.title.toLowerCase()) || c.summary.toLowerCase().split(' ').some(w => w.length > 5 && q.includes(w))
@@ -516,61 +532,44 @@ export class LabZones {
       return `Chapter ${chapMatch.number} (${chapMatch.title}): ${chapMatch.sections[0]} Formula: ${chapMatch.formulas[0]}`;
     }
 
-    return `Knowledge Base searched 118 elements, ${this.compounds.length} compounds, ${this.reactions.length} reactions, and 18 chapters. Try asking about a specific element (e.g. "Gold", "Sodium"), compound ("CuSO4", "HCl"), or topic ("gravity", "ohm", "dna").`;
+    return `Local Database searched 118 elements, ${this.compounds.length} compounds, ${this.reactions.length} reactions, reference tables, and 18 chapters. Try asking about an element (e.g. "Gold", "Sodium"), compound ("CuSO4", "HCl"), reaction ("precipitation"), or topic ("gravity", "ohm", "dna").`;
   }
 
   renderAIComputer(container) {
-    const endpoint = storage.getPref('ai_endpoint', '');
+    const quickQs = ['Gold', 'CuSO4', 'Gravity', 'DNA', 'Acetic Acid'];
     container.innerHTML = `
       <div class="terminal-log" id="ai-term-log">
-        ${this.aiLog.map(m => `<div><strong style="color:${m.role === 'user' ? '#60A5FA' : '#22C55E'};">${m.role === 'user' ? '>' : 'LAB_AI:'}</strong> ${m.text}</div>`).join('')}
+        ${this.aiLog.map(m => `<div><strong style="color:${m.role === 'user' ? '#60A5FA' : '#22C55E'};">${m.role === 'user' ? '>' : 'LAB_DB:'}</strong> ${m.text}</div>`).join('')}
       </div>
       <div class="row">
-        <input id="ai-input" class="input" style="flex:1;" placeholder="Ask about elements, reactions, physics…" />
+        <input id="ai-input" class="input" style="flex:1;" placeholder="Ask from local lab database…" aria-label="Ask science question" />
         <button id="ai-send" class="btn btn-primary btn-sm">Ask</button>
       </div>
-      <div class="card">
-        <label class="label"><span>Optional Serverless AI Endpoint (no client keys)</span></label>
-        <input id="ai-endpoint" class="input" placeholder="https://your-worker.example.com/ask (optional)" value="${endpoint}" />
-        <p class="muted">Answers locally from the built-in science knowledge base first. If an endpoint URL is set, queries fall back there without storing any API key in client code.</p>
+      <div class="row">
+        ${quickQs.map(q => `<button class="btn btn-sm" data-ai-q="${q}">${q}</button>`).join('')}
       </div>
+      <p class="muted">100% offline local knowledge base: 118 elements, ${this.compounds.length} compounds, ${this.reactions.length} reactions, and 18 encyclopedia chapters. No external keys or endpoints.</p>
     `;
 
     const logEl = container.querySelector('#ai-term-log');
     logEl.scrollTop = logEl.scrollHeight;
 
-    const send = async () => {
+    const send = (overrideQ = null) => {
       const inp = container.querySelector('#ai-input');
-      const q = inp.value.trim();
+      const q = (overrideQ ?? inp.value).trim();
       if (!q) return;
       this.aiLog.push({ role: 'user', text: q });
-      let ans = this.answerQuestion(q);
-      const url = storage.getPref('ai_endpoint', '');
-      if (url && ans.startsWith('Knowledge Base searched')) {
-        try {
-          const resp = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ question: q }),
-          });
-          if (resp.ok) {
-            const data = await resp.json();
-            if (data.answer) ans = data.answer;
-          }
-        } catch {
-          // Graceful offline fallback to local answer
-        }
-      }
+      const ans = this.answerQuestion(q);
       this.aiLog.push({ role: 'sys', text: ans });
       labAudio.click();
       this.renderAIComputer(container);
     };
 
-    container.querySelector('#ai-send').onclick = send;
+    container.querySelector('#ai-send').onclick = () => send();
     container.querySelector('#ai-input').onkeydown = (e) => { if (e.key === 'Enter') send(); };
-    container.querySelector('#ai-endpoint').onchange = (e) => {
-      storage.setPref('ai_endpoint', e.target.value.trim());
-    };
+    container.querySelectorAll('[data-ai-q]').forEach(b => {
+      b.onclick = () => send(b.dataset.aiQ);
+    });
   }
 
   // --- ZONE 10: SPACE & ASTRONOMY ZONE ---

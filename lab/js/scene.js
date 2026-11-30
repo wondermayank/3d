@@ -49,7 +49,7 @@ function makeTileTexture(baseHex, lineHex) {
 
 export const ZONE_DEFS = [
   { id: 'chemistry', label: 'Chemistry Table', pos: { x: 0, z: 0.5 }, viewPos: { x: 0, z: 3.1 } },
-  { id: 'periodic', label: 'Periodic Table Wall', pos: { x: 0, z: -8.2 }, viewPos: { x: 0, z: -4.2 } },
+  { id: 'periodic', label: 'Periodic Table Wall', pos: { x: 0, z: -8.2 }, viewPos: { x: 0, z: -7.2 } },
   { id: 'physics', label: 'Physics Zone', pos: { x: -7.5, z: -2.5 }, viewPos: { x: -5.0, z: -1.8 } },
   { id: 'almari', label: 'Component Almari', pos: { x: -10.5, z: 3.2 }, viewPos: { x: -7.6, z: 3.2 } },
   { id: 'book', label: 'Science Encyclopedia', pos: { x: -4.5, z: 4.8 }, viewPos: { x: -4.5, z: 2.6 } },
@@ -397,7 +397,7 @@ export class LabScene {
     this.tagInteractable(top, { zoneId: 'chemistry', label: 'Press E · Open Chemistry Mixing Panel' });
     this.tagInteractable(base, { zoneId: 'chemistry', label: 'Press E · Open Chemistry Mixing Panel' });
 
-    this.physics.addStaticBox(0, 0.5, 0.5, 2.0, 0.5, 1.0);
+    this.physics.addStaticBox(0, 0.5, 0.5, 2.0, 0.5, 1.0, 'chemistry');
 
     // Grabbable Glassware & Instruments on top of the bench (world coordinates for physics)
     const addGlass = (geo, color, wx, wy, wz, shape, halfExtents, radius, label, opts = {}) => {
@@ -557,7 +557,7 @@ export class LabScene {
     sign.position.set(0, 0.55, 0.82);
     group.add(bench, top, sign);
     this.tagInteractable(top, { zoneId: 'physics', label: 'Press E · Open Physics Lab' });
-    this.physics.addStaticBox(-7.5, 0.5, -2.5, 1.8, 0.5, 0.9);
+    this.physics.addStaticBox(-7.5, 0.5, -2.5, 1.8, 0.5, 0.9, 'physics');
 
     // Pendulum Rig
     const frameL = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.1, 8), this.mat('#64748B'));
@@ -636,7 +636,7 @@ export class LabScene {
     const cabinet = new THREE.Mesh(new THREE.BoxGeometry(1.1, 3.1, 3.0), this.mat('#E2E8F0'));
     cabinet.position.y = 1.55;
     group.add(cabinet);
-    this.physics.addStaticBox(-11.1, 1.55, 3.2, 0.55, 1.55, 1.5);
+    this.physics.addStaticBox(-11.1, 1.55, 3.2, 0.55, 1.55, 1.5, 'almari');
 
     const sign = new THREE.Mesh(
       new THREE.PlaneGeometry(2.2, 0.36),
@@ -692,7 +692,7 @@ export class LabScene {
     const top = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.08, 1.2), this.mat('#475569'));
     top.position.y = 0.88;
     group.add(desk, top);
-    this.physics.addStaticBox(-4.5, 0.45, 4.8, 1.07, 0.45, 0.6);
+    this.physics.addStaticBox(-4.5, 0.45, 4.8, 1.07, 0.45, 0.6, 'book');
 
     // 3D Physical Book on Desk
     const bookBase = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.06, 0.42), this.mat('#FFFFFF'));
@@ -741,7 +741,7 @@ export class LabScene {
     );
     sign.position.set(0, 0.4, 1.62);
     group.add(base, cap, glass, sign);
-    this.physics.addStaticBox(7.5, 1.6, -5.2, 1.5, 1.6, 1.5);
+    this.physics.addStaticBox(7.5, 1.6, -5.2, 1.5, 1.6, 1.5, 'simulation');
 
     // Instanced particle cloud inside chamber
     const count = 90;
@@ -813,7 +813,7 @@ export class LabScene {
     sign.rotation.y = -Math.PI / 2;
 
     group.add(ped, shield, this.reactionMesh, this.shockwaveRing, sign);
-    this.physics.addStaticBox(7.5, 1.2, 0.2, 1.2, 1.2, 1.0);
+    this.physics.addStaticBox(7.5, 1.2, 0.2, 1.2, 1.2, 1.0, 'reaction');
 
     this.tagInteractable(ped, { zoneId: 'reaction', label: 'Press E · Open Reaction Observation Chamber' });
     this.tagInteractable(shield, { zoneId: 'reaction', label: 'Press E · Open Reaction Observation Chamber' });
@@ -915,7 +915,7 @@ export class LabScene {
     const top = new THREE.Mesh(new THREE.BoxGeometry(2.75, 0.08, 1.55), this.mat('#10B981'));
     top.position.y = 0.89;
     group.add(table, top);
-    this.physics.addStaticBox(7.5, 0.45, 5.2, 1.37, 0.45, 0.77);
+    this.physics.addStaticBox(7.5, 0.45, 5.2, 1.37, 0.45, 0.77, 'biology');
 
     // Microscope
     const mBase = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.06, 0.3), this.mat('#1E293B'));
@@ -1017,7 +1017,7 @@ export class LabScene {
     }, undefined, () => {});
 
     group.add(desk, monitor, screen, kb);
-    this.physics.addStaticBox(2.8, 0.45, 5.5, 0.9, 0.45, 0.5);
+    this.physics.addStaticBox(2.8, 0.45, 5.5, 0.9, 0.45, 0.5, 'ai');
 
     this.tagInteractable(monitor, { zoneId: 'ai', label: 'Press E · Open AI Research Computer' });
     this.tagInteractable(desk, { zoneId: 'ai', label: 'Press E · Open AI Research Computer' });
@@ -1031,7 +1031,7 @@ export class LabScene {
     const ped = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.3, 0.65, 20), this.mat('#1E293B'));
     ped.position.y = 0.325;
     group.add(ped);
-    this.physics.addStaticBox(0, 0.325, -5.2, 1.2, 0.325, 1.2);
+    this.physics.addStaticBox(0, 0.325, -5.2, 1.2, 0.325, 1.2, 'space');
 
     // Gravity Well Wireframe Funnel
     const wellGeo = new THREE.ConeGeometry(1.3, 0.65, 18, 4, true);
@@ -1228,12 +1228,16 @@ export class LabScene {
     if (!grp) return;
     grp.position.x = Math.max(-10, Math.min(10, grp.position.x + dx));
     grp.position.z = Math.max(-8, Math.min(7, grp.position.z + dz));
+    this.physics.updateStationObstacle(zoneId, grp.position.x, grp.position.z);
   }
 
   resetLayout() {
     for (const [id, def] of this.stationDefaultPos.entries()) {
       const grp = this.stationGroups.get(id);
-      if (grp) grp.position.set(def.x, def.y, def.z);
+      if (grp) {
+        grp.position.set(def.x, def.y, def.z);
+        this.physics.updateStationObstacle(id, def.x, def.z);
+      }
     }
   }
 

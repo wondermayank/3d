@@ -1,6 +1,6 @@
 {
-  "name": "Anti-Gravity Science Lab",
-  "short_name": "Science Lab 3D",
+  "name": "WonderLab — 3D Science Lab",
+  "short_name": "WonderLab",
   "description": "Interactive 3D chemistry and physics laboratory with real reactions, 118 elements, and global anti-gravity.",
   "start_url": "/lab/",
   "scope": "/lab/",

@@ -1,4 +1,4 @@
-# Anti-Gravity Science Lab — Project Rules
+# WonderLab — Project Rules
 
 1. **Zero Gradients Anywhere**: Never use `linear-gradient`, `radial-gradient`, `conic-gradient`, `createLinearGradient`, or `createRadialGradient` in CSS, HTML, SVG, Canvas textures, or 3D skyboxes. Use flat solid colors only (`#FFFFFF`, `#F4F5F7`, `#111318`, `#573AFC` accent).
 2. **Minimal UI**: Keep the 3D lab full-screen with compact icon buttons and context panels that appear only when needed.

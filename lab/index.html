@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Anti-Gravity Science Lab — 3D Interactive Chemistry & Physics</title>
+  <title>WonderLab — 3D Interactive Chemistry & Physics Lab</title>
   <meta name="description" content="Walk around a first-person 3D science laboratory, mix real chemicals, toggle anti-gravity, explore all 118 elements, read an interactive encyclopedia, and run physics simulations." />
   <link rel="canonical" href="https://3d.wondermayank.in/lab/" />
   <meta name="theme-color" content="#573AFC" />
   <meta name="author" content="wondermayank" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Anti-Gravity Science Lab — 3D Chemistry & Physics" />
-  <meta property="og:description" content="Interactive 3D chemistry and physics laboratory with 118 elements, 79+ balanced reactions, and global anti-gravity." />
+  <meta property="og:title" content="WonderLab — 3D Chemistry & Physics Lab" />
+  <meta property="og:description" content="Interactive 3D chemistry and physics laboratory with 118 elements, 121 balanced reactions, and global anti-gravity." />
   <meta property="og:url" content="https://3d.wondermayank.in/lab/" />
   <meta property="og:image" content="https://3d.wondermayank.in/lab/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -40,7 +40,7 @@
 </head>
 <body>
   <div id="app">
-    <canvas id="lab-canvas" aria-label="Anti-Gravity Science Lab 3D Viewport"></canvas>
+    <canvas id="lab-canvas" aria-label="WonderLab 3D Science Laboratory Viewport"></canvas>
 
     <!-- Crosshair (desktop pointer-lock / look) -->
     <div id="crosshair" aria-hidden="true"></div>
@@ -74,7 +74,7 @@
     <header id="hud-top-left" class="hud-cluster">
       <div class="brand-pill">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span class="brand-title">Anti-Gravity Lab</span>
+        <span class="brand-title">WonderLab</span>
         <span id="mode-badge" class="mode-badge">Walk</span>
       </div>
       <div id="gravity-pill" class="status-pill" title="Current Gravity (G to toggle)">
@@ -179,6 +179,16 @@
     <!-- Photo Mode Exit Button (only visible in Photo Mode) -->
     <button id="btn-exit-photo" class="photo-exit-btn hidden">Exit Photo Mode</button>
 
+    <!-- Containment Blast / Blackout Screen (solid flat color, zero gradients) -->
+    <div id="blackout-overlay" class="blackout-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="blackout-title">
+      <div class="blackout-box">
+        <span class="tag tag-danger">CONTAINMENT TRIP</span>
+        <h2 id="blackout-title">LAB BLACKOUT!</h2>
+        <p id="blackout-reason" class="muted">Incompatible chemicals should not be mixed together.</p>
+        <button id="btn-blackout-recover" class="btn btn-primary">Restore Power &amp; Clear Bench</button>
+      </div>
+    </div>
+
     <!-- Fixed Footer Credit (ALWAYS visible above canvas, bottom center, never blocked) -->
     <footer id="footer-credit" class="footer-credit">
       <a href="https://3d.wondermayank.in/lab" target="_blank" rel="noopener noreferrer">by wondermayank.in</a>
@@ -189,7 +199,7 @@
   <div id="loading-screen" class="loading-screen">
     <div class="loading-box">
       <div class="loading-logo"></div>
-      <h1>Anti-Gravity Science Lab</h1>
+      <h1>WonderLab</h1>
       <p id="loading-status">Initializing 3D lab &amp; physics engine…</p>
     </div>
   </div>

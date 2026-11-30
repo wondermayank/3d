@@ -370,9 +370,8 @@ export class LabControls {
         if (move.lengthSq() > 1) move.normalize();
         this.playerPos.addScaledVector(move, speed * dt);
 
-        // Keep player inside the lab walls with gentle padding
-        this.playerPos.x = Math.max(-11.2, Math.min(11.2, this.playerPos.x));
-        this.playerPos.z = Math.max(-8.2, Math.min(8.2, this.playerPos.z));
+        // Keep player inside the lab walls and blocked by all solid lab furniture/chambers
+        this.physics.resolvePlayerCollision(this.playerPos, 0.44);
       }
     }
 

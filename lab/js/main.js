@@ -48,9 +48,23 @@ async function boot() {
       ui?.showToast(ctrl.antiGravity ? 'Anti-Gravity Enabled (Zero-G)' : `Gravity: ${ctrl.getPresetLabel()}`);
     });
 
-    const chemLab = new ChemistryLab(elements, compounds, reactions, chemRef, sceneMgr, (entry) => {
-      ui?.showToast(`Reaction: ${entry.type.toUpperCase()}`);
-    });
+    const chemLab = new ChemistryLab(
+      elements, compounds, reactions, chemRef, sceneMgr,
+      (entry) => {
+        ui?.showToast(`Reaction: ${entry.type.toUpperCase()}`);
+      },
+      (reason, panelContainer) => {
+        ui?.triggerBlackout(reason, () => {
+          chemLab.slots = [];
+          chemLab.lastResult = null;
+          sceneMgr.setChemistryColor('#3B82F6', false);
+          if (panelContainer && ui?.activeZone === 'chemistry') {
+            chemLab.renderPanel(panelContainer);
+          }
+          ui?.showToast('Lab power restored & bench cleared');
+        });
+      }
+    );
 
     const periodic = new PeriodicExplorer(elements, (symbol) => {
       chemLab.addIngredient(symbol, 5, 'g');
@@ -89,7 +103,7 @@ async function boot() {
     });
 
     const zones = new LabZones({
-      sceneMgr, physics, gravityCtrl, elements, compounds, reactions, chapters,
+      sceneMgr, physics, gravityCtrl, elements, compounds, reactions, chemRef, chapters,
     });
 
     const controls = new LabControls(sceneMgr.camera, canvas, sceneMgr, physics, {
@@ -113,6 +127,13 @@ async function boot() {
           sceneMgr.setChemistryColor(res.rxn.observations.colorAfter, chemLab.temperatureC >= 180);
           sceneMgr.triggerParticleBurst(res.rxn.observations.colorAfter || '#573AFC', { x: 0, y: 1.4, z: 0.5 });
           ui?.showToast(`Poured ${chemId} → ${res.rxn.type.toUpperCase()}!`);
+        } else if (res.blast) {
+          chemLab.lastResult = res;
+          ui?.triggerBlackout(res.reason, () => {
+            chemLab.slots = [];
+            chemLab.lastResult = null;
+            sceneMgr.setChemistryColor('#3B82F6', false);
+          });
         } else {
           ui?.showToast(`Poured ${chemId} into beaker`);
         }

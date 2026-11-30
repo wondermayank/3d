@@ -1,4 +1,4 @@
-# Anti-Gravity Science Lab
+# WonderLab
 
 Interactive 3D chemistry and physics laboratory in the browser — built with Vanilla ES Modules, Three.js, Rapier WASM physics, GSAP, KaTeX, IndexedDB, and Web Workers.
 

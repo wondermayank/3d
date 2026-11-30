@@ -5,6 +5,7 @@ export class LabPhysics {
     this.RAPIER = RAPIER;
     this.world = null;
     this.dynamicBodies = []; // { mesh, body, radius, homePos, magnetic, isMagnet, tableZone, isDroplet }
+    this.obstacleBoxes = []; // { x, z, hx, hz, stationId, body } for solid player collision
     this.tableGravityZones = new Map(); // zoneId -> { center: {x,z}, radius, gravity: number|null }
     this.globalGravity = -9.81;
     this.antiGravityOn = false;
@@ -31,13 +32,53 @@ export class LabPhysics {
     this.addStaticBox(12.25, 2.75, 0, 0.25, 2.75, 9.5);
   }
 
-  addStaticBox(x, y, z, hx, hy, hz) {
+  addStaticBox(x, y, z, hx, hy, hz, stationId = null) {
     if (!this.world) return null;
     const rbDesc = RAPIER.RigidBodyDesc.fixed().setTranslation(x, y, z);
     const body = this.world.createRigidBody(rbDesc);
     const colDesc = RAPIER.ColliderDesc.cuboid(hx, hy, hz).setRestitution(0.35).setFriction(0.7);
     this.world.createCollider(colDesc, body);
+    // Register obstacle for solid first-person player collision (exclude floor & ceiling)
+    if (y >= 0 && y < 4.5 && hy > 0.2) {
+      this.obstacleBoxes.push({ x, z, hx, hz, stationId, body, y });
+    }
     return body;
+  }
+
+  updateStationObstacle(stationId, x, z) {
+    for (const box of this.obstacleBoxes) {
+      if (box.stationId === stationId) {
+        box.x = x;
+        box.z = z;
+        box.body?.setTranslation({ x, y: box.y, z }, true);
+      }
+    }
+  }
+
+  resolvePlayerCollision(pos, radius = 0.44) {
+    // Keep inside outer walls
+    pos.x = Math.max(-11.4, Math.min(11.4, pos.x));
+    pos.z = Math.max(-8.4, Math.min(8.4, pos.z));
+    // Resolve AABB circle push-out against every solid lab table, wall, chamber & cabinet
+    for (let iter = 0; iter < 2; iter++) {
+      for (const b of this.obstacleBoxes) {
+        const minX = b.x - b.hx - radius;
+        const maxX = b.x + b.hx + radius;
+        const minZ = b.z - b.hz - radius;
+        const maxZ = b.z + b.hz + radius;
+        if (pos.x > minX && pos.x < maxX && pos.z > minZ && pos.z < maxZ) {
+          const penLeft = pos.x - minX;
+          const penRight = maxX - pos.x;
+          const penTop = pos.z - minZ;
+          const penBottom = maxZ - pos.z;
+          const minPen = Math.min(penLeft, penRight, penTop, penBottom);
+          if (minPen === penLeft) pos.x = minX;
+          else if (minPen === penRight) pos.x = maxX;
+          else if (minPen === penTop) pos.z = minZ;
+          else pos.z = maxZ;
+        }
+      }
+    }
   }
 
   addDynamicObject(mesh, opts = {}) {

@@ -131,7 +131,7 @@ export class LabNotebook {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `antigravity-lab-notebook-${Date.now()}.json`;
+      a.download = `wonderlab-notebook-${Date.now()}.json`;
       a.click();
       URL.revokeObjectURL(url);
     };

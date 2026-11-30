@@ -1,4 +1,4 @@
-const CACHE = 'aglab-v2';
+const CACHE = 'wonderlab-v3';
 const ASSETS = [
   './',
   './index.html',
