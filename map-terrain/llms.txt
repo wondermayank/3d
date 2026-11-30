@@ -1,0 +1,21 @@
+# Terrain Map Maker
+
+> A free browser tool by wondermayank to paint a heightmap and see it as 3D land. Works offline as an installable web app. No sign-up, no uploads: all data stays in the browser.
+
+URL: https://3d.wondermayank.in/map-terrain/
+Author: wondermayank (https://wondermayank.in)
+
+## What it does
+- Paint a 160 x 160 grayscale heightmap with Raise, Lower, Smooth and Flatten brushes (size, strength and edge softness are adjustable)
+- See the map live as a 3D mesh with sea level, mountain height, Biome, Grayscale and Bands coloring, wireframe and auto rotate
+- Presets: Hills, Island, Ridges, Flat
+- Undo and redo, import any image as a heightmap, export heightmap PNG, save a PNG of the 3D view
+- Guided tour (Intro.js), error toasts, keyboard shortcuts (1-4 brushes, [ and ] size, Ctrl+Z, Ctrl+Y, Shift to invert)
+
+## Tech
+Single-page HTML, Three.js r147, Intro.js 7, service worker for offline use. Bundled locally in /map-terrain/vendor/.
+
+## Files
+- https://3d.wondermayank.in/map-terrain/
+- https://3d.wondermayank.in/map-terrain/sitemap.xml
+- https://3d.wondermayank.in/map-terrain/manifest.webmanifest

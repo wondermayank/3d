@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /map-terrain/
+
+Sitemap: https://3d.wondermayank.in/map-terrain/sitemap.xml

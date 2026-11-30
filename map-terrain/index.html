@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Terrain Map Maker - Paint a heightmap, see it as 3D land</title>
+<meta name="description" content="Free Terrain Map Maker. Paint a heightmap with raise, lower, smooth and flatten brushes and watch it rise as 3D land with water, biome colors and wireframe. Import and export heightmaps. Works offline.">
+<meta name="keywords" content="terrain map maker, heightmap editor, 3D terrain generator, paint heightmap, landscape maker, wondermayank">
+<meta name="author" content="wondermayank">
+<meta name="theme-color" content="#d7e1e6">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://3d.wondermayank.in/map-terrain/">
+<link rel="manifest" href="https://3d.wondermayank.in/map-terrain/manifest.webmanifest">
+<link rel="icon" href="https://3d.wondermayank.in/map-terrain/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="https://3d.wondermayank.in/map-terrain/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="https://3d.wondermayank.in/map-terrain/favicon-32.png">
+<link rel="apple-touch-icon" href="https://3d.wondermayank.in/map-terrain/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="wondermayank">
+<meta property="og:title" content="Terrain Map Maker - Paint a heightmap, see it as 3D land">
+<meta property="og:description" content="Paint a heightmap and watch it rise as 3D land. Free, offline-ready, by wondermayank.">
+<meta property="og:url" content="https://3d.wondermayank.in/map-terrain/">
+<meta property="og:image" content="https://3d.wondermayank.in/map-terrain/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Terrain Map Maker with layered 3D mountains and a sun">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Terrain Map Maker">
+<meta name="twitter:description" content="Paint a heightmap and watch it rise as 3D land.">
+<meta name="twitter:image" content="https://3d.wondermayank.in/map-terrain/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Terrain Map Maker","url":"https://3d.wondermayank.in/map-terrain/","description":"Paint a heightmap and see it as 3D land.","applicationCategory":"DesignApplication","operatingSystem":"Any","image":"https://3d.wondermayank.in/map-terrain/og-image.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"wondermayank","url":"https://wondermayank.in"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/introjs.min.css">
+<style>
+:root{--bg:#d7e1e6;--hi:#f4fbfe;--lo:#b1bfc7;--ink:#22313a;--mute:#53656f;--ac:#17606e;--warm:#e0861a;--err:#a8322d;
+--raise:7px 7px 15px var(--lo),-7px -7px 15px var(--hi);--sink:inset 5px 5px 10px var(--lo),inset -5px -5px 10px var(--hi)}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:400 1rem/1.5 Figtree,system-ui,sans-serif;padding:clamp(14px,3vw,36px) clamp(14px,3vw,36px) 28px}
+h1,h2{font-family:Unbounded,Figtree,system-ui,sans-serif;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(1.35rem,3vw,2rem);font-weight:700;line-height:1.15}
+h2{font-size:.95rem;font-weight:500}
+header{max-width:1180px;margin:0 auto 26px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+header p{margin:6px 0 0;color:var(--mute);max-width:46ch}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.app{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--bg);border-radius:30px;box-shadow:var(--raise);padding:22px;display:flex;flex-direction:column;gap:18px}
+.well{background:var(--bg);border-radius:22px;box-shadow:var(--sink);padding:10px;position:relative;aspect-ratio:1;touch-action:none}
+.well canvas{display:block;width:100%;height:100%;border-radius:14px}
+#paint{cursor:none;touch-action:none}
+#ring{position:absolute;left:0;top:0;border:2px solid var(--warm);border-radius:50%;pointer-events:none;display:none;box-shadow:0 0 0 1px #fff8}
+.btn{font:600 .88rem Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:0;border-radius:14px;padding:10px 16px;cursor:pointer;box-shadow:5px 5px 11px var(--lo),-5px -5px 11px var(--hi);transition:box-shadow .15s,color .15s}
+.btn:hover{color:var(--ac)}
+.btn:active,.btn.on{box-shadow:inset 4px 4px 8px var(--lo),inset -4px -4px 8px var(--hi);color:var(--ac)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn:focus-visible,input:focus-visible+.sw,input[type=range]:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:12px}
+.ctl{display:grid;gap:14px}
+.sl label{display:flex;justify-content:space-between;font-weight:600;font-size:.85rem;margin-bottom:8px}
+.sl output{color:var(--ac);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:8px;background:var(--bg);box-shadow:var(--sink);margin:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--bg);border:5px solid var(--warm);box-shadow:3px 3px 7px var(--lo),-3px -3px 7px var(--hi);cursor:grab}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--bg);border:5px solid var(--warm);box-shadow:3px 3px 7px var(--lo),-3px -3px 7px var(--hi);cursor:grab}
+.tg{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:.85rem;cursor:pointer}
+.tg input{position:absolute;opacity:0}
+.sw{width:50px;height:26px;border-radius:14px;box-shadow:var(--sink);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:4px;width:20px;height:20px;border-radius:50%;background:var(--bg);box-shadow:2px 2px 5px var(--lo),-2px -2px 5px var(--hi);transition:transform .2s,background .2s}
+.tg input:checked+.sw::after{transform:translateX(22px);background:var(--ac)}
+.hint{margin:0;font-size:.8rem;color:var(--mute)}
+footer{margin:34px auto 0;text-align:center}
+footer a{display:inline-flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink);text-decoration:none;padding:12px 26px;border-radius:18px;box-shadow:var(--raise);font-family:Unbounded,Figtree,sans-serif;font-weight:500;font-size:.85rem}
+footer a small{font-family:Figtree,sans-serif;color:var(--ac);font-weight:600;font-size:.78rem}
+footer a:hover{box-shadow:var(--sink)}
+footer a:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+#toasts{position:fixed;top:16px;right:16px;display:grid;gap:12px;z-index:99999;width:min(380px,calc(100vw - 32px))}
+.toast{background:var(--bg);border-radius:16px;box-shadow:var(--raise);padding:13px 16px;border-left:6px solid var(--warm);font-size:.9rem;cursor:pointer;animation:tin .25s ease-out}
+.toast b{display:block;font-family:Unbounded,Figtree,sans-serif;font-weight:500;font-size:.78rem;margin-bottom:2px}
+.toast.error{border-color:var(--err)}.toast.error b{color:var(--err)}
+.toast.success{border-color:var(--ac)}.toast.success b{color:var(--ac)}
+.toast.out{opacity:0;transform:translateX(20px);transition:.3s}
+@keyframes tin{from{opacity:0;transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.mt-tip{background:var(--bg)!important;color:var(--ink)!important;border-radius:22px!important;box-shadow:var(--raise)!important;font-family:Figtree,system-ui,sans-serif!important;min-width:280px}
+.mt-tip .introjs-tooltip-title{font-family:Unbounded,Figtree,sans-serif;font-weight:500;font-size:.95rem}
+.mt-tip .introjs-tooltiptext{font-size:.92rem;color:var(--ink)}
+.mt-tip .introjs-button{background:var(--bg);border:0;border-radius:12px;color:var(--ac);font:600 .85rem Figtree,sans-serif;text-shadow:none;box-shadow:4px 4px 9px var(--lo),-4px -4px 9px var(--hi);padding:8px 14px}
+.mt-tip .introjs-button:hover,.mt-tip .introjs-button:focus{background:var(--bg);color:var(--ink);box-shadow:inset 3px 3px 6px var(--lo),inset -3px -3px 6px var(--hi);outline:0}
+.mt-tip .introjs-skipbutton{box-shadow:none;color:var(--mute)}
+.mt-tip .introjs-progress{background:var(--bg);box-shadow:var(--sink)}.mt-tip .introjs-progressbar{background:var(--warm)}
+.mt-tip .introjs-arrow{border-color:transparent}
+.introjs-helperLayer{border-radius:22px;box-shadow:0 0 0 3px var(--warm),0 0 0 5000px rgba(34,49,58,.55)!important}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Terrain Map Maker</h1>
+    <p>Paint a heightmap on the left. Watch it rise as 3D land on the right.</p>
+  </div>
+  <div class="row">
+    <button class="btn" id="tour" type="button">Take a tour</button>
+    <button class="btn" id="install" type="button" hidden>Install app</button>
+  </div>
+</header>
+
+<main class="app">
+  <section class="panel" aria-label="Heightmap painter">
+    <h2>Heightmap</h2>
+    <div class="well" id="stage"><canvas id="paint" width="160" height="160" aria-label="Heightmap canvas. Lighter areas are higher."></canvas><div id="ring"></div></div>
+    <p class="hint">Drag to paint. Hold Shift to do the opposite. Keys 1 to 4 pick a brush, [ and ] resize it.</p>
+    <div class="seg" id="modes" role="group" aria-label="Brush">
+      <button class="btn on" data-v="raise" aria-pressed="true" type="button">Raise</button>
+      <button class="btn" data-v="lower" aria-pressed="false" type="button">Lower</button>
+      <button class="btn" data-v="smooth" aria-pressed="false" type="button">Smooth</button>
+      <button class="btn" data-v="flat" aria-pressed="false" type="button">Flatten</button>
+    </div>
+    <div class="ctl" id="sliders">
+      <div class="sl"><label for="sz">Brush size <output id="o-sz">12</output></label><input id="sz" type="range" min="2" max="40" value="12"></div>
+      <div class="sl"><label for="st">Strength <output id="o-st">30</output></label><input id="st" type="range" min="1" max="100" value="30"></div>
+      <div class="sl"><label for="sf">Edge softness <output id="o-sf">60</output></label><input id="sf" type="range" min="0" max="100" value="60"></div>
+    </div>
+    <div class="row" id="presets" role="group" aria-label="Presets and history">
+      <button class="btn" data-p="hills" type="button">Hills</button>
+      <button class="btn" data-p="island" type="button">Island</button>
+      <button class="btn" data-p="ridge" type="button">Ridges</button>
+      <button class="btn" data-p="flat" type="button">Flat</button>
+      <button class="btn" id="undo" type="button" disabled>Undo</button>
+      <button class="btn" id="redo" type="button" disabled>Redo</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="3D terrain view">
+    <h2>3D land</h2>
+    <div class="well" id="view" role="img" aria-label="3D terrain. Drag to orbit, scroll to zoom."></div>
+    <div class="ctl" id="viewctl">
+      <div class="sl"><label for="hh">Mountain height <output id="o-hh">32</output></label><input id="hh" type="range" min="5" max="90" value="32"></div>
+      <div class="sl"><label for="wt">Sea level <output id="o-wt">20</output></label><input id="wt" type="range" min="0" max="60" value="20"></div>
+      <div class="seg" id="colors" role="group" aria-label="Colors">
+        <button class="btn on" data-v="biome" aria-pressed="true" type="button">Biome</button>
+        <button class="btn" data-v="gray" aria-pressed="false" type="button">Grayscale</button>
+        <button class="btn" data-v="band" aria-pressed="false" type="button">Bands</button>
+      </div>
+      <label class="tg">Wireframe<input id="wire" type="checkbox"><span class="sw"></span></label>
+      <label class="tg">Auto rotate<input id="rot" type="checkbox"><span class="sw"></span></label>
+    </div>
+    <div class="row" id="actions">
+      <button class="btn" id="imp" type="button">Import image</button>
+      <button class="btn" id="exp" type="button">Export heightmap</button>
+      <button class="btn" id="shot" type="button">Save 3D view</button>
+      <input id="file" type="file" accept="image/*" hidden>
+    </div>
+  </section>
+</main>
+
+<footer><a href="https://wondermayank.in" target="_blank" rel="noopener">by wondermayank<small>wondermayank.in</small></a></footer>
+<div id="toasts" aria-live="polite"></div>
+<noscript><p style="text-align:center">Terrain Map Maker needs JavaScript. Please turn it on and reload.</p></noscript>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="vendor/intro.min.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),G=160,H=new Float32Array(G*G);
+let mode='raise',size=12,st=30,sf=60,hs=3.2,wl=.2,cm='biome',dirty=true;
+const U=[],Rd=[];
+
+/* toast */
+const LBL={error:'Error',success:'Done',info:'Note'};
+function toast(msg,type='info'){const t=document.createElement('div'),b=document.createElement('b');t.className='toast '+type;t.setAttribute('role',type==='error'?'alert':'status');b.textContent=LBL[type];t.append(b,msg);$('#toasts').append(t);const x=()=>{t.classList.add('out');setTimeout(()=>t.remove(),300)};t.onclick=x;setTimeout(x,type==='error'?7000:4000)}
+addEventListener('error',e=>toast('Something unexpected happened: '+(e.message||'unknown problem')+'. Reload the page if it keeps happening.','error'));
+addEventListener('unhandledrejection',()=>toast('An action could not finish. Please try again.','error'));
+addEventListener('offline',()=>toast('You are offline. The app still works from saved files.','info'));
+addEventListener('online',()=>toast('Back online.','success'));
+
+/* noise + presets */
+const hash=(x,y,s)=>{const h=Math.sin(x*127.1+y*311.7+s*74.7)*43758.5453;return h-Math.floor(h)};
+function vn(x,y,s){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),a=hash(xi,yi,s),b=hash(xi+1,yi,s),c=hash(xi,yi+1,s),d=hash(xi+1,yi+1,s);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+function fbm(x,y,s){let t=0,a=.5,f=1;for(let i=0;i<5;i++){t+=a*vn(x*f,y*f,s+i);f*=2;a*=.5}return t}
+function preset(p,quiet){if(!quiet)snap();const s=Math.random()*90;for(let y=0;y<G;y++)for(let x=0;x<G;x++){const u=x/G,v=y/G;let h;
+if(p==='flat')h=.3;else if(p==='island'){const d=Math.hypot(u-.5,v-.5)*2;h=fbm(u*4,v*4,s)*1.5-d*d*1.15+.12}
+else if(p==='ridge'){h=1-Math.abs(fbm(u*3,v*3,s)*2-1);h=h*h*1.05-.12}else h=fbm(u*3.2,v*3.2,s)*1.5-.2;
+H[y*G+x]=Math.max(0,Math.min(1,h))}mark()}
+
+/* history */
+function btns(){$('#undo').disabled=!U.length;$('#redo').disabled=!Rd.length}
+function snap(){U.push(H.slice());if(U.length>40)U.shift();Rd.length=0;btns()}
+function undo(){if(!U.length)return;Rd.push(H.slice());H.set(U.pop());mark();btns()}
+function redo(){if(!Rd.length)return;U.push(H.slice());H.set(Rd.pop());mark();btns()}
+const mark=()=>{dirty=true};
+
+/* brush */
+let down=false,last,pos,tgt=0,tm,inv=false;
+const pc=$('#paint'),pctx=pc.getContext('2d'),img=pctx.createImageData(G,G),ring=$('#ring'),stage=$('#stage');
+const gp=e=>{const r=pc.getBoundingClientRect();return[(e.clientX-r.left)/r.width*G,(e.clientY-r.top)/r.height*G]};
+function dab(cx,cy){const m=inv?(mode==='raise'?'lower':mode==='lower'?'raise':mode):mode,a=st/100*.03,s=sf/100,x0=Math.max(0,Math.floor(cx-size)),x1=Math.min(G-1,Math.ceil(cx+size)),y0=Math.max(0,Math.floor(cy-size)),y1=Math.min(G-1,Math.ceil(cy+size));
+for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const d=Math.hypot(x-cx,y-cy)/size;if(d>=1)continue;const w=d<1-s?1:.5+.5*Math.cos(Math.PI*(d-(1-s))/s),i=y*G+x;let h=H[i];
+if(m==='raise')h+=a*w;else if(m==='lower')h-=a*w;else if(m==='flat')h+=(tgt-h)*Math.min(1,a*w*25);
+else{const n=(H[i-(x>0?1:0)]+H[i+(x<G-1?1:0)]+H[i-(y>0?G:0)]+H[i+(y<G-1?G:0)])/4;h+=(n-h)*Math.min(1,a*w*40)}
+H[i]=h<0?0:h>1?1:h}mark()}
+function showRing(e){const r=pc.getBoundingClientRect(),s=stage.getBoundingClientRect(),d=size*2*r.width/G;ring.style.cssText=`display:block;width:${d}px;height:${d}px;transform:translate(${e.clientX-s.left-d/2}px,${e.clientY-s.top-d/2}px)`}
+pc.addEventListener('pointerdown',e=>{if(e.button>0)return;pc.setPointerCapture(e.pointerId);snap();down=true;inv=e.shiftKey;last=pos=gp(e);tgt=H[Math.max(0,Math.min(G-1,pos[1]|0))*G+Math.max(0,Math.min(G-1,pos[0]|0))];dab(pos[0],pos[1]);tm=setInterval(()=>dab(pos[0],pos[1]),40)});
+pc.addEventListener('pointermove',e=>{showRing(e);if(!down)return;pos=gp(e);const dx=pos[0]-last[0],dy=pos[1]-last[1],n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/(size/3)));for(let i=1;i<=n;i++)dab(last[0]+dx*i/n,last[1]+dy*i/n);last=pos});
+const up=()=>{down=false;clearInterval(tm)};
+pc.addEventListener('pointerup',up);pc.addEventListener('pointercancel',up);pc.addEventListener('pointerleave',()=>{ring.style.display='none'});
+
+/* colors */
+const L=(a,b,t)=>a+(b-a)*t,mix=(A,B,t)=>[L(A[0],B[0],t),L(A[1],B[1],t),L(A[2],B[2],t)];
+const S=[[0,[.86,.78,.56]],[.12,[.42,.64,.31]],[.4,[.2,.44,.27]],[.65,[.52,.47,.44]],[.85,[.97,.98,.99]],[1,[1,1,1]]];
+function col(h){if(cm==='gray')return[h,h,h];if(h<wl)return mix([.2,.38,.47],[.8,.76,.6],h/wl);let l=(h-wl)/(1-wl);if(cm==='band')l=Math.min(1,Math.floor(l*7)/7+.03);for(let i=1;i<S.length;i++)if(l<=S[i][0])return mix(S[i-1][1],S[i][1],(l-S[i-1][0])/(S[i][0]-S[i-1][0]));return S[5][1]}
+
+/* 3D */
+let R,scene,cam,ctl,geo,mat,water;
+function init3d(){
+ try{R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});if(!R.getContext())throw 0}catch(e){R=null;toast('The 3D view needs WebGL, which this browser or device has turned off. You can still paint; try another browser to see the land.','error');return}
+ R.setPixelRatio(Math.min(devicePixelRatio,2));R.domElement.style.borderRadius='14px';$('#view').append(R.domElement);
+ scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.set(9,8,11);
+ ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*.49;ctl.minDistance=6;ctl.maxDistance=30;ctl.autoRotateSpeed=1.4;
+ scene.add(new THREE.HemisphereLight(0xffffff,0x8899a0,.8));const d=new THREE.DirectionalLight(0xfff1dc,.9);d.position.set(6,10,4);scene.add(d);
+ geo=new THREE.PlaneGeometry(10,10,G-1,G-1);geo.rotateX(-Math.PI/2);geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(G*G*3),3));
+ mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95});scene.add(new THREE.Mesh(geo,mat));
+ water=new THREE.Mesh(new THREE.PlaneGeometry(10,10).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:0x3f86a6,transparent:true,opacity:.62,roughness:.15,metalness:.1}));scene.add(water);
+ new ResizeObserver(fit).observe($('#view'));fit()}
+function fit(){if(!R)return;const v=$('#view'),w=v.clientWidth-20,h=v.clientHeight-20;if(w<10)return;R.setSize(w,h,false);R.domElement.style.width=w+'px';R.domElement.style.height=h+'px';cam.aspect=w/h;cam.updateProjectionMatrix()}
+function update3d(){const p=geo.attributes.position.array,c=geo.attributes.color.array;for(let i=0;i<G*G;i++){const k=col(H[i]);p[i*3+1]=H[i]*hs;c[i*3]=k[0];c[i*3+1]=k[1];c[i*3+2]=k[2]}
+ geo.attributes.position.needsUpdate=geo.attributes.color.needsUpdate=true;geo.computeVertexNormals();water.position.y=wl*hs;water.visible=wl>0}
+function draw2d(){const d=img.data;for(let i=0;i<G*G;i++){const v=H[i]*255;d[i*4]=d[i*4+1]=d[i*4+2]=v;d[i*4+3]=255}pctx.putImageData(img,0,0)}
+(function tick(){requestAnimationFrame(tick);if(dirty){dirty=false;draw2d();if(R)update3d()}if(R){ctl.autoRotate=$('#rot').checked;ctl.update();R.render(scene,cam)}})();
+
+/* files */
+function dl(cv,name){cv.toBlob(b=>{if(!b)return toast('Export failed. Please try again.','error');const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Saved '+name,'success')},'image/png')}
+$('#exp').onclick=()=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(pc,0,0,512,512);dl(c,'heightmap.png')};
+$('#shot').onclick=()=>{if(!R)return toast('There is no 3D view to save because WebGL is unavailable.','error');R.render(scene,cam);const s=R.domElement,c=document.createElement('canvas');c.width=s.width;c.height=s.height;const x=c.getContext('2d');x.fillStyle='#d7e1e6';x.fillRect(0,0,c.width,c.height);x.drawImage(s,0,0);dl(c,'terrain-3d.png')};
+$('#imp').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ if(!f.type.startsWith('image/'))return toast('That file is not an image. Choose a PNG, JPG or WebP heightmap.','error');
+ if(f.size>8e6)return toast('That image is over 8 MB. Make it smaller and try again.','error');
+ const u=URL.createObjectURL(f),im=new Image();
+ im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=G;const x=c.getContext('2d');x.drawImage(im,0,0,G,G);const d=x.getImageData(0,0,G,G).data;snap();for(let i=0;i<G*G;i++)H[i]=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)/255;URL.revokeObjectURL(u);mark();toast('Heightmap imported. Brighter pixels became higher land.','success')};
+ im.onerror=()=>{URL.revokeObjectURL(u);toast('This image could not be read. It may be damaged or in a format the browser does not support.','error')};im.src=u};
+
+/* ui */
+function seg(id,cb){const g=$(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});cb(b.dataset.v)})}
+seg('#modes',v=>mode=v);seg('#colors',v=>{cm=v;mark()});
+function bind(id,fn){const el=$('#'+id),o=$('#o-'+id);const f=()=>{o.textContent=el.value;fn(+el.value)};el.addEventListener('input',f)}
+bind('sz',v=>size=v);bind('st',v=>st=v);bind('sf',v=>sf=v);bind('hh',v=>{hs=v/10;mark()});bind('wt',v=>{wl=v/100;mark()});
+$('#wire').onchange=e=>{if(mat)mat.wireframe=e.target.checked};
+$('#presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)preset(b.dataset.p)});
+$('#undo').onclick=undo;$('#redo').onclick=redo;
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='range')return;const k=e.key.toLowerCase();
+ if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if((e.ctrlKey||e.metaKey)&&k==='y'){e.preventDefault();redo()}
+ else if('1234'.includes(k)&&k)document.querySelectorAll('#modes button')[+k-1].click();
+ else if(k==='['||k===']'){const s=$('#sz');s.value=+s.value+(k===']'?2:-2);s.dispatchEvent(new Event('input'))}});
+
+/* tour */
+const steps=[
+ {title:'Welcome to Terrain Map Maker',intro:'Paint a heightmap on the left and watch it rise as 3D land on the right. This tour takes under a minute.'},
+ {element:'#stage',title:'Paint here',intro:'Drag to raise land. Hold Shift while dragging to lower it. Lighter areas are higher.'},
+ {element:'#modes',title:'Pick a brush',intro:'Raise and Lower shape peaks and valleys. Smooth softens rough areas. Flatten levels land to the height where you start.'},
+ {element:'#sliders',title:'Tune the brush',intro:'Set the size, strength and edge softness. Press [ or ] to resize quickly.'},
+ {element:'#presets',title:'Start fast',intro:'Load a ready-made landscape, then keep painting. Undo and Redo are here, or press Ctrl+Z and Ctrl+Y.'},
+ {element:'#view',title:'Your land in 3D',intro:'Drag to orbit, scroll or pinch to zoom. The view updates as you paint.'},
+ {element:'#viewctl',title:'Shape the view',intro:'Change mountain height, sea level and colors. Switch on wireframe to see the mesh.'},
+ {element:'#actions',title:'Import and export',intro:'Import any grayscale image as a heightmap, export your map as a PNG, or save a picture of the 3D view.'},
+ {title:'You are ready',intro:'Reopen this tour any time with the Take a tour button.'}];
+function tour(){const t=introJs().setOptions({steps,nextLabel:'Next',prevLabel:'Back',doneLabel:'Finish',skipLabel:'Skip',showBullets:false,showProgress:true,exitOnOverlayClick:false,disableInteraction:true,tooltipClass:'mt-tip',scrollToElement:true});
+ const seen=()=>{try{localStorage.setItem('mt_tour','1')}catch(e){}};t.oncomplete(seen);t.onexit(seen);t.start()}
+$('#tour').onclick=tour;
+try{if(!localStorage.getItem('mt_tour'))setTimeout(tour,900)}catch(e){}
+
+/* pwa */
+let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#install').hidden=false});
+$('#install').onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$('#install').hidden=true};
+addEventListener('appinstalled',()=>toast('Terrain Map Maker is installed.','success'));
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>toast('Offline mode could not be set up in this browser.','error')));
+
+init3d();preset('hills',true);btns();
+})();
+</script>
+</body>
+</html>
