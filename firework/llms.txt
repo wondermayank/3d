@@ -1,0 +1,10 @@
+# Firework Lab by wondermayank
+
+> Free neumorphic particle editor at https://3d.wondermayank.in/firework/ . Build confetti, firework and sparkle effects with sliders (speed, size, colour, gravity), design custom fireworks in the Lab, and export a ready-to-paste embed snippet or JSON.
+
+## Pages
+- [Firework Lab](https://3d.wondermayank.in/firework/): the editor (works offline as a PWA)
+- [fx.js](https://3d.wondermayank.in/firework/fx.js): the tiny engine. Use WonderFX.play(config, x, y) or WonderFX.preset('firework')
+
+## Author
+- [wondermayank](https://wondermayank.in): student developer from Indore, India

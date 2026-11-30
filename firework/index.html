@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Firework Lab - Free Particle Editor for Confetti, Fireworks &amp; Sparkles | wondermayank</title>
+<meta name="description" content="Design confetti, fireworks and sparkles with sliders for speed, size, colour and gravity. Build your own in the Lab and export a snippet for any website.">
+<link rel="canonical" href="https://3d.wondermayank.in/firework/">
+<meta name="theme-color" content="#e0e5ec"><meta name="author" content="wondermayank">
+<meta property="og:type" content="website"><meta property="og:title" content="Firework Lab - Particle Editor">
+<meta property="og:description" content="Make confetti, fireworks and sparkles and export them for any website.">
+<meta property="og:url" content="https://3d.wondermayank.in/firework/"><meta property="og:image" content="https://3d.wondermayank.in/firework/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://3d.wondermayank.in/firework/og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intro.js/7.2.0/introjs.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Firework Lab","url":"https://3d.wondermayank.in/firework/","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"wondermayank","url":"https://wondermayank.in"}}</script>
+<style>
+:root{--bg:#e0e5ec;--tx:#3d4468;--mu:#7a829e;--ac:#ff5d8f;--sh:#a3b1c6;--hi:#fff;--out:8px 8px 16px var(--sh),-8px -8px 16px var(--hi);--sm:4px 4px 8px var(--sh),-4px -4px 8px var(--hi);--in:inset 4px 4px 8px var(--sh),inset -4px -4px 8px var(--hi)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding:16px 16px 70px}
+h1{font-size:22px;margin:0}h1 small{display:block;font-size:13px;color:var(--mu);font-weight:500}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:1100px;margin:0 auto 18px}
+.btn{border:0;background:var(--bg);color:var(--tx);box-shadow:var(--sm);padding:10px 16px;border-radius:14px;font:600 14px inherit;font-family:inherit;cursor:pointer;min-height:42px;transition:.15s}
+.btn:hover{color:var(--ac)}.btn:active,.btn.on{box-shadow:var(--in);color:var(--ac)}.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.main{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;max-width:1100px;margin:0 auto}
+.card{background:var(--bg);box-shadow:var(--out);border-radius:24px;padding:16px}
+.stage{position:relative;border-radius:18px;box-shadow:var(--in);background:radial-gradient(circle at 50% 100%,#232a52,#0d1020);height:min(62vh,520px);overflow:hidden;cursor:crosshair}
+canvas{width:100%;height:100%;display:block}
+.hint{position:absolute;left:0;right:0;top:12px;text-align:center;color:#ffffff99;font-size:13px;pointer-events:none}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.bar .big{flex:1;color:var(--ac)}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}.tabs .btn{flex:1;padding:8px}
+.pane{display:none}.pane.show{display:block}
+.pre{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pre .btn{padding:16px 6px;font-size:13px}.pre b{display:block;font-size:26px}
+label.r{display:block;margin:12px 0}label.r span{display:flex;justify-content:space-between;font-weight:600;font-size:13px}label.r em{font-style:normal;color:var(--ac)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:8px;background:var(--bg);box-shadow:var(--in);margin:8px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--bg);box-shadow:var(--sm);border:3px solid var(--ac);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--bg);box-shadow:var(--sm);border:3px solid var(--ac);cursor:pointer}
+.cols{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.cols input{width:42px;height:42px;border:0;border-radius:50%;padding:0;background:none;box-shadow:var(--sm);cursor:pointer}
+.h{font-weight:700;font-size:13px;margin:14px 0 8px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips .btn{padding:8px 12px}
+textarea{width:100%;height:150px;border:0;border-radius:14px;background:var(--bg);box-shadow:var(--in);padding:12px;font:12px/1.4 ui-monospace,Menlo,monospace;color:var(--tx);resize:vertical}
+.tip{color:var(--mu);font-size:13px;margin:6px 0}
+#toasts{position:fixed;top:14px;right:14px;z-index:9999;display:flex;flex-direction:column;gap:10px;max-width:calc(100vw - 28px)}
+.toast{background:var(--bg);box-shadow:var(--out);border-left:5px solid #06d6a0;padding:12px 16px;border-radius:14px;font-weight:600;font-size:14px;animation:in .25s}.toast.err{border-color:#e63946;color:#c1121f}
+@keyframes in{from{transform:translateX(30px);opacity:0}}
+footer{position:fixed;left:0;right:0;bottom:0;text-align:center;padding:12px;font-size:13px;color:var(--mu);background:linear-gradient(transparent,var(--bg) 40%)}footer a{color:var(--ac);font-weight:700;text-decoration:none}
+@media(max-width:820px){.main{grid-template-columns:1fr}.stage{height:46vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><h1>🎆 Firework Lab<small>Particle editor with export</small></h1>
+<div class="cols"><button class="btn" id="inst" hidden>Install</button><button class="btn" id="tour" aria-label="Start tour">❓ Tour</button></div></header>
+<main class="main">
+<section class="card"><div class="stage" id="stage" data-step="1" data-intro="This is your stage. Tap or click anywhere to fire the effect exactly there."><canvas id="cv"></canvas><div class="hint">Tap anywhere to fire</div></div>
+<div class="bar"><button class="btn big" id="fire" data-step="2" data-intro="Fire the effect at a random spot. Changes also preview automatically.">🎇 Fire</button><button class="btn" id="auto" aria-pressed="false" data-step="3" data-intro="Auto repeats the effect so you can tune sliders hands-free.">🔁 Auto</button><button class="btn" id="rnd">🎲 Surprise</button></div></section>
+<section class="card"><div class="tabs" role="tablist" data-step="4" data-intro="Switch between presets, sliders, the Lab and Export."><button class="btn on" data-t="p">Presets</button><button class="btn" data-t="t">Tune</button><button class="btn" data-t="l">Lab</button><button class="btn" data-t="e">Export</button></div>
+<div class="pane show" id="p"><div class="pre"><button class="btn" data-p="confetti"><b>🎊</b>Confetti</button><button class="btn" data-p="firework"><b>🎆</b>Firework</button><button class="btn" data-p="sparkles"><b>✨</b>Sparkles</button></div><p class="tip">Pick a preset, then adjust it in Tune or the Lab.</p></div>
+<div class="pane" id="t"><div id="sl"></div><div class="h">Colours</div><div class="cols" id="cols"></div><p class="tip">Tap a circle to change it. Up to 6 colours.</p></div>
+<div class="pane" id="l"><div class="h">Add to your firework</div><div class="chips" id="tg"></div><div class="h">Burst pattern</div><div class="chips" id="pt"></div><div class="h">Particle shape</div><div class="chips" id="sh"></div></div>
+<div class="pane" id="e"><div class="h">Embed code for Tiny's festival pages</div><textarea id="code" readonly aria-label="Embed code"></textarea>
+<div class="bar"><button class="btn" id="cp">📋 Copy</button><button class="btn" id="dl">⬇ JSON</button><label class="btn" for="imp">⬆ Import</label><input id="imp" type="file" accept=".json,application/json" hidden></div><p class="tip">Paste the code into any page. Tap on the page fires your effect.</p></div></section>
+</main>
+<div id="toasts" role="status" aria-live="polite"></div>
+<footer>by <a href="https://wondermayank.in" target="_blank" rel="noopener">wondermayank</a></footer>
+<script src="fx.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/intro.js/7.2.0/intro.min.js" async></script>
+<script>
+(function(){'use strict';
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+function toast(m,err){var t=document.createElement('div');t.className='toast'+(err?' err':'');t.textContent=(err?'⚠️ ':'✅ ')+m;$('#toasts').appendChild(t);setTimeout(function(){t.remove()},err?5000:2600)}
+window.addEventListener('error',function(e){toast('Something went wrong: '+(e.message||'unknown error'),1)});
+window.addEventListener('unhandledrejection',function(){toast('An action failed. Please try again.',1)});
+var cfg,eng,cv=$('#cv'),timer,autoT;
+try{eng=new WonderFX.Engine(cv)}catch(e){toast('Your browser cannot run the canvas effects.',1)}
+addEventListener('resize',function(){eng&&eng.rs()});
+function load(o){cfg=JSON.parse(JSON.stringify(o));ui()}
+var SL=[['speed','Speed',1,14,.5],['size','Size',1,14,.5],['gravity','Gravity',-.2,.6,.01],['count','Amount',10,300,5],['life','Lifetime',30,220,5],['spread','Spread °',20,360,10]];
+var TG=[['rocket','🚀 Rocket'],['trail','✨ Trails'],['crackle','💥 Crackle'],['twinkle','🌟 Twinkle'],['double','🎆 Double burst']],PT=[['random','Random'],['ring','Ring'],['heart','Heart ❤']],SH=[['circle','Dots'],['rect','Confetti'],['star','Stars']];
+function build(){
+ $('#sl').innerHTML=SL.map(function(s){return '<label class="r"><span>'+s[1]+'<em id="v_'+s[0]+'"></em></span><input type="range" data-k="'+s[0]+'" min="'+s[2]+'" max="'+s[3]+'" step="'+s[4]+'" aria-label="'+s[1]+'"></label>'}).join('');
+ $$('#sl input').forEach(function(i){i.oninput=function(){cfg[i.dataset.k]=+i.value;$('#v_'+i.dataset.k).textContent=i.value;prev()}});
+ $('#tg').innerHTML=TG.map(function(t){return '<button class="btn" data-g="'+t[0]+'">'+t[1]+'</button>'}).join('');
+ $('#pt').innerHTML=PT.map(function(t){return '<button class="btn" data-pt="'+t[0]+'">'+t[1]+'</button>'}).join('');
+ $('#sh').innerHTML=SH.map(function(t){return '<button class="btn" data-sh="'+t[0]+'">'+t[1]+'</button>'}).join('');
+ $$('[data-g]').forEach(function(b){b.onclick=function(){cfg[b.dataset.g]=!cfg[b.dataset.g];ui();prev()}});
+ $$('[data-pt]').forEach(function(b){b.onclick=function(){cfg.pattern=b.dataset.pt;ui();prev()}});
+ $$('[data-sh]').forEach(function(b){b.onclick=function(){cfg.shape=b.dataset.sh;ui();prev()}});
+}
+function ui(){
+ SL.forEach(function(s){var i=$('[data-k='+s[0]+']');i.value=cfg[s[0]];$('#v_'+s[0]).textContent=cfg[s[0]]});
+ $$('[data-g]').forEach(function(b){b.classList.toggle('on',!!cfg[b.dataset.g])});
+ $$('[data-pt]').forEach(function(b){b.classList.toggle('on',cfg.pattern===b.dataset.pt)});
+ $$('[data-sh]').forEach(function(b){b.classList.toggle('on',cfg.shape===b.dataset.sh)});
+ var c=$('#cols');c.innerHTML='';
+ cfg.colors.forEach(function(col,i){var p=document.createElement('input');p.type='color';p.value=col;p.setAttribute('aria-label','Colour '+(i+1));p.oninput=function(){cfg.colors[i]=p.value;code()};p.onchange=prev;p.ondblclick=function(){if(cfg.colors.length>1){cfg.colors.splice(i,1);ui();prev()}else toast('Keep at least one colour.',1)};c.appendChild(p)});
+ var a=document.createElement('button');a.className='btn';a.textContent='＋';a.setAttribute('aria-label','Add colour');a.onclick=function(){if(cfg.colors.length>=6)return toast('Maximum 6 colours. Double-tap one to remove it.',1);cfg.colors.push('#'+('00000'+Math.floor(Math.random()*16777215).toString(16)).slice(-6));ui();prev()};c.appendChild(a);
+ code()}
+function fire(x,y){if(!eng)return toast('Effects unavailable in this browser.',1);try{eng.play(cfg,x,y)}catch(e){toast('Could not play effect: '+e.message,1)}}
+function prev(){code();clearTimeout(timer);timer=setTimeout(function(){fire()},250)}
+function code(){$('#code').value='<script src="https://3d.wondermayank.in/firework/fx.js"><\/script>\n<script>\nvar fx = '+JSON.stringify(cfg)+';\n// fire wherever the visitor taps\ndocument.addEventListener("click", function(e){ WonderFX.play(fx, e.clientX, e.clientY); });\n// or fire once: WonderFX.play(fx);\n<\/script>'}
+cv.addEventListener('pointerdown',function(e){var r=cv.getBoundingClientRect();fire(e.clientX-r.left,e.clientY-r.top)});
+$$('[data-p]').forEach(function(b){b.onclick=function(){load(WonderFX.presets[b.dataset.p]);fire();toast(b.textContent.trim()+' preset loaded')}});
+$$('[data-t]').forEach(function(b){b.onclick=function(){$$('[data-t]').forEach(function(x){x.classList.toggle('on',x===b)});$$('.pane').forEach(function(p){p.classList.toggle('show',p.id===b.dataset.t)})}});
+$('#fire').onclick=function(){fire(Math.random()*eng.w*.6+eng.w*.2,Math.random()*eng.h*.4+eng.h*.15)};
+$('#auto').onclick=function(){var on=!autoT;this.classList.toggle('on',on);this.setAttribute('aria-pressed',on);if(on){autoT=setInterval(function(){$('#fire').click()},1500);$('#fire').click()}else{clearInterval(autoT);autoT=0}};
+$('#rnd').onclick=function(){var k=['confetti','firework','sparkles'];load(WonderFX.presets[k[Math.floor(Math.random()*3)]]);cfg.pattern=['random','ring','heart'][Math.floor(Math.random()*3)];cfg.double=Math.random()>.6;cfg.colors=cfg.colors.map(function(){return 'hsl(0,0%,0%)'&&('#'+('00000'+Math.floor(Math.random()*16777215).toString(16)).slice(-6))});ui();fire();toast('Surprise! Tweak it in the Lab.')};
+$('#cp').onclick=function(){var t=$('#code').value;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Code copied')},function(){toast('Copy blocked. Select the text and copy manually.',1)});else{$('#code').select();toast('Press Ctrl+C to copy.',1)}};
+$('#dl').onclick=function(){try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(cfg,null,2)],{type:'application/json'}));a.download='my-effect.json';a.click();toast('Effect saved as JSON')}catch(e){toast('Download failed: '+e.message,1)}};
+$('#imp').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onerror=function(){toast('Could not read that file.',1)};r.onload=function(){try{var o=JSON.parse(r.result);if(typeof o!=='object'||!Array.isArray(o.colors)||!isFinite(o.count))throw new Error('Not a Firework Lab effect');load(Object.assign({},WonderFX.presets.firework,o));fire();toast('Effect imported')}catch(e){toast('Invalid effect file: '+e.message,1)}};r.readAsText(f);this.value=''};
+$('#tour').onclick=function(){if(window.introJs)introJs().setOptions({showProgress:true,exitOnOverlayClick:false}).start();else toast('Tour could not load. Check your internet connection.',1)};
+var dp;addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;$('#inst').hidden=false});
+$('#inst').onclick=function(){if(dp){dp.prompt();dp=null;$('#inst').hidden=true}};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+build();load(WonderFX.presets.firework);
+try{if(!localStorage.getItem('wfx_tour')){localStorage.setItem('wfx_tour','1');setTimeout(function(){window.introJs&&$('#tour').click()},900)}}catch(e){}
+setTimeout(function(){fire()},400);
+})();
+</script></body></html>
