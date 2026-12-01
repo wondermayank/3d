@@ -1,0 +1,20 @@
+{
+  "id": "/voxel-editor/",
+  "name": "Voxel Editor by WonderMayank",
+  "short_name": "Voxel Editor",
+  "description": "Free 3D voxel art builder with 600+ blocks, mirror tools and export. Works offline.",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e6ebf2",
+  "theme_color": "#e6ebf2",
+  "lang": "en",
+  "categories": ["graphics", "design", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

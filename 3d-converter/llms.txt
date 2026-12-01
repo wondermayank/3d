@@ -1,0 +1,35 @@
+# 3D Model Converter
+
+> Free, private, browser-based 3D file converter. Converts GLB, OBJ, STL and FBX into each other with no upload and no sign-up. All processing happens locally on the user's device. Installable as an offline-capable PWA. Made by WonderMayank (https://wondermayank.in).
+
+URL: https://3d.wondermayank.in/3d-converter/
+
+## What it does
+- Converts between GLB, OBJ, STL and FBX in any direction (12 conversions), single files or batches.
+- Live 3D preview (rotate, zoom, pan, wireframe, grid, fullscreen) with model statistics.
+- Options: scale (presets from x0.001 to x1000), orientation (Z-up <-> Y-up), position (keep / center / sit on ground), STL binary or ASCII, FBX unit, keep GLB animations.
+- OBJ is exported with an .mtl file and texture images; multi-file results are offered as a ZIP. "Download all" packs a batch into one ZIP.
+- Drag and drop files or whole folders. OBJ materials are matched when the .mtl and texture images are added alongside the .obj.
+- Light and dark neumorphic interface, guided tour (Intro.js), friendly error toasts, keyboard shortcut Ctrl/Cmd+Enter to convert.
+
+## Privacy
+- Files are never uploaded. The app is a static page; parsing and exporting run in the browser (three.js loaders plus custom OBJ, STL and FBX writers).
+- Only the app code and libraries are fetched from the web (cdn.jsdelivr.net); they are cached for offline use.
+
+## Format support notes
+- GLB: meshes, base colors, base-color textures, animations (GLB -> GLB only). Draco and Meshopt compressed GLB can be read.
+- OBJ: meshes, normals, UVs, materials via MTL (Kd color, opacity, map_Kd texture).
+- STL: geometry only (binary and ASCII read; binary or ASCII write). No color or texture.
+- FBX: meshes, normals, UVs, diffuse color and diffuse texture, static pose. Written as binary FBX 7.4. Skeletons and animations are not exported.
+- Not supported: .gltf with separate files, KTX2 textures, PBR maps other than base color on OBJ/FBX output, rigging/skinning export.
+
+## FAQ
+- Is my model uploaded? No.
+- Does it cost anything? No, it is free.
+- Can I use it offline? Yes, after the first visit.
+- Model is the wrong size or rotated? Use the Scale and Orientation options; CAD/STL files are usually Z-up and millimeters.
+
+## Links
+- Tool: https://3d.wondermayank.in/3d-converter/
+- Author: https://wondermayank.in
+- Sitemap: https://3d.wondermayank.in/3d-converter/sitemap.xml

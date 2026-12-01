@@ -1,0 +1,25 @@
+# 3D Model Converter — https://3d.wondermayank.in/3d-converter/
+# NOTE: crawlers only read robots.txt from the domain root. Copy this file to
+#       https://3d.wondermayank.in/robots.txt (merge with any existing rules).
+User-agent: *
+Allow: /
+
+# AI / LLM crawlers are welcome to read the public page and llms.txt
+User-agent: GPTBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-Web
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://3d.wondermayank.in/3d-converter/sitemap.xml

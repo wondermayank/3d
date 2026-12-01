@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>3D Model Converter – GLB, OBJ, STL &amp; FBX | No Upload</title>
+  <meta name="description" content="Convert GLB, OBJ, STL and FBX 3D models into each other instantly in your browser. Free and private: no upload, no sign-up. Works offline as an installable app.">
+  <meta name="keywords" content="3D model converter, GLB converter, OBJ converter, STL converter, FBX converter, GLB to OBJ, GLB to STL, GLB to FBX, OBJ to GLB, OBJ to STL, OBJ to FBX, STL to GLB, STL to OBJ, STL to FBX, FBX to GLB, FBX to OBJ, FBX to STL, online 3D converter, browser 3D converter, no upload">
+  <meta name="author" content="WonderMayank">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://3d.wondermayank.in/3d-converter/">
+
+  <!-- Theme / PWA -->
+  <meta name="theme-color" content="#e0e5ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#2b2f3a" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="application-name" content="3D Converter">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="3D Converter">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <!-- Icons (all generated from logo.svg) -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WonderMayank">
+  <meta property="og:title" content="3D Model Converter – GLB, OBJ, STL &amp; FBX in your browser">
+  <meta property="og:description" content="Convert GLB, OBJ, STL and FBX models into each other. Free, private, no upload, works offline.">
+  <meta property="og:url" content="https://3d.wondermayank.in/3d-converter/">
+  <meta property="og:image" content="https://3d.wondermayank.in/3d-converter/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="3D Model Converter by WonderMayank – convert GLB, OBJ, STL and FBX in your browser">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="3D Model Converter – GLB, OBJ, STL &amp; FBX">
+  <meta name="twitter:description" content="Convert 3D models in your browser. No upload, no sign-up, works offline.">
+  <meta name="twitter:image" content="https://3d.wondermayank.in/3d-converter/og-image.png">
+  <meta name="twitter:image:alt" content="3D Model Converter by WonderMayank">
+
+  <!-- AI / crawler hints -->
+  <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
+
+  <!-- Performance -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" crossorigin="anonymous">
+
+  <!-- three.js is loaded on demand by js/engine.js through this import map -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intro.js@7.2.0/minified/introjs.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "3D Model Converter",
+    "alternateName": "WonderMayank 3D Converter",
+    "url": "https://3d.wondermayank.in/3d-converter/",
+    "description": "Free browser-based 3D model converter for GLB, OBJ, STL and FBX. Files are processed locally and never uploaded.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any (modern web browser)",
+    "browserRequirements": "Requires JavaScript and WebGL",
+    "image": "https://3d.wondermayank.in/3d-converter/og-image.png",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "featureList": [
+      "Convert between GLB, OBJ, STL and FBX",
+      "No upload – everything runs in your browser",
+      "Live 3D preview",
+      "Batch conversion with ZIP download",
+      "Scale, orientation and origin options",
+      "Installable offline PWA"
+    ],
+    "author": { "@type": "Person", "name": "WonderMayank", "url": "https://wondermayank.in" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Is my 3D model uploaded to a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. All reading, converting and exporting happens inside your browser. Your files never leave your device." } },
+      { "@type": "Question", "name": "Which 3D formats can I convert?", "acceptedAnswer": { "@type": "Answer", "text": "GLB, OBJ, STL and FBX can be converted into each other in any direction, including batches of several files at once." } },
+      { "@type": "Question", "name": "Are textures and materials kept?", "acceptedAnswer": { "@type": "Answer", "text": "GLB and FBX keep base colors and base-color textures. OBJ is written with an MTL file and texture images. STL stores geometry only." } },
+      { "@type": "Question", "name": "Does it work offline?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. After the first visit the converter is cached and can be installed as an app on desktop and mobile." } }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to the converter</a>
+
+  <div id="dropOverlay" class="drop-overlay" aria-hidden="true">
+    <div class="drop-overlay-card">
+      <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d="M12 16V4m0 0l-4.5 4.5M12 4l4.5 4.5M4.5 16.5v2A1.5 1.5 0 006 20h12a1.5 1.5 0 001.5-1.5v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p>Drop your 3D files anywhere</p>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="3D Model Converter – home">
+      <span class="brand-mark"><img src="logo.svg" width="44" height="44" alt=""></span>
+      <span class="brand-text">
+        <span class="brand-title">3D Model Converter</span>
+        <span class="brand-sub">GLB · OBJ · STL · FBX — right in your browser</span>
+      </span>
+    </a>
+    <div class="top-actions">
+      <span class="pill" id="privacyPill" title="Your files are processed locally and never uploaded">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 11V8a5 5 0 0110 0v3M6 11h12v9H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        100% local · no upload
+      </span>
+      <button id="installBtn" class="icon-btn has-label" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Install</span>
+      </button>
+      <button id="helpBtn" class="icon-btn" type="button" aria-label="Start the guided tour" title="Guided tour (?)">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.6 9.4a2.5 2.5 0 114 2c-.8.6-1.6 1.1-1.6 2.1M12 16.8v.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="Switch to dark mode" title="Light / dark theme">
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.4 1.4m10 10l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <noscript>
+    <p class="noscript">3D Model Converter needs JavaScript to read and convert your files locally. Please enable JavaScript and reload.</p>
+  </noscript>
+
+  <main id="main" class="layout">
+
+    <!-- 1 · Upload -->
+    <section id="uploadCard" class="card area-upload" aria-labelledby="h-upload">
+      <h2 id="h-upload"><span class="step" aria-hidden="true">1</span> Add your 3D files</h2>
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose 3D files, or drag and drop them here">
+        <span class="dz-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="46" height="46"><path d="M24 6l15 8.6v17.8L24 41 9 32.400V14.600z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M9 14.600L24 23l15-8.400M24 23v18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+        </span>
+        <p class="dz-title">Drop files here or <span class="dz-link">browse</span></p>
+        <p class="dz-sub">GLB · OBJ · STL · FBX &nbsp;—&nbsp; add an OBJ’s <b>.mtl</b> and texture images too, to keep its materials</p>
+        <input id="fileInput" type="file" multiple accept=".glb,.obj,.stl,.fbx,.mtl,.png,.jpg,.jpeg,.webp,.bmp,.gif,.tga" hidden>
+      </div>
+      <div id="queueWrap" class="queue-wrap" hidden>
+        <ul id="queue" class="queue" aria-label="Files to convert"></ul>
+        <div class="queue-foot">
+          <span id="queueCount" class="muted"></span>
+          <button id="clearBtn" class="link-btn" type="button">Clear all</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preview -->
+    <section id="viewerCard" class="card area-viewer" aria-labelledby="h-viewer">
+      <div class="card-head">
+        <h2 id="h-viewer">Live preview</h2>
+        <div class="toolbar" role="toolbar" aria-label="Preview controls">
+          <button class="tool-btn" id="tReset" type="button" title="Reset view" aria-label="Reset view">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12a8 8 0 108-8 8 8 0 00-6 2.700M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="tool-btn" id="tWire" type="button" title="Wireframe" aria-label="Toggle wireframe" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="tool-btn is-on" id="tGrid" type="button" title="Grid" aria-label="Toggle grid" aria-pressed="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4h16v16H4zM4 9.300h16M4 14.700h16M9.300 4v16M14.700 4v16" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="tool-btn" id="tFull" type="button" title="Fullscreen" aria-label="Fullscreen preview">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="viewport" class="viewport">
+        <div id="viewEmpty" class="view-empty">
+          <svg viewBox="0 0 48 48" width="54" height="54" aria-hidden="true"><path d="M24 6l15 8.600v17.800L24 41 9 32.400V14.600z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 14.600L24 23l15-8.400M24 23v18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <p>Your model appears here</p>
+          <small>Drag to rotate · scroll to zoom · right-drag to pan</small>
+        </div>
+        <div id="viewBusy" class="view-busy" hidden><span class="spinner" aria-hidden="true"></span><span id="viewBusyText">Reading model…</span></div>
+      </div>
+      <dl id="stats" class="stats" aria-label="Model details">
+        <div><dt>Vertices</dt><dd id="sVerts">—</dd></div>
+        <div><dt>Triangles</dt><dd id="sTris">—</dd></div>
+        <div><dt>Meshes</dt><dd id="sMeshes">—</dd></div>
+        <div><dt>Materials</dt><dd id="sMats">—</dd></div>
+        <div><dt>Animations</dt><dd id="sAnims">—</dd></div>
+        <div class="wide"><dt>Size (after options)</dt><dd id="sSize">—</dd></div>
+      </dl>
+    </section>
+
+    <!-- 2 · Format -->
+    <section id="formatCard" class="card area-format" aria-labelledby="h-format">
+      <h2 id="h-format"><span class="step" aria-hidden="true">2</span> Convert to</h2>
+      <div id="formatPicker" class="formats" role="radiogroup" aria-label="Output format">
+        <label class="fmt"><input type="radio" name="fmt" value="glb" checked><span class="fmt-face"><b>GLB</b><small>Web · AR · games</small></span></label>
+        <label class="fmt"><input type="radio" name="fmt" value="obj"><span class="fmt-face"><b>OBJ</b><small>Universal · +MTL</small></span></label>
+        <label class="fmt"><input type="radio" name="fmt" value="stl"><span class="fmt-face"><b>STL</b><small>3D printing</small></span></label>
+        <label class="fmt"><input type="radio" name="fmt" value="fbx"><span class="fmt-face"><b>FBX</b><small>Unity · Unreal · Maya</small></span></label>
+      </div>
+      <p id="formatNote" class="note" role="note"></p>
+    </section>
+
+    <!-- 3 · Options -->
+    <section id="optionsCard" class="card area-options" aria-labelledby="h-options">
+      <h2 id="h-options"><span class="step" aria-hidden="true">3</span> Options <span class="muted small">(optional)</span></h2>
+
+      <div class="field">
+        <label for="scale">Scale</label>
+        <div class="scale-row">
+          <input id="scale" class="neu-input" type="number" inputmode="decimal" min="0.000001" step="any" value="1" aria-describedby="scaleHelp">
+          <div class="chips" role="group" aria-label="Scale presets">
+            <button type="button" class="chip" data-scale="0.001">×0.001</button>
+            <button type="button" class="chip" data-scale="0.01">×0.01</button>
+            <button type="button" class="chip" data-scale="0.1">×0.1</button>
+            <button type="button" class="chip" data-scale="1">×1</button>
+            <button type="button" class="chip" data-scale="10">×10</button>
+            <button type="button" class="chip" data-scale="100">×100</button>
+            <button type="button" class="chip" data-scale="1000">×1000</button>
+          </div>
+        </div>
+        <p id="scaleHelp" class="help">Too big or too small in your target app? Try ×0.01 (cm → m) or ×0.001 (mm → m).</p>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="axis">Orientation</label>
+          <div class="select-wrap"><select id="axis" class="neu-input">
+            <option value="keep">Keep as is</option>
+            <option value="z2y">Z-up → Y-up (CAD / STL → GLB, FBX)</option>
+            <option value="y2z">Y-up → Z-up (GLB → CAD / 3D print)</option>
+          </select></div>
+        </div>
+        <div class="field">
+          <label for="origin">Position</label>
+          <div class="select-wrap"><select id="origin" class="neu-input">
+            <option value="keep">Keep original position</option>
+            <option value="center">Center at origin</option>
+            <option value="ground">Center &amp; sit on the ground</option>
+          </select></div>
+        </div>
+      </div>
+
+      <div id="optStl" class="field" hidden>
+        <span class="label">STL file type</span>
+        <div class="seg" role="radiogroup" aria-label="STL file type">
+          <label><input type="radio" name="stlmode" value="binary" checked><span>Binary <small>smaller</small></span></label>
+          <label><input type="radio" name="stlmode" value="ascii"><span>ASCII <small>readable</small></span></label>
+        </div>
+      </div>
+
+      <div id="optFbx" class="field" hidden>
+        <label for="fbxUnit">FBX unit of your model</label>
+        <div class="select-wrap"><select id="fbxUnit" class="neu-input">
+          <option value="m">Meters (recommended for GLB sources)</option>
+          <option value="cm">Centimeters</option>
+          <option value="mm">Millimeters</option>
+          <option value="in">Inches</option>
+        </select></div>
+      </div>
+
+      <div id="optGlb" class="field" hidden>
+        <label class="switch"><input id="optAnims" type="checkbox" checked><span class="switch-ui" aria-hidden="true"></span><span>Keep animations <small class="muted">(when the source has any)</small></span></label>
+      </div>
+
+      <button id="resetOpts" class="link-btn" type="button">Reset options</button>
+    </section>
+
+    <!-- Convert + results -->
+    <section id="actionCard" class="card area-actions" aria-labelledby="h-convert">
+      <h2 id="h-convert"><span class="step" aria-hidden="true">4</span> Convert &amp; download</h2>
+      <button id="convertBtn" class="btn-primary" type="button" disabled>
+        <span class="btn-spin spinner" aria-hidden="true" hidden></span>
+        <span id="convertLabel">Add a file to start</span>
+      </button>
+      <p class="help center">Shortcut: <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Enter</kbd></p>
+      <div id="progress" class="progress" hidden>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Conversion progress"><span id="progressBar" class="progress-bar"></span></div>
+        <p id="progressText" class="help center" aria-live="polite"></p>
+      </div>
+
+      <div id="results" class="results" hidden>
+        <div class="results-head">
+          <h3>Ready to download</h3>
+          <button id="downloadAll" class="btn-soft" type="button" hidden>Download all (ZIP)</button>
+        </div>
+        <ul id="resultList" class="result-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <section class="about" aria-labelledby="h-about">
+    <h2 id="h-about">Free 3D file converter — your models never leave your device</h2>
+    <p>Convert <strong>GLB, OBJ, STL and FBX</strong> into each other in seconds. Everything — reading, previewing, converting and exporting — happens locally in your browser, so private or unreleased models stay private. No account, no queue, no file-size limit besides your device’s memory.</p>
+    <ul class="combos" aria-label="Supported conversions">
+      <li>GLB → OBJ · STL · FBX</li><li>OBJ → GLB · STL · FBX</li><li>STL → GLB · OBJ · FBX</li><li>FBX → GLB · OBJ · STL</li>
+    </ul>
+    <div class="faq">
+      <details><summary>Is my model uploaded to a server?</summary><p>No. The converter is a static web page. Your files are read with the browser’s File API and processed in memory; nothing is sent anywhere.</p></details>
+      <details><summary>Are colors and textures kept?</summary><p>GLB and FBX keep base colors and base-color textures. OBJ is exported with an MTL file plus the texture images (download them as a ZIP). STL has no color or texture support, so only geometry is exported.</p></details>
+      <details><summary>Why is my model rotated, tiny or huge?</summary><p>CAD and STL files are usually Z-up while GLB and FBX are Y-up — use <em>Orientation</em>. FBX files often use centimeters and CAD files millimeters — use the <em>Scale</em> presets. The preview updates live.</p></details>
+      <details><summary>How do I keep OBJ materials?</summary><p>Select or drop the <code>.obj</code> together with its <code>.mtl</code> and texture images (or drop the whole folder). They are matched by file name.</p></details>
+      <details><summary>Does it work offline?</summary><p>Yes. After your first visit the app is cached. Use the <em>Install</em> button (or your browser menu) to add it to your desktop or phone.</p></details>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p class="credit">Made with <span class="heart" aria-label="love">♥</span> by <a href="https://wondermayank.in" target="_blank" rel="noopener">WonderMayank</a></p>
+    <p class="credit-sub"><a href="https://wondermayank.in" target="_blank" rel="noopener">wondermayank.in</a> · <a href="https://3d.wondermayank.in/3d-converter/">3d.wondermayank.in/3d-converter</a></p>
+  </footer>
+
+  <div id="toasts" aria-live="polite" aria-relevant="additions"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/intro.js@7.2.0/minified/intro.min.js" crossorigin="anonymous" defer></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Voxel Editor - https://3d.wondermayank.in/voxel-editor/
+User-agent: *
+Allow: /
+
+# AI and LLM crawlers are welcome to read the public pages
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://3d.wondermayank.in/voxel-editor/sitemap.xml

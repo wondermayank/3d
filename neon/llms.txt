@@ -1,0 +1,28 @@
+# Neon Sign Maker
+
+> Free browser tool to design a glowing 3D neon name board. Type a name, pick a font, colours and backboard, rotate the sign in 3D, then download a PNG or copy a share link. No sign-up, no uploads, works offline as a PWA.
+
+Built by Wondermayank (https://wondermayank.in). Live at https://3d.wondermayank.in/neon/
+
+## What it does
+- Up to 3 lines of text, 18 characters per line
+- 12 neon-style fonts (Tilt Neon, Monoton, Neonderthaw, Pacifico, Orbitron, Bungee Inline, Audiowide, Yellowtail, Lobster, Press Start 2P, Sacramento, Righteous)
+- 10 preset tube colours plus a custom colour picker, optional border tube
+- Glow strength, letter size, tube depth, and 3D turn / tilt controls
+- Backboards: acrylic, brick, wood, concrete, glass; shapes: rounded, pill, sharp; mounting: chains, standoffs, none
+- Flicker and gentle-sway animation, power on/off switch
+- Download as PNG (optional transparent background), copy share link, random design, reset
+- Guided tour (Intro.js), error toasts, light and dark neumorphic interface
+- Installable PWA, fully offline after first load
+
+## Privacy
+Everything runs locally in the browser. Text and settings stay on the device (localStorage). Share links store the design inside the URL hash and are never sent to a server.
+
+## Files
+- [App](https://3d.wondermayank.in/neon/): index.html
+- [Manifest](https://3d.wondermayank.in/neon/manifest.webmanifest)
+- [Sitemap](https://3d.wondermayank.in/neon/sitemap.xml)
+- [Preview image](https://3d.wondermayank.in/neon/og-image.png)
+
+## Contact
+https://wondermayank.in

@@ -1,0 +1,29 @@
+# Planet Generator
+
+> Free in-browser 3D planet generator by Wondermayank. Type a seed and get a unique planet: change sea level, mountains and colour, add atmosphere glow and clouds, grow 30 tree types and 20 plant types, then walk on the surface. Runs with WebGL (Three.js), no sign-up, installable as a PWA.
+
+URL: https://3d.wondermayank.in/planet/
+Author: Wondermayank (https://wondermayank.in)
+License: free to use; source files are served as-is.
+
+## What it does
+- Seed to planet: the same text seed always produces the same planet (terrain, clouds and plant placement).
+- Sliders: sea level, mountains, colour shift, atmosphere glow, clouds, spin speed, tree density, plant density.
+- Styles: Earth, Sakura (extra cherry blossom and love trees), Desert, Arctic, Alien.
+- Flora: 30 tree species (including Cherry Blossom and Love Tree, a heart-shaped canopy) and 20 plants (including Love Blossom). Each species grows only in its own climate band (temperature falls toward poles and with altitude; moisture comes from noise and coastlines). A selector can plant the whole world with one species.
+- Walk mode: first-person walking on the planet with W A S D / arrow keys, Shift to run, drag to look, on-screen joystick on touch devices, Esc to exit.
+- Share link: copies a URL that encodes the seed and every slider (query keys: seed, sea, mt, hue, atm, cl, tr, pl, sp, st, sx).
+- Save image: exports the current view as PNG.
+- Guided tour (Intro.js), error toasts, light and dark neumorphism themes, offline PWA.
+
+## URL parameters
+?seed=<text>&sea=0-100&mt=0-200&hue=-180..180&atm=0-100&cl=0-100&tr=0-100&pl=0-100&sp=0-100&st=earth|sakura|desert|arctic|alien&sx=all|<species-id>
+Example: https://3d.wondermayank.in/planet/?seed=Sakura-Bloom-7&st=sakura
+
+## Files
+- index.html: the app page
+- js/app.js, js/planet.js, js/flora.js, js/walk.js, js/util.js: application code
+- sitemap.xml, robots.txt, manifest.webmanifest, sw.js
+
+## Contact
+https://wondermayank.in

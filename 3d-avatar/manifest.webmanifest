@@ -2,7 +2,7 @@
   "id": "/3d-avatar/",
   "name": "Pixel Avatar Maker",
   "short_name": "Avatar Maker",
-  "description": "Build a custom pixel character from 570+ parts and export it as PNG or SVG.",
+  "description": "Build a custom pixel character from 670 parts and export it as PNG or SVG.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "/3d-avatar/?source=pwa",

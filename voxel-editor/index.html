@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Voxel Editor - Free Online 3D Voxel Art Builder | WonderMayank</title>
+<meta name="description" content="Voxel Editor is a free, browser-based 3D voxel art builder with 600+ blocks, mirror tools, undo/redo, OBJ and PNG export. Works offline as a PWA. By WonderMayank.">
+<meta name="keywords" content="voxel editor, voxel art, 3d editor, online voxel builder, pixel 3d, three.js, wondermayank">
+<meta name="author" content="WonderMayank">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#e6ebf2">
+<link rel="canonical" href="https://3d.wondermayank.in/voxel-editor/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Voxel Editor">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WonderMayank 3D">
+<meta property="og:title" content="Voxel Editor - Free Online 3D Voxel Art Builder">
+<meta property="og:description" content="Build 3D voxel art in your browser with 600+ blocks, mirror tools, undo/redo and export. Works offline.">
+<meta property="og:url" content="https://3d.wondermayank.in/voxel-editor/">
+<meta property="og:image" content="https://3d.wondermayank.in/voxel-editor/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Voxel Editor by WonderMayank: an isometric voxel scene on a soft neumorphic background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Voxel Editor - Free Online 3D Voxel Art Builder">
+<meta name="twitter:description" content="Build 3D voxel art in your browser with 600+ blocks. Works offline.">
+<meta name="twitter:image" content="https://3d.wondermayank.in/voxel-editor/og-image.png">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intro.js/7.2.0/introjs.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Voxel Editor","url":"https://3d.wondermayank.in/voxel-editor/","applicationCategory":"DesignApplication","operatingSystem":"Any","browserRequirements":"Requires WebGL","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://3d.wondermayank.in/voxel-editor/og-image.png","author":{"@type":"Person","name":"WonderMayank","url":"https://wondermayank.in"}}
+</script>
+</head>
+<body>
+<noscript><div class="noscript">Voxel Editor needs JavaScript and WebGL. Please enable JavaScript to build in 3D.</div></noscript>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-logo" viewBox="0 0 24 24"><path d="M12 2l8.5 4.8v9.4L12 21l-8.5-4.8V6.8z"/><path d="M3.5 6.8L12 11.6l8.5-4.8M12 11.6V21"/></symbol>
+<symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-erase" viewBox="0 0 24 24"><path d="M7 21h13M5.5 14.5l8-8a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L12 18H8.5l-3-3z"/></symbol>
+<symbol id="i-paint" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+<symbol id="i-pick" viewBox="0 0 24 24"><path d="M14 6l4 4M16 3.5l4.5 4.5-2.5 2.5-4.5-4.5zM13 8l-8 8v3.5H8.5l8-8"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></symbol>
+<symbol id="i-mx" viewBox="0 0 24 24"><path d="M12 3v18M8 7l-5 5 5 5zM16 7l5 5-5 5z"/></symbol>
+<symbol id="i-mz" viewBox="0 0 24 24"><path d="M3 12h18M7 8l5-5 5 5zM7 16l5 5 5-5z"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+<symbol id="i-open" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M16 9h.01"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/></symbol>
+<symbol id="i-kbd" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M7 14h10"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol>
+<symbol id="i-top" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></symbol>
+<symbol id="i-wand" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2l8.5 4.8v9.4L12 21l-8.5-4.8V6.8z"/><path d="M3.5 6.8L12 11.6l8.5-4.8M12 11.6V21"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18h.01"/></symbol>
+<symbol id="i-err" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</defs>
+</svg>
+
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand" id="brand">
+      <span class="logo"><svg class="i"><use href="#i-logo"/></svg></span>
+      <div>Voxel Editor<small>3D block builder</small></div>
+    </div>
+    <div class="grp" id="g-hist">
+      <button class="btn" id="b-undo" data-tip="Undo (Ctrl+Z)" aria-label="Undo"><svg class="i"><use href="#i-undo"/></svg></button>
+      <button class="btn" id="b-redo" data-tip="Redo (Ctrl+Y)" aria-label="Redo"><svg class="i"><use href="#i-redo"/></svg></button>
+      <button class="btn" id="b-clear" data-tip="Clear all" aria-label="Clear all"><svg class="i"><use href="#i-trash"/></svg></button>
+      <button class="btn" id="b-demo" data-tip="Load demo scene" aria-label="Load demo scene"><svg class="i"><use href="#i-wand"/></svg></button>
+    </div>
+    <div class="grp" id="g-file">
+      <button class="btn" id="b-open" data-tip="Open project" aria-label="Open project"><svg class="i"><use href="#i-open"/></svg></button>
+      <button class="btn" id="b-save" data-tip="Save project (Ctrl+S)" aria-label="Save project"><svg class="i"><use href="#i-save"/></svg></button>
+      <button class="btn" id="b-png" data-tip="Export PNG" aria-label="Export PNG"><svg class="i"><use href="#i-img"/></svg></button>
+      <button class="btn" id="b-obj" data-tip="Export OBJ" aria-label="Export OBJ"><svg class="i"><use href="#i-cube"/></svg></button>
+    </div>
+    <div class="grp" id="g-app">
+      <button class="btn" id="b-theme" data-tip="Light / dark" aria-label="Toggle theme"><svg class="i"><use href="#i-moon" id="u-theme"/></svg></button>
+      <button class="btn" id="b-keys" data-tip="Shortcuts (?)" aria-label="Keyboard shortcuts"><svg class="i"><use href="#i-kbd"/></svg></button>
+      <button class="btn" id="b-help" data-tip="Take the tour" aria-label="Start tour"><svg class="i"><use href="#i-help"/></svg></button>
+    </div>
+    <input type="file" id="file" accept=".json,.voxel,application/json" hidden>
+  </header>
+
+  <aside class="tools" id="tools" aria-label="Tools">
+    <button class="btn on" data-tool="add" data-tip="Add block (B)" aria-label="Add tool"><svg class="i"><use href="#i-add"/></svg></button>
+    <button class="btn" data-tool="erase" data-tip="Erase (E)" aria-label="Erase tool"><svg class="i"><use href="#i-erase"/></svg></button>
+    <button class="btn" data-tool="paint" data-tip="Paint (P)" aria-label="Paint tool"><svg class="i"><use href="#i-paint"/></svg></button>
+    <button class="btn" data-tool="pick" data-tip="Pick (I)" aria-label="Pick tool"><svg class="i"><use href="#i-pick"/></svg></button>
+    <button class="btn" data-tool="box" data-tip="Box fill (F)" aria-label="Box fill tool"><svg class="i"><use href="#i-box"/></svg></button>
+    <hr>
+    <button class="btn" id="b-mx" data-tip="Mirror X (X)" aria-label="Mirror X"><svg class="i"><use href="#i-mx"/></svg></button>
+    <button class="btn" id="b-mz" data-tip="Mirror Z (Z)" aria-label="Mirror Z"><svg class="i"><use href="#i-mz"/></svg></button>
+    <button class="btn on" id="b-grid" data-tip="Grid (G)" aria-label="Toggle grid"><svg class="i"><use href="#i-grid"/></svg></button>
+    <hr>
+    <div class="seg" id="sizes" role="group" aria-label="Grid size"><button data-size="16">16</button><button data-size="32" class="on">32</button><button data-size="64">64</button></div>
+  </aside>
+
+  <main class="stage" id="stage">
+    <div class="loader" id="loader"><div><i></i>Loading 3D engine</div></div>
+    <div id="viewport"></div>
+    <div class="hud tl"><div class="hint" id="hint"><b>ADD</b><span>Tap to place a block. Drag to orbit.</span></div></div>
+    <div class="hud tr" id="views">
+      <button class="btn" id="v-home" data-tip="Reset view" aria-label="Reset view"><svg class="i"><use href="#i-home"/></svg></button>
+      <button class="btn" id="v-top" data-tip="Top view" aria-label="Top view"><svg class="i"><use href="#i-top"/></svg></button>
+      <button class="btn" id="v-in" data-tip="Zoom in" aria-label="Zoom in"><svg class="i"><use href="#i-plus"/></svg></button>
+      <button class="btn" id="v-out" data-tip="Zoom out" aria-label="Zoom out"><svg class="i"><use href="#i-minus"/></svg></button>
+    </div>
+  </main>
+
+  <aside class="panel" id="panel" aria-label="Block library">
+    <div class="cur" id="cur">
+      <div class="big" id="cur-sw"></div>
+      <div><h3 id="cur-name">Block</h3><p id="cur-meta"></p></div>
+      <label class="btn" data-tip="Custom colour" id="cur-pick"><svg class="i"><use href="#i-paint"/></svg><input type="color" id="color" value="#6a5cff" aria-label="Custom colour"></label>
+    </div>
+    <div class="search"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search 600+ blocks" aria-label="Search blocks" autocomplete="off"></div>
+    <div class="chips" id="chips"></div>
+    <div class="recent" id="recent"></div>
+    <div class="grid" id="grid" role="listbox" aria-label="Blocks"></div>
+  </aside>
+
+  <footer class="foot">
+    <div class="stat"><span>Blocks <b id="s-count">0</b></span><span>Cursor <b id="s-pos">-</b></span></div>
+    <div class="credit" id="credit"><span class="c1">Made by <strong><a href="https://wondermayank.in" target="_blank" rel="noopener">WonderMayank</a></strong></span><span><a href="https://3d.wondermayank.in/voxel-editor" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">3d.wondermayank.in/voxel-editor</a></span></div>
+    <div class="stat r"><span>Grid <b id="s-grid">32</b></span><span>Mirror <b id="s-mir">off</b></span><span>Blocks library <b id="s-lib">0</b></span></div>
+  </footer>
+</div>
+
+<button class="btn" id="fab" aria-label="Open block library"><svg class="i"><use href="#i-layers"/></svg></button>
+<div class="toasts" id="toasts" aria-live="polite" role="status"></div>
+
+<div class="modal" id="m-keys" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+  <div class="card">
+    <h2>Shortcuts <button class="btn" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></h2>
+    <div class="keys">
+      <div>Add<kbd>B</kbd></div><div>Erase<kbd>E</kbd></div><div>Paint<kbd>P</kbd></div><div>Pick<kbd>I</kbd></div>
+      <div>Box fill<kbd>F</kbd></div><div>Grid<kbd>G</kbd></div><div>Mirror X<kbd>X</kbd></div><div>Mirror Z<kbd>Z</kbd></div>
+      <div>Undo<kbd>Ctrl Z</kbd></div><div>Redo<kbd>Ctrl Y</kbd></div><div>Save<kbd>Ctrl S</kbd></div><div>Cancel<kbd>Esc</kbd></div>
+      <div>Orbit<kbd>Drag</kbd></div><div>Pan<kbd>Right drag</kbd></div><div>Zoom<kbd>Wheel</kbd></div><div>Prev / next<kbd>[ ]</kbd></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/intro.js/7.2.0/intro.min.js"></script>
+<script src="js/elements.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

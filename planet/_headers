@@ -1,0 +1,19 @@
+# Cloudflare Pages headers. If "planet" lives inside a bigger site, copy these rules to that site's root _headers file.
+/planet/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+/planet/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /planet/
+/planet/index.html
+  Cache-Control: no-cache
+/planet/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: public, max-age=3600
+/planet/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+/planet/icons/*
+  Cache-Control: public, max-age=2592000
+/planet/llms.txt
+  Content-Type: text/plain; charset=utf-8

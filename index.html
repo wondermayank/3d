@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>Wondermayank 3D: 18 Free 3D Tools, Editors &amp; Experiments</title>
+<meta name="description" content="18 free 3D tools by Wondermayank: scene editor, visual shader, planet generator, physics sandbox, avatar maker, 3D converter, voxel editor and more. Always free, no sign-up.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://3d.wondermayank.in/">
+<meta name="author" content="Wondermayank">
+<meta name="keywords" content="3d tools, free 3d editor, scene editor, planet generator, voxel editor, 3d converter, glb obj stl fbx, physics sandbox, wondermayank">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wondermayank 3D: 18 Free 3D Tools">
+<meta property="og:description" content="Editors, generators and experiments in 3D. Open any tool, no sign-up.">
+<meta property="og:url" content="https://3d.wondermayank.in/">
+<meta property="og:site_name" content="Wondermayank">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://3d.wondermayank.in/og-image.png">
+<meta property="og:image:secure_url" content="https://3d.wondermayank.in/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wondermayank 3D mascot beside the text Free 3D tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wondermayank 3D: 18 Free 3D Tools">
+<meta name="twitter:description" content="Editors, generators and experiments in 3D. Open any tool, no sign-up.">
+<meta name="twitter:image" content="https://3d.wondermayank.in/og-image.png">
+<meta name="twitter:image:alt" content="Wondermayank 3D mascot beside the text Free 3D tools">
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="color-scheme" id="metaScheme" content="light">
+<meta name="theme-color" id="metaTheme" content="#70A1FC">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
+
+<script>(function(){var d=document.documentElement,t='light',s=false;d.classList.add('js');try{var v=localStorage.getItem('theme');if(v==='dark'||v==='light'){t=v;s=true;}}catch(e){}if(!s&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';d.setAttribute('data-theme',t);d.style.colorScheme=t;})();</script>
+
+<style id="wm-loader-css">
+#wmLoader{--l-bg:#EEF3FF;--l-surface:#F8FAFF;--l-ink:#26324A;--l-muted:#7A879E;--l-pri:#70A1FC;--l-soft:#DCE8FF;--l-hi:rgba(255,255,255,.9);--l-lo:rgba(110,140,200,.5);
+position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:var(--l-bg);color:var(--l-ink);
+font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;transition:opacity .45s ease,visibility .45s ease}
+html[data-theme="dark"] #wmLoader{--l-bg:#1A1730;--l-surface:#221D3C;--l-ink:#F1EEFB;--l-muted:#8E86AC;--l-pri:#9A7AFB;--l-soft:#2E2650;--l-hi:rgba(255,255,255,.05);--l-lo:rgba(0,0,0,.55)}
+#wmLoader.hide{opacity:0;visibility:hidden;pointer-events:none}
+#wmLoader .wl-card{display:flex;flex-direction:column;align-items:center;gap:18px;padding:34px 38px 30px;border-radius:36px;background:var(--l-surface);
+box-shadow:10px 10px 26px var(--l-lo),-10px -10px 26px var(--l-hi);width:min(300px,86vw);transform:translateY(0);animation:wlIn .5s cubic-bezier(.2,.8,.2,1) both}
+#wmLoader .wl-logo{width:78px;height:78px;border-radius:28px;background:var(--l-soft);display:grid;place-items:center;
+box-shadow:6px 6px 14px var(--l-lo),-6px -6px 14px var(--l-hi),inset 2px 2px 6px var(--l-hi);animation:wlBob 1.6s ease-in-out infinite}
+#wmLoader .wl-logo img{width:46px;height:46px;display:block}
+#wmLoader .wl-name{font-size:25px;font-weight:600;letter-spacing:-.4px;line-height:1}
+#wmLoader .wl-name b{color:var(--l-pri);font-weight:600}
+#wmLoader .wl-tag{margin-top:-10px;font-size:13.5px;color:var(--l-muted);font-weight:500}
+#wmLoader .wl-bar{width:100%;height:12px;border-radius:999px;background:var(--l-bg);overflow:hidden;
+box-shadow:inset 3px 3px 7px var(--l-lo),inset -3px -3px 7px var(--l-hi)}
+#wmLoader .wl-fill{height:100%;width:100%;border-radius:999px;background:var(--l-pri);transform-origin:left center;transform:scaleX(var(--wl-p,.08));transition:transform .35s ease-out}
+@keyframes wlBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.04)}}
+@keyframes wlIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#wmLoader .wl-logo,#wmLoader .wl-card{animation:none}#wmLoader{transition-duration:.01ms}}
+/* Only the section on screen may animate: off-screen sections get paused (set by JS) */
+.wm-off,.wm-off *,.wm-off *::before,.wm-off *::after{animation-play-state:paused!important}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://3d.wondermayank.in/#page",
+      "url": "https://3d.wondermayank.in/",
+      "name": "Wondermayank 3D: free 3D tools, editors and experiments",
+      "description": "18 free 3D tools by Wondermayank: scene editor, shader nodes, planet generator, physics sandbox, avatar maker, converter and more.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Wondermayank",
+        "url": "https://wondermayank.in/"
+      },
+      "mainEntity": {
+        "@id": "https://3d.wondermayank.in/#list"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://3d.wondermayank.in/#list",
+      "numberOfItems": 18,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Scene Editor",
+          "description": "Arrange 3D scenes with move, rotate and scale gizmos. Save as JSON or glTF and export GLB, OBJ or STL.",
+          "url": "https://3d.wondermayank.in/scence-editor"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Visual Shader",
+          "description": "Connect nodes to build your own materials.",
+          "url": "https://3d.wondermayank.in/visual-shader"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "3D Science Lab",
+          "description": "Experiment with real physics in 3D.",
+          "url": "https://3d.wondermayank.in/lab"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Fireworks",
+          "description": "Launch confetti, fireworks and sparkles.",
+          "url": "https://3d.wondermayank.in/firework"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Planet Generator",
+          "description": "Make a planet from a seed.",
+          "url": "https://3d.wondermayank.in/planet"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Physics Sandbox",
+          "description": "Drop rigid bodies, rope and cloth and watch them move.",
+          "url": "https://3d.wondermayank.in/physics-sandbox"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "3D Avatar Maker",
+          "description": "Build your 3D avatar and export it.",
+          "url": "https://3d.wondermayank.in/3d-avatar"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "3D Mockup",
+          "description": "Put your design on 3D products.",
+          "url": "https://3d.wondermayank.in/3d-mockup"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "3D Photo",
+          "description": "Turn a photo into 3D.",
+          "url": "https://3d.wondermayank.in/3d-photo"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "3D Room",
+          "description": "Design a room, then walk inside it.",
+          "url": "https://3d.wondermayank.in/3d-room"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "3D Text",
+          "description": "Make 3D text and logos.",
+          "url": "https://3d.wondermayank.in/3d-text"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "Turntable",
+          "description": "Spin a model and record it.",
+          "url": "https://3d.wondermayank.in/turntable"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "3D Converter",
+          "description": "Convert between GLB, OBJ, STL and FBX.",
+          "url": "https://3d.wondermayank.in/3d-converter"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "3D Study",
+          "description": "Explore molecules, shapes and organs in 3D.",
+          "url": "https://3d.wondermayank.in/3d-study"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "Voxel Editor",
+          "description": "Build with 3D blocks.",
+          "url": "https://3d.wondermayank.in/voxel-editor"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "Neon Sign Maker",
+          "description": "Make a glowing 3D name board.",
+          "url": "https://3d.wondermayank.in/neon"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "3D Printing Helper",
+          "description": "Estimate volume, weight and cost from an STL.",
+          "url": "https://3d.wondermayank.in/3d-printing"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "Terrain Map Maker",
+          "description": "Paint a heightmap and see it as 3D land.",
+          "url": "https://3d.wondermayank.in/map-terrain"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+/* ---------- TOKENS (same neumorphic recipe as wondermayank.in) ---------- */
+:root{
+  --canvas:#EEF3FF; --canvas-deep:#E1EAFB; --surface:#F8FAFF;
+  --ink:#26324A; --body:#4F5D75; --muted:#7A879E;
+  --hairline:rgba(38,50,74,.08);
+  --primary:#70A1FC; --primary-active:#5D79B3; --primary-soft:#DCE8FF; --on-primary:#fff;
+  --glow:rgba(112,161,252,.55);
+  --clay-light:rgba(255,255,255,.9); --clay-dark:rgba(110,140,200,.5);
+  --clay-sm:4px 4px 10px var(--clay-dark),-4px -4px 10px var(--clay-light);
+  --clay-md:6px 6px 14px var(--clay-dark),-6px -6px 14px var(--clay-light);
+  --clay-lg:12px 12px 28px var(--clay-dark),-12px -12px 28px var(--clay-light);
+  --clay-in:inset 4px 4px 10px var(--clay-dark),inset -4px -4px 10px var(--clay-light);
+  --clay-in-sm:inset 2px 2px 5px var(--clay-dark),inset -2px -2px 5px var(--clay-light);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --nav-h:76px;
+}
+html[data-theme="dark"]{
+  --canvas:#1A1730; --canvas-deep:#15122A; --surface:#221D3C;
+  --ink:#F1EEFB; --body:#C7C0E0; --muted:#8E86AC;
+  --hairline:rgba(255,255,255,.08);
+  --primary:#9A7AFB; --primary-active:#B196FB; --primary-soft:#2E2650; --on-primary:#1A1730;
+  --glow:rgba(154,122,251,.45);
+  --clay-light:rgba(255,255,255,.05); --clay-dark:rgba(0,0,0,.55);
+}
+
+/* ---------- BASE ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html.butter-on{scroll-behavior:auto !important}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--canvas);color:var(--ink);line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased;transition:background .4s ease,color .4s ease}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+svg.ic{width:24px;height:24px;flex:none}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* progress bar */
+#scrollProgress{position:fixed;top:0;left:0;right:0;height:4px;z-index:120;transform-origin:left;transform:scaleX(0);background:var(--primary);border-radius:0 4px 4px 0;box-shadow:0 0 12px var(--glow)}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;display:flex;align-items:center;background:color-mix(in srgb,var(--canvas) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 6px 18px -8px var(--clay-dark)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{width:46px;height:46px;border-radius:16px;background:var(--surface);display:grid;place-items:center;box-shadow:var(--clay-sm);flex:none}
+.brand-mark img{width:28px;height:28px}
+.brand-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-name{font-weight:700;font-size:19px;letter-spacing:-.02em;white-space:nowrap}
+.brand-name i{font-style:normal;color:var(--primary)}
+.brand-by{font-size:12.5px;color:var(--muted);font-weight:500;white-space:nowrap}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav-btn{height:46px;min-width:46px;padding:0 14px;border-radius:999px;background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 14px/1 'Inter',sans-serif;border:0;cursor:pointer;box-shadow:var(--clay-sm);transition:box-shadow .3s var(--ease),transform .3s var(--ease),color .2s}
+.nav-btn svg{width:20px;height:20px}
+.nav-btn:hover{color:var(--primary);transform:translateY(-1px)}
+.nav-btn:active{box-shadow:var(--clay-in-sm);transform:none}
+#themeIconMoon{display:none}
+html[data-theme="dark"] #themeIconSun{display:none}
+html[data-theme="dark"] #themeIconMoon{display:block}
+
+/* ---------- BUTTONS / PILLS ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font:700 15.5px/1 'Inter',sans-serif;border:0;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .25s}
+.btn svg{width:18px;height:18px;transition:transform .35s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn-primary{background:var(--primary);color:var(--on-primary);box-shadow:6px 6px 16px var(--glow),-6px -6px 14px var(--clay-light)}
+.btn-primary:hover{transform:translateY(-2px);background:var(--primary-active)}
+.btn-primary:active{transform:none;box-shadow:inset 3px 3px 8px rgba(0,0,0,.25),inset -3px -3px 8px rgba(255,255,255,.18)}
+.btn-soft{background:var(--surface);color:var(--ink);box-shadow:var(--clay-md)}
+.btn-soft:hover{transform:translateY(-2px);color:var(--primary)}
+.btn-soft:active{transform:none;box-shadow:var(--clay-in)}
+.pill{display:inline-flex;align-items:center;padding:9px 16px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--body);background:var(--canvas);box-shadow:var(--clay-in-sm)}
+
+/* ---------- HERO ---------- */
+.hero{padding:calc(var(--nav-h) + 72px) 0 56px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6.2vw,78px);line-height:1.02;font-weight:800;letter-spacing:-.04em}
+.hero .lead{margin-top:22px;font-size:clamp(16.5px,1.6vw,19.5px);color:var(--body);max-width:520px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:34px}
+.hero-pills{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+
+.stage3d{position:relative;height:430px;display:grid;place-items:center;perspective:1100px}
+.tilt{width:280px;height:280px;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--ease)}
+.mascot{width:100%;height:100%;cursor:pointer;animation:bob 6s ease-in-out infinite;filter:drop-shadow(12px 16px 20px var(--clay-dark)) drop-shadow(-10px -10px 16px var(--clay-light));-webkit-tap-highlight-color:transparent}
+.mascot svg{width:100%;height:100%;display:block;overflow:visible}
+#eyes{transform:translate(var(--ex,0px),var(--ey,0px));transition:transform .18s var(--ease)}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite}
+.eye.e2{animation-delay:.03s}
+.mascot.pop .body{animation:pop .55s var(--ease)}
+.mascot.pop .eye{animation:blinkNow .3s ease-in-out}
+.body{transform-box:fill-box;transform-origin:50% 60%}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes blinkNow{0%,100%{transform:scaleY(1)}45%{transform:scaleY(.06)}}
+@keyframes pop{0%{transform:scale(1)}30%{transform:scale(.93,1.06)}60%{transform:scale(1.05,.96)}100%{transform:scale(1)}}
+.shadow3d{position:absolute;bottom:34px;left:50%;width:240px;height:36px;margin-left:-120px;border-radius:50%;background:radial-gradient(closest-side,var(--clay-dark),transparent);opacity:.7;animation:pulse 6.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(.82);opacity:.45}}
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 28%,var(--surface),var(--canvas-deep));box-shadow:var(--clay-md);animation:float 7s ease-in-out infinite}
+.orb.o1{width:64px;height:64px;top:30px;right:30px}
+.orb.o2{width:42px;height:42px;bottom:90px;left:20px;animation-delay:-3s;animation-duration:8.5s}
+.orb.o3{width:26px;height:26px;top:110px;left:50px;animation-delay:-1.5s;animation-duration:6s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+
+/* ---------- SECTION HEADS ---------- */
+.sec-head{text-align:center;margin:0 auto 40px;max-width:640px}
+.sec-head h2{font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.sec-head p{margin-top:12px;color:var(--body)}
+
+/* ---------- JUMP CHIPS ---------- */
+.jump{padding:40px 0 24px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.chip{display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:999px;background:var(--surface);box-shadow:var(--clay-sm);font-weight:600;font-size:14.5px;transition:transform .35s var(--ease),box-shadow .35s var(--ease),color .25s}
+.chip svg{width:38px;height:38px;padding:9px;border-radius:50%;background:var(--canvas);box-shadow:var(--clay-in-sm);color:var(--primary);transition:background .3s,color .3s,box-shadow .3s}
+.chip:hover{transform:translateY(-3px);color:var(--primary)}
+.chip:active{box-shadow:var(--clay-in-sm);transform:none}
+.chip:hover svg{background:var(--primary);color:var(--on-primary);box-shadow:none}
+
+/* ---------- ZIGZAG ROWS ---------- */
+.showcase{padding:64px 0 40px}
+.list{position:relative}
+.spine{position:absolute;left:50%;top:40px;bottom:40px;width:10px;margin-left:-5px;border-radius:999px;background:var(--canvas);box-shadow:var(--clay-in-sm);overflow:hidden;pointer-events:none}
+.spine-fill{position:absolute;inset:0 0 auto 0;height:var(--sp,0%);background:linear-gradient(180deg,var(--primary),var(--primary-active));border-radius:999px;box-shadow:0 0 14px var(--glow)}
+.row{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(64px,8vw,116px);align-items:center;padding:44px 0}
+.row::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--surface);box-shadow:var(--clay-sm);transition:box-shadow .5s var(--ease),background .5s}
+.row::before{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--muted);z-index:1;transition:background .5s var(--ease),transform .5s var(--ease),box-shadow .5s}
+.row.is-active::before{background:var(--primary);transform:scale(1.35);box-shadow:0 0 14px var(--glow)}
+.row[data-side="R"] .copy{grid-column:2;grid-row:1}
+.row[data-side="R"] .media{grid-column:1;grid-row:1}
+
+.copy{padding:clamp(26px,3.2vw,44px);border-radius:38px;background:var(--surface);box-shadow:var(--clay-lg)}
+.copy-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.well{width:68px;height:68px;border-radius:24px;display:grid;place-items:center;color:var(--primary);background:var(--canvas);box-shadow:var(--clay-in)}
+.well svg{width:32px;height:32px}
+.badge{padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;color:var(--primary);background:var(--primary-soft);box-shadow:var(--clay-in-sm)}
+.copy h3{font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.08}
+.copy p{margin-top:14px;color:var(--body);font-size:17px;max-width:440px}
+.copy .path{margin-top:18px;font-size:13.5px;font-weight:500;color:var(--muted)}
+.copy .btn{margin-top:26px}
+
+.media-link{display:block;padding:14px;border-radius:38px;background:var(--surface);box-shadow:var(--clay-lg);transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .7s var(--ease),box-shadow .5s var(--ease)}
+.media-link.is-tilting{transition:transform .08s linear,box-shadow .5s var(--ease)}
+.shot{position:relative;aspect-ratio:1200/630;border-radius:26px;overflow:hidden;background:var(--canvas-deep);box-shadow:var(--clay-in)}
+.shot img{width:100%;height:100%;object-fit:cover;transform:translate3d(0,var(--py,0px),0) scale(1.08);will-change:transform}
+.shot::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 55%)}
+.media-link:hover .shot::after{opacity:1}
+.fallback{position:absolute;inset:0;display:none;place-items:center;align-content:center;gap:10px;color:var(--primary);font-weight:700}
+.fallback svg{width:64px;height:64px}
+.shot.noimg img{display:none}
+.shot.noimg .fallback{display:grid}
+
+/* reveal: each side slides in from its own edge */
+.js .reveal{opacity:0;transform:translate3d(var(--dx,0),28px,0) scale(.97);transition:opacity .9s var(--ease),transform 1.1s var(--ease)}
+.js .media.reveal{transition-delay:.12s}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- CTA + FOOTER ---------- */
+.cta{padding:40px 0 90px}
+.cta-card{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;padding:clamp(28px,4vw,52px);border-radius:44px;background:var(--surface);box-shadow:var(--clay-lg)}
+.cta-card h2{font-size:clamp(26px,3.4vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.cta-card p{margin-top:10px;color:var(--body);max-width:460px}
+.cta-actions{display:flex;flex-wrap:wrap;gap:16px}
+
+.foot{background:var(--surface);border-radius:48px 48px 0 0;box-shadow:0 -10px 28px -10px var(--clay-dark);padding:56px 0 34px}
+.foot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:36px}
+.foot h4{margin:0 0 14px;font-size:15px;font-weight:700}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.foot li a{color:var(--body);font-size:14.5px;transition:color .2s}
+.foot li a:hover{color:var(--primary)}
+.foot-brand p{margin-top:14px;color:var(--muted);font-size:14.5px;max-width:300px}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.social a{padding:8px 14px;border-radius:999px;background:var(--canvas);box-shadow:var(--clay-sm);font-size:13px;font-weight:600;transition:box-shadow .3s,color .2s}
+.social a:hover{color:var(--primary)}
+.social a:active{box-shadow:var(--clay-in-sm)}
+.credit{margin-top:40px;padding-top:22px;border-top:1px solid var(--hairline);text-align:center;color:var(--muted);font-size:13.5px}
+.credit a{color:var(--primary);font-weight:600}
+
+/* off-screen sections pause their animation */
+.wm-off .mascot,.wm-off .orb,.wm-off .shadow3d{animation-play-state:paused}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:900px){
+  :root{--nav-h:68px}
+  .hero{padding-top:calc(var(--nav-h) + 40px)}
+  .hero .wrap{grid-template-columns:1fr;gap:12px}
+  .stage3d{height:340px;order:-1;margin-bottom:-10px}
+  .stage3d .tilt{scale:.78}
+  .spine,.row::before,.row::after{display:none}
+  .row{grid-template-columns:1fr;gap:22px;padding:26px 0}
+  .row[data-side="R"] .copy,.row[data-side="R"] .media{grid-column:1}
+  .row[data-side="R"] .copy{grid-row:1}
+  .row[data-side="R"] .media{grid-row:2}
+  .js .reveal{--dx:0px !important}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .foot-brand{grid-column:1/-1}
+}
+@media (max-width:560px){
+  .brand{gap:10px}
+  .brand-mark{width:42px;height:42px;border-radius:14px}
+  .brand-name{font-size:16px}
+  .nav-right{gap:8px}
+  .nav-btn{height:42px;min-width:42px;padding:0 11px}
+  .brand-by{display:none}
+  .nav-btn.hide-sm span{display:none}
+  .wrap{width:min(1180px,100% - 32px)}
+  .copy,.cta-card{border-radius:30px}
+  .media-link{padding:10px;border-radius:30px}
+  .shot{border-radius:20px}
+  .copy p{font-size:16px}
+  .btn{padding:14px 22px}
+  .chips{grid-template-columns:1fr 1fr;gap:12px}
+  .chip{padding:8px 12px 8px 8px;font-size:13px;gap:8px}
+  .chip svg{width:32px;height:32px;padding:7px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .media-link,.tilt{transition:none}
+}
+</style>
+<noscript><style>#wmLoader{display:none}.js .reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body id="top">
+
+<div id="wmLoader" role="status" aria-label="Loading">
+  <div class="wl-card">
+    <div class="wl-logo"><img src="/favicon.svg" alt="" width="46" height="46"></div>
+    <div class="wl-name">Wonder<b>mayank</b></div>
+    <div class="wl-tag">Loading 3D tools</div>
+    <div class="wl-bar"><div class="wl-fill"></div></div>
+  </div>
+</div>
+
+<svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute"><symbol id="i-scence-editor" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-2.5 2.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5"/></symbol><symbol id="i-visual-shader" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18"/></symbol><symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></symbol><symbol id="i-firework" viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></symbol><symbol id="i-planet" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M3 15c4 3 14-1 18-6"/></symbol><symbol id="i-physics-sandbox" viewBox="0 0 24 24"><rect x="4" y="12" width="8" height="8" rx="1"/><circle cx="16" cy="8" r="4"/></symbol><symbol id="i-3d-avatar" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol><symbol id="i-3d-mockup" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></symbol><symbol id="i-3d-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 9"/></symbol><symbol id="i-3d-room" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></symbol><symbol id="i-3d-text" viewBox="0 0 24 24"><path d="M5 6h14M12 6v14M8 20h8"/></symbol><symbol id="i-turntable" viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="9" ry="4"/><path d="M12 3v7"/></symbol><symbol id="i-3d-converter" viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></symbol><symbol id="i-3d-study" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="15" r="3"/><path d="M10 10l5 3"/></symbol><symbol id="i-voxel-editor" viewBox="0 0 24 24"><path d="m12 3 8 4v10l-8 4-8-4V7z"/><path d="M12 11v10M4 7l8 4 8-4"/></symbol><symbol id="i-neon" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"/></symbol><symbol id="i-3d-printing" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></symbol><symbol id="i-map-terrain" viewBox="0 0 24 24"><path d="M3 20l6-10 4 6 3-4 5 8z"/></symbol></svg>
+<div id="scrollProgress" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="https://wondermayank.in/" aria-label="Wondermayank home">
+      <span class="brand-mark"><img src="/favicon.svg" alt="" width="28" height="28" decoding="async"></span>
+      <span class="brand-text"><span class="brand-name">Wonder<i>mayank</i> 3D</span><span class="brand-by">free 3D tools</span></span>
+    </a>
+    <div class="nav-right">
+      <a class="nav-btn hide-sm" href="#tools" aria-label="All 3D tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Tools</span></a>
+      <a class="nav-btn hide-sm" href="https://project.wondermayank.in" aria-label="All projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Projects</span></a>
+      <button class="nav-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">
+        <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+        <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <div>
+        <h1>Make, test and explore in 3D.</h1>
+        <p class="lead">18 free tools for students and makers: editors, generators and experiments. Pick one, open it and start. Nothing to install and no account to make.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://3d.wondermayank.in/scence-editor"><span>Open the Scene Editor</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-soft" href="#tools"><span>See all 18 tools</span></a>
+        </div>
+        <div class="hero-pills"><span class="pill">18 tools</span><span class="pill">Always free</span><span class="pill">No sign-up</span></div>
+      </div>
+      <div class="stage3d" id="stage3d" aria-hidden="true">
+        <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+        <div class="tilt" id="tilt">
+          <div class="mascot" id="mascot">
+            <svg viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="mgBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6AA5FF"/><stop offset="1" stop-color="#3E7AE0"/></linearGradient>
+                <filter id="mgBlur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="14"/></filter>
+                <clipPath id="mgClip"><rect width="512" height="512" rx="130"/></clipPath>
+              </defs>
+              <g class="body" clip-path="url(#mgClip)">
+                <rect width="512" height="512" fill="url(#mgBody)"/>
+                <ellipse cx="190" cy="96" rx="112" ry="42" fill="#CFE0FF" opacity=".8" filter="url(#mgBlur)"/>
+              </g>
+              <g id="eyes">
+                <rect class="eye e1" x="161" y="204" width="57" height="104" rx="28.5" fill="#fff"/>
+                <rect class="eye e2" x="294" y="204" width="57" height="104" rx="28.5" fill="#fff"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <span class="shadow3d"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="jump" id="tools" aria-labelledby="jumpTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="jumpTitle">Jump to a tool</h2>
+        <p>All 18 tools in one list. Tap a name to glide to it.</p>
+      </div>
+      <nav class="chips" aria-label="3D tools"><a class="chip" href="#t-scence-editor"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-scence-editor"/></svg><span>Scene Editor</span></a><a class="chip" href="#t-visual-shader"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-visual-shader"/></svg><span>Visual Shader</span></a><a class="chip" href="#t-lab"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg><span>3D Science Lab</span></a><a class="chip" href="#t-firework"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-firework"/></svg><span>Fireworks</span></a><a class="chip" href="#t-planet"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-planet"/></svg><span>Planet Generator</span></a><a class="chip" href="#t-physics-sandbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-physics-sandbox"/></svg><span>Physics Sandbox</span></a><a class="chip" href="#t-3d-avatar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-3d-avatar"/></svg><span>3D Avatar Maker</span></a><a class="chip" href="#t-3d-mockup"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-3d-mockup"/></svg><span>3D Mockup</span></a><a class="chip" href="#t-3d-photo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-3d-photo"/></svg><span>3D Photo</span></a><a class="chip" href="#t-3d-room"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-3d-room"/></svg><span>3D Room</span></a><a class="chip" href="#t-3d-text"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-3d-text"/></svg><span>3D Text</span></a><a class="chip" href="#t-turntable"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-turntable"/></svg><span>Turntable</span></a><a class="chip" href="#t-3d-converter"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-3d-converter"/></svg><span>3D Converter</span></a><a class="chip" href="#t-3d-study"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-3d-study"/></svg><span>3D Study</span></a><a class="chip" href="#t-voxel-editor"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-voxel-editor"/></svg><span>Voxel Editor</span></a><a class="chip" href="#t-neon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-neon"/></svg><span>Neon Sign Maker</span></a><a class="chip" href="#t-3d-printing"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-3d-printing"/></svg><span>3D Printing Helper</span></a><a class="chip" href="#t-map-terrain"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-map-terrain"/></svg><span>Terrain Map Maker</span></a></nav>
+    </div>
+  </section>
+
+  <section class="showcase" aria-labelledby="showTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="showTitle">Every tool, one by one</h2>
+        <p>Each preview opens the live tool.</p>
+      </div>
+      <div class="list" id="list">
+        <div class="spine" aria-hidden="true"><div class="spine-fill"></div></div>
+        
+    <article class="row" id="t-scence-editor" data-side="L">
+      <div class="copy reveal" style="--dx:-72px">
+        <div class="copy-top">
+          <span class="well"><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-scence-editor"/></svg></span>
+          <span class="badge">Create</span>
+        </div>
+        <h3>Scene Editor</h3>
+        <p>Arrange 3D scenes with move, rotate and scale gizmos. Save as JSON or glTF and export GLB, OBJ or STL.</p>
+        <p class="path">3d.wondermayank.in/scence-editor</p>
+        <a class="btn btn-primary" href="https://3d.wondermayank.in/scence-editor" aria-label="Open Scene Editor"><span>Open Scene Editor</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="media reveal" style="--dx:72px">
+        <a class="media-link" href="https://3d.wondermayank.in/scence-editor" aria-label="Open Scene Editor" tabindex="-1">
+          <div class="shot">
+            <img src="https://3d.wondermayank.in/scence-editor/og-image.png" alt="Scene Editor preview from 3d.wondermayank.in" width="1200" height="630" loading="eager" decoding="async" fetchpriority="high" onerror="this.parentNode.classList.add('noimg')">
+            <div class="fallback" aria-hidden="true"><svg class="ic ic-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-scence-editor"/></svg><span>Scene Editor</span></div>
+          </div>
+        </a>
+      </div>
+    </article>
+    <article class="row" id="t-visual-shader" data-side="R">
+      <div class="copy reveal" style="--dx:72px">
+        <div class="copy-top">
+          <span class="well"><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-visual-shader"/></svg></span>
+          <span class="badge">Create</span>
+        </div>
+        <h3>Visual Shader</h3>
+        <p>Connect nodes to build your own materials.</p>
+        <p class="path">3d.wondermayank.in/visual-shader</p>
+        <a class="btn btn-primary" href="https://3d.wondermayank.in/visual-shader" aria-label="Open Visual Shader"><span>Open Visual Shader</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="media reveal" style="--dx:-72px">
+        <a class="media-link" href="https://3d.wondermayank.in/visual-shader" aria-label="Open Visual Shader" tabindex="-1">
+          <div class="shot">
+            <img src="https://3d.wondermayank.in/visual-shader/og-image.png" alt="Visual Shader preview from 3d.wondermayank.in" width="1200" height="630" loading="eager" decoding="async" fetchpriority="high" onerror="this.parentNode.classList.add('noimg')">
+            <div class="fallback" aria-hidden="true"><svg class="ic ic-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-visual-shader"/></svg><span>Visual Shader</span></div>
+          </div>
+        </a>
+      </div>
+    </article>
+    <article class="row" id="t-lab" data-side="L">
+      <div class="copy reveal" style="--dx:-72px">
+        <div class="copy-top">
+          <span class="well"><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg></span>
+          <span class="badge">Learn</span>
+        </div>
+        <h3>3D Science Lab</h3>
+        <p>Experiment with real physics in 3D.</p>
+        <p class="path">3d.wondermayank.in/lab</p>
+        <a class="btn btn-primary" href="https://3d.wondermayank.in/lab" aria-label="Open 3D Science Lab"><span>Open 3D Science Lab</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="media reveal" style="--dx:72px">
+        <a class="media-link" href="https://3d.wondermayank.in/lab" aria-label="Open 3D Science Lab" tabindex="-1">
+          <div class="shot">
+            <img src="https://3d.wondermayank.in/lab/og-image.png" alt="3D Science Lab preview from 3d.wondermayank.in" width="1200" height="630" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')">
+            <div class="fallback" aria-hidden="true"><svg class="ic ic-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg><span>3D Science Lab</span></div>
+          </div>
+        </a>
+      </div>
+    </article>
+    <article class="row" id="t-firework" data-side="R">
+      <div class="copy reveal" style="--dx:72px">
+        <div class="copy-top">
+          <span class="well"><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-firework"/></svg></span>
+          <span class="badge">Play</span>
+        </div>
+        <h3>Fireworks</h3>
+        <p>Launch confetti, fireworks and sparkles.</p>
+        <p class="path">3d.wondermayank.in/firework</p>
+        <a class="btn btn-primary" href="https://3d.wondermayank.in/firework" aria-label="Open Fireworks"><span>Open Fireworks</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="media reveal" style="--dx:-72px">
+        <a class="media-link" href="https://3d.wondermayank.in/firework" aria-label="Open Fireworks" tabindex="-1">
+          <div class="shot">
+            <img src="https://3d.wondermayank.in/firework/og-image.png" alt="Fireworks preview from 3d.wondermayank.in" width="1200" height="630" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')">
+            <div class="fallback" aria-hidden="true"><svg class="ic ic-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-firework"/></svg><span>Fireworks</span></div>
+          </div>
+        </a>
+      </div>
+    </article>
+    <article class="row" id="t-planet" data-side="L">
+      <div class="copy reveal" style="--dx:-72px">
+        <div class="copy-top">
+          <span class="well"><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-planet"/></svg></span>
+          <span class="badge">Create</span>
+        </div>
+        <h3>Planet Generator</h3>
+        <p>Make a planet from a seed.</p>
+        <p class="path">3d.wondermayank.in/planet</p>
+        <a class="btn btn-primary" href="https://3d.wondermayank.in/planet" aria-label="Open Planet Generator"><span>Open Planet Generator</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="media reveal" style="--dx:72px">
+        <a class="media-link" href="https://3d.wondermayank.in/planet" aria-label="Open Planet Generator" tabindex="-1">
+          <div class="shot">
+            <img src="https://3d.wondermayank.in/planet/og-image.png" alt="Planet Generator preview from 3d.wondermayank.in" width="1200" height="630" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')">
+            <div class="fallback" aria-hidden="true"><svg class="ic ic-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-planet"/></svg><span>Planet Generator</span></div>
+          </div>
+        </a>
+      </div>
+    </article>
+    <article class="row" id="t-physics-sandbox" data-side="R">
+      <div class="copy reveal" style="--dx:72px">
+        <div class="copy-top">
+          <span class="well"><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-physics-sandbox"/></svg></span>
+          <span class="badge">Play</span>
+        </div>
+        <h3>Physics Sandbox</h3>
+        <p>Drop rigid bodies, rope and cloth and watch them move.</p>
+        <p class="path">3d.wondermayank.in/physics-sandbox</p>
+        <a class="btn btn-primary" href="https://3d.wondermayank.in/physics-sandbox" aria-label="Open Physics Sandbox"><span>Open Physics Sandbox</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="media reveal" style="--dx:-72px">
+        <a class="media-link" href="https://3d.wondermayank.in/physics-sandbox" aria-label="Open Physics Sandbox" tabindex="-1">
+          <div class="shot">
+            <img src="https://3d.wondermayank.in/physics-sandbox/og-image.png" alt="Physics Sandbox preview from 3d.wondermayank.in" width="1200" height="630" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')">
+            <div class="fallback" aria-hidden="true"><svg class="ic ic-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-physics-sandbox"/></svg><span>Physics Sandbox</span></div>
+          </div>
+        </a>
+      </div>
+    </article>
+    <article class="row" id="t-3d-avatar" data-side="L">
+      <div class="copy reveal" style="--dx:-72px">
+        <div class="copy-top">
+          <span class="well"><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-3d-avatar"/></svg></span>
+          <span class="badge">Create</span>
+        </div>
+        <h3>3D Avatar Maker</h3>
+        <p>Build your 3D avatar and export it.</p>
+        <p class="path">3d.wondermayank.in/3d-avatar</p>
+        <a class="btn btn-primary" href="https://3d.wondermayank.in/3d-avatar" aria-label="Open 3D Avatar Maker"><span>Open 3D Avatar Maker</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="media reveal" style="--dx:72px">
+        <a class="media-link" href="https://3d.wondermayank.in/3d-avatar" aria-label="Open 3D Avatar Maker" tabindex="-1">
+          <div class="shot">
+            <img src="https://3d.wondermayank.in/3d-avatar/og-image.png" alt="3D Avatar Maker preview from 3d.wondermayank.in" width="1200" height="630" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')">
+            <div class="fallback" aria-hidden="true"><svg class="ic ic-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-3d-avatar"/></svg><span>3D Avatar Maker</span></div>
+          </div>
+        </a>
+      </div>
+    </article>
+    <article class="row" id="t-3d-mockup" data-side="R">
+      <div class="copy reveal" style="--dx:72px">
+        <div class="copy-top">
+          <span class="well"><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-3d-mockup"/></svg></span>
+          <span class="badge">Design</span>
+        </div>
+        <h3>3D Mockup</h3>
+        <p>Put your design on 3D products.</p>
+        <p class="path">3d.wondermayank.in/3d-mockup</p>
+        <a class="btn btn-primary" href="https://3d.wondermayank.in/3d-mockup" aria-label="Open 3D Mockup"><span>Open 3D Mockup</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="media reveal" style="--dx:-72px">
+        <a class="media-link" href="https://3d.wondermayank.in/3d-mockup" aria-label="Open 3D Mockup" tabindex="-1">
+          <div class="shot">
+            <img src="https://3d.wondermayank.in/3d-mockup/og-image.png" alt="3D Mockup preview from 3d.wondermayank.in" width="1200" height="630" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')">
+            <div class="fallback" aria-hidden="true"><svg class="ic ic-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-3d-mockup"/></svg><span>3D Mockup</span></div>
+          </div>
+        </a>
+      </div>
+    </article>
+    <article class="row" id="t-3d-photo" data-side="L">
+      <div class="copy reveal" style="--dx:-72px">
+        <div class="copy-top">
+          <span class="well"><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-3d-photo"/></svg></span>
+          <span class="badge">Create</span>
+        </div>
+        <h3>3D Photo</h3>
+        <p>Turn a photo into 3D.</p>
+        <p class="path">3d.wondermayank.in/3d-photo</p>
+        <a class="btn btn-primary" href="https://3d.wondermayank.in/3d-photo" aria-label="Open 3D Photo"><span>Open 3D Photo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="media reveal" style="--dx:72px">
+        <a class="media-link" href="https://3d.wondermayank.in/3d-photo" aria-label="Open 3D Photo" tabindex="-1">
+          <div class="shot">
+            <img src="https://3d.wondermayank.in/3d-photo/og-image.png" alt="3D Photo preview from 3d.wondermayank.in" width="1200" height="630" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')">
+            <div class="fallback" aria-hidden="true"><svg class="ic ic-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-3d-photo"/></svg><span>3D Photo</span></div>
+          </div>
+        </a>
+      </div>
+    </article>
+    <article class="row" id="t-3d-room" data-side="R">
+      <div class="copy reveal" style="--dx:72px">
+        <div class="copy-top">
+          <span class="well"><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-3d-room"/></svg></span>
+          <span class="badge">Design</span>
+        </div>
+        <h3>3D Room</h3>
+        <p>Design a room, then walk inside it.</p>
+        <p class="path">3d.wondermayank.in/3d-room</p>
+        <a class="btn btn-primary" href="https://3d.wondermayank.in/3d-room" aria-label="Open 3D Room"><span>Open 3D Room</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="media reveal" style="--dx:-72px">
+        <a class="media-link" href="https://3d.wondermayank.in/3d-room" aria-label="Open 3D Room" tabindex="-1">
+          <div class="shot">
+            <img src="https://3d.wondermayank.in/3d-room/og-image.png" alt="3D Room preview from 3d.wondermayank.in" width="1200" height="630" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')">
+            <div class="fallback" aria-hidden="true"><svg class="ic ic-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-3d-room"/></svg><span>3D Room</span></div>
+          </div>
+        </a>
+      </div>
+    </article>
+    <article class="row" id="t-3d-text" data-side="L">
+      <div class="copy reveal" style="--dx:-72px">
+        <div class="copy-top">
+          <span class="well"><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-3d-text"/></svg></span>
+          <span class="badge">Design</span>
+        </div>
+        <h3>3D Text</h3>
+        <p>Make 3D text and logos.</p>
+        <p class="path">3d.wondermayank.in/3d-text</p>
+        <a class="btn btn-primary" href="https://3d.wondermayank.in/3d-text" aria-label="Open 3D Text"><span>Open 3D Text</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="media reveal" style="--dx:72px">
+        <a class="media-link" href="https://3d.wondermayank.in/3d-text" aria-label="Open 3D Text" tabindex="-1">
+          <div class="shot">
+            <img src="https://3d.wondermayank.in/3d-text/og-image.png" alt="3D Text preview from 3d.wondermayank.in" width="1200" height="630" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')">
+            <div class="fallback" aria-hidden="true"><svg class="ic ic-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-3d-text"/></svg><span>3D Text</span></div>
+          </div>
+        </a>
+      </div>
+    </article>
+    <article class="row" id="t-turntable" data-side="R">
+      <div class="copy reveal" style="--dx:72px">
+        <div class="copy-top">
+          <span class="well"><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-turntable"/></svg></span>
+          <span class="badge">Create</span>
+        </div>
+        <h3>Turntable</h3>
+        <p>Spin a model and record it.</p>
+        <p class="path">3d.wondermayank.in/turntable</p>
+        <a class="btn btn-primary" href="https://3d.wondermayank.in/turntable" aria-label="Open Turntable"><span>Open Turntable</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="media reveal" style="--dx:-72px">
+        <a class="media-link" href="https://3d.wondermayank.in/turntable" aria-label="Open Turntable" tabindex="-1">
+          <div class="shot">
+            <img src="https://3d.wondermayank.in/turntable/og-image.png" alt="Turntable preview from 3d.wondermayank.in" width="1200" height="630" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')">
+            <div class="fallback" aria-hidden="true"><svg class="ic ic-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-turntable"/></svg><span>Turntable</span></div>
+          </div>
+        </a>
+      </div>
+    </article>
+    <article class="row" id="t-3d-converter" data-side="L">
+      <div class="copy reveal" style="--dx:-72px">
+        <div class="copy-top">
+          <span class="well"><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-3d-converter"/></svg></span>
+          <span class="badge">Utility</span>
+        </div>
+        <h3>3D Converter</h3>
+        <p>Convert between GLB, OBJ, STL and FBX.</p>
+        <p class="path">3d.wondermayank.in/3d-converter</p>
+        <a class="btn btn-primary" href="https://3d.wondermayank.in/3d-converter" aria-label="Open 3D Converter"><span>Open 3D Converter</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="media reveal" style="--dx:72px">
+        <a class="media-link" href="https://3d.wondermayank.in/3d-converter" aria-label="Open 3D Converter" tabindex="-1">
+          <div class="shot">
+            <img src="https://3d.wondermayank.in/3d-converter/og-image.png" alt="3D Converter preview from 3d.wondermayank.in" width="1200" height="630" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')">
+            <div class="fallback" aria-hidden="true"><svg class="ic ic-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-3d-converter"/></svg><span>3D Converter</span></div>
+          </div>
+        </a>
+      </div>
+    </article>
+    <article class="row" id="t-3d-study" data-side="R">
+      <div class="copy reveal" style="--dx:72px">
+        <div class="copy-top">
+          <span class="well"><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-3d-study"/></svg></span>
+          <span class="badge">Learn</span>
+        </div>
+        <h3>3D Study</h3>
+        <p>Explore molecules, shapes and organs in 3D.</p>
+        <p class="path">3d.wondermayank.in/3d-study</p>
+        <a class="btn btn-primary" href="https://3d.wondermayank.in/3d-study" aria-label="Open 3D Study"><span>Open 3D Study</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="media reveal" style="--dx:-72px">
+        <a class="media-link" href="https://3d.wondermayank.in/3d-study" aria-label="Open 3D Study" tabindex="-1">
+          <div class="shot">
+            <img src="https://3d.wondermayank.in/3d-study/og-image.png" alt="3D Study preview from 3d.wondermayank.in" width="1200" height="630" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')">
+            <div class="fallback" aria-hidden="true"><svg class="ic ic-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-3d-study"/></svg><span>3D Study</span></div>
+          </div>
+        </a>
+      </div>
+    </article>
+    <article class="row" id="t-voxel-editor" data-side="L">
+      <div class="copy reveal" style="--dx:-72px">
+        <div class="copy-top">
+          <span class="well"><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-voxel-editor"/></svg></span>
+          <span class="badge">Create</span>
+        </div>
+        <h3>Voxel Editor</h3>
+        <p>Build with 3D blocks.</p>
+        <p class="path">3d.wondermayank.in/voxel-editor</p>
+        <a class="btn btn-primary" href="https://3d.wondermayank.in/voxel-editor" aria-label="Open Voxel Editor"><span>Open Voxel Editor</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="media reveal" style="--dx:72px">
+        <a class="media-link" href="https://3d.wondermayank.in/voxel-editor" aria-label="Open Voxel Editor" tabindex="-1">
+          <div class="shot">
+            <img src="https://3d.wondermayank.in/voxel-editor/og-image.png" alt="Voxel Editor preview from 3d.wondermayank.in" width="1200" height="630" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')">
+            <div class="fallback" aria-hidden="true"><svg class="ic ic-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-voxel-editor"/></svg><span>Voxel Editor</span></div>
+          </div>
+        </a>
+      </div>
+    </article>
+    <article class="row" id="t-neon" data-side="R">
+      <div class="copy reveal" style="--dx:72px">
+        <div class="copy-top">
+          <span class="well"><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-neon"/></svg></span>
+          <span class="badge">Design</span>
+        </div>
+        <h3>Neon Sign Maker</h3>
+        <p>Make a glowing 3D name board.</p>
+        <p class="path">3d.wondermayank.in/neon</p>
+        <a class="btn btn-primary" href="https://3d.wondermayank.in/neon" aria-label="Open Neon Sign Maker"><span>Open Neon Sign Maker</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="media reveal" style="--dx:-72px">
+        <a class="media-link" href="https://3d.wondermayank.in/neon" aria-label="Open Neon Sign Maker" tabindex="-1">
+          <div class="shot">
+            <img src="https://3d.wondermayank.in/neon/og-image.png" alt="Neon Sign Maker preview from 3d.wondermayank.in" width="1200" height="630" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')">
+            <div class="fallback" aria-hidden="true"><svg class="ic ic-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-neon"/></svg><span>Neon Sign Maker</span></div>
+          </div>
+        </a>
+      </div>
+    </article>
+    <article class="row" id="t-3d-printing" data-side="L">
+      <div class="copy reveal" style="--dx:-72px">
+        <div class="copy-top">
+          <span class="well"><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-3d-printing"/></svg></span>
+          <span class="badge">Utility</span>
+        </div>
+        <h3>3D Printing Helper</h3>
+        <p>Estimate volume, weight and cost from an STL.</p>
+        <p class="path">3d.wondermayank.in/3d-printing</p>
+        <a class="btn btn-primary" href="https://3d.wondermayank.in/3d-printing" aria-label="Open 3D Printing Helper"><span>Open 3D Printing Helper</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="media reveal" style="--dx:72px">
+        <a class="media-link" href="https://3d.wondermayank.in/3d-printing" aria-label="Open 3D Printing Helper" tabindex="-1">
+          <div class="shot">
+            <img src="https://3d.wondermayank.in/3d-printing/og-image.png" alt="3D Printing Helper preview from 3d.wondermayank.in" width="1200" height="630" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')">
+            <div class="fallback" aria-hidden="true"><svg class="ic ic-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-3d-printing"/></svg><span>3D Printing Helper</span></div>
+          </div>
+        </a>
+      </div>
+    </article>
+    <article class="row" id="t-map-terrain" data-side="R">
+      <div class="copy reveal" style="--dx:72px">
+        <div class="copy-top">
+          <span class="well"><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-map-terrain"/></svg></span>
+          <span class="badge">Create</span>
+        </div>
+        <h3>Terrain Map Maker</h3>
+        <p>Paint a heightmap and see it as 3D land.</p>
+        <p class="path">3d.wondermayank.in/map-terrain</p>
+        <a class="btn btn-primary" href="https://3d.wondermayank.in/map-terrain" aria-label="Open Terrain Map Maker"><span>Open Terrain Map Maker</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="media reveal" style="--dx:-72px">
+        <a class="media-link" href="https://3d.wondermayank.in/map-terrain" aria-label="Open Terrain Map Maker" tabindex="-1">
+          <div class="shot">
+            <img src="https://3d.wondermayank.in/map-terrain/og-image.png" alt="Terrain Map Maker preview from 3d.wondermayank.in" width="1200" height="630" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg')">
+            <div class="fallback" aria-hidden="true"><svg class="ic ic-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-map-terrain"/></svg><span>Terrain Map Maker</span></div>
+          </div>
+        </a>
+      </div>
+    </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <div class="cta-card">
+        <div>
+          <h2>Looking for more than 3D?</h2>
+          <p>Wondermayank has 800+ free tools for study, documents, video and images.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://project.wondermayank.in"><span>Browse all projects</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-soft" href="https://wondermayank.in/contact"><span>Contact</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="https://wondermayank.in/" aria-label="Wondermayank home">
+          <span class="brand-mark"><img src="/favicon.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span>
+          <span class="brand-text"><span class="brand-name">Wonder<i>Mayank</i></span><span class="brand-by">Web Developer &amp; Creator</span></span>
+        </a>
+        <p>Free project tools, vibecoding experiments and exam-prep resources for Indian students.</p>
+        <div class="social">
+          <a href="https://www.instagram.com/wondermayank" rel="noopener noreferrer" target="_blank">Instagram</a>
+          <a href="https://www.youtube.com/@wondermayank" rel="noopener noreferrer" target="_blank">YouTube</a>
+          <a href="https://x.com/wondermayankx" rel="noopener noreferrer" target="_blank">X</a>
+          <a href="https://www.reddit.com/user/wondermayankx" rel="noopener noreferrer" target="_blank">Reddit</a>
+          <a href="https://t.me/wondermayank" rel="noopener noreferrer" target="_blank">Telegram</a>
+        </div>
+      </div>
+      <nav aria-label="ThunderStudy">
+        <h4>ThunderStudy</h4>
+        <ul>
+          <li><a href="https://thunderstudy.indevs.in/">ThunderStudy</a></li>
+          <li><a href="https://thundertest.indevs.in/">CBT Mock</a></li>
+          <li><a href="https://blog.thunderstudy.indevs.in/">Blog</a></li>
+          <li><a href="https://ai.thunderstudy.indevs.in/">AI</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Support">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="https://wondermayank.in/support">Support</a></li>
+          <li><a href="https://wondermayank.in/report">Report</a></li>
+          <li><a href="https://wondermayank.in/faq">FAQ</a></li>
+          <li><a href="https://wondermayank.in/contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Wondermayank">
+        <h4>wondermayank</h4>
+        <ul>
+          <li><a href="https://make.wondermayank.in/">Vibecoding</a></li>
+          <li><a href="https://project.wondermayank.in/">Useful Projects</a></li>
+          <li><a href="https://wondermayank.in/">Portfolio</a></li>
+          <li><a href="https://wondermayank.in/about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="credit">Made by <a href="https://wondermayank.in/">Wondermayank</a>. Free for every student.</p>
+  </div>
+</footer>
+
+<script>
+/* theme + loader */
+(function(){
+  var d=document.documentElement,btn=document.getElementById('themeBtn'),mt=document.getElementById('metaTheme'),ms=document.getElementById('metaScheme');
+  function sync(t){mt.setAttribute('content',t==='dark'?'#1A1730':'#70A1FC');ms.setAttribute('content',t);}
+  sync(d.getAttribute('data-theme'));
+  btn.addEventListener('click',function(){
+    var t=d.getAttribute('data-theme')==='dark'?'light':'dark';
+    d.setAttribute('data-theme',t);d.style.colorScheme=t;sync(t);
+    try{localStorage.setItem('theme',t);}catch(e){}
+  });
+  var L=document.getElementById('wmLoader'),done=false;
+  function hide(){if(done)return;done=true;L.style.setProperty('--wl-p','1');setTimeout(function(){L.classList.add('hide');},280);setTimeout(function(){L.remove();},900);}
+  document.addEventListener('DOMContentLoaded',function(){L.style.setProperty('--wl-p','.6');});
+  window.addEventListener('load',hide);
+  setTimeout(hide,3500);
+})();
+</script>
+
+<script>
+/* reveal, scroll spine, active row, image parallax, tilt, off-screen pause */
+(function(){
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine=window.matchMedia&&matchMedia('(pointer:fine)').matches;
+  var rows=[].slice.call(document.querySelectorAll('.row'));
+  var list=document.getElementById('list'),prog=document.getElementById('scrollProgress');
+  var vis=new Set();
+
+  /* reveal once */
+  var rev=[].slice.call(document.querySelectorAll('.reveal'));
+  if(rm||!('IntersectionObserver' in window)){rev.forEach(function(r){r.classList.add('in');});}
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+    });},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+    rev.forEach(function(r){io.observe(r);});
+  }
+
+  /* track which rows are on screen for parallax */
+  if('IntersectionObserver' in window){
+    var vo=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target);});},{rootMargin:'20% 0px'});
+    rows.forEach(function(r){vo.observe(r);});
+    var hero=document.getElementById('hero');
+    new IntersectionObserver(function(es){es.forEach(function(e){hero.classList.toggle('wm-off',!e.isIntersecting);});}).observe(hero);
+  } else {rows.forEach(function(r){vis.add(r);});}
+
+  var ticking=false;
+  function clamp(v,a,b){return Math.min(b,Math.max(a,v));}
+  function update(){
+    ticking=false;
+    var vh=window.innerHeight,doc=document.documentElement;
+    var max=Math.max(1,doc.scrollHeight-vh);
+    prog.style.transform='scaleX('+clamp(window.scrollY/max,0,1).toFixed(4)+')';
+    if(rm) return;
+    var lr=list.getBoundingClientRect();
+    list.style.setProperty('--sp',(clamp((vh*.5-lr.top)/lr.height,0,1)*100).toFixed(2)+'%');
+    var best=null,bd=1e9;
+    vis.forEach(function(r){
+      var b=r.getBoundingClientRect(),c=b.top+b.height/2,d=(c-vh/2);
+      var img=r.querySelector('.shot img');
+      if(img) img.style.setProperty('--py',clamp(-d/vh*34,-16,16).toFixed(1)+'px');
+      var ad=Math.abs(d);if(ad<bd){bd=ad;best=r;}
+    });
+    rows.forEach(function(r){r.classList.toggle('is-active',r===best);});
+  }
+  function req(){if(!ticking){ticking=true;requestAnimationFrame(update);}}
+  window.addEventListener('scroll',req,{passive:true});
+  window.addEventListener('resize',req);
+  update();
+
+  if(rm||!fine) return;
+
+  /* image card tilt */
+  [].slice.call(document.querySelectorAll('.media-link')).forEach(function(card){
+    card.addEventListener('pointermove',function(e){
+      var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      card.classList.add('is-tilting');
+      card.style.setProperty('--ry',((x-.5)*10).toFixed(1)+'deg');
+      card.style.setProperty('--rx',((.5-y)*10).toFixed(1)+'deg');
+      card.style.setProperty('--mx',(x*100).toFixed(0)+'%');
+      card.style.setProperty('--my',(y*100).toFixed(0)+'%');
+    });
+    card.addEventListener('pointerleave',function(){
+      card.classList.remove('is-tilting');card.style.removeProperty('--rx');card.style.removeProperty('--ry');
+    });
+  });
+
+})();
+</script>
+
+<script>
+/* mascot: eyes follow the pointer, look at every click or tap, blink and bounce on click */
+(function(){
+  var m=document.getElementById('mascot'),tilt=document.getElementById('tilt'),eyes=document.getElementById('eyes');
+  if(!m||!eyes) return;
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var holdT=0,MAX=22;
+  function look(x,y,tiltOn){
+    var r=m.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    var dx=x-cx,dy=y-cy,d=Math.sqrt(dx*dx+dy*dy)||1,k=Math.min(1,d/260);
+    eyes.style.setProperty('--ex',(dx/d*k*MAX).toFixed(1)+'px');
+    eyes.style.setProperty('--ey',(dy/d*k*MAX*.8).toFixed(1)+'px');
+    if(tiltOn&&!rm){
+      tilt.style.setProperty('--ry',(Math.max(-1,Math.min(1,dx/window.innerWidth*2))*12).toFixed(1)+'deg');
+      tilt.style.setProperty('--rx',(Math.max(-1,Math.min(1,-dy/window.innerHeight*2))*9).toFixed(1)+'deg');
+    }
+  }
+  function rest(){
+    eyes.style.setProperty('--ex','0px');eyes.style.setProperty('--ey','0px');
+    tilt.style.removeProperty('--rx');tilt.style.removeProperty('--ry');
+  }
+  window.addEventListener('pointermove',function(e){
+    if(holdT) return;                       /* keep looking at the last click for a moment */
+    look(e.clientX,e.clientY,e.pointerType!=='touch');
+  },{passive:true});
+  document.addEventListener('pointerleave',rest);
+  window.addEventListener('pointerdown',function(e){
+    look(e.clientX,e.clientY,true);
+    clearTimeout(holdT);holdT=setTimeout(function(){holdT=0;},700);
+    if(rm) return;
+    m.classList.remove('pop');void m.offsetWidth;m.classList.add('pop');
+  },{passive:true});
+  m.addEventListener('animationend',function(e){if(e.animationName==='pop'||e.animationName==='blinkNow')m.classList.remove('pop');});
+})();
+</script>
+
+<script id="butter-scroll-js">
+/* Butter scroll: inertial wheel smoothing, eased anchor jumps, keyboard glide. No dependencies. */
+(function(){
+  var mqReduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
+  if (mqReduce && mqReduce.matches) return;
+  if (window.matchMedia && matchMedia('(pointer: coarse)').matches) return; // touch keeps native momentum
+  var de = document.documentElement, body = document.body;
+  de.classList.add('butter-on');            // CSS turns native smooth off so it doesn't fight the loop
+  var OFFSET = 92, EASE = 0.065, SPEED = 0.5, SPEED_UP = 1;            // EASE: lower = more glide
+  var cur = window.scrollY, target = cur, raf = 0, last = 0, tween = null, selfScroll = false;
+
+  function maxY(){ return Math.max(0, de.scrollHeight - window.innerHeight); }
+  function clamp(v){ return Math.min(maxY(), Math.max(0, v)); }
+  function locked(){
+    var cl = body.classList;
+    return cl.contains('modal-lock') || cl.contains('wm-easter-lock') || getComputedStyle(body).overflow === 'hidden' || getComputedStyle(de).overflow === 'hidden';
+  }
+  function canScrollInside(el, dy){
+    while (el && el !== body && el !== de && el.nodeType === 1){
+      if (el.hasAttribute('data-butter-prevent')) return true;
+      var cs = getComputedStyle(el), oy = cs.overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1){
+        if (dy < 0 && el.scrollTop > 0) return true;
+        if (dy > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 1) return true;
+      }
+      el = el.parentNode;
+    }
+    return false;
+  }
+  function frame(t){
+    var dt = Math.min(64, t - (last || t)); last = t;
+    if (tween){
+      if (tween.el) tween.to = clamp(tween.el.getBoundingClientRect().top + window.scrollY - OFFSET); // layout may shift mid-flight
+      var p = Math.min(1, (t - tween.t0) / tween.dur);
+      var e = p < .5 ? 4*p*p*p : 1 - Math.pow(-2*p + 2, 3)/2; // easeInOutCubic
+      cur = tween.from + (tween.to - tween.from) * e;
+      target = cur;
+      if (p >= 1) tween = null;
+    } else {
+      var k = 1 - Math.pow(1 - EASE, dt / 16.667);
+      cur += (target - cur) * k;
+      if (Math.abs(target - cur) < 0.15) cur = target;
+    }
+    selfScroll = true;
+    window.scrollTo(0, cur);
+    selfScroll = false;
+    if (tween || cur !== target) raf = requestAnimationFrame(frame);
+    else { raf = 0; last = 0; }
+  }
+  function kick(){ if (!raf){ last = 0; raf = requestAnimationFrame(frame); } }
+  function glideTo(y, dur, el){
+    y = clamp(y);
+    if (Math.abs(y - cur) < 1) return;
+    tween = { from: cur, to: y, el: el || null, t0: performance.now(), dur: dur || Math.min(1500, 600 + Math.abs(y - cur) * 0.25) };
+    kick();
+  }
+
+  window.addEventListener('wheel', function(e){
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (locked() || canScrollInside(e.target, e.deltaY)) return;
+    var dy = Math.max(-240, Math.min(240, e.deltaY * (e.deltaMode === 1 ? 34 : e.deltaMode === 2 ? window.innerHeight : 1))) * (e.deltaY < 0 ? SPEED_UP : SPEED);
+    e.preventDefault();
+    tween = null;
+    if (!raf) cur = target = window.scrollY;
+    target = clamp(target + dy);
+    kick();
+  }, { passive: false });
+
+  // Stay in sync when something else moves the page (scrollbar drag, find-in-page, other scripts)
+  window.addEventListener('scroll', function(){
+    if (selfScroll) return;
+    if (!raf || Math.abs(window.scrollY - cur) > 3){ cur = target = window.scrollY; tween = null; }
+  }, { passive: true });
+  window.addEventListener('resize', function(){ target = clamp(target); cur = window.scrollY; });
+
+  // Anchor links: eased glide with the sticky-header offset
+  document.addEventListener('click', function(e){
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    var el = !id ? null : document.getElementById(decodeURIComponent(id));
+    if (!id || id === 'top'){ e.preventDefault(); cur = window.scrollY; glideTo(0); history.pushState(null, '', id ? '#'+id : location.pathname + location.search); return; }
+    if (!el) return;
+    e.preventDefault();
+    cur = window.scrollY;
+    glideTo(el.getBoundingClientRect().top + cur - OFFSET, 0, el);
+    try { history.pushState(null, '', '#' + id); } catch(_){}
+  });
+
+  // Keyboard glide
+  window.addEventListener('keydown', function(e){
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || locked()) return;
+    var t = e.target, tag = t && t.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+    var h = window.innerHeight, d = null, abs = null;
+    switch (e.key){
+      case 'ArrowDown': d = 50; break;
+      case 'ArrowUp': d = -50; break;
+      case 'PageDown': d = h * .88; break;
+      case 'PageUp': d = -h * .88; break;
+      case ' ': if (tag === 'BUTTON' || tag === 'A') return; d = (e.shiftKey ? -1 : 1) * h * .88; break;
+      case 'Home': abs = 0; break;
+      case 'End': abs = maxY(); break;
+      default: return;
+    }
+    e.preventDefault();
+    if (!raf) cur = target = window.scrollY;
+    if (abs !== null) glideTo(abs, 900);
+    else { tween = null; target = clamp(target + d); kick(); }
+  });
+})();
+</script>
+</body>
+</html>

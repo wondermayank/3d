@@ -1,7 +1,7 @@
 /* Pixel Avatar Maker engine - by wondermayank (wondermayank.in) */
 (function (root) {
 'use strict';
-var N = 32;
+var N = 32, CH = 32;
 
 /* ---------- colour helpers ---------- */
 function h2r(h) { h = h.replace('#', ''); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
@@ -24,6 +24,8 @@ var outc = []; for (i = 0; i < 10; i++) { outc.push(hsl(i * 36, 60, 46), hsl(i *
 var hatc = []; for (i = 0; i < 12; i++) hatc.push(hsl(i * 30, 70, 52)); for (i = 0; i < 12; i++) hatc.push(hsl(i * 30, 40, 26));
 var bgc = []; for (i = 0; i < 40; i++) bgc.push(hsl(i * 9, i % 2 ? 60 : 42, i % 4 < 2 ? 80 : 66));
 var glc = ['#15151a', '#c9a227', '#c0c0c8', '#f1f1f1']; for (i = 0; i < 12; i++) glc.push(hsl(i * 30 + 5, 62, 46));
+var pantsc = ['#3b5b92', '#2c4470', '#5f80b8', '#1f2a44', '#8aa6cf', '#4a4a52']; for (i = 0; i < 18; i++) pantsc.push(hsl(i * 20, 45 + (i % 3) * 10, i % 2 ? 42 : 30));
+var shoec = ['#f4f4f4', '#1c1c22', '#d8343e', '#3a6ae0', '#8a5a2b', '#e0b43c', '#3aaa5a', '#ff8a2a', '#9a9aa8', '#7a3ab0']; for (i = 0; i < 6; i++) shoec.push(hsl(i * 60 + 20, 70, 58));
 
 /* ---------- parts data ---------- */
 var FACES = [
@@ -125,32 +127,74 @@ var PETS = [
  {n:'Star', m:{a:'#ffd84a',b:'#f0a020'}, r:['...a...','..aaa..','aaaaaaa','.aaaaa.','.aa.aa.']}
 ];
 
-var DATA = {faces:FACES, skin:skin, hair:HAIR, hairC:hair, eyes:EYES, eyeC:eyec, brows:BROWS, nose:NOSE, mouth:MOUTH, beard:BEARD,
- glass:GLASS, glassC:glc, outfit:{len:36}, outfitC:outc, hat:HATS, hatC:hatc, extra:EXTRAS, mark:MARKS, bgC:bgc, bgP:BGP, frame:FRAMES, pet:PETS};
 
-var KEYS = ['face','skin','hair','hairC','eyes','eyeC','brows','nose','mouth','beard','beardC','glass','glassC','outfit','outfitC','hat','hatC','extra','mark','bgC','bgP','frame','pet'];
+var BODY = ['Bust', 'Full Body'], POSES = ['Relaxed', 'Wave', 'Hips', 'Crossed', 'Cheer', 'Pockets'];
+var PANTS = [['Jeans','p',51,6,0],['Shorts','p',45,6,0],['Skirt','s',46],['Long Skirt','s',51],['Joggers','p',51,6,0,'cuff'],['Cargo','p',51,6,0,'cargo'],['Leggings','p',51,5,0,'shine'],['Wide Leg','p',51,6,1],['Baggy','p',51,7,0],['Pleated','p',51,6,0,'crease'],['Capris','p',48,6,0],['Kilt','s',47,0,0,'plaid']];
+var SHOES = ['Sneakers','Boots','Sandals','Dress Shoes','Heels','Barefoot','Hi-Tops','Clogs','Slippers','Rain Boots'];
+var WINK = ['None', 'Left', 'Right'], EARS = ['None', 'Stud', 'Hoop', 'Drop', 'Gem', 'Cuff', 'Star'], SCARS = ['None', 'Left Eye', 'Right Eye', 'Left Cheek', 'Right Cheek', 'Forehead', 'Chin'];
+
+/* hand-drawn hair sprites: 16 columns, x starts at 8, y starts at s.y. h=base d=shade l=light */
+function rep(r, n) { var a = []; for (var i = 0; i < n; i++) a.push(r); return a; }
+var CROWN = ['....llhhhhhh....', '...llhhhhhhhhd..', '..lhhhhhhhhhhhd.', '.lhhhhhhhhhhhhd.', '.hhhhhhhhhhhhhd.', '.hhhhhhhhhhhhhd.'];
+var SOLID = '.hhhhhhhhhhhhhd.', FULL = 'hhhhhhhhhhhhhhhd', SIDE = 'hhh..........hhd';
+function waves(n) { var a = []; for (var i = 0; i < n; i++) a.push(i % 2 ? 'hhhh........hhhd' : 'hhh..........hhd'); return a; }
+var HAIR_ART = {
+ 'Short': {y:3, f: CROWN.concat([SOLID, '.hh..........hd.', '.h............d.'])},
+ 'Side Part': {y:3, f: ['....lllhhhhh....', '...llhhhhhhhhd..', '..lhhhhhhhhhhhd.', '.lhhhhdhhhhhhhd.', '.hhhhhdhhhhhhhd.', '.hhhhhdhhhhhhhd.', SOLID, '.hhhhhhhh....hd.', '.hhh..........d.', '.h............d.']},
+ 'Quiff': {y:1, f: ['......llll......', '....llhhhhhh....', '...llhhhhhhhhd..', '..lhhhhhhhhhhhd.', '..hhhhhhhhhhhhd.', '.lhhhhhhhhhhhhd.', SOLID, SOLID, SOLID, '.hh....hhh...hd.', '.h............d.']},
+ 'Pompadour': {y:0, f: ['....llllllll....', '..llhhhhhhhhhd..', '.llhhhhhhhhhhhd.', '.lhhhhhhhhhhhhd.'].concat(rep(SOLID, 6), ['.hh..........hd.', '.h............d.'])},
+ 'Mid Part': {y:3, f: ['....llhhhhhh....', '...llhhhhhhhhd..', '..lhhhhddhhhhhd.', '.lhhhhhddhhhhhd.', '.hhhhhhddhhhhhd.', '.hhhhhh..hhhhhd.', '.hhhhh....hhhhd.', '.hhh........hhd.', '.h............d.']},
+ 'Curtains': {y:3, f: CROWN.slice(0, 5).concat(['.hhhhh....hhhhd.', '.hhhh......hhhd.', '.hhh........hhd.', '.hh.........hhd.', '.h...........hd.'])},
+ 'Messy': {y:1, f: ['....h..l.h......', '..h.lhhhhh.hh...', '..hhlhhhhhhhhd..', '.hlhhhhhhhhhhhd.'].concat(rep(SOLID, 4), ['.hhhh.hhh.hhhhd.', '.hh.h..h..h.hhd.', '.h..........h.d.'])},
+ 'Spiky': {y:0, f: ['...l...l...l....', '..lh..lhh.lhh...', '.llhh.lhhhllhhd.', '.lhhhhhhhhhhhhd.'].concat(rep(SOLID, 5), ['.hhhh.hh.hhhhhd.', '.hh....h....hhd.', '.h............d.'])},
+ 'Curly': {y:2, f: ['...hh.hhh.hhh...', '..hhhhhhhhhhhh..', '.hhlhhhhhhhhhhd.', SOLID, 'hlhhhhhhhhhhhhhd', FULL, FULL, 'hhhh.hhhhhh.hhhd', 'hhh.hhh..hh..hhd', 'hh............hd', 'h.............d.']},
+ 'Bob': {y:3, f: CROWN.concat([SOLID, SOLID], rep(SIDE, 9), ['hhd..........dhh', '.dd..........dd.']), b: {y:8, r: rep(SOLID, 13).concat(['..dddddddddddd..'])}},
+ 'Long Straight': {y:3, f: ['....llhhhhhh....', '...llhhhhhhhhd..', '..lhhhhddhhhhhd.', '.lhhhhhddhhhhhd.', '.hhhhhhddhhhhhd.', '.hhhhhh..hhhhhd.', '.hhhhh....hhhhd.', 'hhhhh......hhhhd', 'hhhh........hhhd'].concat(rep(SIDE, 13), ['hh............dd', 'hh............dd', '.h............d.']), b: {y:8, r: rep(FULL, 16)}},
+ 'Long Wavy': {y:2, f: ['....llhhhhhh....', '..llhhhhhhhhhhd.', '.llhhhhhhhhhhhd.', '.lhhhhhhhhhhhhd.'].concat(rep(SOLID, 4), ['hhhhh......hhhhd', 'hhhh........hhhd'], waves(14), ['hh............dd', '.h............d.']), b: {y:8, r: rep(FULL, 16)}},
+ 'Pixie': {y:2, f: ['....llhhhhhl....', '...llhhhhhhhhd..', '..lhhhhhhhhhhhd.', '.lhhhhhhhhhhhhd.'].concat(rep(SOLID, 3), ['.hhhhhhhhhhh..d.', '.hhhhhhh....hhd.', '.hh..........hd.', '.h............d.'])},
+ 'Slick': {y:3, f: ['....lllllhhh....', '...lhhhhhhhhhd..', '..lhhhhhhhhhhhd.', '.lhdhhhdhhhdhhd.', '.hhhdhhhdhhhhhd.', SOLID, '.hh..........hd.']},
+ 'Wolf Cut': {y:1, f: ['....lhhh.hhl....', '..lhhhhhhhhhhh..', '.llhhhhhhhhhhhd.', 'hllhhhhhhhhhhhdd'].concat(rep(FULL, 4), ['hhhhh.hhh.hhhhhd', 'hhhh.h..h..h.hhd', 'hhh..h......h.hd', SIDE, 'hh............dd', SIDE, 'hh............dd', SIDE, 'hh............dd', SIDE, 'hh............dd', '.hh..........hh.']), b: {y:8, r: rep(FULL, 12).concat(['.hhhhhhhhhhhhhd.', '..h.hh.hh.hh.h..'])}}
+};
+function drawArt(D, spr, c, hw) {
+  var rows = spr.r || spr, y0 = spr.y; var cd = shade(c, -0.22), ch = shade(c, 0.3), map = {h:c, d:cd, l:ch};
+  rows.forEach(function (row, j) {
+    var y = y0 + j, ex = y >= 6 ? Math.max(0, hw(y) - 6) : 0, first = -1, last = -1, i;
+    for (i = 0; i < row.length; i++) if (row[i] !== '.') { if (first < 0) first = i; last = i; D.P(8 + i, y, map[row[i]]); }
+    if (ex && first >= 0) for (i = 1; i <= ex; i++) { D.P(8 + first - i, y, map[row[first]]); D.P(8 + last + i, y, map[row[last]]); }
+  });
+}
+
+var DATA = {faces:FACES, skin:skin, hair:HAIR, hairC:hair, eyes:EYES, eyeC:eyec, brows:BROWS, nose:NOSE, mouth:MOUTH, beard:BEARD,
+ glass:GLASS, glassC:glc, outfit:{len:36}, outfitC:outc, hat:HATS, hatC:hatc, extra:EXTRAS, mark:MARKS, bgC:bgc, bgP:BGP, frame:FRAMES, pet:PETS, pantsC:pantsc, shoesC:shoec};
+
+var KEYS = ['face','skin','hair','hairC','eyes','eyeC','brows','nose','mouth','beard','beardC','glass','glassC','outfit','outfitC','hat','hatC','extra','mark','bgC','bgP','frame','pet',
+ 'body','pose','pants','pantsC','shoes','shoesC','wink','earL','earR','scar'];
 var LEN = {face:FACES.length, skin:skin.length, hair:HAIR.length, hairC:hair.length, eyes:EYES.length, eyeC:eyec.length, brows:BROWS.length, nose:NOSE.length, mouth:MOUTH.length,
  beard:BEARD.length, beardC:hair.length, glass:GLASS.length, glassC:glc.length, outfit:36, outfitC:outc.length, hat:HATS.length, hatC:hatc.length, extra:EXTRAS.length, mark:MARKS.length,
- bgC:bgc.length, bgP:BGP.length, frame:FRAMES.length, pet:PETS.length};
+ bgC:bgc.length, bgP:BGP.length, frame:FRAMES.length, pet:PETS.length, body:2, pose:POSES.length, pants:PANTS.length, pantsC:pantsc.length, shoes:SHOES.length, shoesC:shoec.length,
+ wink:3, earL:EARS.length, earR:EARS.length, scar:SCARS.length};
 var TOTAL = 0; KEYS.forEach(function (k) { TOTAL += LEN[k]; });
-var DEFAULT = {face:1, skin:3, hair:4, hairC:3, eyes:5, eyeC:5, brows:1, nose:3, mouth:0, beard:0, beardC:3, glass:0, glassC:0, outfit:0, outfitC:20, hat:0, hatC:2, extra:0, mark:0, bgC:20, bgP:0, frame:0, pet:0};
+var DEFAULT = {face:1, skin:3, hair:4, hairC:3, eyes:5, eyeC:5, brows:1, nose:3, mouth:0, beard:0, beardC:3, glass:0, glassC:0, outfit:0, outfitC:20, hat:0, hatC:2, extra:0, mark:0, bgC:20, bgP:0, frame:0, pet:0,
+ body:0, pose:0, pants:0, pantsC:0, shoes:0, shoesC:1, wink:0, earL:0, earR:0, scar:0};
 
 /* ---------- grid drawer ---------- */
 function Drawer(g) {
   this.g = g;
 }
-Drawer.prototype.P = function (x, y, c) { x = Math.floor(x); y = Math.floor(y); if (x >= 0 && x < N && y >= 0 && y < N && c) this.g[y][x] = c; };
+Drawer.prototype.P = function (x, y, c) { x = Math.floor(x); y = Math.floor(y) + (this.oy || 0); if (x >= 0 && x < N && y >= 0 && y < this.g.length && c) this.g[y][x] = c; };
 Drawer.prototype.R = function (x, y, w, h, c) { for (var j = y; j < y + h; j++) for (var i = x; i < x + w; i++) this.P(i, j, c); };
 Drawer.prototype.M = function (x, y, c) { this.P(x, y, c); this.P(31 - x, y, c); };
 Drawer.prototype.MR = function (x, y, w, h, c) { this.R(x, y, w, h, c); this.R(32 - x - w, y, w, h, c); };
 Drawer.prototype.S = function (rows, x, y, map) { for (var j = 0; j < rows.length; j++) for (var i = 0; i < rows[j].length; i++) { var ch = rows[j][i]; if (ch !== '.' && map[ch]) this.P(x + i, y + j, map[ch]); } };
-Drawer.prototype.G = function (x, y) { return (x >= 0 && x < N && y >= 0 && y < N) ? this.g[y][x] : null; };
-function mk() { var g = []; for (var j = 0; j < N; j++) { g.push(new Array(N).fill(null)); } return g; }
+Drawer.prototype.G = function (x, y) { return (x >= 0 && x < N && y >= 0 && y < this.g.length) ? this.g[y][x] : null; };
+Drawer.prototype.C = function (x, y, w, h) { for (var j = y; j < y + h; j++) for (var i = x; i < x + w; i++) if (this.g[j] && i >= 0 && i < N) this.g[j][i] = null; };
+function mk(h) { var g = [], H = h || CH; for (var j = 0; j < H; j++) { g.push(new Array(N).fill(null)); } return g; }
 
 /* ---------- layers ---------- */
 function hwFn(face) { var a = FACES[face][1]; return function (y) { return (y >= 6 && y <= 21) ? a[y - 6] : 0; }; }
 
-function hairBack(D, o, c, hw) {
+function hairBack(D, o, c, hw, name) {
+  var art = HAIR_ART[name]; if (art) { if (art.b) drawArt(D, art.b, c, hw); return; }
   var cd = shade(c, -0.22), tie = '#ff5c8a', i, y;
   var sp = o.sp, back = o.back || 0, wid = o.wid || 0;
   if (o.bald) return;
@@ -178,7 +222,8 @@ function hairBack(D, o, c, hw) {
   if (sp === 'knot') { D.R(14, 0, 4, 6, c); D.R(14, 0, 1, 6, cd); D.R(13, 4, 6, 1, tie); }
 }
 
-function hairFront(D, o, c, hw, st) {
+function hairFront(D, o, c, hw, st, name) {
+  var art = HAIR_ART[name]; if (art) { drawArt(D, {y: art.y, r: art.f}, c, hw); return; }
   if (o.bald) return;
   var cd = shade(c, -0.2), ch = shade(c, 0.3), sp = o.sp, vol = o.vol || 0, wid = o.wid || 0, y, x, i;
   var T = 5 - vol; if (T < 3 && vol < 0) T = 6; var hl = o.hl || 8;
@@ -222,10 +267,11 @@ function hairFront(D, o, c, hw, st) {
 function torso(D, st, sk, oc) {
   var oi = st.outfit, collar = oi % 12, pat = Math.floor(oi / 12), c = oc, cd = shade(c, -0.2), ch = shade(c, 0.22), y, x;
   var skd = shade(sk, -0.18);
-  D.R(14, 22, 4, 2, sk); D.R(14, 23, 4, 1, skd); /* neck */
-  var rows = {24:[9,22], 25:[8,23]}; for (y = 24; y < 32; y++) { var r = rows[y] || [7, 24]; D.R(r[0], y, r[1] - r[0] + 1, 1, c); D.P(r[1], y, cd); D.P(r[1] - 1, y, cd); }
-  if (pat === 1) for (y = 26; y < 32; y += 2) for (x = 7; x <= 24; x++) if (D.G(x, y)) D.P(x, y, ch);
-  if (pat === 2) for (y = 26; y < 32; y += 2) for (x = 8 + (y % 4 ? 0 : 1); x <= 23; x += 2) D.P(x, y, ch);
+  D.R(14, 22, 4, 2, shade(sk, -0.22)); D.R(14, 23, 4, 1, shade(sk, -0.14)); /* neck in chin shadow */
+  var rows = {24:[9,22], 25:[8,23]}; var bottom = CH > 32 ? 40 : 32; for (y = 24; y < bottom; y++) { var r = rows[y] || (y >= 36 ? [9, 22] : [7, 24]); D.R(r[0], y, r[1] - r[0] + 1, 1, c); D.P(r[1], y, cd); D.P(r[1] - 1, y, cd); }
+  if (pat === 1) for (y = 26; y < bottom; y += 2) for (x = 7; x <= 24; x++) if (D.G(x, y)) D.P(x, y, ch);
+  if (pat === 2) for (y = 26; y < bottom; y += 2) for (x = 8 + (y % 4 ? 0 : 1); x <= 23; x += 2) D.P(x, y, ch);
+  if (CH > 32) { for (y = 27; y < 36; y++) { D.P(9, y, cd); D.P(22, y, cd); } D.R(7, 36, 2, 2, sk); D.R(23, 36, 2, 2, shade(sk, -0.16)); }
   var W = '#f4f4f4';
   switch (collar) {
     case 0: D.R(14, 24, 4, 1, sk); D.R(13, 24, 1, 1, cd); D.R(18, 24, 1, 1, cd); D.R(14, 25, 4, 1, cd); break;
@@ -241,6 +287,9 @@ function torso(D, st, sk, oc) {
     case 10: D.R(13, 24, 6, 1, cd); D.R(14, 24, 4, 1, sk); D.R(14, 25, 4, 1, cd); D.R(7, 26, 1, 6, ch); D.R(24, 26, 1, 6, ch); D.R(13, 27, 6, 4, ch); D.R(15, 28, 2, 2, c); break;
     case 11: D.R(13, 24, 6, 1, sk); D.R(14, 25, 4, 1, sk); D.R(15, 26, 2, 1, sk); D.R(12, 24, 1, 2, '#e0b43c'); D.R(19, 24, 1, 2, '#e0b43c'); D.R(13, 26, 1, 3, '#e0b43c'); D.R(18, 26, 1, 3, '#e0b43c'); D.P(16, 27, '#e0434f'); D.R(7, 30, 18, 2, cd); break;
   }
+  var hiIf = function (x, y, col) { if (D.G(x, y) === c) D.P(x, y, col); };
+  hiIf(9, 24, ch); hiIf(10, 24, ch); hiIf(8, 25, ch); hiIf(9, 25, ch); hiIf(7, 26, ch); hiIf(7, 27, ch);
+  hiIf(12, 29, cd); hiIf(13, 30, cd); hiIf(19, 29, cd); hiIf(18, 30, cd);
 }
 
 function drawHead(D, st, sk, hw, ears) {
@@ -251,11 +300,12 @@ function drawHead(D, st, sk, hw, ears) {
     if (y >= 20) for (x = L + 1; x < R - 1; x++) if (y === 21) D.P(x, y, skd);
   }
   if (ears) { for (y = 13; y <= 15; y++) { D.P(16 - hw(y) - 1, y, sk); D.P(16 + hw(y), y, sks); } D.P(16 - hw(14) - 1, 14, skd); }
-  D.P(12, 15, shade(sk, 0.08)); D.P(19, 15, shade(sk, 0.04));
+  D.P(12, 15, shade(sk, 0.08)); D.P(19, 15, shade(sk, 0.04)); D.P(11, 16, shade(sk, 0.07)); D.P(12, 16, shade(sk, 0.1)); D.P(13, 17, shade(sk, 0.05)); D.P(15, 21, shade(sk, 0.06));
 }
 
-function drawEyes(D, st, ec) {
+function drawEyes(D, st, ec, blink) {
   var e = EYES[st.eyes], w = e.w, y0 = 13;
+  if (blink) { for (var bi = 0; bi < w; bi++) { D.P(14 - w + bi, 14, '#1c1620'); D.P(18 + bi, 14, '#1c1620'); } return; }
   var map = {k:'#1c1620', w:'#ffffff', i:ec, p:shade(ec, -0.55), h:'#ffffff'};
   e.r.forEach(function (row, j) {
     for (var i = 0; i < row.length; i++) {
@@ -417,8 +467,8 @@ function drawHat(D, st, hc, hw) {
 }
 function bgPattern(D, st, base) {
   var p = st.bgP, dk = shade(base, -0.09), lt = shade(base, 0.28), x, y;
-  D.R(0, 0, N, N, base);
-  for (y = 0; y < N; y++) for (x = 0; x < N; x++) {
+  D.R(0, 0, N, CH, base);
+  for (y = 0; y < CH; y++) for (x = 0; x < N; x++) {
     var v = 0;
     switch (p) {
       case 1: v = (x % 4 === 1 && y % 4 === 1) ? 2 : 0; break;
@@ -428,9 +478,9 @@ function bgPattern(D, st, base) {
       case 5: v = ((x + y) % 6 < 2) ? 1 : 0; break;
       case 6: v = ((x >> 2) + (y >> 2)) % 2 ? 1 : 0; break;
       case 7: v = ((x * 7 + y * 13) % 29 === 0) ? 2 : 0; break;
-      case 8: v = Math.min(x, y, 31 - x, 31 - y) < 2 ? 2 : (Math.min(x, y, 31 - x, 31 - y) < 4 ? 1 : 0); break;
+      case 8: v = Math.min(x, y, 31 - x, CH - 1 - y) < 2 ? 2 : (Math.min(x, y, 31 - x, CH - 1 - y) < 4 ? 1 : 0); break;
       case 9: v = (Math.floor(y / 6) % 2) ? 1 : 0; break;
-      case 10: v = (Math.floor(Math.atan2(y - 16, x - 16) / (Math.PI / 8) + 16) % 2) ? 1 : 0; break;
+      case 10: v = (Math.floor(Math.atan2(y - CH / 2, x - 16) / (Math.PI / 8) + 16) % 2) ? 1 : 0; break;
       case 11: v = (y % 4 === 0 || (x + ((y >> 2) % 2) * 4) % 8 === 0) ? 1 : 0; break;
       case 12: v = ((y + Math.round(Math.sin(x / 2.4) * 2)) % 6 === 0) ? 1 : 0; break;
       case 13: v = ((x % 8 === 3 && (y % 8 >= 2 && y % 8 <= 4)) || (y % 8 === 3 && (x % 8 >= 2 && x % 8 <= 4))) ? 2 : 0; break;
@@ -441,21 +491,98 @@ function bgPattern(D, st, base) {
   }
 }
 function drawFrame(D, st, bg) {
-  var f = st.frame; if (!f) return; var c = shade(bg, -0.5), x, y, i;
-  switch (f) {
-    case 1: for (i = 0; i < N; i++) { D.P(i, 0, c); D.P(i, 31, c); D.P(0, i, c); D.P(31, i, c); } break;
-    case 2: for (i = 0; i < N; i++) { D.P(i, 0, c); D.P(i, 31, c); D.P(0, i, c); D.P(31, i, c); if (i > 1 && i < 30) { D.P(i, 2, c); D.P(i, 29, c); D.P(2, i, c); D.P(29, i, c); } } break;
-    case 3: for (i = 0; i < N; i += 2) { D.P(i, 0, c); D.P(i, 31, c); D.P(0, i, c); D.P(31, i, c); } break;
-    case 4: for (i = 0; i < 6; i++) { D.P(i, 0, c); D.P(0, i, c); D.P(31 - i, 0, c); D.P(31, i, c); D.P(i, 31, c); D.P(0, 31 - i, c); D.P(31 - i, 31, c); D.P(31, 31 - i, c); } break;
-    case 5: for (i = 3; i < 29; i++) { D.P(i, 0, c); D.P(i, 31, c); D.P(0, i, c); D.P(31, i, c); } D.P(1, 1, c); D.P(2, 1, c); D.P(1, 2, c); D.P(30, 1, c); D.P(29, 1, c); D.P(30, 2, c); D.P(1, 30, c); D.P(2, 30, c); D.P(1, 29, c); D.P(30, 30, c); D.P(29, 30, c); D.P(30, 29, c); break;
-    case 6: for (i = 0; i < N; i++) { D.R(i, 0, 1, 2, c); D.R(i, 30, 1, 2, c); D.R(0, i, 2, 1, c); D.R(30, i, 2, 1, c); } break;
-    case 7: for (i = 0; i < N; i += 4) { D.R(i, 0, 1, 2, c); D.R(i, 30, 1, 2, c); D.R(0, i, 2, 1, c); D.R(30, i, 2, 1, c); } break;
-    case 8: D.R(0, 0, N, 3, '#1a1a22'); D.R(0, 29, N, 3, '#1a1a22'); for (i = 1; i < N; i += 4) { D.P(i, 1, '#f4f4f4'); D.P(i, 30, '#f4f4f4'); } break;
-    case 9: for (i = 0; i < N; i++) { D.P(i, 0, i % 2 ? '#1a1a22' : '#f4f4f4'); D.P(i, 31, i % 2 ? '#f4f4f4' : '#1a1a22'); D.P(0, i, i % 2 ? '#1a1a22' : '#f4f4f4'); D.P(31, i, i % 2 ? '#f4f4f4' : '#1a1a22'); } break;
-    case 10: for (i = 1; i < N; i += 3) { D.P(i, 1, c); D.P(i, 30, c); D.P(1, i, c); D.P(30, i, c); } break;
-    case 11: [[1,1],[30,1],[1,30],[30,30]].forEach(function (p) { D.P(p[0], p[1], '#ffd84a'); D.P(p[0] + (p[0] < 5 ? 1 : -1), p[1], '#fff3a0'); D.P(p[0], p[1] + (p[1] < 5 ? 1 : -1), '#fff3a0'); }); break;
-    case 12: for (i = 0; i < N; i++) { D.P(i, 0, '#e0b43c'); D.P(i, 31, '#c89a20'); D.P(0, i, '#f0cc60'); D.P(31, i, '#c89a20'); D.P(i, 1, i % 3 ? '#f0cc60' : '#c89a20'); } break;
-    case 13: for (i = 0; i < N; i++) { D.P(i, 31, c); D.P(i, 30, shade(bg, -0.25)); D.P(31, i, c); D.P(30, i, shade(bg, -0.25)); } break;
+  var f = st.frame; if (!f) return; var c = shade(bg, -0.5), H = CH, x, y;
+  for (y = 0; y < H; y++) for (x = 0; x < N; x++) {
+    var d = Math.min(x, y, N - 1 - x, H - 1 - y), cx = Math.min(x, N - 1 - x), cy = Math.min(y, H - 1 - y), col = null;
+    switch (f) {
+      case 1: if (d === 0) col = c; break;
+      case 2: if (d === 0 || d === 2) col = c; break;
+      case 3: if (d === 0 && (x + y) % 2 === 0) col = c; break;
+      case 4: if (d === 0 && cx < 6 && cy < 6) col = c; break;
+      case 5: if ((d === 0 && !(cx < 2 && cy < 2)) || (cx === 1 && cy === 1)) col = c; break;
+      case 6: if (d <= 1) col = c; break;
+      case 7: if (d <= 1 && ((x % 4 === 0 && (y < 2 || y >= H - 2)) || (y % 4 === 0 && (x < 2 || x >= N - 2)))) col = c; break;
+      case 8: if (y < 3 || y >= H - 3) col = ((y === 1 || y === H - 2) && x % 4 === 1) ? '#f4f4f4' : '#1a1a22'; break;
+      case 9: if (d === 0) col = (x + y) % 2 ? '#1a1a22' : '#f4f4f4'; break;
+      case 10: if (d === 1 && (x + y) % 3 === 0) col = c; break;
+      case 11: if (cx < 2 && cy < 2 && cx + cy < 2) col = cx + cy === 0 ? '#ffd84a' : '#fff3a0'; break;
+      case 12: if (d === 0) col = '#e0b43c'; else if (d === 1 && (x + y) % 3) col = '#c89a20'; break;
+      case 13: if (x >= N - 2 || y >= H - 2) col = (x >= N - 1 || y >= H - 1) ? c : shade(bg, -0.25); break;
+    }
+    if (col) D.P(x, y, col);
+  }
+}
+function drawWink(D, st, sk, hw) {
+  var w = Math.max(2, EYES[st.eyes].w), left = st.wink === 1, x0 = left ? 14 - w : 18, i;
+  for (var y = 13; y <= 15; y++) for (i = 0; i < w; i++) { var x = x0 + i, R = 16 + hw(y); D.P(x, y, x >= R - 1 ? shade(sk, -0.18) : (x >= R - 2 ? shade(sk, -0.1) : sk)); }
+  for (i = 0; i < w; i++) D.P(x0 + i, 14, '#1c1620'); D.P(left ? x0 : x0 + w - 1, 13, '#1c1620');
+}
+function earring(D, x, k) {
+  var g = '#f0c040', s2 = '#cfd6e0';
+  switch (k) {
+    case 1: D.P(x, 16, g); break;
+    case 2: D.R(x, 16, 1, 3, s2); break;
+    case 3: D.R(x, 16, 1, 4, g); D.P(x, 20, '#e0434f'); break;
+    case 4: D.P(x, 16, '#4ad8e8'); D.P(x, 17, '#7af0ff'); break;
+    case 5: D.R(x, 13, 1, 2, s2); D.P(x, 15, g); break;
+    case 6: D.P(x, 16, '#ffe066'); D.P(x, 17, '#fff3a0'); D.P(x + (x < 16 ? -1 : 1), 17, '#ffe066'); break;
+  }
+}
+function drawEars(D, st, hw) { if (st.earL) earring(D, 15 - hw(15), st.earL); if (st.earR) earring(D, 16 + hw(15), st.earR); }
+function drawScar(D, st) {
+  var c = '#b9455a'; switch (st.scar) {
+    case 1: D.R(12, 11, 1, 5, c); D.P(12, 13, '#f4d4c0'); break;
+    case 2: D.R(19, 11, 1, 5, c); D.P(19, 13, '#f4d4c0'); break;
+    case 3: D.R(11, 16, 1, 3, c); D.P(12, 17, c); break;
+    case 4: D.R(20, 16, 1, 3, c); D.P(19, 17, c); break;
+    case 5: D.P(17, 8, c); D.P(16, 9, c); D.P(15, 10, c); break;
+    case 6: D.R(15, 20, 3, 1, c); D.P(16, 21, c); break;
+  }
+}
+function pose(D, st, sk, c) {
+  var p = st.pose; if (!p) return; var cd = shade(c, -0.2), ch = shade(c, 0.2), sd = shade(sk, -0.16), full = CH > 32;
+  if (p === 5) { if (full) { D.R(7, 36, 2, 2, c); D.R(23, 36, 2, 2, cd); } return; }
+  if (p === 1) { D.C(23, 26, 2, 14); D.R(24, 16, 2, 10, c); D.R(24, 12, 3, 4, sk); D.P(26, 12, sd); D.P(26, 13, sd); return; }
+  D.C(7, 26, 2, 14); D.C(23, 26, 2, 14);
+  if (p === 2) { D.R(6, 26, 2, 4, c); D.R(7, 30, 2, 2, c); D.R(9, 32, 2, 2, sk); D.R(24, 26, 2, 4, cd); D.R(23, 30, 2, 2, cd); D.R(21, 32, 2, 2, sd); }
+  if (p === 3) { D.R(7, 26, 2, 3, c); D.R(23, 26, 2, 3, cd); D.R(8, 28, 16, 3, c); D.R(8, 28, 16, 1, ch); D.R(8, 30, 16, 1, cd); D.R(8, 29, 2, 2, sk); D.R(22, 29, 2, 2, sd); }
+  if (p === 4) { D.R(6, 16, 2, 10, c); D.R(5, 12, 3, 4, sk); D.R(24, 16, 2, 10, cd); D.R(24, 12, 3, 4, sd); }
+}
+function legs(D, st, sk) {
+  var P = PANTS[st.pants], c = pantsc[st.pantsC], cd = shade(c, -0.22), ch = shade(c, 0.2), kind = P[1], ey = P[2], w = P[3] || 6, ex = P[4], xt = P[5], y, i;
+  var lx = w === 7 ? 8 : 9, rx = w === 7 ? 17 : 22 - w + 1, skd = shade(sk, -0.16);
+  function skinLegs(from) { for (var yy = from; yy <= 51; yy++) { D.R(11, yy, 4, 1, sk); D.R(17, yy, 4, 1, sk); D.P(14, yy, skd); D.P(20, yy, skd); } }
+  if (kind === 'p') {
+    D.R(9, 40, 14, 3, c); D.R(9, 40, 14, 1, shade(c, -0.4)); D.P(15, 40, '#e0b43c'); D.P(16, 40, '#e0b43c');
+    for (y = 43; y <= ey; y++) { var fl = (ex === 1 && y >= 48) ? 1 : 0; D.R(lx - fl, y, w + fl, 1, c); D.R(rx, y, w + fl, 1, c); D.P(lx + w - 1, y, cd); D.P(rx + w + fl - 1, y, cd); }
+    if (xt === 'cuff') for (y = 50; y <= 51; y++) { D.R(lx, y, w, 1, cd); D.R(rx, y, w, 1, cd); }
+    if (xt === 'cargo') { D.R(lx + 1, 45, 3, 3, cd); D.R(rx + 2, 45, 3, 3, cd); D.R(lx + 1, 45, 3, 1, ch); D.R(rx + 2, 45, 3, 1, ch); }
+    if (xt === 'shine') for (y = 44; y <= 48; y++) { D.P(lx + 1, y, ch); D.P(rx + w - 2, y, ch); }
+    if (xt === 'crease') for (y = 43; y <= 51; y++) { D.P(lx + 2, y, cd); D.P(rx + 2, y, cd); }
+    if (ey < 51) skinLegs(ey + 1);
+  } else {
+    D.R(9, 40, 14, 1, shade(c, -0.4));
+    for (y = 40; y <= ey; y++) {
+      var half = 7 + (((y - 40) / 3) | 0); D.R(16 - half, y, half * 2, 1, c); D.P(15 + half, y, cd);
+      for (i = 16 - half; i < 16 + half; i += 3) if (y > 41) D.P(i, y, xt === 'plaid' ? ch : cd);
+      if (xt === 'plaid' && y % 3 === 0) D.R(16 - half, y, half * 2, 1, ch);
+    }
+    if (ey < 51) skinLegs(ey + 1);
+  }
+}
+function drawShoes(D, st, sk) {
+  var c = shoec[st.shoesC], d = shade(c, -0.28), h = shade(c, 0.35), W = '#f4f4f4', skd = shade(sk, -0.16);
+  switch (st.shoes) {
+    case 0: D.MR(8, 52, 7, 3, c); D.MR(8, 55, 7, 1, W); D.MR(9, 52, 4, 1, h); D.MR(11, 53, 1, 1, W); D.MR(9, 54, 5, 1, d); break;
+    case 1: D.MR(8, 48, 7, 8, c); D.MR(8, 48, 7, 1, d); D.MR(8, 55, 7, 1, d); D.MR(9, 49, 1, 5, h); break;
+    case 2: D.MR(9, 52, 6, 3, sk); D.MR(9, 53, 5, 1, c); D.MR(8, 55, 7, 1, c); D.MR(9, 54, 1, 1, skd); break;
+    case 3: D.MR(8, 53, 7, 2, c); D.MR(9, 52, 4, 1, c); D.MR(8, 55, 7, 1, d); D.MR(9, 53, 3, 1, h); break;
+    case 4: D.MR(9, 52, 5, 2, c); D.MR(9, 54, 1, 2, d); D.MR(13, 54, 1, 1, c); D.MR(10, 52, 2, 1, h); break;
+    case 5: D.MR(9, 52, 6, 3, sk); D.MR(9, 55, 6, 1, skd); D.MR(9, 54, 1, 1, skd); break;
+    case 6: D.MR(8, 50, 7, 6, c); D.MR(8, 55, 7, 1, W); D.MR(9, 50, 5, 1, W); D.MR(9, 52, 5, 1, h); D.MR(9, 53, 1, 1, W); break;
+    case 7: D.MR(8, 52, 7, 4, c); D.MR(8, 55, 7, 1, d); D.MR(9, 53, 1, 1, d); D.MR(11, 53, 1, 1, d); D.MR(9, 52, 5, 1, h); break;
+    case 8: D.MR(8, 53, 7, 3, c); D.MR(8, 53, 7, 1, h); D.MR(8, 55, 7, 1, d); break;
+    case 9: D.MR(8, 47, 7, 9, c); D.MR(8, 47, 7, 1, h); D.MR(8, 55, 7, 1, d); D.MR(9, 49, 1, 5, h); break;
   }
 }
 
@@ -464,53 +591,104 @@ function clampState(st) {
   var o = {}; KEYS.forEach(function (k) { var v = parseInt(st[k], 10); if (isNaN(v) || v < 0) v = DEFAULT[k]; o[k] = Math.min(LEN[k] - 1, v); }); return o;
 }
 function render(stIn, opt) {
-  opt = opt || {}; var st = clampState(stIn), fg = mk(), D = new Drawer(fg), hw = hwFn(st.face), sk = skin[st.skin], hc = hair[st.hairC], hobj = HAIR[st.hair][1];
-  hairBack(D, hobj, hc, hw);
-  torso(D, st, sk, outc[st.outfitC]);
+  opt = opt || {}; var st = clampState(stIn); CH = st.body ? 56 : 32;
+  var fg = mk(CH), D = new Drawer(fg), hw = hwFn(st.face), sk = skin[st.skin], hc = hair[st.hairC], hn = HAIR[st.hair][0], hobj = HAIR[st.hair][1], dy = opt.dy || 0, oc = outc[st.outfitC], y, x;
+  D.oy = dy; hairBack(D, hobj, hc, hw, hn);
+  D.oy = 0; torso(D, st, sk, oc); pose(D, st, sk, oc); if (CH > 32) { legs(D, st, sk); drawShoes(D, st, sk); }
+  D.oy = dy;
   drawHead(D, st, sk, hw, !hobj.hideEars);
   drawMarks(D, st, sk, hw);
   drawBeard(D, st, hw, hair[st.beardC]);
-  drawNose(D, st, sk); drawMouth(D, st, sk); drawEyes(D, st, eyec[st.eyeC]); drawBrows(D, st, hc);
-  hairFront(D, hobj, hc, hw, st);
+  drawNose(D, st, sk); drawMouth(D, st, sk); drawEyes(D, st, eyec[st.eyeC], opt.blink); if (st.wink) drawWink(D, st, sk, hw); drawBrows(D, st, hc);
+  var hf = mk(CH), HD = new Drawer(hf); HD.oy = dy; hairFront(HD, hobj, hc, hw, st, hn);
+  var ss = {}; ss[sk] = 1; ss[shade(sk, -0.1)] = 1; ss[shade(sk, -0.18)] = 1;
+  for (y = 0; y < CH - 1; y++) for (x = 0; x < N; x++) if (hf[y][x] && !hf[y + 1][x]) { var b = fg[y + 1][x]; if (b && ss[b]) fg[y + 1][x] = shade(b, -0.14); }
+  for (y = 0; y < CH; y++) for (x = 0; x < N; x++) if (hf[y][x]) fg[y][x] = hf[y][x];
+  drawScar(D, st);
   drawGlasses(D, st, glc[st.glassC]);
-  drawExtra(D, st, hw, sk, outc[st.outfitC]);
+  drawExtra(D, st, hw, sk, oc);
+  drawEars(D, st, hw);
   drawHat(D, st, hatc[st.hatC], hw);
-  var p = PETS[st.pet]; if (p && p.r) D.S(p.r.map(function (r) { return r; }), 0, 25, Object.assign({K:'#1c1620'}, p.m));
+  D.oy = 0; var p = PETS[st.pet]; if (p && p.r) D.S(p.r, 0, CH - 7, Object.assign({K:'#1c1620'}, p.m));
   if (opt.outline !== false) {
     var ol = '#2b2233', add = [];
-    for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) if (!fg[y][x]) {
-      if ((y > 0 && fg[y - 1][x]) || (y < N - 1 && fg[y + 1][x]) || (x > 0 && fg[y][x - 1]) || (x < N - 1 && fg[y][x + 1])) add.push([x, y]);
+    for (y = 0; y < CH; y++) for (x = 0; x < N; x++) if (!fg[y][x]) {
+      if ((y > 0 && fg[y - 1][x]) || (y < CH - 1 && fg[y + 1][x]) || (x > 0 && fg[y][x - 1]) || (x < N - 1 && fg[y][x + 1])) add.push([x, y]);
     }
     add.forEach(function (a) { fg[a[1]][a[0]] = ol; });
   }
-  var out = mk(), O = new Drawer(out);
-  if (!opt.transparent) { bgPattern(O, st, bgc[st.bgC]); }
-  if (!opt.transparent) drawFrame(O, st, bgc[st.bgC]);
-  for (y = 0; y < N; y++) for (x = 0; x < N; x++) if (fg[y][x]) out[y][x] = fg[y][x];
-  if (opt.flip) for (y = 0; y < N; y++) out[y].reverse();
+  var out = mk(CH), O = new Drawer(out);
+  if (!opt.transparent) { bgPattern(O, st, bgc[st.bgC]); drawFrame(O, st, bgc[st.bgC]); }
+  for (y = 0; y < CH; y++) for (x = 0; x < N; x++) if (fg[y][x]) out[y][x] = fg[y][x];
+  if (opt.sticker) {
+    var ring = [];
+    for (y = 0; y < CH; y++) for (x = 0; x < N; x++) if (!out[y][x]) { var near = false; for (var j = -1; j <= 1 && !near; j++) for (var i = -1; i <= 1; i++) if (out[y + j] && out[y + j][x + i]) { near = true; break; } if (near) ring.push([x, y]); }
+    ring.forEach(function (a) { out[a[1]][a[0]] = '#ffffff'; });
+  }
+  if (opt.flip) for (y = 0; y < CH; y++) out[y].reverse();
   return out;
 }
 function toSVG(grid, scale) {
-  scale = scale || 16; var s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + N * scale + '" height="' + N * scale + '" viewBox="0 0 ' + N + ' ' + N + '" shape-rendering="crispEdges">';
-  for (var y = 0; y < N; y++) { var x = 0; while (x < N) { var c = grid[y][x]; if (!c) { x++; continue; } var e = x; while (e + 1 < N && grid[y][e + 1] === c) e++; s += '<rect x="' + x + '" y="' + y + '" width="' + (e - x + 1) + '" height="1" fill="' + c + '"/>'; x = e + 1; } }
+  scale = scale || 16; var H = grid.length, s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + N * scale + '" height="' + H * scale + '" viewBox="0 0 ' + N + ' ' + H + '" shape-rendering="crispEdges">';
+  for (var y = 0; y < H; y++) { var x = 0; while (x < N) { var c = grid[y][x]; if (!c) { x++; continue; } var e = x; while (e + 1 < N && grid[y][e + 1] === c) e++; s += '<rect x="' + x + '" y="' + y + '" width="' + (e - x + 1) + '" height="1" fill="' + c + '"/>'; x = e + 1; } }
   return s + '</svg>';
 }
-function randomState(seed) {
-  var st = {}; KEYS.forEach(function (k) { st[k] = Math.floor(Math.random() * LEN[k]); });
+
+var NAMES = {face:FACES.map(function (f) { return f[0]; }), hair:HAIR.map(function (f) { return f[0]; }), eyes:EYES.map(function (f) { return f.n; }), brows:BROWS.map(function (f) { return f.n; }),
+  nose:NOSE.map(function (f) { return f.n; }), mouth:MOUTH.map(function (f) { return f.n; }), beard:BEARD, glass:GLASS.map(function (f) { return f.n; }),
+  outfit:(function () { var a = []; for (var p = 0; p < 3; p++) for (var c = 0; c < 12; c++) a.push(OUT_COLLAR[c] + (p ? ' ' + OUT_PAT[p] : '')); return a; })(),
+  hat:HATS, extra:EXTRAS, mark:MARKS, bgP:BGP, frame:FRAMES, pet:PETS.map(function (f) { return f.n; }),
+  body:BODY, pose:POSES, pants:PANTS.map(function (f) { return f[0]; }), shoes:SHOES, wink:WINK, earL:EARS, earR:EARS, scar:SCARS};
+function idx(k, n) { var i = NAMES[k] ? NAMES[k].indexOf(n) : -1; return i < 0 ? 0 : i; }
+function mkState(o) { var s2 = Object.assign({}, DEFAULT); for (var k in o) s2[k] = typeof o[k] === 'string' ? idx(k, o[k]) : o[k]; return clampState(s2); }
+
+var EXPR = [
+ ['Happy', {eyes:'Happy', brows:'Arched', mouth:'Grin'}], ['Laughing', {eyes:'Squint', brows:'High Arch', mouth:'Laugh'}], ['Angry', {eyes:'Narrow', brows:'Angry', mouth:'Gritted'}],
+ ['Sleepy', {eyes:'Sleepy', brows:'Soft', mouth:'Small O'}], ['Surprised', {eyes:'Surprised', brows:'High Arch', mouth:'Shock'}], ['Sad', {eyes:'Droop', brows:'Sad', mouth:'Frown'}],
+ ['Cool', {eyes:'Narrow', brows:'Flat', mouth:'Smirk'}], ['Cute', {eyes:'Cute', brows:'Soft', mouth:'Tiny Smile'}], ['Love', {eyes:'Heart', brows:'Arched', mouth:'Kiss'}],
+ ['Silly', {eyes:'Spiral', brows:'Raised', mouth:'Tongue'}], ['Wink', {eyes:'Round', brows:'Raised', mouth:'Smirk', wink:'Right'}], ['Determined', {eyes:'Slit', brows:'Thick', mouth:'Flat'}],
+ ['Dizzy', {eyes:'Cross', brows:'Dash', mouth:'Whistle'}], ['Calm', {eyes:'Anime', brows:'Soft', mouth:'Neutral Soft'}]
+];
+function applyExpression(st, i) { var o = Object.assign({wink:'None'}, EXPR[i][1]), s2 = Object.assign({}, st); for (var k in o) s2[k] = typeof o[k] === 'string' ? idx(k, o[k]) : o[k]; return clampState(s2); }
+var STICKERS = ['Happy', 'Angry', 'Sleepy', 'Surprised', 'Sad', 'Wink'];
+
+var PRESETS = [
+ ['Wizard', {face:'Oval', skin:1, hair:'Long Straight', hairC:13, beard:'Full Long', beardC:13, glass:'Round', glassC:1, hat:'Wizard', hatC:8, eyes:'Round', eyeC:5, brows:'Bushy', mouth:'Neutral Soft', outfit:'Robe', outfitC:28, bgC:31, bgP:'Stars', extra:'Pendant', pants:'Long Skirt', pantsC:3, shoes:'Boots', shoesC:4}],
+ ['Robot', {face:'Block', skin:22, hair:'Bald', eyes:'Pip', eyeC:5, brows:'None', nose:'None', mouth:'Flat', glass:'Visor', glassC:6, hat:'Headphones', hatC:20, outfit:'Armor', outfitC:3, extra:'Headset Mic', bgP:'Grid', bgC:12, pet:'Robot', pants:'Joggers', pantsC:5, shoes:'Hi-Tops', shoesC:8}],
+ ['Student', {face:'Round', skin:2, hair:'Side Part', hairC:4, glass:'Nerd', glassC:0, outfit:'Shirt+Tie', outfitC:16, extra:'Strap', eyes:'Round', eyeC:4, brows:'Flat', mouth:'Smile', bgC:20, bgP:'Stripes H', pants:'Jeans', pantsC:0, shoes:'Sneakers', shoesC:2}],
+ ['Gamer', {face:'Square', skin:6, hair:'Spiky', hairC:24, hat:'Headphones', hatC:3, glass:'Pixel Deal', glassC:0, outfit:'Hoodie', outfitC:24, mouth:'Smirk', eyes:'Plain', brows:'Slant', extra:'Headset Mic', bgP:'Grid', bgC:7, pet:'Slime', pants:'Cargo', pantsC:3, shoes:'Hi-Tops', shoesC:3}],
+ ['Pirate', {face:'Jaw', skin:4, hair:'Long Wavy', hairC:1, hat:'Pirate', hatC:12, beard:'Full Short', beardC:1, extra:'Eye Patch', outfit:'Jersey Striped', outfitC:2, mouth:'Grin', eyes:'Narrow', brows:'Thick', scar:'Right Cheek', bgC:26, bgP:'Waves', pants:'Baggy', pantsC:3, shoes:'Boots', shoesC:4}],
+ ['Knight', {face:'Square', skin:3, hair:'Short', hairC:2, hat:'Helmet', outfit:'Armor', outfitC:3, eyes:'Narrow', brows:'Thick', mouth:'Flat', pose:'Hips', bgP:'Bricks', bgC:3, pants:'Leggings', pantsC:5, shoes:'Boots', shoesC:8}],
+ ['Chef', {face:'Chubby', skin:1, hair:'Short', hairC:5, hat:'Chef', beard:'Thin Stache', beardC:5, outfit:'Blazer', outfitC:3, mouth:'Grin', eyes:'Happy', brows:'Arched', bgC:2, bgP:'Checker', pants:'Pleated', pantsC:3, shoes:'Dress Shoes', shoesC:1}],
+ ['Rockstar', {face:'Heart', skin:8, hair:'Mullet', hairC:20, glass:'Sunglasses', outfit:'Jersey', outfitC:4, earR:'Hoop', mouth:'Smirk', extra:'Chain', bgP:'Sunburst', bgC:34, pose:'Cheer', pants:'Jeans', pantsC:3, shoes:'Hi-Tops', shoesC:2}],
+ ['Cowboy', {face:'Jaw', skin:5, hair:'Short', hairC:3, hat:'Cowboy', hatC:15, beard:'Handlebar', beardC:3, extra:'Neck Bandana', outfit:'V-Neck', outfitC:13, mouth:'Smirk', eyes:'Narrow', bgC:5, bgP:'Sunburst', pants:'Jeans', pantsC:0, shoes:'Boots', shoesC:4}],
+ ['Princess', {face:'Heart', skin:1, hair:'Long Wavy', hairC:9, hat:'Tiara', outfit:'Off-Shoulder', outfitC:21, extra:'Pearls', earL:'Gem', mouth:'Lipstick Smile', eyes:'Sparkle', brows:'Arched', mark:'Blush', bgC:36, bgP:'Dots', pants:'Long Skirt', pantsC:13, shoes:'Heels', shoesC:2}]
+].map(function (a) { return {n:a[0], s:mkState(a[1])}; });
+
+function frames(st, kind, opt) {
+  opt = opt || {}; var seq;
+  if (kind === 'blink') seq = [{d:1500}, {b:1, d:110}];
+  else if (kind === 'bounce') seq = [{d:280}, {dy:1, d:280}];
+  else seq = [{d:220}, {d:220}, {d:220}, {dy:1, d:220}, {dy:1, d:220}, {dy:1, b:1, d:140}, {d:220}, {d:220}];
+  var g = [], d = []; seq.forEach(function (f) { g.push(render(st, Object.assign({}, opt, {blink:!!f.b, dy:f.dy || 0}))); d.push(f.d); });
+  return {grids:g, delays:d};
+}
+function randomState(base, locks) {
+  var st = {}, o; locks = locks || {}; base = base ? clampState(base) : DEFAULT;
+  KEYS.forEach(function (k) { st[k] = Math.floor(Math.random() * LEN[k]); });
   st.skin = Math.random() < 0.88 ? Math.floor(Math.random() * 16) : st.skin;
   st.hairC = Math.random() < 0.7 ? Math.floor(Math.random() * 16) : st.hairC;
   st.eyeC = Math.random() < 0.8 ? Math.floor(Math.random() * 14) : st.eyeC;
-  st.beardC = st.hairC;
   st.beard = Math.random() < 0.7 ? 0 : st.beard; st.glass = Math.random() < 0.6 ? 0 : st.glass; st.hat = Math.random() < 0.65 ? 0 : st.hat;
   st.extra = Math.random() < 0.6 ? 0 : st.extra; st.mark = Math.random() < 0.55 ? 0 : st.mark; st.pet = Math.random() < 0.75 ? 0 : st.pet; st.frame = Math.random() < 0.6 ? 0 : st.frame;
-  if (st.hat && st.hat !== 22) { st.hair = st.hair; }
+  st.wink = Math.random() < 0.88 ? 0 : st.wink; st.earL = Math.random() < 0.8 ? 0 : st.earL; st.earR = Math.random() < 0.8 ? 0 : st.earR; st.scar = Math.random() < 0.85 ? 0 : st.scar;
+  st.pose = Math.random() < 0.5 ? 0 : st.pose; st.body = base.body;
+  KEYS.forEach(function (k) { if (locks[k]) st[k] = base[k]; });
+  if (!locks.beardC) st.beardC = st.hairC;
   return st;
 }
 
 var API = {N:N, KEYS:KEYS, LEN:LEN, TOTAL:TOTAL, DEFAULT:DEFAULT, DATA:DATA, render:render, toSVG:toSVG, randomState:randomState, clampState:clampState, shade:shade,
- NAMES:{face:FACES.map(function (f) { return f[0]; }), hair:HAIR.map(function (f) { return f[0]; }), eyes:EYES.map(function (f) { return f.n; }), brows:BROWS.map(function (f) { return f.n; }),
-  nose:NOSE.map(function (f) { return f.n; }), mouth:MOUTH.map(function (f) { return f.n; }), beard:BEARD, glass:GLASS.map(function (f) { return f.n; }),
-  outfit:(function () { var a = []; for (var p = 0; p < 3; p++) for (var c = 0; c < 12; c++) a.push(OUT_COLLAR[c] + (p ? ' ' + OUT_PAT[p] : '')); return a; })(),
-  hat:HATS, extra:EXTRAS, mark:MARKS, bgP:BGP, frame:FRAMES, pet:PETS.map(function (f) { return f.n; })}};
+ NAMES:NAMES, idx:idx, mkState:mkState, EXPR:EXPR.map(function (e) { return e[0]; }), applyExpression:applyExpression, STICKERS:STICKERS, PRESETS:PRESETS, frames:frames, HAIR_ART:HAIR_ART};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.AvatarEngine = API;
 })(typeof window !== 'undefined' ? window : this);

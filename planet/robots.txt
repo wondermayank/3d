@@ -1,0 +1,21 @@
+# Planet Generator — https://3d.wondermayank.in/planet/
+User-agent: *
+Allow: /
+
+# AI and search crawlers are welcome
+User-agent: GPTBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://3d.wondermayank.in/planet/sitemap.xml

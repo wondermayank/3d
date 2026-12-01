@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pixel Avatar Maker - Build and Export a Custom Pixel Character | wondermayank</title>
-<meta name="description" content="Free pixel avatar maker with 570+ parts: faces, hair, eyes, outfits, hats, accessories and backdrops. Build a custom pixel character and export it as PNG or SVG. Works offline as an app.">
+<meta name="description" content="Free pixel avatar maker with 670 parts: faces, hair, eyes, outfits, hats, accessories and backdrops. Build a custom pixel character and export it as PNG or SVG. Works offline as an app.">
 <meta name="author" content="wondermayank">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#dde8e1">
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="wondermayank">
 <meta property="og:title" content="Pixel Avatar Maker - build a custom pixel character">
-<meta property="og:description" content="570+ pixel parts, neumorphic studio, instant PNG and SVG export. Free, private, works offline.">
+<meta property="og:description" content="670 pixel parts, neumorphic studio, instant PNG and SVG export. Free, private, works offline.">
 <meta property="og:url" content="https://3d.wondermayank.in/3d-avatar/">
 <meta property="og:image" content="https://3d.wondermayank.in/3d-avatar/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 <meta property="og:image:alt" content="Pixel Avatar Maker showing a row of custom pixel characters">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pixel Avatar Maker">
-<meta name="twitter:description" content="Build a custom pixel character from 570+ parts and export it as PNG or SVG.">
+<meta name="twitter:description" content="Build a custom pixel character from 670 parts and export it as PNG or SVG.">
 <meta name="twitter:image" content="https://3d.wondermayank.in/3d-avatar/og-image.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,7 +41,7 @@
 <link rel="stylesheet" href="style.css">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Pixel Avatar Maker","url":"https://3d.wondermayank.in/3d-avatar/","description":"Build a custom pixel character from 570+ parts and export it as PNG or SVG.","applicationCategory":"DesignApplication","operatingSystem":"Any","browserRequirements":"Requires a modern browser with JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://3d.wondermayank.in/3d-avatar/og-image.png","author":{"@type":"Person","name":"wondermayank","url":"https://wondermayank.in"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Pixel Avatar Maker","url":"https://3d.wondermayank.in/3d-avatar/","description":"Build a custom pixel character from 670 parts and export it as PNG or SVG.","applicationCategory":"DesignApplication","operatingSystem":"Any","browserRequirements":"Requires a modern browser with JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://3d.wondermayank.in/3d-avatar/og-image.png","author":{"@type":"Person","name":"wondermayank","url":"https://wondermayank.in"}}
 </script>
 </head>
 <body>
@@ -65,6 +65,10 @@
   <section class="left" aria-label="Avatar preview and export">
     <div class="card" id="stage">
       <div class="well"><canvas id="view" width="32" height="32" role="img" aria-label="Your pixel avatar preview"></canvas></div>
+      <div class="seg" role="group" aria-label="Avatar view">
+        <button type="button" data-body="0" aria-pressed="true">Bust</button>
+        <button type="button" data-body="1" aria-pressed="false">Full body</button>
+      </div>
       <div class="namebar" id="namebar">
         <input class="field" id="name" type="text" maxlength="60" placeholder="Name your avatar" aria-label="Avatar name" autocomplete="off">
         <button class="btn pri" id="btn-save" type="button" title="Save to gallery (Ctrl+S)">Save</button>
@@ -99,10 +103,31 @@
 
   <section class="right" aria-label="Part picker">
     <div class="card">
-      <h2 style="margin-bottom:12px">Parts <span class="count" style="margin-left:8px"><b id="total">570</b> to mix</span></h2>
+      <h2 style="margin-bottom:12px">Parts <span class="count" style="margin-left:8px"><b id="total">670</b> to mix</span> <span class="count" id="lockinfo" style="margin-left:6px"></span></h2>
+      <label class="sr" for="search">Search all parts</label>
+      <input class="field search" id="search" type="search" placeholder="Search parts and colours, e.g. pink hair, wizard, boots" autocomplete="off" style="width:100%;margin-bottom:14px">
       <div class="tabs well" id="tabs" role="tablist" aria-label="Part categories"></div>
     </div>
     <div class="card panel" id="panel" role="tabpanel" tabindex="-1"></div>
+    <div class="card studio" id="studio">
+      <h2>Studio export</h2>
+      <div class="blk"><h3>Ready-made sizes</h3>
+        <div class="inline"><select class="field" id="preset-size" aria-label="Ready-made size">
+          <option value="discord">Discord avatar, 512 px</option><option value="github">GitHub avatar, 500 px</option><option value="x">X / Twitter, 400 px</option><option value="instagram">Instagram, 320 px</option><option value="youtube">YouTube, 800 px</option><option value="telegram">Telegram sticker, transparent</option><option value="favicon">Favicon pack (ZIP)</option></select>
+        <button class="btn" id="btn-preset" type="button">Download</button></div></div>
+      <div class="blk"><h3>Animation and sprite sheet</h3>
+        <div class="inline"><select class="field" id="anim-kind" aria-label="Animation"><option value="idle">Idle (bounce and blink)</option><option value="blink">Blink</option><option value="bounce">Bounce</option></select>
+        <select class="field" id="anim-size" aria-label="Animation size"><option value="128">128 px</option><option value="256">256 px</option><option value="512">512 px</option></select></div>
+        <div class="row"><button class="btn" id="btn-play" type="button" aria-pressed="false">Preview</button><button class="btn" id="btn-gif" type="button">GIF</button><button class="btn" id="btn-apng" type="button">APNG</button><button class="btn" id="btn-sheet" type="button">Sprite sheet</button></div>
+        <p class="hint">Sprite sheet downloads a ZIP with the 8-frame strip, atlas.json and a GIF. Turn on the transparent background for game use.</p></div>
+      <div class="blk"><h3>Sticker pack</h3><p class="hint">Happy, angry, sleepy, surprised, sad and wink with a white sticker border. 512 px each, zipped.</p>
+        <button class="btn" id="btn-stickers" type="button">Download 6 stickers</button></div>
+      <div class="blk"><h3>Print-ready PNG</h3>
+        <div class="inline"><select class="field" id="print-edge" aria-label="Edge"><option value="white">White edge</option><option value="transparent">Transparent edge</option></select><button class="btn" id="btn-print" type="button">Download 4096 px</button></div>
+        <p class="hint">300 dpi file, about 13.6 inches square.</p></div>
+      <div class="blk"><h3>Backup</h3><div class="row"><button class="btn" id="btn-backup" type="button">Export backup</button><button class="btn" id="btn-import" type="button">Import backup</button></div>
+        <p class="hint">One JSON file with your saved avatars, pins and settings. Move it to another device.</p><input type="file" id="file-import" accept="application/json,.json" hidden></div>
+    </div>
     <div class="card" id="display">
       <h2 style="margin-bottom:14px">Display options</h2>
       <div style="display:grid;gap:14px">
@@ -122,12 +147,19 @@
   <div class="credit"><i aria-hidden="true"></i><span>by <a href="https://wondermayank.in" target="_blank" rel="noopener">wondermayank</a> (<a href="https://wondermayank.in" target="_blank" rel="noopener">wondermayank.in</a>)</span><i aria-hidden="true"></i></div>
 </footer>
 
+<div id="mini" aria-label="Quick controls"><canvas id="miniview" width="32" height="32" aria-hidden="true"></canvas>
+  <button class="btn ibtn" id="m-undo" type="button" aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
+  <button class="btn pri" id="m-random" type="button">Random</button>
+  <button class="btn" id="m-save" type="button">Save</button>
+  <button class="btn" id="m-png" type="button">PNG</button></div>
+<div id="pop" hidden><canvas id="popcv" width="32" height="32"></canvas><span id="poplb"></span></div>
 <div id="net" role="status">Offline mode</div>
 <div id="toasts" aria-live="polite" aria-atomic="false"></div>
 
 <noscript><p style="padding:24px;text-align:center">Pixel Avatar Maker needs JavaScript. Please enable it to build your avatar.</p></noscript>
 
 <script src="engine.js"></script>
+<script src="anim.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/intro.js/7.2.0/intro.min.js" defer></script>
 <script src="app.js" defer></script>
 </body>

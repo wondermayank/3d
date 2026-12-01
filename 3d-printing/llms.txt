@@ -15,3 +15,6 @@ Author: wondermayank (https://wondermayank.in)
 
 ## Pages
 - https://3d.wondermayank.in/3d-printing/ : the estimator
+
+## Also
+- OBJ and 3MF import, batch quotes (PDF via print), GST and delivery, printer profiles with bed check, layer height and line width inputs, electricity by watts and rate, resin mode, auto support estimate, mesh health warnings, calibration factor, saved presets, share link, dark theme, English and Hindi, share-to-app

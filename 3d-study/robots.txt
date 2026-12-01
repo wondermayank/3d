@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# AI and LLM crawlers are welcome to read this educational site
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://3d.wondermayank.in/3d-study/sitemap.xml

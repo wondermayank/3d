@@ -1,0 +1,26 @@
+# 3D Study
+
+> 3D Study is a free, browser-based interactive learning lab with three modules: a molecule viewer, a solid geometry explorer and a human body organ explorer called Body School. It runs offline as a progressive web app. Built by WonderMayank (https://wondermayank.in).
+
+URL: https://3d.wondermayank.in/3d-study/
+
+## Modules
+
+- [Molecule Viewer](https://3d.wondermayank.in/3d-study/?m=molecules): Rotate and inspect 8 molecules (water, carbon dioxide, methane, ammonia, ethene, benzene, oxygen, hydrogen cyanide). Ball-and-stick, space-filling and wireframe styles, atom labels, per-atom details, molar mass, shape and bond angle.
+- [Solid Geometry](https://3d.wondermayank.in/3d-study/?m=solids): 12 solids (cube, cuboid, sphere, cylinder, cone, square pyramid, triangular prism, tetrahedron, octahedron, dodecahedron, icosahedron, torus). Adjustable dimensions with live volume and surface area, face/edge/vertex counts, Euler's formula and a cross-section slicer.
+- [Body School](https://3d.wondermayank.in/3d-study/?m=body): A stylised 3D body with 7 organs (brain, heart, lungs, liver, stomach, kidneys, intestines). Filter by body system, read key facts, isolate organs and take a find-the-organ quiz.
+
+## Technical notes
+
+- Static site, no backend, no account, no tracking. Uses Three.js (r128) and Intro.js for the guided tour.
+- Organ models are simplified educational illustrations, not medical imagery.
+- Keyboard: press 1, 2 or 3 to switch modules.
+
+## Files
+
+- [Sitemap](https://3d.wondermayank.in/3d-study/sitemap.xml)
+- [Web app manifest](https://3d.wondermayank.in/3d-study/manifest.webmanifest)
+
+## Credit
+
+Created by WonderMayank. Website: https://wondermayank.in

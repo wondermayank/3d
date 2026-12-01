@@ -1,6 +1,6 @@
 /* Pixel Avatar Maker service worker - by wondermayank */
-const VERSION = 'pam-v1.0.0';
-const CORE = ['./', 'index.html', 'style.css', 'engine.js', 'app.js', 'manifest.webmanifest', 'favicon.svg', 'favicon.ico',
+const VERSION = 'pam-v2.0.0';
+const CORE = ['./', 'index.html', 'style.css', 'engine.js', 'anim.js', 'app.js', 'manifest.webmanifest', 'favicon.svg', 'favicon.ico',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 const RUNTIME = 'pam-runtime-v1';
 

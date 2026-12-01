@@ -4,13 +4,18 @@
 
 URL: https://3d.wondermayank.in/3d-room/
 Author: Wondermayank (https://wondermayank.in)
+Languages: English, Hindi (interface)
 
 ## Features
-- 2D plan editor: drag furniture, drag wall ends or whole walls, draw new walls, rotate, copy, delete
+- 2D plan editor: drag furniture, drag wall ends or whole walls, draw walls, rotate, copy, delete, lock, tint, undo and redo
+- Snap to walls, real door and window openings, multi-select (box select), ruler, live floor area, up to 4 floors
 - 600 elements: 50 furniture and fixture types in 12 finishes (seating, tables, bedroom, storage, kitchen, bath, living, decor, fixtures)
-- 3D View (orbit) and Walk mode (W A S D, arrow keys, drag to look, on-screen buttons on touch devices)
-- Neumorphic interface, error and warning toasts, Intro.js guided tour
-- Plans save locally in the browser (localStorage). No account, no upload.
+- Templates: Studio, 1BHK, 2BHK, Office
+- 3D View (orbit, pinch zoom) with shadows, day and night, ceiling toggle, floor and wall materials
+- Walk mode: W A S D, arrow keys, Shift to run, minimap, spawn button, touch controls
+- Share by link or QR code, export plan PNG, 3D screenshot PNG, JSON backup and import
+- Light and dark neumorphic themes, keyboard shortcuts panel, accessibility labels
+- Plans save locally in the browser. No account and no upload. Analytics are off by default.
 
 ## Pages
 - [Room Designer 3D](https://3d.wondermayank.in/3d-room/): the application

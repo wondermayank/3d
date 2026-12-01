@@ -1,0 +1,30 @@
+# Voxel Editor
+
+> Free, browser-based 3D voxel art editor with 600+ blocks, mirror tools, undo/redo, and PNG/OBJ/JSON export. Installable as an offline PWA. Built by WonderMayank.
+
+Live app: https://3d.wondermayank.in/voxel-editor/
+Author: WonderMayank (https://wondermayank.in)
+Part of: WonderMayank 3D (https://3d.wondermayank.in)
+
+## What it does
+- Place, erase, paint, pick and box-fill voxels on a 16, 32 or 64 cell grid.
+- 600+ block types in 12 categories: Solid, Pastel, Neon (glowing), Glass, Metal, Candy, Matte, Grays, Patterns, Natural, Skin, Retro. Custom colours can be added.
+- Mirror editing on the X and Z axes, 150-step undo/redo, autosave in the browser.
+- Orbit, pan and zoom camera with mouse, touch and pinch gestures.
+- Export: PNG screenshot, Wavefront OBJ with vertex colours, and a .voxel.json project file that can be reopened.
+- Neumorphic interface, light and dark themes, guided Intro.js tour, toast notifications for errors and actions.
+
+## How to use
+1. Choose a block in the library panel (search by name or pick a category).
+2. Tap or click the grid to place it. Drag to orbit, right-drag to pan, scroll or pinch to zoom.
+3. Shortcuts: B add, E erase, P paint, I pick, F box fill, X/Z mirror, G grid, Ctrl+Z undo, Ctrl+Y redo, Ctrl+S save.
+
+## Technical notes
+- Static site: HTML, CSS and vanilla JavaScript. Rendering uses Three.js (r128) InstancedMesh; the tour uses Intro.js 7.2.0, both loaded from cdnjs.
+- No account, no server, no tracking. Projects stay on the user's device.
+- Files: index.html, css/style.css, js/elements.js, js/engine.js, js/app.js, sw.js, manifest.webmanifest.
+
+## Links
+- [Voxel Editor](https://3d.wondermayank.in/voxel-editor/)
+- [Sitemap](https://3d.wondermayank.in/voxel-editor/sitemap.xml)
+- [Author site](https://wondermayank.in)

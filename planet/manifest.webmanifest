@@ -1,0 +1,22 @@
+{
+  "name": "Planet Generator by Wondermayank",
+  "short_name": "Planet",
+  "description": "Type a seed and get a 3D planet. Shape seas and mountains, add atmosphere glow, grow 30 trees and 20 plants, and walk on it.",
+  "id": "/planet/",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e0e5ec",
+  "theme_color": "#e0e5ec",
+  "lang": "en",
+  "categories": ["games", "entertainment", "education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Sakura planet", "short_name": "Sakura", "url": "./?seed=Sakura-Bloom-7&st=sakura", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D Study - Molecule Viewer, Solid Geometry and Body School Organ Explorer</title>
+<meta name="description" content="3D Study is a free interactive learning lab: rotate molecules, explore solid geometry shapes with live volume and surface area, and tap through body organs in Body School.">
+<meta name="keywords" content="3D study, molecule viewer, solid geometry, 3D shapes, body organs, human anatomy 3D, Body School, chemistry, geometry, WonderMayank">
+<meta name="author" content="WonderMayank">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#e3e8f1">
+<link rel="canonical" href="https://3d.wondermayank.in/3d-study/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="3D Study by WonderMayank">
+<meta property="og:title" content="3D Study - Molecules, Solid Geometry and Body Organs">
+<meta property="og:description" content="Interactive 3D learning lab: molecule viewer, solid geometry shapes and a Body School organ explorer.">
+<meta property="og:url" content="https://3d.wondermayank.in/3d-study/">
+<meta property="og:image" content="https://3d.wondermayank.in/3d-study/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3D Study logo with an isometric cube and three modules">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3D Study - Molecules, Solid Geometry and Body Organs">
+<meta name="twitter:description" content="Rotate molecules, slice solids and explore body organs in 3D.">
+<meta name="twitter:image" content="https://3d.wondermayank.in/3d-study/assets/img/og-image.png">
+
+<link rel="icon" href="https://3d.wondermayank.in/3d-study/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="https://3d.wondermayank.in/3d-study/assets/img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="https://3d.wondermayank.in/3d-study/assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://3d.wondermayank.in/3d-study/assets/img/favicon-16.png">
+<link rel="apple-touch-icon" href="https://3d.wondermayank.in/3d-study/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intro.js/7.2.0/introjs.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"3D Study","url":"https://3d.wondermayank.in/3d-study/","description":"Interactive 3D molecule viewer, solid geometry explorer and body organ explorer.","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://3d.wondermayank.in/3d-study/assets/img/og-image.png","author":{"@type":"Person","name":"WonderMayank","url":"https://wondermayank.in"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7"/><circle cx="12" cy="17.2" r=".7" fill="currentColor"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.2"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4h4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><circle cx="12" cy="18" r=".7" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.5l3 3 6-6.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".7" fill="currentColor"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-60 12 12)"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg class="ic"><use href="#i-cube"/></svg></div>
+      <div>
+        <h1>3D Study</h1>
+        <p>Molecules, solids and the human body</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn pill" id="btnInstall" hidden><svg class="ic"><use href="#i-download"/></svg><span>Install</span></button>
+      <button class="btn icon" id="btnTheme" aria-label="Toggle light and dark theme" title="Theme"><svg class="ic"><use href="#i-moon"/></svg></button>
+      <button class="btn icon" id="btnTour" aria-label="Start guided tour" title="Guided tour"><svg class="ic"><use href="#i-help"/></svg></button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Study modules">
+    <button class="tab active" role="tab" aria-selected="true" data-tab="molecules"><svg class="ic"><use href="#i-atom"/></svg><span>Molecule Viewer</span><kbd>1</kbd></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="solids"><svg class="ic"><use href="#i-cube"/></svg><span>Solid Geometry</span><kbd>2</kbd></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="body"><svg class="ic"><use href="#i-heart"/></svg><span>Body School</span><kbd>3</kbd></button>
+  </nav>
+
+  <main id="main">
+
+    <!-- MOLECULES -->
+    <section class="module active" id="mod-molecules" data-module="molecules" role="tabpanel">
+      <div class="stage">
+        <div class="viewport" id="vp-molecules">
+          <div class="vp-hint">Drag to rotate, scroll to zoom, tap an atom</div>
+        </div>
+        <div class="toolbar" id="tb-molecules">
+          <div class="seg" role="group" aria-label="Display style" id="molStyle">
+            <button class="active" data-style="ball">Ball &amp; stick</button>
+            <button data-style="space">Space-fill</button>
+            <button data-style="wire">Wireframe</button>
+          </div>
+          <label class="switch"><input type="checkbox" id="molLabels"><span class="knob"></span><span class="lbl">Labels</span></label>
+          <label class="switch"><input type="checkbox" id="molRotate" checked><span class="knob"></span><span class="lbl">Auto-rotate</span></label>
+          <button class="btn pill" id="molReset"><svg class="ic"><use href="#i-reset"/></svg><span>Reset</span></button>
+          <button class="btn pill" id="molShot"><svg class="ic"><use href="#i-camera"/></svg><span>Snapshot</span></button>
+        </div>
+      </div>
+      <aside class="side" id="side-molecules">
+        <div class="card"><h2>Pick a molecule</h2><div class="grid-list" id="molList"></div></div>
+        <div class="card" id="molInfo"></div>
+        <div class="card" id="atomInfo"></div>
+      </aside>
+    </section>
+
+    <!-- SOLIDS -->
+    <section class="module" id="mod-solids" data-module="solids" role="tabpanel">
+      <div class="stage">
+        <div class="viewport" id="vp-solids">
+          <div class="vp-hint">Drag to rotate, scroll to zoom</div>
+        </div>
+        <div class="toolbar" id="tb-solids">
+          <label class="switch"><input type="checkbox" id="solWire"><span class="knob"></span><span class="lbl">Wireframe</span></label>
+          <label class="switch"><input type="checkbox" id="solEdges" checked><span class="knob"></span><span class="lbl">Edges</span></label>
+          <label class="switch"><input type="checkbox" id="solRotate" checked><span class="knob"></span><span class="lbl">Auto-rotate</span></label>
+          <button class="btn pill" id="solReset"><svg class="ic"><use href="#i-reset"/></svg><span>Reset</span></button>
+          <button class="btn pill" id="solShot"><svg class="ic"><use href="#i-camera"/></svg><span>Snapshot</span></button>
+        </div>
+      </div>
+      <aside class="side" id="side-solids">
+        <div class="card"><h2>Choose a solid</h2><div class="grid-list" id="solidList"></div></div>
+        <div class="card"><h2>Dimensions</h2><div id="solidParams"></div></div>
+        <div class="card" id="solidStats"></div>
+        <div class="card" id="solidSlice">
+          <h2>Cross-section</h2>
+          <label class="switch"><input type="checkbox" id="solSliceOn"><span class="knob"></span><span class="lbl">Slice the solid</span></label>
+          <div class="param" style="margin-top:14px">
+            <div class="param-top"><label for="solSlice">Cut height</label><output id="solSliceOut">0%</output></div>
+            <input type="range" id="solSlice" min="-100" max="100" step="1" value="0" disabled>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- BODY -->
+    <section class="module" id="mod-body" data-module="body" role="tabpanel">
+      <div class="stage">
+        <div class="viewport" id="vp-body">
+          <div class="vp-hint">Drag to rotate, tap an organ to learn about it</div>
+        </div>
+        <div class="toolbar" id="tb-body">
+          <label class="switch"><input type="checkbox" id="bodyShell" checked><span class="knob"></span><span class="lbl">Body shell</span></label>
+          <label class="switch"><input type="checkbox" id="bodyIsolate"><span class="knob"></span><span class="lbl">Isolate selected</span></label>
+          <label class="switch"><input type="checkbox" id="bodyRotate"><span class="knob"></span><span class="lbl">Auto-rotate</span></label>
+          <button class="btn pill" id="bodyReset"><svg class="ic"><use href="#i-reset"/></svg><span>Reset</span></button>
+          <button class="btn pill" id="bodyShot"><svg class="ic"><use href="#i-camera"/></svg><span>Snapshot</span></button>
+        </div>
+      </div>
+      <aside class="side" id="side-body">
+        <div class="card"><h2>Body systems</h2><div class="chips" id="bodyChips"></div></div>
+        <div class="card"><h2>Organs</h2><div class="grid-list" id="organList"></div></div>
+        <div class="card" id="organInfo"></div>
+        <div class="card" id="quizCard"></div>
+      </aside>
+    </section>
+
+  </main>
+</div>
+
+<footer class="credit" data-intro-id="credit">
+  <span>Crafted by</span>
+  <a href="https://wondermayank.in" target="_blank" rel="noopener">WonderMayank</a>
+  <span class="dot" aria-hidden="true"></span>
+  <a class="url" href="https://wondermayank.in" target="_blank" rel="noopener">wondermayank.in</a>
+</footer>
+
+<div id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onerror="(window.__cdnFail=window.__cdnFail||[]).push('three')"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" onerror="(window.__cdnFail=window.__cdnFail||[]).push('controls')"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/intro.js/7.2.0/intro.min.js" onerror="(window.__cdnFail=window.__cdnFail||[]).push('intro')"></script>
+<script src="assets/js/toast.js"></script>
+<script src="assets/js/viewer.js"></script>
+<script src="assets/js/molecules.js"></script>
+<script src="assets/js/solids.js"></script>
+<script src="assets/js/body.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
