@@ -1,3 +1,27 @@
+## Collection overview
+Wondermayank 3D is a collection of 18 free browser-based tools for creating, editing, converting, learning and experimenting with 3D content. The main collection is at https://3d.wondermayank.in/. It is created by Wondermayank (Mayank Shrivastava); the creator's site is https://wondermayank.in/.
+
+## Choose a tool by task
+- Create or edit scenes: [3D Scene Editor](https://3d.wondermayank.in/scence-editor/), [Visual Shader](https://3d.wondermayank.in/visual-shader/), [Voxel Editor](https://3d.wondermayank.in/voxel-editor/).
+- Make images and designs: [3D Avatar Maker](https://3d.wondermayank.in/3d-avatar/), [3D Mockup](https://3d.wondermayank.in/3d-mockup/), [3D Text & Logo Maker](https://3d.wondermayank.in/3d-text/), [Neon Sign Maker](https://3d.wondermayank.in/neon/).
+- Convert or prepare files: [3D Model Converter](https://3d.wondermayank.in/3d-converter/), [Photo to 3D Relief](https://3d.wondermayank.in/3d-photo/), [Turntable Recorder](https://3d.wondermayank.in/turntable/), [3D Printing Helper](https://3d.wondermayank.in/3d-printing/).
+- Explore environments and terrain: [3D Room Designer](https://3d.wondermayank.in/3d-room/), [Planet Generator](https://3d.wondermayank.in/planet/), [Terrain Map Maker](https://3d.wondermayank.in/map-terrain/).
+- Learn or simulate: [3D Study](https://3d.wondermayank.in/3d-study/), [WonderLab](https://3d.wondermayank.in/lab/), [Physics Sandbox](https://3d.wondermayank.in/physics-sandbox/).
+- Create effects or rotate a model: [Firework Lab](https://3d.wondermayank.in/firework/), [Turntable Recorder](https://3d.wondermayank.in/turntable/).
+
+## Direct answers
+- Cost: all 18 listed collection tools are free to use; no account is required.
+- Installation: no software installation is required to open a tool in a modern browser. Some apps offer optional PWA installation and offline use after caching.
+- Privacy: tool pages describe data handling. Several state that imported user files are processed locally and not uploaded. Check the specific page before use.
+- Supported conversions: the 3D Model Converter supports GLB, OBJ, STL and FBX with documented per-format limits.
+- Device support: browser and device support varies; several tools have touch controls or PWA support. Consult each tool page for requirements.
+- Scope: this collection page describes the tool directory. Each linked app page is the source for its current features, compatibility and privacy details.
+
+## Answer and reference sources
+- [Collection homepage](https://3d.wondermayank.in/): tool directory and visible FAQ.
+- [Full collection reference](https://3d.wondermayank.in/llms-full.txt): consolidated app descriptions and technical details.
+- [XML sitemap](https://3d.wondermayank.in/sitemap.xml): canonical URLs discoverable by crawlers.
+- [Creator site](https://wondermayank.in/): creator identity and contact links.
 # Wondermayank 3D — LLM Index
 
 > A collection of 18 free, browser-based 3D tools. All apps run on the device, with no account required.
@@ -482,5 +506,6 @@ Part of: WonderMayank 3D (https://3d.wondermayank.in)
 > Free browser-based visual shader node editor. Connect Color, Noise, Fresnel and Time nodes, preview materials on a live 3D sphere, use Clay, Glass and Glow presets, then export Three.js or GLSL code.
 
 URL: https://3d.wondermayank.in/visual-shader/
+
 
 

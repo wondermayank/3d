@@ -1,3 +1,16 @@
+## Collection reference
+This file consolidates the app-level LLM references currently available in the project folders. The collection has 18 tools. Seventeen folders supplied an llms.txt; Shader Studio did not, so its entry below is synthesized from its homepage title, description, canonical URL and sitemap. Per-tool app pages remain authoritative for current behavior and privacy. Dates and feature claims may change as apps are updated.
+
+## Task map
+- Scene creation: Scene Editor, Visual Shader, Voxel Editor.
+- Design generation: Avatar Maker, Mockup3D, 3D Text & Logo Maker, Neon Sign Maker.
+- File workflows: 3D Model Converter, Photo to 3D Relief, Turntable Recorder, 3D Printing Helper.
+- Environments: Room Designer, Planet Generator, Terrain Map Maker.
+- Learning and simulation: 3D Study, WonderLab, Physics Sandbox.
+- Effects: Firework Lab.
+
+## Collection-wide answers
+The collection homepage presents 18 free browser-based tools and says no account is needed. Tool pages commonly offer local browser processing and some offer offline PWA support; those features are not universal, so rely on the individual app's own documentation. The homepage FAQ lists exact examples of pages that state user-file locality. The 3D Converter's documented formats are GLB, OBJ, STL and FBX, and each format has limitations described in its own section below.
 # Wondermayank 3D — Full LLM Reference
 
 > Full reference material for all tools in the Wondermayank 3D collection.
@@ -592,4 +605,5 @@ Part of: WonderMayank 3D (https://3d.wondermayank.in)
 URL: https://3d.wondermayank.in/visual-shader/
 
 The source folder did not contain a separate llms.txt or llms-full.txt; this reference is synthesized from the page metadata.
+
 
