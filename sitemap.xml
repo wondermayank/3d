@@ -1,0 +1,195 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://3d.wondermayank.in/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://3d.wondermayank.in/3d-avatar/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+      <image:loc>https://3d.wondermayank.in/3d-avatar/og-image.png</image:loc>
+      <image:title>Pixel Avatar Maker</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://3d.wondermayank.in/3d-converter/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+      <image:loc>https://3d.wondermayank.in/3d-converter/og-image.png</image:loc>
+      <image:title>3D Model Converter – GLB, OBJ, STL and FBX</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://3d.wondermayank.in/3d-mockup/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://3d.wondermayank.in/3d-photo/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+      <image:loc>https://3d.wondermayank.in/3d-photo/og-image.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://3d.wondermayank.in/3d-printing/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://3d.wondermayank.in/3d-room/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://3d.wondermayank.in/3d-study/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://3d.wondermayank.in/3d-study/?m=molecules</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3d.wondermayank.in/3d-study/?m=solids</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3d.wondermayank.in/3d-study/?m=body</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3d.wondermayank.in/3d-text/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://3d.wondermayank.in/3d-text/3d-name-maker.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3d.wondermayank.in/3d-text/3d-logo-generator.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://3d.wondermayank.in/firework/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://3d.wondermayank.in/lab/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://3d.wondermayank.in/lab/llms.txt</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://3d.wondermayank.in/lab/llms-full.txt</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://3d.wondermayank.in/map-terrain/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+      <image:loc>https://3d.wondermayank.in/map-terrain/og-image.png</image:loc>
+      <image:title>Terrain Map Maker</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://3d.wondermayank.in/neon/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+      <image:loc>https://3d.wondermayank.in/neon/og-image.png</image:loc>
+      <image:title>Neon Sign Maker – glowing 3D name board</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://3d.wondermayank.in/physics-sandbox/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+      <image:loc>https://3d.wondermayank.in/physics-sandbox/og-image.png</image:loc>
+      <image:caption>Physics Sandbox — 3D physics simulation with boxes, balls, rope and cloth by wondermayank</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://3d.wondermayank.in/planet/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+      <image:loc>https://3d.wondermayank.in/planet/og-image.png</image:loc>
+      <image:title>Planet Generator: a 3D planet with oceans, continents and atmosphere glow</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://3d.wondermayank.in/scence-editor/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+      <image:loc>https://3d.wondermayank.in/scence-editor/og-image.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://3d.wondermayank.in/turntable/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+      <image:loc>https://3d.wondermayank.in/turntable/og-image.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://3d.wondermayank.in/visual-shader/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://3d.wondermayank.in/voxel-editor/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+      <image:loc>https://3d.wondermayank.in/voxel-editor/og-image.png</image:loc>
+      <image:title>Voxel Editor by WonderMayank</image:title>
+    </image:image>
+  </url>
+</urlset>

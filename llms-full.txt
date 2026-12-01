@@ -1,0 +1,595 @@
+# Wondermayank 3D — Full LLM Reference
+
+> Full reference material for all tools in the Wondermayank 3D collection.
+
+# 3d-avatar
+
+# Pixel Avatar Maker
+
+> A free, browser-based pixel character creator by wondermayank. Mix 670 parts (faces, hair, eyes, brows, noses, mouths, beards, glasses, outfits, hats, accessories, companions, backdrops and frames) and export the result as PNG (256 to 2048 px) or SVG. Runs fully on the device, needs no account, and works offline as a PWA.
+
+Canonical URL: https://3d.wondermayank.in/3d-avatar/
+Author: wondermayank (https://wondermayank.in)
+License of generated avatars: yours to use, personal or commercial.
+
+## What it does
+- Live pixel avatar preview (bust 32 x 32 or full body 32 x 56) with a neumorphic studio interface
+- Hand-drawn hair sprites, skin and cloth shading, poses, bottoms and shoes for full-body avatars
+- Starter presets (wizard, robot, student, gamer and more) and one-tap expressions (happy, angry, sleepy, surprised and more)
+- Left and right asymmetry: wink, single earrings, one-sided scars
+- Search across all parts and colours, pin favourites, recent parts, lock parts during randomize
+- 10 part categories, 670 selectable parts, light and dark themes
+- Randomize, undo, redo, reset and keyboard shortcuts (R, Ctrl+Z, Ctrl+Y, Ctrl+S, D, H)
+- Save up to 24 avatars to a local gallery (stored in the browser only)
+- Export PNG in 4 sizes, SVG, copy image to clipboard, or copy a share link that reopens the exact avatar
+- Ready-made sizes for Discord, GitHub, X/Twitter, Instagram, YouTube, Telegram stickers and a favicon pack
+- Animated GIF and APNG (idle, blink, bounce), sprite sheet ZIP with atlas.json, 6-sticker pack ZIP, print-ready 4096 px PNG at 300 dpi
+- JSON backup and restore of the gallery, pins and settings
+- Optional transparent background, pixel outline and left-right flip
+- Guided tour built with Intro.js, error and success toasts, install as an app
+
+## Privacy
+No data is sent to a server. Avatars, settings and the gallery live in the browser's local storage.
+
+## Files
+- /3d-avatar/index.html : the app
+- /3d-avatar/engine.js : avatar rendering engine
+- /3d-avatar/anim.js : GIF, APNG, ZIP and PNG encoders
+- /3d-avatar/app.js : interface logic
+- /3d-avatar/style.css : neumorphic theme
+- /3d-avatar/manifest.webmanifest and /3d-avatar/sw.js : PWA support
+- /3d-avatar/sitemap.xml and /3d-avatar/robots.txt : crawler files
+
+## Contact
+https://wondermayank.in
+
+# 3d-converter
+
+# 3D Model Converter
+
+> Free, private, browser-based 3D file converter. Converts GLB, OBJ, STL and FBX into each other with no upload and no sign-up. All processing happens locally on the user's device. Installable as an offline-capable PWA. Made by WonderMayank (https://wondermayank.in).
+
+URL: https://3d.wondermayank.in/3d-converter/
+
+## What it does
+- Converts between GLB, OBJ, STL and FBX in any direction (12 conversions), single files or batches.
+- Live 3D preview (rotate, zoom, pan, wireframe, grid, fullscreen) with model statistics.
+- Options: scale (presets from x0.001 to x1000), orientation (Z-up <-> Y-up), position (keep / center / sit on ground), STL binary or ASCII, FBX unit, keep GLB animations.
+- OBJ is exported with an .mtl file and texture images; multi-file results are offered as a ZIP. "Download all" packs a batch into one ZIP.
+- Drag and drop files or whole folders. OBJ materials are matched when the .mtl and texture images are added alongside the .obj.
+- Light and dark neumorphic interface, guided tour (Intro.js), friendly error toasts, keyboard shortcut Ctrl/Cmd+Enter to convert.
+
+## Privacy
+- Files are never uploaded. The app is a static page; parsing and exporting run in the browser (three.js loaders plus custom OBJ, STL and FBX writers).
+- Only the app code and libraries are fetched from the web (cdn.jsdelivr.net); they are cached for offline use.
+
+## Format support notes
+- GLB: meshes, base colors, base-color textures, animations (GLB -> GLB only). Draco and Meshopt compressed GLB can be read.
+- OBJ: meshes, normals, UVs, materials via MTL (Kd color, opacity, map_Kd texture).
+- STL: geometry only (binary and ASCII read; binary or ASCII write). No color or texture.
+- FBX: meshes, normals, UVs, diffuse color and diffuse texture, static pose. Written as binary FBX 7.4. Skeletons and animations are not exported.
+- Not supported: .gltf with separate files, KTX2 textures, PBR maps other than base color on OBJ/FBX output, rigging/skinning export.
+
+## FAQ
+- Is my model uploaded? No.
+- Does it cost anything? No, it is free.
+- Can I use it offline? Yes, after the first visit.
+- Model is the wrong size or rotated? Use the Scale and Orientation options; CAD/STL files are usually Z-up and millimeters.
+
+## Links
+- Tool: https://3d.wondermayank.in/3d-converter/
+- Author: https://wondermayank.in
+- Sitemap: https://3d.wondermayank.in/3d-converter/sitemap.xml
+
+# 3d-mockup
+
+# Mockup3D - Product Mockup 3D
+
+> Free browser-based 3D product mockup tool by wondermayank. Upload a design, preview it on a mug, phone case, box or T-shirt, rotate it in 3D and download a PNG. Installable as a PWA and usable offline.
+
+## Main page
+- [Mockup3D](https://3d.wondermayank.in/3d-mockup/): the full app. No sign-up. Images stay in the browser and are never uploaded to a server.
+
+## Features
+- Products: 40 mug and cup styles, 40 phone case styles, 40 T-shirt styles (120 in total), plus name chain and locket pendants, rings, pillows, live clocks, tumblers, photo keychains, box, poster, business card, laptop screen
+- Design controls: size, rotation, horizontal and vertical position, product colour
+- Input: file upload, drag and drop, paste. PNG, JPG, WebP, GIF, SVG up to 10 MB
+- Tools: text design, mirror, repeat pattern, fill, remove white background, undo and redo, drag to place, print area guide, dark mode, autosave
+- Output: PNG, JPG or WebP, social size presets, copy to clipboard. PNG download in standard, high or ultra quality, optional transparent background
+- Guided tour with Intro.js, error messages as toasts
+
+## Author
+- [wondermayank](https://wondermayank.in)
+
+# 3d-photo
+
+# Photo to 3D Relief
+
+> Free, private, in-browser tool that turns a photo into a 3D-printable lithophane or heightmap relief and exports a binary STL file. By wondermayank (https://wondermayank.in).
+
+URL: https://3d.wondermayank.in/3d-photo/
+
+## What it does
+- Upload, drag-and-drop or paste a JPG/PNG/WebP photo (up to 25 MB). Nothing is uploaded to a server.
+- Modes: Lithophane (dark = thicker, light shines through) and Heightmap (bright = higher).
+- Controls: width (mm), max/min thickness, detail, contrast, smoothing, invert.
+- Live 3D preview (Three.js), then one-click STL download for Cura, PrusaSlicer, Bambu Studio, etc.
+- Installable PWA, works offline after first load.
+
+## Links
+- Creator: https://wondermayank.in
+- Sitemap: https://3d.wondermayank.in/3d-photo/sitemap.xml
+
+# 3d-printing
+
+# 3D Printing Helper
+
+> Free browser tool by wondermayank that estimates 3D print volume, filament weight, filament length, print time and cost from an STL file. Files are processed locally and never uploaded.
+
+URL: https://3d.wondermayank.in/3d-printing/
+Author: wondermayank (https://wondermayank.in)
+
+## What it does
+- Reads binary and ASCII STL files and computes exact mesh volume and surface area
+- Supports mm, cm and inch units and percentage scaling
+- Materials: PLA, PETG, ABS, ASA, TPU, Nylon, with editable density
+- Settings: infill, wall count, supports and waste, print quality, filament price per kg, machine cost per hour, profit margin, quantity, currency
+- Outputs: volume, weight, filament length (1.75 mm), print time, material cost, cost per part, total cost
+- Installable as an offline PWA
+
+## Pages
+- https://3d.wondermayank.in/3d-printing/ : the estimator
+
+## Also
+- OBJ and 3MF import, batch quotes (PDF via print), GST and delivery, printer profiles with bed check, layer height and line width inputs, electricity by watts and rate, resin mode, auto support estimate, mesh health warnings, calibration factor, saved presets, share link, dark theme, English and Hindi, share-to-app
+
+# 3d-room
+
+# Room Designer 3D
+
+> Free browser-based 3D room designer by Wondermayank. Draw and drag walls, place furniture from a catalog of 600 elements, orbit the room in 3D and walk through the plan in first person. Installable as a PWA and works offline after the first visit.
+
+URL: https://3d.wondermayank.in/3d-room/
+Author: Wondermayank (https://wondermayank.in)
+Languages: English, Hindi (interface)
+
+## Features
+- 2D plan editor: drag furniture, drag wall ends or whole walls, draw walls, rotate, copy, delete, lock, tint, undo and redo
+- Snap to walls, real door and window openings, multi-select (box select), ruler, live floor area, up to 4 floors
+- 600 elements: 50 furniture and fixture types in 12 finishes (seating, tables, bedroom, storage, kitchen, bath, living, decor, fixtures)
+- Templates: Studio, 1BHK, 2BHK, Office
+- 3D View (orbit, pinch zoom) with shadows, day and night, ceiling toggle, floor and wall materials
+- Walk mode: W A S D, arrow keys, Shift to run, minimap, spawn button, touch controls
+- Share by link or QR code, export plan PNG, 3D screenshot PNG, JSON backup and import
+- Light and dark neumorphic themes, keyboard shortcuts panel, accessibility labels
+- Plans save locally in the browser. No account and no upload. Analytics are off by default.
+
+## Pages
+- [Room Designer 3D](https://3d.wondermayank.in/3d-room/): the application
+
+# 3d-study
+
+# 3D Study
+
+> 3D Study is a free, browser-based interactive learning lab with three modules: a molecule viewer, a solid geometry explorer and a human body organ explorer called Body School. It runs offline as a progressive web app. Built by WonderMayank (https://wondermayank.in).
+
+URL: https://3d.wondermayank.in/3d-study/
+
+## Modules
+
+- [Molecule Viewer](https://3d.wondermayank.in/3d-study/?m=molecules): Rotate and inspect 8 molecules (water, carbon dioxide, methane, ammonia, ethene, benzene, oxygen, hydrogen cyanide). Ball-and-stick, space-filling and wireframe styles, atom labels, per-atom details, molar mass, shape and bond angle.
+- [Solid Geometry](https://3d.wondermayank.in/3d-study/?m=solids): 12 solids (cube, cuboid, sphere, cylinder, cone, square pyramid, triangular prism, tetrahedron, octahedron, dodecahedron, icosahedron, torus). Adjustable dimensions with live volume and surface area, face/edge/vertex counts, Euler's formula and a cross-section slicer.
+- [Body School](https://3d.wondermayank.in/3d-study/?m=body): A stylised 3D body with 7 organs (brain, heart, lungs, liver, stomach, kidneys, intestines). Filter by body system, read key facts, isolate organs and take a find-the-organ quiz.
+
+## Technical notes
+
+- Static site, no backend, no account, no tracking. Uses Three.js (r128) and Intro.js for the guided tour.
+- Organ models are simplified educational illustrations, not medical imagery.
+- Keyboard: press 1, 2 or 3 to switch modules.
+
+## Files
+
+- [Sitemap](https://3d.wondermayank.in/3d-study/sitemap.xml)
+- [Web app manifest](https://3d.wondermayank.in/3d-study/manifest.webmanifest)
+
+## Credit
+
+Created by WonderMayank. Website: https://wondermayank.in
+
+# 3d-text
+
+# 3D Text & Logo Maker
+> Free browser-based tool by wondermayank (https://wondermayank.in) to type a name, extrude it into 3D, choose font, colour and material, and export a GLB model. No sign-up, runs fully on the device.
+
+URL: https://3d.wondermayank.in/3d-text/
+
+## Features
+- Extruded 3D text with adjustable depth, bevel and smoothness
+- 12 fonts (Google Fonts via opentype.js), italic, letter and line spacing, SVG logo upload
+- Materials: matte, glossy, metal, gold, glass, neon, marble, wood, toon, wireframe
+- Custom colours, auto-spin preview
+- Gradient, base plate, ground shadow, light controls
+- Export GLB, STL, OBJ and PNG (1x-4x, transparent or solid)
+- Share links and saved designs
+- Installable PWA, works offline after first visit
+
+## Pages
+- https://3d.wondermayank.in/3d-text/ : the tool, guided tour and FAQ
+- https://3d.wondermayank.in/3d-text/3d-name-maker.html : 3D name maker
+- https://3d.wondermayank.in/3d-text/3d-logo-generator.html : 3D logo generator (SVG upload)
+
+# firework
+
+# Firework Lab by wondermayank
+
+> Free neumorphic particle editor at https://3d.wondermayank.in/firework/ . Build confetti, firework and sparkle effects with sliders (speed, size, colour, gravity), design custom fireworks in the Lab, and export a ready-to-paste embed snippet or JSON.
+
+## Pages
+- [Firework Lab](https://3d.wondermayank.in/firework/): the editor (works offline as a PWA)
+- [fx.js](https://3d.wondermayank.in/firework/fx.js): the tiny engine. Use WonderFX.play(config, x, y) or WonderFX.preset('firework')
+
+## Author
+- [wondermayank](https://wondermayank.in): student developer from Indore, India
+
+## Usage
+- Layered effects: WonderFX.play({layers:[...], seed:0}, x, y). Layers support physics (wind, turbulence, drag, bounce), life curves, glow, chain reactions, text/image bursts, emoji particles and synthesized sound.
+- No-JS trigger: WonderFX.define("name", config) then <button data-wfx="name">. Triggers: WonderFX.bind(config, "click"|"load"|"scroll"|"timer").
+- Respects prefers-reduced-motion, caps particles on phones, pauses when the tab is hidden.
+
+# lab
+
+# WonderLab by wondermayank.in
+
+> Free browser-based 3D chemistry and physics laboratory at https://3d.wondermayank.in/lab/ . Walk around in first-person, mix 118 elements and 81 compounds across 121 balanced textbook reactions, pour labeled reagent bottles in 3D, toggle global Anti-Gravity, open the Component Almari, read the 18-chapter Science Encyclopedia, and run physics & space simulations.
+
+## Pages & Documentation
+- [WonderLab App](https://3d.wondermayank.in/lab/): Interactive 3D WebGL + Rapier WASM science lab (works offline as a PWA).
+- [Full LLM Reference](https://3d.wondermayank.in/lab/llms-full.txt): Complete documentation of all 10 lab zones, datasets, chemistry engine, physics modules, controls, and architecture.
+- [Sitemap](https://3d.wondermayank.in/lab/sitemap.xml): XML sitemap for search crawlers.
+- [Robots](https://3d.wondermayank.in/lab/robots.txt): Crawler directives.
+
+## Additional full reference: lab
+
+# WonderLab — Complete Technical & Educational Reference
+
+URL: https://3d.wondermayank.in/lab/
+Author: wondermayank.in
+License / Cost: Completely free, no login, no ads, no client API keys, runs 100% client-side as static ES modules.
+
+## 1. Overview
+WonderLab is a first-person interactive 3D chemistry, physics, biology, and astronomy laboratory running directly in desktop and mobile browsers using Three.js (`0.170.0`), Rapier 3D WASM physics (`@dimforge/rapier3d-compat@0.14.0`), GSAP (`3.12.5`), KaTeX (`0.16.11`), IndexedDB, and Web Workers.
+
+## 2. The 10 Interactive Lab Zones
+1. **Periodic Table Wall**: Full 118-element interactive 3D wall and modal explorer with atomic mass, group, period, electron configuration, melting/boiling points (K), density, 1st ionization energy, discoverer, uses, safety notes, live rotating 3D Bohr atom model, and an Unlock Challenge game.
+2. **Chemistry Experiment Table**: Main feature with 3D glassware, Bunsen burner, hot plate, magnetic stirrer, and 7 physically grabbable labeled reagent bottles (`HCl`, `NaOH`, `H2SO4`, `HNO3`, `KOH`, `NH3`, `CH3COOH`) you can pick up (`F`) and pour (`E`) into the beaker. Includes:
+   - Searchable combobox across 118 elements & 81 compounds + 1-click Famous Experiments + compatible reactant hints.
+   - Temperature (`-50` to `1500 C`), Pressure (`0.1–20 atm`), Catalyst selector, live pH meter, 3D Molecule Viewer (Ball-and-Stick & Space-Filling), KaTeX balanced equations, stoichiometry & mass conservation, flat SVG energy diagram, and failure analysis.
+   - **Titration Lab**: Burette dropper (`+0.5 / +1 / +5 mL NaOH`), `Phenolphthalein`, `Methyl Orange`, and `Universal` indicators, and live pH curve.
+   - **Flame & Spectra**: Atomic emission flame tests (`Na 589 nm`, `K 766 nm`, `Li 670 nm`, `Cu 515 nm`, `Ba 524 nm`, `Sr 650 nm`, `Ca 622 nm`).
+   - **Reference DB**: Solubility Rules Matrix, Galvanic Cell Battery Calculator (`E0 cell`), pKa Strength Table, and Organic Functional Groups & 3D Isomers.
+3. **Physics Zone**: Pendulum (`T = 2*pi*sqrt(L/g)`), Falling Ball Viscometer (Stokes' Law), Hooke's Law Spring, DC Circuit (`V = IR`), Faraday's Law Induction, Coulomb's Law, Van de Graaff Generator, Prism Light Dispersion, Huygens Double-Slit Interference, Sound Waves, and magnetic attraction between physical bar magnets and iron cubes.
+4. **Component Almari**: Animated doors/drawers cabinet with 10 categories (118 Elements, Chemicals, Glassware, Measuring tools, Heating tools, Physics parts, Electrical parts, Biology items, Materials, Safety gear), search, image/3D previews, and 3D spawning.
+5. **Science Encyclopedia**: Physical 3D openable book with 18 chapters (Basic Chemistry through Space Science), GSAP page-turn animation, flat SVG diagrams, KaTeX formulas, practice quizzes, and "Try this experiment" zone jump.
+6. **Advanced Simulation Chamber**: Web Worker (`js/worker.js`) simulating 90 3D particles across Ideal Gas (`PV = nRT`), Plasma, Electromagnetic Fields, Atomic, and N-Body Gravity modes.
+7. **Reaction Observation Chamber**: Safe visual-only sealed chamber with 6 rapid pulse/blast scenarios (`H2 + O2 Squeaky-Pop`, `Elephant Toothpaste Surge`, `Compressed CO2 Burst`, `Sodium + Water Flash`, `Golden Rain Pulse`, `Argon Plasma Discharge`), `0.1x Slow-Mo Blast` replay, Rapier radial shockwave push, overpressure decay graph (`kPa` / `dB`), and discrete 5x5 thermal heat-map.
+8. **Biology Corner**: Microscope onion slide viewer, Plant vs Animal cell explorer, DNA base-pair sequencer, human anatomy systems, and 3D DNA/rock/tree/penguin specimens.
+9. **AI Research Computer**: Terminal-style 100% offline local knowledge base querying all 118 elements, 81 compounds, 121 reactions, reference tables, and 18 encyclopedia chapters.
+10. **Space & Astronomy Zone**: Solar system Kepler orbits, gravity well funnel, stellar lifecycle, and Schwarzschild black hole radius calculator (`Rs = 2GM/c^2`).
+
+## 3. Global Anti-Gravity & Controls
+- **Anti-Gravity System (`G`)**: Toggles Zero-G (`0.00 m/s^2`) with floating liquid droplets, or set `0–20 m/s^2` (Zero, Moon, Mars, Earth, Jupiter), per-table gravity overrides, and Pause / Slow / Normal / Fast time control.
+- **Desktop Controls**: `WASD` move, click viewport to mouse-look, scroll zoom, `E` interact / pour bottle, `F` grab / throw, `G` anti-gravity, `M` 2D lab mini-map, `B` book, `I` almari, `P` periodic table, `N` notebook, `C` walk/orbit camera toggle, `ESC` close panels.
+- **Mobile Controls**: Virtual left joystick, drag to look, pinch zoom, and on-screen Interact & Grab buttons.
+
+## 4. Datasets (`data/`)
+- `data/elements.json`: 118 elements enriched with Bohr shells, electronegativity, melting/boiling points, density, ionization energies, uses, safety notes, and facts.
+- `data/compounds.json`: 81 laboratory & textbook compounds with 3D atom/bond coordinates.
+- `data/reactions.json`: 121 atom-balance-verified textbook reactions.
+- `data/chemistry_ref.json`: Solubility matrix, pKa table, standard electrode potentials (`E0`), and organic functional groups.
+- `data/book.json`: 18 interactive encyclopedia chapters.
+- `data/equipment.json`: 52 lab tools, glassware, reagents, and 3D specimens.
+
+# map-terrain
+
+# Terrain Map Maker
+
+> A free browser tool by wondermayank to paint a heightmap and see it as 3D land. Works offline as an installable web app. No sign-up, no uploads: all data stays in the browser.
+
+URL: https://3d.wondermayank.in/map-terrain/
+Author: wondermayank (https://wondermayank.in)
+
+## What it does
+- Paint a 160 x 160 grayscale heightmap with Raise, Lower, Smooth and Flatten brushes (size, strength and edge softness are adjustable)
+- See the map live as a 3D mesh with sea level, mountain height, Biome, Grayscale and Bands coloring, wireframe and auto rotate
+- Presets: Hills, Island, Ridges, Flat
+- Undo and redo, import any image as a heightmap, export heightmap PNG, save a PNG of the 3D view
+- Guided tour (Intro.js), error toasts, keyboard shortcuts (1-4 brushes, [ and ] size, Ctrl+Z, Ctrl+Y, Shift to invert)
+
+## Tech
+Single-page HTML, Three.js r147, Intro.js 7, service worker for offline use. Bundled locally in /map-terrain/vendor/.
+
+## Files
+- https://3d.wondermayank.in/map-terrain/
+- https://3d.wondermayank.in/map-terrain/sitemap.xml
+- https://3d.wondermayank.in/map-terrain/manifest.webmanifest
+
+# neon
+
+# Neon Sign Maker
+
+> Free browser tool to design a glowing 3D neon name board. Type a name, pick a font, colours and backboard, rotate the sign in 3D, then download a PNG or copy a share link. No sign-up, no uploads, works offline as a PWA.
+
+Built by Wondermayank (https://wondermayank.in). Live at https://3d.wondermayank.in/neon/
+
+## What it does
+- Up to 3 lines of text, 18 characters per line
+- 12 neon-style fonts (Tilt Neon, Monoton, Neonderthaw, Pacifico, Orbitron, Bungee Inline, Audiowide, Yellowtail, Lobster, Press Start 2P, Sacramento, Righteous)
+- 10 preset tube colours plus a custom colour picker, optional border tube
+- Glow strength, letter size, tube depth, and 3D turn / tilt controls
+- Backboards: acrylic, brick, wood, concrete, glass; shapes: rounded, pill, sharp; mounting: chains, standoffs, none
+- Flicker and gentle-sway animation, power on/off switch
+- Download as PNG (optional transparent background), copy share link, random design, reset
+- Guided tour (Intro.js), error toasts, light and dark neumorphic interface
+- Installable PWA, fully offline after first load
+
+## Privacy
+Everything runs locally in the browser. Text and settings stay on the device (localStorage). Share links store the design inside the URL hash and are never sent to a server.
+
+## Files
+- [App](https://3d.wondermayank.in/neon/): index.html
+- [Manifest](https://3d.wondermayank.in/neon/manifest.webmanifest)
+- [Sitemap](https://3d.wondermayank.in/neon/sitemap.xml)
+- [Preview image](https://3d.wondermayank.in/neon/og-image.png)
+
+## Contact
+https://wondermayank.in
+
+# physics-sandbox
+
+# Physics Sandbox by wondermayank
+
+> Free interactive 3D physics sandbox at https://3d.wondermayank.in/physics-sandbox/ — drop boxes, roll balls, swing pendulum ropes and drape cloth, with real-time gravity, bounce, wind, slow-motion and a throw tool. Installable as a PWA and works offline.
+
+## Main page
+- [Physics Sandbox](https://3d.wondermayank.in/physics-sandbox/): the sandbox itself (WebGL + custom physics engine)
+
+## Features
+- **Bodies**: rigid boxes (OBB SAT collision), spheres (balls), Verlet-integrated pendulum ropes, cloth meshes
+- **Physics sliders**: gravity (0–30), bounce/restitution (0–1), wind force, time scale (0.05–2×)
+- **Throw tool**: click-drag on the viewport to fling a body in any direction with configurable strength
+- **Slow-motion button**: instantly drops time scale to 0.2× for detailed observation
+- **Reset World**: clears every body in one click; Reset Body teleports a selected body back to its spawn
+- **Body list**: select, pin, clone, delete individual bodies from the sidebar
+- **Keyboard shortcuts**: B=Box, L=Ball, R=Rope, C=Cloth, T=Throw, G=Grab, S=Slow-Mo, W=Reset, P=Pin, Del=Delete
+- **Tour**: Intro.js guided walkthrough launches automatically on first visit
+- **Neumorphic UI**: soft-shadow light/dark theme throughout
+- **PWA**: installs offline via service worker
+
+## Author
+- [wondermayank](https://wondermayank.in): student developer from Indore, India
+
+## llms-full.txt
+- [Physics Engine source](https://3d.wondermayank.in/physics-sandbox/physics.js): custom rigid-body + Verlet engine (no external physics library)
+
+## Additional full reference: physics-sandbox
+
+# Physics Sandbox — Full LLM Reference
+
+## URL
+https://3d.wondermayank.in/physics-sandbox/
+
+## Purpose
+Free, offline-capable 3D physics sandbox that runs entirely in the browser. Drop boxes and balls, hang pendulum ropes, drape cloth meshes, and tune gravity, bounce and wind in real-time. No sign-up, no server — everything stays in the browser.
+
+## Tech Stack
+- **Renderer**: Three.js r170 (three.module.min.js) + OrbitControls
+- **Physics**: Custom ES-module engine (physics.js) — zero external dependencies
+  - Rigid bodies: Boxes (OBB SAT with Sutherland-Hodgman face clipping), Spheres
+  - Soft bodies: Position-Based / Verlet ropes and cloth with distance constraints
+  - Solver: Sequential impulse, 4 substeps/frame, 6 solver iterations/substep
+  - Arena floor + optional axis-aligned walls
+- **Tour**: Intro.js 7.2 (local vendor file)
+- **PWA**: service worker (sw.js) with cache-first / network-fallback strategy
+- **UI**: Pure HTML + CSS neumorphism (no framework), dark/light theme, error toasts
+
+## Physics Engine API (physics.js)
+```js
+import { PhysicsWorld } from './physics.js';
+
+const world = new PhysicsWorld({ gravity: 9.8, bounce: 0.45, friction: 0.5 });
+
+// Add bodies
+const box  = world.addBox({ x, y, z, w, h, d, mass, color, pinned });
+const ball = world.addBall({ x, y, z, radius, mass, color, pinned });
+const rope = world.addRope({ x, y, z, segments, segLen, color, bobColor, withBob });
+const cloth = world.addCloth({ x, y, z, cols, rows, spacing, color, pinMode });
+
+// Step (call in rAF loop)
+world.step(deltaTime);   // dt in seconds; timeScale is applied internally
+
+// Interaction
+world.startGrab({ kind:'body', body }, { x, y, z });
+world.moveGrab({ x, y, z });
+world.endGrab();
+
+// Controls
+world.gravity    = 9.8;   // m/s²
+world.bounce     = 0.45;  // restitution 0..1
+world.friction   = 0.5;
+world.timeScale  = 1.0;   // slow-mo: 0.2
+world.wind       = 2.0;   // force on ropes/cloth
+world.paused     = false;
+
+// Utilities
+world.resetBody(body);
+world.removeBody(body);
+world.removeRope(rope);
+world.removeCloth(cloth);
+world.setBodyPinned(body, true);
+world.clear();
+```
+
+## Keyboard Shortcuts
+| Key | Action |
+|-----|--------|
+| B | Add Box |
+| L | Add Ball |
+| R | Add Rope |
+| C | Add Cloth |
+| T | Throw tool |
+| G | Grab tool |
+| S | Slow-Mo toggle |
+| W | Reset World |
+| P | Pin/Unpin selected |
+| Del / Backspace | Delete selected body |
+
+## Files
+| File | Purpose |
+|------|---------|
+| index.html | App shell, Three.js scene, UI, tour |
+| physics.js | Custom physics engine (ES module) |
+| sw.js | Service worker (offline / PWA) |
+| manifest.webmanifest | PWA manifest |
+| sitemap.xml | SEO sitemap |
+| robots.txt | Crawler directives |
+| llms.txt | LLM index (this condensed version) |
+| llms-full.txt | Full LLM reference |
+| favicon.svg | Vector icon |
+| favicon.ico | Multi-size ICO |
+| apple-touch-icon.png | 180×180 iOS icon |
+| icon-192.png | PWA icon 192px |
+| icon-512.png | PWA icon 512px |
+| og-image.png | 1200×630 Open Graph image |
+| vendor/three/ | Three.js r170 (local) |
+| vendor/intro/ | Intro.js 7.2 (local) |
+
+## Creator
+wondermayank — https://wondermayank.in — student developer, Indore, India
+
+# planet
+
+# Planet Generator
+
+> Free in-browser 3D planet generator by Wondermayank. Type a seed and get a unique planet: change sea level, mountains and colour, add atmosphere glow and clouds, grow 30 tree types and 20 plant types, then walk on the surface. Runs with WebGL (Three.js), no sign-up, installable as a PWA.
+
+URL: https://3d.wondermayank.in/planet/
+Author: Wondermayank (https://wondermayank.in)
+License: free to use; source files are served as-is.
+
+## What it does
+- Seed to planet: the same text seed always produces the same planet (terrain, clouds and plant placement).
+- Sliders: sea level, mountains, colour shift, atmosphere glow, clouds, spin speed, tree density, plant density.
+- Styles: Earth, Sakura (extra cherry blossom and love trees), Desert, Arctic, Alien.
+- Flora: 30 tree species (including Cherry Blossom and Love Tree, a heart-shaped canopy) and 20 plants (including Love Blossom). Each species grows only in its own climate band (temperature falls toward poles and with altitude; moisture comes from noise and coastlines). A selector can plant the whole world with one species.
+- Walk mode: first-person walking on the planet with W A S D / arrow keys, Shift to run, drag to look, on-screen joystick on touch devices, Esc to exit.
+- Share link: copies a URL that encodes the seed and every slider (query keys: seed, sea, mt, hue, atm, cl, tr, pl, sp, st, sx).
+- Save image: exports the current view as PNG.
+- Guided tour (Intro.js), error toasts, light and dark neumorphism themes, offline PWA.
+
+## URL parameters
+?seed=<text>&sea=0-100&mt=0-200&hue=-180..180&atm=0-100&cl=0-100&tr=0-100&pl=0-100&sp=0-100&st=earth|sakura|desert|arctic|alien&sx=all|<species-id>
+Example: https://3d.wondermayank.in/planet/?seed=Sakura-Bloom-7&st=sakura
+
+## Files
+- index.html: the app page
+- js/app.js, js/planet.js, js/flora.js, js/walk.js, js/util.js: application code
+- sitemap.xml, robots.txt, manifest.webmanifest, sw.js
+
+## Contact
+https://wondermayank.in
+
+# scence-editor
+
+# 3D Scene Editor by Wondermayank
+
+> A free, browser-based 3D scene editor. Add primitives, then move, rotate and scale them with gizmos. Includes an object list, undo/redo, snap to grid, camera presets, and save/load as JSON or glTF. Installable as a PWA and works offline. No sign-up, nothing is uploaded: all work stays in the browser.
+
+## Main page
+- [3D Scene Editor](https://3d.wondermayank.in/scence-editor/): the editor itself.
+
+## Features
+- Primitives: cube, sphere, cylinder, cone, torus, plane
+- Move, rotate, scale gizmos (shortcuts W, E, R)
+- Object list with select, show/hide, delete, duplicate
+- Undo and redo (Ctrl+Z, Ctrl+Y), up to 100 steps
+- Snap to grid (0.25, 0.5, 1, 2 units; 15 degree rotation; 0.25 scale)
+- Camera presets: perspective, front, back, left, right, top, isometric, focus selection
+- Save as JSON (re-loadable) or export glTF; load JSON, glTF and GLB files
+- Light and dark neumorphism interface, guided tour (Intro.js), error toasts
+
+- Lights (point, spot, sun), materials (metalness, roughness, opacity, emissive, wireframe), shadows, fog, background color
+- Autosave in the browser, drag and drop of JSON/glTF/GLB files and images, copy/paste, lock objects, drop to floor, measurements
+- Export GLB, OBJ, STL and PNG screenshots (transparent option); example scenes
+
+## Creator
+- [Wondermayank](https://wondermayank.in): student developer from India building free tools for students and creators.
+
+## Optional
+- [Sitemap](https://3d.wondermayank.in/scence-editor/sitemap.xml)
+
+# turntable
+
+# Turntable Recorder
+
+> Free browser tool by wondermayank that spins any 3D model 360 degrees and exports a looping GIF or MP4. Runs fully client-side, no upload, no sign up.
+
+URL: https://3d.wondermayank.in/turntable/
+Author: wondermayank (https://wondermayank.in)
+
+## What it does
+- Load GLB, GLTF (embedded), OBJ or STL files up to 150 MB
+- Adjust duration (2-10 s), camera tilt, zoom, aspect ratio (1:1, 16:9, 9:16), size (360/480/720), fps and background colour
+- Export as GIF (frame-by-frame, loops perfectly) or MP4 (WebM fallback where MP4 recording is unsupported)
+- Installable as a PWA and works offline after first visit
+
+## FAQ
+- Are files uploaded? No. All processing happens locally in the browser.
+- Which browsers? Current Chrome, Edge, Safari and Firefox. MP4 needs Chrome 126+ or Safari.
+
+## Links
+- App: https://3d.wondermayank.in/turntable/
+- Sitemap: https://3d.wondermayank.in/turntable/sitemap.xml
+- Author: https://wondermayank.in
+
+# voxel-editor
+
+# Voxel Editor
+
+> Free, browser-based 3D voxel art editor with 600+ blocks, mirror tools, undo/redo, and PNG/OBJ/JSON export. Installable as an offline PWA. Built by WonderMayank.
+
+Live app: https://3d.wondermayank.in/voxel-editor/
+Author: WonderMayank (https://wondermayank.in)
+Part of: WonderMayank 3D (https://3d.wondermayank.in)
+
+## What it does
+- Place, erase, paint, pick and box-fill voxels on a 16, 32 or 64 cell grid.
+- 600+ block types in 12 categories: Solid, Pastel, Neon (glowing), Glass, Metal, Candy, Matte, Grays, Patterns, Natural, Skin, Retro. Custom colours can be added.
+- Mirror editing on the X and Z axes, 150-step undo/redo, autosave in the browser.
+- Orbit, pan and zoom camera with mouse, touch and pinch gestures.
+- Export: PNG screenshot, Wavefront OBJ with vertex colours, and a .voxel.json project file that can be reopened.
+- Neumorphic interface, light and dark themes, guided Intro.js tour, toast notifications for errors and actions.
+
+## How to use
+1. Choose a block in the library panel (search by name or pick a category).
+2. Tap or click the grid to place it. Drag to orbit, right-drag to pan, scroll or pinch to zoom.
+3. Shortcuts: B add, E erase, P paint, I pick, F box fill, X/Z mirror, G grid, Ctrl+Z undo, Ctrl+Y redo, Ctrl+S save.
+
+## Technical notes
+- Static site: HTML, CSS and vanilla JavaScript. Rendering uses Three.js (r128) InstancedMesh; the tour uses Intro.js 7.2.0, both loaded from cdnjs.
+- No account, no server, no tracking. Projects stay on the user's device.
+- Files: index.html, css/style.css, js/elements.js, js/engine.js, js/app.js, sw.js, manifest.webmanifest.
+
+## Links
+- [Voxel Editor](https://3d.wondermayank.in/voxel-editor/)
+- [Sitemap](https://3d.wondermayank.in/voxel-editor/sitemap.xml)
+- [Author site](https://wondermayank.in)
+
+
+# Shader Studio
+
+> Free browser-based visual shader node editor. Build materials by connecting Color, Noise, Fresnel and Time nodes, preview them on a live 3D sphere, use Clay, Glass and Glow presets, and export Three.js or GLSL code.
+
+URL: https://3d.wondermayank.in/visual-shader/
+
+The source folder did not contain a separate llms.txt or llms-full.txt; this reference is synthesized from the page metadata.
+

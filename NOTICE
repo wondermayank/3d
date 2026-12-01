@@ -1,0 +1,28 @@
+Wondermayank 3D (3d)
+Copyright 2026 Mayank Shrivastava (Wondermayank)
+https://wondermayank.in/
+https://3d.wondermayank.in/
+https://github.com/wondermayank/3d
+
+This product includes software developed by Wondermayank.
+
+Every tool in this repository (Scene Editor, Visual Shader, 3D Science Lab,
+Fireworks, Planet Generator, Physics Sandbox, 3D Avatar Maker, 3D Mockup, 3D Photo,
+3D Room, 3D Text, Turntable, 3D Converter, 3D Study, Voxel Editor, Neon Sign Maker,
+3D Printing Helper and Terrain Map Maker) is covered by the license below.
+
+License of the source code: MIT OR Apache-2.0 (SPDX: MIT OR Apache-2.0).
+You may choose either license. See LICENSE-MIT and LICENSE-APACHE.
+
+IMPORTANT - what the licenses cover:
+They cover the SOURCE CODE written by Wondermayank. The name "Wondermayank", the
+logo and the mascot are brand assets and are NOT covered.
+
+Third-party libraries, 3D models, textures and other assets used by the tools
+(for example a 3D engine, a physics engine, model loaders, or sample 3D models) keep
+their own licenses. List each one below with its license, and keep their license
+files when you copy or redistribute them.
+
+Third-party components:
+- (Run scripts/find_third_party.py, then add each library, model and asset here
+  with its author and license.)
