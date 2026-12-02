@@ -359,6 +359,7 @@ export const WorldCanvas3D: React.FC<WorldCanvas3DProps> = ({
       camera.aspect = nw / nh;
       camera.updateProjectionMatrix();
       renderer.setSize(nw, nh);
+      renderer.render(scene, camera);
     });
     resizeObserver.observe(container);
 
@@ -561,20 +562,23 @@ export const WorldCanvas3D: React.FC<WorldCanvas3DProps> = ({
       <div ref={containerRef} className="h-full w-full touch-none" />
 
       {/* Top Left World Telemetry */}
-      <div className="pointer-events-none absolute left-3 top-3 flex flex-col gap-1.5 sm:left-4 sm:top-4">
-        <div className="neu-surface-sm inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#2563eb]" />
-          <span className="font-bold text-[#0f2942]">WonderGrove 3D Valley</span>
-          <span className="rounded-full bg-[#dbeafe] px-2 py-0.5 text-[11px] font-semibold text-[#1d4ed8]">
+      <div className="pointer-events-none absolute left-3 top-3 flex max-w-[54%] flex-col gap-1.5 sm:left-4 sm:top-4 sm:max-w-none">
+        <div className="neu-surface-sm inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-xs">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-[#2563eb] sm:h-2.5 sm:w-2.5" />
+          <span className="truncate font-bold text-[#0f2942]">
+            <span className="sm:hidden">Valley</span>
+            <span className="hidden sm:inline">WonderGrove 3D Valley</span>
+          </span>
+          <span className="shrink-0 whitespace-nowrap rounded-full bg-[#dbeafe] px-2 py-0.5 text-[10px] font-semibold text-[#1d4ed8] sm:text-[11px]">
             {trees.length} {trees.length === 1 ? 'Tree' : 'Trees'}
           </span>
         </div>
 
         {plantMode && (
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#2563eb] bg-[#eff6ff] px-3.5 py-1.5 text-xs font-semibold text-[#1d4ed8] shadow-md">
-            <Crosshair className="h-3.5 w-3.5 animate-pulse" />
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#2563eb] bg-[#eff6ff] px-3 py-1 text-[11px] font-semibold text-[#1d4ed8] shadow-md sm:text-xs">
+            <Crosshair className="h-3.5 w-3.5 shrink-0 animate-pulse" />
             <span>
-              Tap ground in 3D to choose spot
+              Tap ground to pick spot
               {hoverCoords ? ` (${hoverCoords.x}m, ${hoverCoords.z}m)` : ''}
             </span>
           </div>
@@ -582,11 +586,12 @@ export const WorldCanvas3D: React.FC<WorldCanvas3DProps> = ({
       </div>
 
       {/* Top Right Quick Controls */}
-      <div className="absolute right-3 top-3 flex flex-wrap items-center gap-2 sm:right-4 sm:top-4">
+      <div className="absolute right-3 top-3 flex flex-wrap items-center gap-1.5 sm:right-4 sm:top-4 sm:gap-2">
         <button
           type="button"
           onClick={handleResetView}
-          className="neu-btn inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-[#1e3a8a]"
+          className="neu-btn inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-[#1e3a8a] sm:px-3 sm:py-2"
+          aria-label="Center camera"
         >
           <Compass className="h-3.5 w-3.5 text-[#2563eb]" />
           <span className="hidden sm:inline">Center</span>
@@ -605,12 +610,12 @@ export const WorldCanvas3D: React.FC<WorldCanvas3DProps> = ({
             <button
               type="button"
               onClick={onTogglePlantMode}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+              className={`inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-[11px] font-bold transition sm:gap-1.5 sm:px-3.5 sm:py-2 sm:text-xs ${
                 plantMode ? 'neu-btn-blue' : 'neu-btn text-[#1d4ed8]'
               }`}
             >
               <Crosshair className="h-3.5 w-3.5" />
-              {plantMode ? 'Cancel Pick' : 'Pick Spot'}
+              {plantMode ? 'Cancel' : 'Pick Spot'}
             </button>
           </>
         )}
@@ -618,7 +623,7 @@ export const WorldCanvas3D: React.FC<WorldCanvas3DProps> = ({
 
       {/* Bottom Left: Mobile-Friendly Move Controls (WASD / Touch D-Pad) */}
       <div className="absolute bottom-3 left-3 flex items-center gap-2 sm:bottom-4 sm:left-4">
-        <div className="neu-surface-sm grid grid-cols-3 gap-1 rounded-2xl p-1.5">
+        <div className="neu-surface-sm grid grid-cols-3 gap-1 rounded-2xl p-1 sm:p-1.5">
           <div />
           <button
             type="button"
@@ -626,9 +631,9 @@ export const WorldCanvas3D: React.FC<WorldCanvas3DProps> = ({
             onPointerDown={() => setDir('up', true)}
             onPointerUp={() => setDir('up', false)}
             onPointerLeave={() => setDir('up', false)}
-            className="neu-btn flex h-8 w-8 items-center justify-center rounded-lg text-[#1d4ed8]"
+            className="neu-btn flex h-7 w-7 items-center justify-center rounded-lg text-[#1d4ed8] sm:h-8 sm:w-8"
           >
-            <ArrowUp className="h-4 w-4" />
+            <ArrowUp className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </button>
           <div />
           <button
@@ -637,9 +642,9 @@ export const WorldCanvas3D: React.FC<WorldCanvas3DProps> = ({
             onPointerDown={() => setDir('left', true)}
             onPointerUp={() => setDir('left', false)}
             onPointerLeave={() => setDir('left', false)}
-            className="neu-btn flex h-8 w-8 items-center justify-center rounded-lg text-[#1d4ed8]"
+            className="neu-btn flex h-7 w-7 items-center justify-center rounded-lg text-[#1d4ed8] sm:h-8 sm:w-8"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </button>
           <button
             type="button"
@@ -647,9 +652,9 @@ export const WorldCanvas3D: React.FC<WorldCanvas3DProps> = ({
             onPointerDown={() => setDir('down', true)}
             onPointerUp={() => setDir('down', false)}
             onPointerLeave={() => setDir('down', false)}
-            className="neu-btn flex h-8 w-8 items-center justify-center rounded-lg text-[#1d4ed8]"
+            className="neu-btn flex h-7 w-7 items-center justify-center rounded-lg text-[#1d4ed8] sm:h-8 sm:w-8"
           >
-            <ArrowDown className="h-4 w-4" />
+            <ArrowDown className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </button>
           <button
             type="button"
@@ -657,9 +662,9 @@ export const WorldCanvas3D: React.FC<WorldCanvas3DProps> = ({
             onPointerDown={() => setDir('right', true)}
             onPointerUp={() => setDir('right', false)}
             onPointerLeave={() => setDir('right', false)}
-            className="neu-btn flex h-8 w-8 items-center justify-center rounded-lg text-[#1d4ed8]"
+            className="neu-btn flex h-7 w-7 items-center justify-center rounded-lg text-[#1d4ed8] sm:h-8 sm:w-8"
           >
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </button>
         </div>
 
@@ -670,7 +675,7 @@ export const WorldCanvas3D: React.FC<WorldCanvas3DProps> = ({
 
       {/* Bottom Right: Quick In-World Tree Care HUD */}
       {selectedTree && selectedSpecies && !readOnly && (
-        <div className="neu-surface-sm absolute bottom-3 right-3 flex max-w-[260px] flex-col gap-2 rounded-2xl p-3 sm:bottom-4 sm:right-4">
+        <div className="neu-surface-sm absolute bottom-3 right-3 flex w-[205px] flex-col gap-2 rounded-2xl p-2.5 sm:bottom-4 sm:right-4 sm:w-[252px] sm:p-3">
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
               <div className="truncate text-xs font-bold text-[#0f2942]">{selectedTree.customName}</div>
@@ -680,7 +685,7 @@ export const WorldCanvas3D: React.FC<WorldCanvas3DProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenJourney(selectedTree.id)}
-                className="rounded-lg bg-[#dbeafe] px-2 py-1 text-[10px] font-bold text-[#1d4ed8] hover:bg-[#bfdbfe]"
+                className="shrink-0 rounded-lg bg-[#dbeafe] px-2 py-1 text-[10px] font-bold text-[#1d4ed8] hover:bg-[#bfdbfe]"
               >
                 Inspect
               </button>
@@ -688,30 +693,30 @@ export const WorldCanvas3D: React.FC<WorldCanvas3DProps> = ({
           </div>
 
           {onCareSelected && (
-            <div className="grid grid-cols-3 gap-1.5">
+            <div className="grid grid-cols-3 gap-1 sm:gap-1.5">
               <button
                 type="button"
                 onClick={() => onCareSelected(selectedTree.id, 'watered')}
-                className="neu-btn flex items-center justify-center gap-1 rounded-lg py-1.5 text-[10px] font-semibold text-[#1d4ed8]"
+                className="neu-btn flex items-center justify-center gap-0.5 rounded-lg px-1 py-1.5 text-[10px] font-semibold text-[#1d4ed8] sm:gap-1"
               >
-                <Droplets className="h-3 w-3 text-[#0ea5e9]" />
-                Water
+                <Droplets className="h-3 w-3 shrink-0 text-[#0ea5e9]" />
+                <span>Water</span>
               </button>
               <button
                 type="button"
                 onClick={() => onCareSelected(selectedTree.id, 'sunlight')}
-                className="neu-btn flex items-center justify-center gap-1 rounded-lg py-1.5 text-[10px] font-semibold text-[#1d4ed8]"
+                className="neu-btn flex items-center justify-center gap-0.5 rounded-lg px-1 py-1.5 text-[10px] font-semibold text-[#1d4ed8] sm:gap-1"
               >
-                <Sun className="h-3 w-3 text-[#3b82f6]" />
-                Sun
+                <Sun className="h-3 w-3 shrink-0 text-[#3b82f6]" />
+                <span>Sun</span>
               </button>
               <button
                 type="button"
                 onClick={() => onCareSelected(selectedTree.id, 'nourished')}
-                className="neu-btn flex items-center justify-center gap-1 rounded-lg py-1.5 text-[10px] font-semibold text-[#1d4ed8]"
+                className="neu-btn flex items-center justify-center gap-0.5 rounded-lg px-1 py-1.5 text-[10px] font-semibold text-[#1d4ed8] sm:gap-1"
               >
-                <Sparkles className="h-3 w-3 text-[#2563eb]" />
-                Care
+                <Sparkles className="h-3 w-3 shrink-0 text-[#2563eb]" />
+                <span>Care</span>
               </button>
             </div>
           )}

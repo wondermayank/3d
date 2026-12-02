@@ -177,6 +177,7 @@ export const TreeCanvas3D: React.FC<TreeCanvas3DProps> = ({
       camera.aspect = nw / nh;
       camera.updateProjectionMatrix();
       renderer.setSize(nw, nh);
+      renderer.render(scene, camera);
     });
     resizeObserver.observe(container);
 

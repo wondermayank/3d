@@ -317,16 +317,16 @@ export function App() {
               <div className="neu-btn-blue flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl">
                 <Trees className="h-5 w-5 text-white" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <h1 className="text-lg font-extrabold tracking-tight text-[#0f2942]">
+                  <h1 className="whitespace-nowrap text-base font-extrabold tracking-tight text-[#0f2942] sm:text-lg">
                     WonderGrove 3D
                   </h1>
-                  <span className="rounded-full bg-[#dbeafe] px-2.5 py-0.5 text-[10px] font-bold text-[#1d4ed8]">
+                  <span className="whitespace-nowrap rounded-full bg-[#dbeafe] px-2 py-0.5 text-[10px] font-bold text-[#1d4ed8]">
                     54 Trees
                   </span>
                 </div>
-                <p className="text-[11px] font-medium text-[#33506e]">
+                <p className="truncate text-[11px] font-medium text-[#33506e]">
                   Walk, Plant &amp; Care for Trees in a Living 3D Sanctuary
                 </p>
               </div>
