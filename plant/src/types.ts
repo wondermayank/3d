@@ -44,45 +44,6 @@ export interface TreeSpecies {
   folklore: string;
 }
 
-export type PlanetBiome =
-  | 'Terran'
-  | 'Oceanic'
-  | 'Sakura'
-  | 'Emerald'
-  | 'Desert'
-  | 'Arctic'
-  | 'Volcanic'
-  | 'Biolume'
-  | 'Crystal'
-  | 'Nebula'
-  | 'Golden'
-  | 'Alpine';
-
-export interface PlanetSpec {
-  id: string;
-  name: string;
-  subtitle: string;
-  sector: string;
-  biome: PlanetBiome;
-  surfacePrimary: string;
-  surfaceSecondary: string;
-  oceanColor: string;
-  hasOcean: boolean;
-  atmosphereColor: string;
-  cloudColor: string;
-  cloudOpacity: number;
-  hasRings: boolean;
-  ringColor: string;
-  moonCount: number;
-  moonColor: string;
-  gravity: number;
-  climateTempC: number;
-  oxygenPct: number;
-  seed: number;
-  description: string;
-  idealCategories: TreeCategory[];
-}
-
 export type GrowthStageIndex = 0 | 1 | 2 | 3 | 4 | 5;
 
 export const GROWTH_STAGES: {
@@ -90,7 +51,6 @@ export const GROWTH_STAGES: {
   name: string;
   minXp: number;
   heightPct: number;
-  badge: string;
   description: string;
 }[] = [
   {
@@ -98,23 +58,20 @@ export const GROWTH_STAGES: {
     name: 'Dormant Seed',
     minXp: 0,
     heightPct: 4,
-    badge: '🌰',
-    description: 'Nestled gently in living mineral soil, gathering cosmic moisture.',
+    description: 'Nestled gently in cool meadow soil, gathering fresh water.',
   },
   {
     index: 1,
     name: 'First Sprout',
     minXp: 40,
     heightPct: 14,
-    badge: '🌱',
-    description: 'Two tender cotyledon leaves unfurl toward the starlight.',
+    description: 'Two tender leaves unfurl upward toward bright blue sky.',
   },
   {
     index: 2,
     name: 'Young Sapling',
     minXp: 100,
     heightPct: 32,
-    badge: '🌿',
     description: 'Slender woody stem strengthens as first side-branches emerge.',
   },
   {
@@ -122,24 +79,21 @@ export const GROWTH_STAGES: {
     name: 'Growing Tree',
     minXp: 180,
     heightPct: 58,
-    badge: '🌳',
-    description: 'A distinct silhouette forms; ready to be released to the wild canopy.',
+    description: 'A distinct silhouette forms; ready to be released into the sanctuary.',
   },
   {
     index: 4,
     name: 'Mature Canopy',
     minXp: 280,
     heightPct: 84,
-    badge: '🌲',
-    description: 'Deep roots anchor the biome while lush foliage breathes oxygen.',
+    description: 'Deep roots anchor the earth while lush foliage breathes fresh oxygen.',
   },
   {
     index: 5,
-    name: 'Ancient Luminary',
+    name: 'Ancient Guardian',
     minXp: 400,
     heightPct: 100,
-    badge: '✨',
-    description: 'A timeless planetary guardian humming with radiant life energy.',
+    description: 'A timeless living guardian radiating serenity across the valley.',
   },
 ];
 
@@ -164,37 +118,35 @@ export interface PlantedTree {
   id: string;
   certificateId: string;
   speciesId: string;
-  planetId: string;
   customName: string;
   planterName: string;
   dedicatedTo: string;
   dedicationMessage: string;
-  lat: number; // -85 to 85
-  lon: number; // -180 to 180
+  x: number; // -55 to 55 meters in 3D world
+  z: number; // -55 to 55 meters in 3D world
   plantedAt: string;
   releasedAt?: string;
   status: 'growing' | 'released';
   stage: GrowthStageIndex;
-  xp: number; // 0 to 450+
-  hydration: number; // 0 to 100
-  sunlight: number; // 0 to 100
-  soilVitality: number; // 0 to 100
+  xp: number;
+  hydration: number;
+  sunlight: number;
+  soilVitality: number;
   careCount: number;
   seedNumber: number;
   journey: JourneyEvent[];
 }
 
 export interface ShareBundle {
-  v: 1;
+  v: 2;
   title: string;
   senderName: string;
   recipientName: string;
   loveNote: string;
-  planetId: string;
   createdAt: string;
   trees: PlantedTree[];
 }
 
-export type LightingMood = 'dawn' | 'daylight' | 'golden' | 'night';
+export type LightingMood = 'morning' | 'daylight' | 'afternoon' | 'evening';
 
-export type AppTab = 'planet' | 'journey' | 'map' | 'atlas' | 'certificates';
+export type AppTab = 'world' | 'journey' | 'map' | 'species' | 'certificates';

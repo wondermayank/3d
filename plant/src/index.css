@@ -8,10 +8,63 @@
     width: 100%;
     margin: 0;
     padding: 0;
-    background-color: #030712;
-    color: #f1f5f9;
+    background-color: #eaf2fb;
+    color: #0f2942;
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
+}
+
+/* Soft Light-Blue & White Neumorphism Utilities (No Gradients) */
+.neu-surface {
+  background-color: #f3f8fe;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 9px 9px 20px #c5d7eb, -9px -9px 20px #ffffff;
+}
+
+.neu-surface-sm {
+  background-color: #f4f9ff;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 5px 5px 12px #c8d9ec, -5px -5px 12px #ffffff;
+}
+
+.neu-inset {
+  background-color: #e4effb;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: inset 4px 4px 10px #c3d5e8, inset -4px -4px 10px #ffffff;
+}
+
+.neu-btn {
+  background-color: #f4f9ff;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 4px 4px 10px #c5d7eb, -4px -4px 10px #ffffff;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+.neu-btn:hover {
+  background-color: #ffffff;
+}
+
+.neu-btn:active {
+  box-shadow: inset 3px 3px 7px #c3d5e8, inset -3px -3px 7px #ffffff;
+  transform: translateY(1px);
+}
+
+.neu-btn-blue {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: 1px solid #3b82f6;
+  box-shadow: 5px 5px 14px #b8cde6, -4px -4px 10px #ffffff;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+.neu-btn-blue:hover {
+  background-color: #1d4ed8;
+}
+
+.neu-btn-blue:active {
+  background-color: #1e40af;
+  box-shadow: inset 3px 3px 8px #1e3a8a;
+  transform: translateY(1px);
 }
 
 /* Custom subtle scrollbars */
@@ -20,14 +73,14 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.6);
+  background: #e4effb;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(52, 211, 153, 0.35);
+  background: #93c5fd;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(52, 211, 153, 0.6);
+  background: #3b82f6;
 }
 
 @media print {
@@ -42,7 +95,7 @@
     position: fixed !important;
     inset: 0 !important;
     margin: auto !important;
-    background: #0f172a !important;
+    background: #ffffff !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }

@@ -1,10 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { PLANET_CATALOG } from './data/planets';
 import { TREE_CATALOG } from './data/trees';
 import type {
   AppTab,
   LightingMood,
-  PlanetSpec,
   PlantedTree,
   ShareBundle,
   TreeSpecies,
@@ -14,40 +12,37 @@ import {
   computeStageFromXp,
   decodeShareBundleFromHash,
   generateCertificateId,
-  loadSanctuary,
-  saveSanctuary,
+  loadWorldState,
+  saveWorldState,
 } from './utils/storage';
-import { PlanetCanvas3D } from './components/PlanetCanvas3D';
+import { WORLD_BOUND } from './three/worldTerrain';
+import { WorldCanvas3D } from './components/WorldCanvas3D';
 import { TreeMapView } from './components/TreeMapView';
 import { GrowthJourneyPanel } from './components/GrowthJourneyPanel';
-import { AtlasView } from './components/AtlasView';
+import { SpeciesCatalogView } from './components/SpeciesCatalogView';
 import { ReleaseModal } from './components/ReleaseModal';
 import { CertificateModal } from './components/CertificateModal';
 import { ShareModal } from './components/ShareModal';
+import { StageIcon } from './components/StageIcon';
 import {
   Award,
-  ChevronLeft,
-  ChevronRight,
-  Compass,
-  Globe,
+  BookOpen,
+  ExternalLink,
   Heart,
   Map as MapIcon,
   Share2,
   Sparkles,
   Sprout,
-  TreePine,
+  Trees,
   X,
 } from 'lucide-react';
 
 export function App() {
   const speciesMap = useMemo(() => new Map<string, TreeSpecies>(TREE_CATALOG.map((t) => [t.id, t])), []);
-  const planetMap = useMemo(() => new Map<string, PlanetSpec>(PLANET_CATALOG.map((p) => [p.id, p])), []);
 
-  const initialSanctuary = useMemo(() => loadSanctuary(), []);
-  const [trees, setTrees] = useState<PlantedTree[]>(initialSanctuary.trees);
-  const [activePlanetId, setActivePlanetId] = useState<string>(initialSanctuary.activePlanetId);
+  const initialWorld = useMemo(() => loadWorldState(), []);
+  const [trees, setTrees] = useState<PlantedTree[]>(initialWorld.trees);
 
-  // Check URL hash for a shared planet gift link
   const [sharedBundle, setSharedBundle] = useState<ShareBundle | null>(() =>
     decodeShareBundleFromHash(window.location.hash)
   );
@@ -55,11 +50,11 @@ export function App() {
     Boolean(decodeShareBundleFromHash(window.location.hash))
   );
 
-  const [activeTab, setActiveTab] = useState<AppTab>('planet');
+  const [activeTab, setActiveTab] = useState<AppTab>('world');
   const [selectedTreeId, setSelectedTreeId] = useState<string | null>(() => {
     const bundle = decodeShareBundleFromHash(window.location.hash);
     if (bundle && bundle.trees.length > 0) return bundle.trees[0].id;
-    return initialSanctuary.trees[0]?.id ?? null;
+    return initialWorld.trees[0]?.id ?? null;
   });
 
   // Planting form state
@@ -68,12 +63,12 @@ export function App() {
   const [planterName, setPlanterName] = useState<string>('Explorer');
   const [dedicatedTo, setDedicatedTo] = useState<string>('');
   const [plantMode, setPlantMode] = useState<boolean>(false);
-  const [pendingCoords, setPendingCoords] = useState<{ lat: number; lon: number }>({
-    lat: 24.5,
-    lon: 14.2,
+  const [pendingCoords, setPendingCoords] = useState<{ x: number; z: number }>({
+    x: 4.5,
+    z: 3.0,
   });
 
-  // 3D Tree Studio mood & celebration burst
+  // 3D Tree Studio mood & burst
   const [mood, setMood] = useState<LightingMood>('daylight');
   const [burstKey, setBurstKey] = useState<number>(0);
 
@@ -90,21 +85,18 @@ export function App() {
     }, 3500);
   };
 
-  // Persist user's own sanctuary whenever trees or activePlanetId change
   useEffect(() => {
-    saveSanctuary({ activePlanetId, trees });
-  }, [activePlanetId, trees]);
+    saveWorldState({ trees });
+  }, [trees]);
 
-  // Listen to hash changes (e.g. pasting a #share=... link into the same tab)
   useEffect(() => {
     const onHashChange = () => {
       const decoded = decodeShareBundleFromHash(window.location.hash);
       if (decoded) {
         setSharedBundle(decoded);
         setViewingShared(true);
-        setActivePlanetId(decoded.planetId);
         if (decoded.trees[0]) setSelectedTreeId(decoded.trees[0].id);
-        setActiveTab('planet');
+        setActiveTab('world');
       }
     };
     window.addEventListener('hashchange', onHashChange);
@@ -112,79 +104,50 @@ export function App() {
   }, []);
 
   const displayedTrees = viewingShared && sharedBundle ? sharedBundle.trees : trees;
-  const effectivePlanetId =
-    viewingShared && sharedBundle ? sharedBundle.planetId : activePlanetId;
-
-  const activePlanet = planetMap.get(effectivePlanetId) || PLANET_CATALOG[0];
-  const activePlanetIndex = PLANET_CATALOG.findIndex((p) => p.id === activePlanet.id);
-
-  const planetTrees = useMemo(
-    () => displayedTrees.filter((t) => t.planetId === activePlanet.id),
-    [displayedTrees, activePlanet.id]
-  );
 
   const selectedTree = useMemo(
-    () => displayedTrees.find((t) => t.id === selectedTreeId) || planetTrees[0] || null,
-    [displayedTrees, selectedTreeId, planetTrees]
+    () => displayedTrees.find((t) => t.id === selectedTreeId) || displayedTrees[0] || null,
+    [displayedTrees, selectedTreeId]
   );
 
   const selectedSpecies = selectedTree ? speciesMap.get(selectedTree.speciesId) || null : null;
   const plantingSpecies = speciesMap.get(selectedSpeciesId) || TREE_CATALOG[0];
 
-  const handleCyclePlanet = (delta: number) => {
-    if (viewingShared) return;
-    const nextIdx = (activePlanetIndex + delta + PLANET_CATALOG.length) % PLANET_CATALOG.length;
-    const nextPlanet = PLANET_CATALOG[nextIdx];
-    setActivePlanetId(nextPlanet.id);
-    const firstOnPlanet = trees.find((t) => t.planetId === nextPlanet.id);
-    setSelectedTreeId(firstOnPlanet ? firstOnPlanet.id : null);
-  };
-
-  const handleSelectPlanet = (planetId: string) => {
-    if (viewingShared) setViewingShared(false);
-    setActivePlanetId(planetId);
-    const firstOnPlanet = trees.find((t) => t.planetId === planetId);
-    setSelectedTreeId(firstOnPlanet ? firstOnPlanet.id : null);
-    setActiveTab('planet');
-  };
-
   const handleRandomCoords = () => {
-    const lat = Number(((Math.random() - 0.5) * 130).toFixed(2));
-    const lon = Number(((Math.random() - 0.5) * 340).toFixed(2));
-    setPendingCoords({ lat, lon });
+    const x = Number(((Math.random() - 0.5) * WORLD_BOUND * 1.4).toFixed(1));
+    const z = Number(((Math.random() - 0.5) * WORLD_BOUND * 1.4).toFixed(1));
+    setPendingCoords({ x, z });
   };
 
-  const handlePlantTree = (e?: React.FormEvent, overrideCoords?: { lat: number; lon: number }) => {
+  const handlePlantTree = (e?: React.FormEvent, overrideCoords?: { x: number; z: number }) => {
     if (e) e.preventDefault();
-    if (viewingShared) {
-      setViewingShared(false);
-    }
+    if (viewingShared) setViewingShared(false);
+
     const coords = overrideCoords || pendingCoords;
     const sp = speciesMap.get(selectedSpeciesId) || TREE_CATALOG[0];
     const nowIso = new Date().toISOString();
     const newId = `tree-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-    const certId = generateCertificateId(activePlanet.id);
-    const treeName = customTreeName.trim() || `${sp.name.split(' ')[0]} of ${activePlanet.name.split(' ')[0]}`;
+    const certId = generateCertificateId();
+    const treeName = customTreeName.trim() || `${sp.name.split(' ')[0]} Grove`;
 
     const newTree: PlantedTree = {
       id: newId,
       certificateId: certId,
       speciesId: sp.id,
-      planetId: activePlanet.id,
       customName: treeName,
       planterName: planterName.trim() || 'Explorer',
       dedicatedTo: dedicatedTo.trim(),
       dedicationMessage: dedicatedTo.trim()
-        ? `Planted with love for ${dedicatedTo.trim()} on ${activePlanet.name}.`
+        ? `Planted with love for ${dedicatedTo.trim()} in WonderGrove 3D Valley.`
         : '',
-      lat: coords.lat,
-      lon: coords.lon,
+      x: coords.x,
+      z: coords.z,
       plantedAt: nowIso,
       status: 'growing',
       stage: 0,
       xp: 10,
-      hydration: 72,
-      sunlight: 78,
+      hydration: 74,
+      sunlight: 80,
       soilVitality: 85,
       careCount: 1,
       seedNumber: Math.floor(100 + Math.random() * 899),
@@ -193,7 +156,7 @@ export function App() {
           id: `ev-${Date.now()}`,
           timestamp: nowIso,
           type: 'planted',
-          note: `Planted ${sp.name} seed at ${coords.lat.toFixed(1)}°, ${coords.lon.toFixed(1)}° on ${activePlanet.name}.`,
+          note: `Planted ${sp.name} seed at (${coords.x.toFixed(1)}m, ${coords.z.toFixed(1)}m).`,
           stage: 0,
         },
       ],
@@ -204,7 +167,7 @@ export function App() {
     setCustomTreeName('');
     setPlantMode(false);
     setBurstKey((k) => k + 1);
-    showToast(`🌱 Planted "${treeName}" on ${activePlanet.name}!`);
+    showToast(`Planted "${treeName}" in the 3D Valley!`);
   };
 
   const handleCareAction = (
@@ -223,10 +186,10 @@ export function App() {
         const sp = speciesMap.get(t.speciesId);
 
         const noteMap: Record<typeof action, string> = {
-          watered: `Gentle cosmic rain hydrated ${t.customName} (+${xpGain} XP).`,
-          sunlight: `Warm starlight energized photosynthesis (+${xpGain} XP).`,
-          nourished: `Mineral-rich compost boosted root strength (+${xpGain} XP).`,
-          timelapse: `One planetary season passed—rings deepened (+${xpGain} XP).`,
+          watered: `Fresh spring water hydrated ${t.customName} (+${xpGain} XP).`,
+          sunlight: `Warm blue-sky sunlight energized growth (+${xpGain} XP).`,
+          nourished: `Mineral-rich soil care strengthened roots (+${xpGain} XP).`,
+          timelapse: `One full season passed—canopy expanded (+${xpGain} XP).`,
         };
 
         const newEvents = [
@@ -264,6 +227,9 @@ export function App() {
     );
 
     setBurstKey((k) => k + 1);
+    if (action !== 'timelapse') {
+      showToast(`Cared for your tree (+${xpGain} XP)`);
+    }
   };
 
   const handleConfirmRelease = (payload: {
@@ -294,8 +260,8 @@ export function App() {
               timestamp: nowIso,
               type: 'released',
               note: payload.dedicatedTo
-                ? `Released to the wild canopy & dedicated to ${payload.dedicatedTo}.`
-                : 'Released permanently into the living planetary canopy.',
+                ? `Released into the Sanctuary & dedicated to ${payload.dedicatedTo}.`
+                : 'Released permanently into WonderGrove 3D Valley.',
               stage: nextStage,
             },
           ],
@@ -306,7 +272,7 @@ export function App() {
     setReleaseTreeId(null);
     setBurstKey((k) => k + 1);
     setCertificateTreeId(payload.treeId);
-    showToast('✨ Tree Released! Digital Certificate Issued.');
+    showToast('Tree Released! Digital Certificate Issued.');
   };
 
   const handleSaveSharedToSanctuary = () => {
@@ -316,63 +282,76 @@ export function App() {
       const incoming = sharedBundle.trees.filter((t) => !existingIds.has(t.id));
       return [...incoming, ...prev];
     });
-    setActivePlanetId(sharedBundle.planetId);
     setViewingShared(false);
     window.history.replaceState(null, '', window.location.pathname + window.location.search);
-    showToast(`♥ Saved ${sharedBundle.trees.length} gift trees from ${sharedBundle.senderName} to your sanctuary!`);
+    showToast(`Saved ${sharedBundle.trees.length} shared trees from ${sharedBundle.senderName}!`);
   };
 
   const handleImportBundle = (bundle: ShareBundle) => {
     setSharedBundle(bundle);
     setViewingShared(true);
-    setActivePlanetId(bundle.planetId);
     if (bundle.trees[0]) setSelectedTreeId(bundle.trees[0].id);
-    setActiveTab('planet');
-    showToast(`Loaded shared planet "${bundle.title}"!`);
+    setActiveTab('world');
+    showToast(`Loaded shared sanctuary "${bundle.title}"!`);
   };
 
   const releaseTree = displayedTrees.find((t) => t.id === releaseTreeId) || null;
   const certTree = displayedTrees.find((t) => t.id === certificateTreeId) || null;
 
+  const navItems: { id: AppTab; label: string; shortLabel: string; Icon: React.ElementType }[] = [
+    { id: 'world', label: '3D World & Plant', shortLabel: '3D World', Icon: Trees },
+    { id: 'journey', label: 'Growth & Care', shortLabel: 'Care', Icon: Sprout },
+    { id: 'map', label: 'Tree Map', shortLabel: 'Map', Icon: MapIcon },
+    { id: 'species', label: '54 Species', shortLabel: '54 Trees', Icon: BookOpen },
+    { id: 'certificates', label: 'Certificates', shortLabel: 'Certs', Icon: Award },
+  ];
+
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
-      {/* Top Navigation */}
-      <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          {/* Brand */}
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-400 to-cyan-500 text-slate-950 shadow-lg shadow-emerald-500/20">
-              <Globe className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-base font-extrabold tracking-tight text-white">AetherGrove</h1>
-                <span className="hidden rounded-full border border-emerald-500/30 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300 sm:inline">
-                  54 Worlds • 54 Trees
-                </span>
+    <div className="flex min-h-screen flex-col bg-[#eaf2fb] text-[#0f2942]">
+      {/* Proper Neumorphic Header */}
+      <header className="sticky top-0 z-30 border-b border-white/70 bg-[#eaf2fb]/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 md:flex-row md:items-center md:justify-between">
+          {/* Heading & Brand */}
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="neu-btn-blue flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl">
+                <Trees className="h-5 w-5 text-white" />
               </div>
-              <p className="text-[11px] text-slate-400">3D Living Planets, Growth Journey &amp; Shareable Sanctuary</p>
+              <div>
+                <div className="flex items-center gap-2">
+                  <h1 className="text-lg font-extrabold tracking-tight text-[#0f2942]">
+                    WonderGrove 3D
+                  </h1>
+                  <span className="rounded-full bg-[#dbeafe] px-2.5 py-0.5 text-[10px] font-bold text-[#1d4ed8]">
+                    54 Trees
+                  </span>
+                </div>
+                <p className="text-[11px] font-medium text-[#33506e]">
+                  Walk, Plant &amp; Care for Trees in a Living 3D Sanctuary
+                </p>
+              </div>
             </div>
+
+            {/* Mobile Share button */}
+            <button
+              onClick={() => setShareModalOpen(true)}
+              className="neu-btn-blue inline-flex items-center gap-1.5 rounded-2xl px-3 py-2 text-xs font-bold md:hidden"
+            >
+              <Share2 className="h-3.5 w-3.5" />
+              Share
+            </button>
           </div>
 
-          {/* Main Tabs */}
-          <nav className="flex flex-wrap items-center gap-1 rounded-2xl border border-slate-800 bg-slate-900/90 p-1">
-            {(
-              [
-                { id: 'planet', label: '3D Planet & Plant', Icon: Globe },
-                { id: 'journey', label: '3D Tree Journey', Icon: Sprout },
-                { id: 'map', label: 'Tree Map', Icon: MapIcon },
-                { id: 'atlas', label: '54+ Atlas', Icon: Compass },
-                { id: 'certificates', label: 'Certificates', Icon: Award },
-              ] as const
-            ).map(({ id, label, Icon }) => (
+          {/* Desktop Navigation */}
+          <nav className="neu-inset hidden items-center gap-1 rounded-2xl p-1.5 md:flex">
+            {navItems.map(({ id, label, Icon }) => (
               <button
                 key={id}
                 onClick={() => setActiveTab(id)}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+                className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                   activeTab === id
-                    ? 'bg-emerald-500 text-slate-950 shadow-sm'
-                    : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                    ? 'bg-[#2563eb] text-white shadow-sm'
+                    : 'text-[#33506e] hover:text-[#0f2942]'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -381,55 +360,55 @@ export function App() {
             ))}
           </nav>
 
-          {/* Share with Loved One Button */}
+          {/* Desktop Share CTA */}
           <button
             onClick={() => setShareModalOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-400 px-3.5 py-2 text-xs font-bold text-slate-950 shadow-lg shadow-pink-500/20 transition hover:brightness-110"
+            className="neu-btn-blue hidden items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-bold md:inline-flex"
           >
             <Share2 className="h-3.5 w-3.5" />
-            Share Planet Link
+            Share Tree Link
           </button>
         </div>
       </header>
 
-      {/* Shared Gift Planet Arrival Banner */}
+      {/* Shared Gift Arrival Banner */}
       {viewingShared && sharedBundle && (
-        <div className="border-b border-pink-500/30 bg-gradient-to-r from-pink-950/80 via-purple-950/70 to-slate-950 px-4 py-3">
+        <div className="border-b border-[#bfdbfe] bg-[#dbeafe] px-4 py-3">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
             <div className="flex items-start gap-3">
-              <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-pink-500/20 text-pink-300">
+              <div className="neu-surface-sm mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[#2563eb]">
                 <Heart className="h-5 w-5" />
               </div>
               <div>
-                <div className="flex flex-wrap items-center gap-2 text-sm font-bold text-white">
+                <div className="flex flex-wrap items-center gap-2 text-sm font-extrabold text-[#0f2942]">
                   <span>{sharedBundle.title}</span>
-                  <span className="rounded-full bg-pink-500/20 px-2.5 py-0.5 text-[11px] font-medium text-pink-200">
-                    From {sharedBundle.senderName} → {sharedBundle.recipientName}
+                  <span className="rounded-full bg-[#ffffff] px-2.5 py-0.5 text-[11px] font-bold text-[#1d4ed8]">
+                    From {sharedBundle.senderName} to {sharedBundle.recipientName}
                   </span>
                 </div>
-                <p className="mt-0.5 text-xs italic text-pink-100/85">
+                <p className="mt-0.5 text-xs italic text-[#33506e]">
                   &ldquo;{sharedBundle.loveNote}&rdquo;
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={handleSaveSharedToSanctuary}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-400 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-300"
+                className="neu-btn-blue inline-flex items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs font-bold"
               >
                 <Sparkles className="h-3.5 w-3.5" />
-                Save Gift to My Sanctuary
+                Save to My Valley
               </button>
               <button
                 onClick={() => {
                   setViewingShared(false);
                   window.history.replaceState(null, '', window.location.pathname + window.location.search);
                 }}
-                className="inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-300 hover:text-white"
+                className="neu-btn inline-flex items-center gap-1 rounded-2xl px-3 py-2 text-xs font-bold text-[#33506e]"
               >
                 <X className="h-3.5 w-3.5" />
-                My Sanctuary
+                My Valley
               </button>
             </div>
           </div>
@@ -437,111 +416,58 @@ export function App() {
       )}
 
       {/* Main Content */}
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-5">
-        {activeTab === 'planet' && (
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-            {/* 3D Planet Globe */}
-            <div className="lg:col-span-8 h-[480px] lg:h-[650px]">
-              <PlanetCanvas3D
-                planet={activePlanet}
-                trees={planetTrees}
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-5 pb-24 md:pb-8">
+        {activeTab === 'world' && (
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            {/* Walkable 3D Valley World */}
+            <div className="h-[420px] sm:h-[520px] lg:col-span-8 lg:h-[640px]">
+              <WorldCanvas3D
+                trees={displayedTrees}
                 speciesMap={speciesMap}
                 selectedTreeId={selectedTree?.id ?? null}
                 plantMode={plantMode}
                 pendingCoords={pendingCoords}
+                readOnly={viewingShared}
                 onSelectTree={(id) => setSelectedTreeId(id)}
                 onPickCoords={(coords) => {
                   setPendingCoords(coords);
                   setPlantMode(false);
-                  showToast(`📍 Coordinates selected: ${coords.lat}°, ${coords.lon}°`);
+                  showToast(`Spot chosen at (${coords.x}m, ${coords.z}m)`);
                 }}
                 onTogglePlantMode={() => setPlantMode((v) => !v)}
+                onCareSelected={(id, action) => handleCareAction(id, action)}
+                onOpenJourney={(id) => {
+                  setSelectedTreeId(id);
+                  setActiveTab('journey');
+                }}
               />
             </div>
 
-            {/* Right Control Column */}
-            <div className="lg:col-span-4 flex flex-col gap-4">
-              {/* Planet Switcher Card */}
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-sky-400">
-                    Planet {activePlanetIndex + 1} of {PLANET_CATALOG.length}
-                  </span>
-                  <div className="flex items-center gap-1">
-                    <button
-                      disabled={viewingShared}
-                      onClick={() => handleCyclePlanet(-1)}
-                      className="rounded-lg border border-slate-700 bg-slate-950 p-1.5 text-slate-300 hover:text-white disabled:opacity-40"
-                      title="Previous Planet"
-                    >
-                      <ChevronLeft className="h-4 w-4" />
-                    </button>
-                    <button
-                      disabled={viewingShared}
-                      onClick={() => handleCyclePlanet(1)}
-                      className="rounded-lg border border-slate-700 bg-slate-950 p-1.5 text-slate-300 hover:text-white disabled:opacity-40"
-                      title="Next Planet"
-                    >
-                      <ChevronRight className="h-4 w-4" />
-                    </button>
-                  </div>
-                </div>
-
-                <select
-                  disabled={viewingShared}
-                  value={activePlanet.id}
-                  onChange={(e) => handleSelectPlanet(e.target.value)}
-                  className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm font-semibold text-white focus:border-sky-400 focus:outline-none disabled:opacity-60"
-                >
-                  {PLANET_CATALOG.map((p, idx) => (
-                    <option key={p.id} value={p.id}>
-                      #{idx + 1} {p.name} ({p.biome})
-                    </option>
-                  ))}
-                </select>
-
-                <p className="mt-2 text-xs text-slate-300">{activePlanet.description}</p>
-
-                <div className="mt-2.5 flex flex-wrap gap-1.5 text-[10px]">
-                  <span className="rounded-md bg-slate-800 px-2 py-0.5 text-sky-300">
-                    {activePlanet.climateTempC}°C
-                  </span>
-                  <span className="rounded-md bg-slate-800 px-2 py-0.5 text-emerald-300">
-                    {activePlanet.oxygenPct}% O₂
-                  </span>
-                  <span className="rounded-md bg-slate-800 px-2 py-0.5 text-slate-300">
-                    {activePlanet.gravity}g
-                  </span>
-                  {activePlanet.hasRings && (
-                    <span className="rounded-md bg-amber-500/20 px-2 py-0.5 text-amber-300">
-                      Ringed
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              {/* Plant a Tree Card */}
+            {/* Right Control Column: Plant & Selected Tree */}
+            <div className="flex flex-col gap-5 lg:col-span-4">
               {!viewingShared && (
                 <form
                   onSubmit={(e) => handlePlantTree(e)}
-                  className="flex flex-col gap-3 rounded-2xl border border-emerald-500/25 bg-slate-900/80 p-4"
+                  className="neu-surface flex flex-col gap-3.5 rounded-3xl p-5"
                 >
                   <div className="flex items-center justify-between">
-                    <h2 className="flex items-center gap-2 text-sm font-bold text-white">
-                      <Sprout className="h-4 w-4 text-emerald-400" />
-                      Plant a Tree on {activePlanet.name}
+                    <h2 className="flex items-center gap-2 text-base font-extrabold text-[#0f2942]">
+                      <Sprout className="h-5 w-5 text-[#2563eb]" />
+                      Plant a Tree
                     </h2>
-                    <span className="text-[11px] text-slate-400">54 Species</span>
+                    <span className="rounded-full bg-[#dbeafe] px-2.5 py-0.5 text-[11px] font-bold text-[#1d4ed8]">
+                      54 Species
+                    </span>
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-[11px] font-medium text-slate-300">
-                      Choose Tree Species
+                    <label className="mb-1 block text-xs font-bold text-[#0f2942]">
+                      Select Tree Species
                     </label>
                     <select
                       value={selectedSpeciesId}
                       onChange={(e) => setSelectedSpeciesId(e.target.value)}
-                      className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white focus:border-emerald-400 focus:outline-none"
+                      className="neu-inset w-full rounded-2xl px-3 py-2.5 text-xs font-semibold text-[#0f2942] focus:outline-none"
                     >
                       {TREE_CATALOG.map((sp, idx) => (
                         <option key={sp.id} value={sp.id}>
@@ -549,60 +475,60 @@ export function App() {
                         </option>
                       ))}
                     </select>
-                    <div className="mt-1.5 flex items-center justify-between text-[11px] text-slate-400">
+                    <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#33506e]">
                       <span className="italic">{plantingSpecies.scientificName}</span>
-                      <span className="text-emerald-300">{plantingSpecies.co2PerYearKg} kg CO₂/yr</span>
+                      <span className="font-bold text-[#1d4ed8]">{plantingSpecies.co2PerYearKg} kg CO₂/yr</span>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-2 gap-2.5">
                     <div>
-                      <label className="mb-1 block text-[11px] text-slate-300">Tree Name</label>
+                      <label className="mb-1 block text-xs font-bold text-[#0f2942]">Tree Name</label>
                       <input
                         value={customTreeName}
                         onChange={(e) => setCustomTreeName(e.target.value)}
-                        placeholder="e.g. Hope Willow"
-                        className="w-full rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none"
+                        placeholder="e.g. Blue Hope"
+                        className="neu-inset w-full rounded-2xl px-3 py-2 text-xs text-[#0f2942] placeholder-[#6482a3] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-[11px] text-slate-300">Your Name</label>
+                      <label className="mb-1 block text-xs font-bold text-[#0f2942]">Your Name</label>
                       <input
                         value={planterName}
                         onChange={(e) => setPlanterName(e.target.value)}
-                        className="w-full rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs text-white focus:border-emerald-400 focus:outline-none"
+                        className="neu-inset w-full rounded-2xl px-3 py-2 text-xs text-[#0f2942] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-[11px] text-slate-300">
+                    <label className="mb-1 block text-xs font-bold text-[#0f2942]">
                       Dedicate to Loved One (Optional)
                     </label>
                     <input
                       value={dedicatedTo}
                       onChange={(e) => setDedicatedTo(e.target.value)}
-                      placeholder="e.g. For Mom / Forever Us"
-                      className="w-full rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs text-white placeholder-slate-500 focus:border-pink-400 focus:outline-none"
+                      placeholder="e.g. For Mom / Best Friend"
+                      className="neu-inset w-full rounded-2xl px-3 py-2 text-xs text-[#0f2942] placeholder-[#6482a3] focus:outline-none"
                     />
                   </div>
 
-                  <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2 text-xs">
-                    <span className="text-slate-300">
-                      Spot: <strong className="text-emerald-300">{pendingCoords.lat}°, {pendingCoords.lon}°</strong>
+                  <div className="neu-inset flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-xs">
+                    <span className="text-[#33506e]">
+                      Spot: <strong className="text-[#1d4ed8]">{pendingCoords.x}m, {pendingCoords.z}m</strong>
                     </span>
                     <div className="flex gap-1.5">
                       <button
                         type="button"
                         onClick={() => setPlantMode((v) => !v)}
-                        className="rounded-lg bg-slate-800 px-2 py-1 text-[11px] text-sky-300 hover:bg-slate-700"
+                        className="neu-btn rounded-xl px-2.5 py-1 text-[11px] font-bold text-[#1d4ed8]"
                       >
                         {plantMode ? 'Picking...' : 'Pick 3D'}
                       </button>
                       <button
                         type="button"
                         onClick={handleRandomCoords}
-                        className="rounded-lg bg-slate-800 px-2 py-1 text-[11px] text-slate-300 hover:bg-slate-700"
+                        className="neu-btn rounded-xl px-2.5 py-1 text-[11px] font-bold text-[#33506e]"
                       >
                         Random
                       </button>
@@ -611,49 +537,51 @@ export function App() {
 
                   <button
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 py-2.5 text-xs font-bold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:brightness-110"
+                    className="neu-btn-blue inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3 text-xs font-bold"
                   >
                     <Sprout className="h-4 w-4" />
-                    Plant Seed on 3D Planet
+                    Plant Tree in 3D World
                   </button>
                 </form>
               )}
 
               {/* Selected Tree Quick Inspector */}
               {selectedTree && selectedSpecies && (
-                <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4">
+                <div className="neu-surface rounded-3xl p-5">
                   <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <div className="flex items-center gap-1.5 text-sm font-bold text-white">
-                        <span>{GROWTH_STAGES[selectedTree.stage].badge}</span>
-                        <span>{selectedTree.customName}</span>
+                    <div className="flex items-center gap-2.5">
+                      <div className="neu-inset flex h-10 w-10 items-center justify-center rounded-2xl">
+                        <StageIcon stage={selectedTree.stage} className="h-5 w-5" />
                       </div>
-                      <div className="text-[11px] text-emerald-300">
-                        {selectedSpecies.name} • {GROWTH_STAGES[selectedTree.stage].name}
+                      <div>
+                        <div className="text-sm font-extrabold text-[#0f2942]">{selectedTree.customName}</div>
+                        <div className="text-[11px] font-semibold text-[#2563eb]">
+                          {selectedSpecies.name} • {GROWTH_STAGES[selectedTree.stage].name}
+                        </div>
                       </div>
                     </div>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
                         selectedTree.status === 'released'
-                          ? 'bg-emerald-500/20 text-emerald-300'
-                          : 'bg-sky-500/20 text-sky-300'
+                          ? 'bg-[#2563eb] text-white'
+                          : 'bg-[#dbeafe] text-[#1d4ed8]'
                       }`}
                     >
                       {selectedTree.status === 'released' ? 'Released' : 'Growing'}
                     </span>
                   </div>
 
-                  <div className="mt-3 flex flex-wrap gap-2">
+                  <div className="mt-4 flex flex-wrap gap-2.5">
                     <button
                       onClick={() => setActiveTab('journey')}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-500/20 px-3 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/30"
+                      className="neu-btn-blue inline-flex flex-1 items-center justify-center gap-1.5 rounded-2xl px-3 py-2.5 text-xs font-bold"
                     >
-                      <TreePine className="h-3.5 w-3.5" />
-                      3D Tree &amp; Grow
+                      <Sprout className="h-3.5 w-3.5" />
+                      Care &amp; Grow
                     </button>
                     <button
                       onClick={() => setCertificateTreeId(selectedTree.id)}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-amber-500/20 px-3 py-2 text-xs font-semibold text-amber-200 hover:bg-amber-500/30"
+                      className="neu-btn inline-flex flex-1 items-center justify-center gap-1.5 rounded-2xl px-3 py-2.5 text-xs font-bold text-[#1d4ed8]"
                     >
                       <Award className="h-3.5 w-3.5" />
                       Certificate
@@ -667,29 +595,21 @@ export function App() {
 
         {activeTab === 'journey' && (
           <div className="flex flex-col gap-4">
-            {/* Quick Tree Selector Bar on Active Planet */}
             {displayedTrees.length > 0 && (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-900/70 px-4 py-3">
-                <div className="flex items-center gap-2 text-xs text-slate-300">
-                  <Sprout className="h-4 w-4 text-emerald-400" />
-                  <span>Inspecting Tree:</span>
+              <div className="neu-surface flex flex-wrap items-center justify-between gap-3 rounded-3xl px-4 py-3">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-[#33506e]">
+                  <Sprout className="h-4 w-4 text-[#2563eb]" />
+                  <span className="font-bold text-[#0f2942]">Inspecting Tree:</span>
                   <select
                     value={selectedTree?.id || ''}
-                    onChange={(e) => {
-                      const chosen = displayedTrees.find((t) => t.id === e.target.value);
-                      if (chosen) {
-                        setSelectedTreeId(chosen.id);
-                        if (!viewingShared) setActivePlanetId(chosen.planetId);
-                      }
-                    }}
-                    className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-semibold text-white focus:border-emerald-400 focus:outline-none"
+                    onChange={(e) => setSelectedTreeId(e.target.value)}
+                    className="neu-inset rounded-2xl px-3 py-2 text-xs font-bold text-[#0f2942] focus:outline-none"
                   >
                     {displayedTrees.map((t) => {
                       const sp = speciesMap.get(t.speciesId);
-                      const pl = planetMap.get(t.planetId);
                       return (
                         <option key={t.id} value={t.id}>
-                          {GROWTH_STAGES[t.stage].badge} {t.customName} ({sp?.name}) — {pl?.name}
+                          {t.customName} ({sp?.name}) — {GROWTH_STAGES[t.stage].name}
                         </option>
                       );
                     })}
@@ -697,10 +617,10 @@ export function App() {
                 </div>
 
                 <button
-                  onClick={() => setActiveTab('planet')}
-                  className="text-xs font-medium text-sky-300 hover:underline"
+                  onClick={() => setActiveTab('world')}
+                  className="neu-btn rounded-xl px-3.5 py-2 text-xs font-bold text-[#1d4ed8]"
                 >
-                  ← View on 3D Planet Globe
+                  Back to 3D Valley
                 </button>
               </div>
             )}
@@ -708,7 +628,6 @@ export function App() {
             <GrowthJourneyPanel
               tree={selectedTree}
               species={selectedSpecies}
-              planet={selectedTree ? planetMap.get(selectedTree.planetId) || activePlanet : activePlanet}
               mood={mood}
               burstKey={burstKey}
               readOnly={viewingShared}
@@ -716,18 +635,17 @@ export function App() {
               onCareAction={handleCareAction}
               onOpenReleaseModal={(id) => setReleaseTreeId(id)}
               onOpenCertificate={(id) => setCertificateTreeId(id)}
-              onGoPlant={() => setActiveTab('planet')}
+              onGoPlant={() => setActiveTab('world')}
             />
           </div>
         )}
 
         {activeTab === 'map' && (
           <TreeMapView
-            planet={activePlanet}
-            trees={planetTrees}
-            allTrees={displayedTrees}
+            trees={displayedTrees}
             speciesMap={speciesMap}
             selectedTreeId={selectedTree?.id ?? null}
+            readOnly={viewingShared}
             onSelectTree={(id) => setSelectedTreeId(id)}
             onOpenJourney={(id) => {
               setSelectedTreeId(id);
@@ -741,14 +659,12 @@ export function App() {
           />
         )}
 
-        {activeTab === 'atlas' && (
-          <AtlasView
-            activePlanetId={activePlanet.id}
+        {activeTab === 'species' && (
+          <SpeciesCatalogView
             selectedSpeciesId={selectedSpeciesId}
-            onSelectPlanet={handleSelectPlanet}
             onSelectSpeciesToPlant={(spId) => {
               setSelectedSpeciesId(spId);
-              setActiveTab('planet');
+              setActiveTab('world');
               showToast(`Selected ${speciesMap.get(spId)?.name} — ready to plant!`);
             }}
           />
@@ -756,71 +672,74 @@ export function App() {
 
         {activeTab === 'certificates' && (
           <div className="flex flex-col gap-5">
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-900/75 p-5">
+            <div className="neu-surface flex flex-wrap items-center justify-between gap-4 rounded-3xl p-5">
               <div>
-                <h2 className="flex items-center gap-2 text-lg font-bold text-white">
-                  <Award className="h-5 w-5 text-amber-400" />
-                  Digital Tree Certificates &amp; Sanctuary Records
+                <h2 className="flex items-center gap-2 text-lg font-extrabold text-[#0f2942]">
+                  <Award className="h-5 w-5 text-[#2563eb]" />
+                  Digital Tree Certificates
                 </h2>
-                <p className="text-xs text-slate-400">
-                  Every planted &amp; released tree earns a downloadable PNG / printable PDF Digital Certificate.
+                <p className="text-xs text-[#33506e]">
+                  Every planted and released tree receives a downloadable PNG and printable Digital Certificate.
                 </p>
               </div>
               <button
                 onClick={() => setShareModalOpen(true)}
-                className="inline-flex items-center gap-2 rounded-xl bg-pink-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-pink-400"
+                className="neu-btn-blue inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-bold"
               >
                 <Heart className="h-4 w-4" />
-                Share Planet &amp; Certificates Link
+                Share Sanctuary Link
               </button>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {displayedTrees.map((t) => {
                 const sp = speciesMap.get(t.speciesId);
-                const pl = planetMap.get(t.planetId);
-                const st = GROWTH_STAGES[t.stage];
                 return (
                   <div
                     key={t.id}
-                    className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/70 p-4 hover:border-amber-400/40"
+                    className="neu-surface flex flex-col justify-between rounded-3xl p-5"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[11px] font-bold text-amber-300">
+                        <span className="font-mono text-[11px] font-bold text-[#2563eb]">
                           {t.certificateId}
                         </span>
                         <span
-                          className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
                             t.status === 'released'
-                              ? 'bg-emerald-500/20 text-emerald-300'
-                              : 'bg-sky-500/20 text-sky-300'
+                              ? 'bg-[#2563eb] text-white'
+                              : 'bg-[#dbeafe] text-[#1d4ed8]'
                           }`}
                         >
-                          {t.status === 'released' ? 'Released Official' : 'In Progress'}
+                          {t.status === 'released' ? 'Released' : 'Growing'}
                         </span>
                       </div>
 
-                      <div className="mt-2 flex items-center gap-2 text-base font-bold text-white">
-                        <span>{st.badge}</span>
-                        <span>{t.customName}</span>
-                      </div>
-                      <div className="text-xs text-emerald-300">
-                        {sp?.name} • {pl?.name}
+                      <div className="mt-3 flex items-center gap-2.5">
+                        <div className="neu-inset flex h-10 w-10 items-center justify-center rounded-2xl">
+                          <StageIcon stage={t.stage} className="h-5 w-5" />
+                        </div>
+                        <div>
+                          <div className="text-base font-extrabold text-[#0f2942]">{t.customName}</div>
+                          <div className="text-xs font-semibold text-[#2563eb]">{sp?.name}</div>
+                        </div>
                       </div>
 
                       {t.dedicatedTo && (
-                        <div className="mt-2 text-xs text-pink-300">♥ Dedicated to {t.dedicatedTo}</div>
+                        <div className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-[#1d4ed8]">
+                          <Heart className="h-3.5 w-3.5" />
+                          Dedicated to {t.dedicatedTo}
+                        </div>
                       )}
-                      <div className="mt-2 text-[11px] text-slate-400">
-                        Planter: {t.planterName} • {t.lat.toFixed(1)}°, {t.lon.toFixed(1)}°
+                      <div className="mt-2 text-[11px] text-[#33506e]">
+                        Planter: {t.planterName} • Spot ({t.x.toFixed(1)}m, {t.z.toFixed(1)}m)
                       </div>
                     </div>
 
-                    <div className="mt-4 flex gap-2 border-t border-slate-800 pt-3">
+                    <div className="mt-4 flex gap-2 border-t border-[#d8e6f6] pt-3">
                       <button
                         onClick={() => setCertificateTreeId(t.id)}
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-amber-400 px-3 py-2 text-xs font-bold text-slate-950 hover:bg-amber-300"
+                        className="neu-btn-blue inline-flex flex-1 items-center justify-center gap-1.5 rounded-2xl px-3 py-2 text-xs font-bold"
                       >
                         <Award className="h-3.5 w-3.5" />
                         Open Certificate
@@ -828,12 +747,11 @@ export function App() {
                       <button
                         onClick={() => {
                           setSelectedTreeId(t.id);
-                          if (!viewingShared) setActivePlanetId(t.planetId);
                           setActiveTab('journey');
                         }}
-                        className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-semibold text-slate-300 hover:text-white"
+                        className="neu-btn rounded-2xl px-3.5 py-2 text-xs font-bold text-[#0f2942]"
                       >
-                        3D View
+                        3D Care
                       </button>
                     </div>
                   </div>
@@ -844,12 +762,57 @@ export function App() {
         )}
       </main>
 
+      {/* Proper Footer by wondermayank.in */}
+      <footer className="mb-16 border-t border-white/80 bg-[#e4effb] px-4 py-6 md:mb-0">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
+          <div>
+            <div className="text-sm font-extrabold text-[#0f2942]">
+              WonderGrove 3D — Living Tree Sanctuary
+            </div>
+            <p className="text-xs text-[#33506e]">
+              Plant 54 tree species, explore in 3D, nurture growth, and share digital certificates.
+            </p>
+          </div>
+          <div className="flex items-center gap-3 text-xs font-bold text-[#1d4ed8]">
+            <span>Crafted by</span>
+            <a
+              href="https://wondermayank.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="neu-btn inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-[#2563eb] hover:text-[#1e3a8a]"
+            >
+              wondermayank.in
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </div>
+      </footer>
+
+      {/* Mobile Bottom Navigation Bar */}
+      <nav className="fixed bottom-0 left-0 right-0 z-30 border-t border-white/80 bg-[#eaf2fb]/95 px-2 py-2 backdrop-blur-md md:hidden">
+        <div className="mx-auto grid max-w-md grid-cols-5 gap-1">
+          {navItems.map(({ id, shortLabel, Icon }) => (
+            <button
+              key={id}
+              onClick={() => setActiveTab(id)}
+              className={`flex flex-col items-center justify-center gap-0.5 rounded-2xl py-1.5 text-[10px] font-bold transition ${
+                activeTab === id
+                  ? 'bg-[#2563eb] text-white shadow-sm'
+                  : 'text-[#33506e]'
+              }`}
+            >
+              <Icon className="h-4 w-4" />
+              <span>{shortLabel}</span>
+            </button>
+          ))}
+        </div>
+      </nav>
+
       {/* Modals */}
       {releaseTree && speciesMap.get(releaseTree.speciesId) && (
         <ReleaseModal
           tree={releaseTree}
           species={speciesMap.get(releaseTree.speciesId)!}
-          planet={planetMap.get(releaseTree.planetId) || activePlanet}
           onClose={() => setReleaseTreeId(null)}
           onConfirmRelease={handleConfirmRelease}
         />
@@ -859,16 +822,13 @@ export function App() {
         <CertificateModal
           tree={certTree}
           species={speciesMap.get(certTree.speciesId)!}
-          planet={planetMap.get(certTree.planetId) || activePlanet}
           onClose={() => setCertificateTreeId(null)}
         />
       )}
 
       {shareModalOpen && (
         <ShareModal
-          planet={activePlanet}
-          planetTrees={planetTrees}
-          allTrees={displayedTrees}
+          trees={displayedTrees}
           onClose={() => setShareModalOpen(false)}
           onImportBundle={handleImportBundle}
         />
@@ -876,7 +836,7 @@ export function App() {
 
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 rounded-2xl border border-emerald-400/40 bg-slate-900/95 px-4 py-3 text-xs font-semibold text-emerald-200 shadow-2xl backdrop-blur-md">
+        <div className="neu-surface-sm fixed bottom-20 right-4 z-50 rounded-2xl border border-[#93c5fd] bg-[#ffffff] px-4 py-3 text-xs font-bold text-[#1d4ed8] md:bottom-6">
           {toast}
         </div>
       )}
