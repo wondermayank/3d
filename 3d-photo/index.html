@@ -1,542 +1,283 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Photo to 3D Relief – Free Lithophane & Heightmap STL Maker | wondermayank</title>
-<meta name="description" content="Turn any photo into a 3D printable lithophane or heightmap relief and export an STL file. Free, private, runs fully in your browser.">
-<meta name="theme-color" content="#e0e5ec">
-<link rel="canonical" href="https://3d.wondermayank.in/3d-photo/">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="https://3d.wondermayank.in/3d-photo/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="https://3d.wondermayank.in/3d-photo/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="https://3d.wondermayank.in/3d-photo/apple-touch-icon.png">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="wondermayank">
-<meta property="og:title" content="Photo to 3D Relief – Lithophane & Heightmap STL Maker">
-<meta property="og:description" content="Turn a photo into a lithophane or heightmap and export an STL for 3D printing. Free and private.">
-<meta property="og:url" content="https://3d.wondermayank.in/3d-photo/">
-<meta property="og:image" content="https://3d.wondermayank.in/3d-photo/og-image.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Photo to 3D Relief – Lithophane & Heightmap STL Maker">
-<meta name="twitter:description" content="Photo → lithophane / heightmap → STL. Free, in your browser.">
-<meta name="twitter:image" content="https://3d.wondermayank.in/3d-photo/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Photo to 3D Relief","url":"https://3d.wondermayank.in/3d-photo/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"wondermayank","url":"https://wondermayank.in"},"image":"https://3d.wondermayank.in/3d-photo/og-image.png","description":"Convert a photo into a lithophane or heightmap and export an STL file for 3D printing."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a lithophane?","acceptedAnswer":{"@type":"Answer","text":"A thin 3D-printed picture whose thickness varies with brightness. Held to a light, thin areas glow and thick areas stay dark, revealing the photo."}},{"@type":"Question","name":"How do I print a lithophane?","acceptedAnswer":{"@type":"Answer","text":"Print upright with white filament, 100% infill, 0.1-0.16 mm layers and a 0.4 mm nozzle. Keep minimum thickness at 0.8 mm or more."}},{"@type":"Question","name":"Is my photo uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser, so your photo never leaves your device."}},{"@type":"Question","name":"Which slicers can open the STL?","acceptedAnswer":{"@type":"Answer","text":"Cura, PrusaSlicer, Bambu Studio, OrcaSlicer and most other slicers."}}]}</script>
-<link rel="stylesheet" href="vendor/introjs.min.css">
-<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script>
-<style>
-:root{--bg:#e0e5ec;--lt:#fff;--dk:#a3b1c6;--tx:#3d4468;--mu:#6b7394;--ac:#70a1fc;--ok:#2fa36b;--er:#e0485a;--r:20px}
-[data-theme=dark]{--bg:#2b2e35;--lt:#363a43;--dk:#1e2025;--tx:#e6e8f0;--mu:#9aa0b4;--ac:#9A7AFB}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);transition:background .3s}
-.raised{background:var(--bg);border-radius:var(--r);box-shadow:8px 8px 16px var(--dk),-8px -8px 16px var(--lt)}
-.inset{background:var(--bg);border-radius:14px;box-shadow:inset 5px 5px 10px var(--dk),inset -5px -5px 10px var(--lt)}
-header{display:flex;align-items:center;gap:12px;padding:20px 24px;flex-wrap:wrap}
-header .logo{width:46px;height:46px;display:grid;place-items:center;font-weight:800;color:var(--ac);font-size:17px}
-header h1{font-size:clamp(18px,3vw,24px);margin:0;flex:1;min-width:180px}
-header h1 small{display:block;font-size:12px;font-weight:500;color:var(--mu)}
-.btn{border:0;cursor:pointer;color:var(--tx);font:600 14px inherit;font-family:inherit;padding:11px 18px;border-radius:14px;background:var(--bg);box-shadow:5px 5px 10px var(--dk),-5px -5px 10px var(--lt);transition:.15s;display:inline-flex;align-items:center;gap:8px;justify-content:center}
-.btn:hover{color:var(--ac)}.btn:active,.btn.on{box-shadow:inset 4px 4px 8px var(--dk),inset -4px -4px 8px var(--lt);color:var(--ac)}
-.btn:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
-.btn.pri{color:#fff;background:var(--ac);box-shadow:5px 5px 10px var(--dk),-5px -5px 10px var(--lt)}.btn.pri:hover{filter:brightness(1.07);color:#fff}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-main{flex:1;display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:28px;padding:8px 24px 24px;max-width:1200px;width:100%;margin:0 auto}
-@media(max-width:820px){main{grid-template-columns:1fr;padding:8px 16px 20px}}
-.panel{padding:22px;display:flex;flex-direction:column;gap:18px}
-#drop{padding:26px 14px;text-align:center;cursor:pointer;border:2px dashed transparent;transition:.2s}
-#drop.over{border-color:var(--ac)}#drop b{color:var(--ac)}#drop p{margin:4px 0 0;color:var(--mu);font-size:13px}
-#drop .ic{font-size:34px}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-label.row{display:block;font-size:13px;font-weight:600}
-label.row span{display:flex;justify-content:space-between;margin-bottom:8px}
-label.row output{color:var(--ac)}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:10px;background:var(--bg);box-shadow:inset 3px 3px 6px var(--dk),inset -3px -3px 6px var(--lt)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--ac);box-shadow:3px 3px 6px var(--dk),-2px -2px 5px var(--lt);cursor:pointer}
-input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--ac);box-shadow:3px 3px 6px var(--dk);cursor:pointer}
-.sw{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:13px}
-.sw input{display:none}.sw i{width:50px;height:26px;border-radius:20px;position:relative;cursor:pointer;background:var(--bg);box-shadow:inset 3px 3px 6px var(--dk),inset -3px -3px 6px var(--lt)}
-.sw i:after{content:"";position:absolute;top:3px;left:4px;width:20px;height:20px;border-radius:50%;background:var(--mu);transition:.2s}
-.sw input:checked+i:after{left:26px;background:var(--ac)}
-.view{display:flex;flex-direction:column;gap:16px}
-#stage{position:relative;flex:1;min-height:380px;overflow:hidden}
-#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mu);padding:20px;pointer-events:none}
-.stats{display:flex;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--mu)}
-.stats span{padding:7px 12px;border-radius:12px}
-.hint{font-size:12px;color:var(--mu);margin:0}
-footer{text-align:center;padding:18px 16px 24px;font-size:13px;color:var(--mu)}
-footer a{color:var(--ac);font-weight:700;text-decoration:none}footer a:hover{text-decoration:underline}
-#toasts{position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:10px;z-index:9999;width:min(92vw,420px)}
-.toast{display:flex;gap:10px;align-items:flex-start;padding:13px 14px;border-radius:16px;background:var(--bg);box-shadow:6px 6px 14px var(--dk),-6px -6px 14px var(--lt);border-left:5px solid var(--ac);animation:in .25s}
-.toast.error{border-color:var(--er)}.toast.success{border-color:var(--ok)}.toast.warn{border-color:#e6a23c}
-.toast span{flex:1;font-size:14px}.toast button{border:0;background:none;color:var(--mu);font-size:20px;line-height:1;cursor:pointer}
-@keyframes in{from{opacity:0;transform:translateY(-12px)}}
-.introjs-tooltip{background:var(--bg);color:var(--tx);border-radius:18px;box-shadow:8px 8px 18px var(--dk),-8px -8px 18px var(--lt)}
-.introjs-tooltip-title,.introjs-tooltiptext{color:var(--tx)}
-.introjs-button{border-radius:12px;border:0;text-shadow:none;background:var(--bg);color:var(--tx);box-shadow:4px 4px 8px var(--dk),-4px -4px 8px var(--lt)}
-.introjs-button:hover,.introjs-button:focus{background:var(--bg);color:var(--ac);box-shadow:inset 3px 3px 6px var(--dk),inset -3px -3px 6px var(--lt)}
-.introjs-arrow.top{border-bottom-color:var(--bg)}.introjs-arrow.bottom{border-top-color:var(--bg)}.introjs-arrow.left{border-right-color:var(--bg)}.introjs-arrow.right{border-left-color:var(--bg)}
-.introjs-bullets ul li a.active{background:var(--ac)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips .btn{padding:8px 12px;font-size:13px}.btn{min-height:44px}
-.faq{max-width:900px;margin:0 auto;padding:0 24px 16px}.faq h2{font-size:18px}.faq details{padding:12px 16px;margin:12px 0}.faq summary{cursor:pointer;font-weight:600}.faq p{margin:8px 0 0;color:var(--mu)}
-.more{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:8px 16px}.more a{text-decoration:none}
-@media(max-width:820px){#dl{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5}}
-#empty[hidden]{display:none}
-.chips .dot{width:38px;height:38px;padding:0;border-radius:50%;min-height:0}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>wonder3d – Free Online 3D Logo &amp; SVG/Image to 3D Studio</title>
+  <meta name="description" content="Turn any SVG or PNG logo into an animated 3D model. Customize bevels, PBR materials, 360° spin, lighting, and export GLB, STL, OBJ, PNG, or WebM video in your browser.">
+  <meta name="theme-color" content="#e0e5ec">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="wonder3d">
+  <meta property="og:title" content="wonder3d – 3D Logo &amp; SVG/Image to 3D Studio">
+  <meta property="og:description" content="Convert SVG or PNG logos into spinning 3D models with PBR materials and export GLB, STL, OBJ, PNG, or WebM video.">
+  <meta property="og:image" content="og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/"
+      }
+    }
+  </script>
 </head>
 <body>
-<div id="toasts" aria-live="assertive"></div>
-<header>
-  <div class="logo raised" aria-hidden="true">3D</div>
-  <h1>Photo to 3D Relief<small>Lithophane &amp; heightmap → STL for 3D printing</small></h1>
-  <button class="btn" id="install" hidden>⬇ Install</button>
-  <button class="btn" id="guide" aria-label="Start guided tour" data-intro="Need a refresher? Tap here any time to replay this tour." data-step="6">❓ Guide</button>
-  <button class="btn" id="theme" aria-label="Toggle dark mode">🌓</button>
-</header>
-
-<main>
-  <section class="panel raised" aria-label="Controls">
-    <div id="drop" class="inset" tabindex="0" role="button" aria-label="Upload a photo" data-intro="Start here: drop a photo, click to browse, or paste one (Ctrl+V). It never leaves your device." data-step="1">
-      <div class="ic">🖼️</div><b id="fname">Drop, click or paste a photo</b><p>JPG, PNG, WebP · up to 25 MB</p>
-      <input type="file" id="file" accept="image/*" hidden>
+  <header>
+    <div class="brand-badge raised" aria-hidden="true">W3D</div>
+    <h1>wonder3d <small>3D Logo &amp; SVG / Image to 3D Studio</small></h1>
+    <div class="header-actions">
+      <button id="btnPasteSvg" class="btn" type="button" title="Paste raw SVG markup">Paste SVG</button>
+      <button id="btnResetCam" class="btn" type="button" title="Reset camera view">Reset View</button>
+      <button id="btnTheme" class="btn" type="button" aria-label="Toggle light/dark theme">🌙 Dark</button>
     </div>
-    <button class="btn" id="sample">✨ Try a sample</button>
-    <div class="chips" aria-label="Presets"><button class="btn" data-p="lamp">💡 Lamp</button><button class="btn" data-p="key">🔑 Keychain</button><button class="btn" data-p="wall">🖼️ Wall art</button><button class="btn" data-p="terrain">⛰️ Terrain</button><button class="btn" data-p="tactile">♿ Tactile</button></div>
-    <div class="chips"><button class="btn" id="rot">⟳ Rotate</button><button class="btn" id="flp">⇋ Flip</button><button class="btn" id="rst">↺ Reset</button><button class="btn" id="share">🔗 Link</button></div>
-    <div class="chips" aria-label="Filament colour"><b style="font-size:12px;align-self:center;color:var(--mu)">Filament</b><button class="btn dot" data-c="f4f1ea" style="background:#f4f1ea" aria-label="White filament"></button><button class="btn dot" data-c="70a1fc" style="background:#70a1fc" aria-label="Blue filament"></button><button class="btn dot" data-c="9A7AFB" style="background:#9A7AFB" aria-label="Purple filament"></button><button class="btn dot" data-c="ff9d5c" style="background:#ff9d5c" aria-label="Orange filament"></button><button class="btn dot" data-c="8d93a8" style="background:#8d93a8" aria-label="Grey filament"></button></div>
-    <div class="chips" id="mat-chips" aria-label="Material finish"><b style="font-size:12px;align-self:center;color:var(--mu)">Material</b><button class="btn on" data-mat="matte">Matte</button><button class="btn" data-mat="glossy">Glossy</button><button class="btn" data-mat="silver">Silver</button><button class="btn" data-mat="gold">Gold</button><button class="btn" data-mat="rosegold">Rose Gold</button><button class="btn" data-mat="bronze">Bronze</button><button class="btn" data-mat="chrome">Chrome</button></div>
-    <div class="chips" id="shade-chips" aria-label="Lighting shade"><b style="font-size:12px;align-self:center;color:var(--mu)">Shade</b><button class="btn on" data-sh="studio">Studio</button><button class="btn" data-sh="warm">Warm</button><button class="btn" data-sh="cool">Cool</button><button class="btn" data-sh="dramatic">Dramatic</button></div>
+  </header>
 
-    <div class="seg" data-intro="Pick a style. Lithophane: dark areas are thicker so light glows through. Heightmap: bright areas rise up like terrain." data-step="2">
-      <button class="btn on" id="m-litho" data-mode="litho">Lithophane</button>
-      <button class="btn" id="m-height" data-mode="height">Heightmap</button>
+  <main>
+    <aside class="sidebar raised" aria-label="wonder3d Controls">
+      <div class="tabs inset" role="tablist">
+        <button class="tab-btn active" role="tab" data-tab="shape" aria-selected="true">Shape</button>
+        <button class="tab-btn" role="tab" data-tab="material" aria-selected="false">Material</button>
+        <button class="tab-btn" role="tab" data-tab="motion" aria-selected="false">Motion</button>
+        <button class="tab-btn" role="tab" data-tab="export" aria-selected="false">Export</button>
+      </div>
+
+      <!-- TAB: SHAPE -->
+      <section class="tab-pane active" data-pane="shape">
+        <div id="dropZone" class="drop-zone inset" tabindex="0" role="button" aria-label="Upload SVG or PNG image">
+          <div style="font-size:28px;margin-bottom:4px">✨</div>
+          <b>Drop SVG, PNG, JPG, or WebP</b>
+          <p>or click to browse • runs 100% in your browser</p>
+          <input id="fileInput" type="file" accept=".svg,image/svg+xml,image/png,image/jpeg,image/webp" hidden>
+        </div>
+
+        <div class="control-group inset">
+          <span class="group-title">Sample Logos</span>
+          <div class="preset-grid">
+            <button class="btn sample-btn on" data-sample="wonder3d" type="button">wonder3d</button>
+            <button class="btn sample-btn" data-sample="bolt" type="button">Bolt</button>
+            <button class="btn sample-btn" data-sample="star" type="button">Star</button>
+            <button class="btn sample-btn" data-sample="hex" type="button">Hexagon</button>
+            <button class="btn sample-btn" data-sample="shield" type="button">Shield</button>
+            <button class="btn sample-btn" data-sample="infinity" type="button">Infinity</button>
+          </div>
+        </div>
+
+        <div class="control-group inset">
+          <span class="group-title">Extrusion &amp; Bevel</span>
+          <label class="slider-row">
+            <span>Extrude Depth <output id="outDepth">0.45</output></span>
+            <input id="inDepth" type="range" min="0.05" max="2.0" step="0.05" value="0.45">
+          </label>
+          <label class="slider-row">
+            <span>Bevel Size <output id="outBevel">0.04</output></span>
+            <input id="inBevel" type="range" min="0" max="0.2" step="0.005" value="0.04">
+          </label>
+          <label class="slider-row">
+            <span>Bevel Smoothness <output id="outBevelSegs">4</output></span>
+            <input id="inBevelSegs" type="range" min="1" max="10" step="1" value="4">
+          </label>
+          <label class="slider-row">
+            <span>Curve Detail <output id="outCurveSegs">16</output></span>
+            <input id="inCurveSegs" type="range" min="4" max="36" step="2" value="16">
+          </label>
+        </div>
+
+        <div id="imgControls" class="control-group inset" style="display:none">
+          <span class="group-title">Image Trace Options</span>
+          <label class="slider-row">
+            <span>Cutout Threshold <output id="outThreshold">128</output></span>
+            <input id="inThreshold" type="range" min="10" max="245" step="1" value="128">
+          </label>
+          <label class="switch-row">
+            <span>Invert Mask</span>
+            <input id="inInvertImg" type="checkbox">
+            <span class="switch-track"></span>
+          </label>
+          <label class="switch-row">
+            <span>Keep Original Image Texture</span>
+            <input id="inImgTexture" type="checkbox" checked>
+            <span class="switch-track"></span>
+          </label>
+        </div>
+
+        <div class="control-group inset">
+          <span class="group-title">Coin / Backplate Base</span>
+          <select id="inBaseShape" class="neu-select">
+            <option value="none">None (Logo Only)</option>
+            <option value="circle">Circle Coin Base</option>
+            <option value="rounded">Rounded Square Badge</option>
+            <option value="hex">Hexagon Medallion</option>
+          </select>
+          <label class="slider-row">
+            <span>Base Thickness <output id="outBaseDepth">0.20</output></span>
+            <input id="inBaseDepth" type="range" min="0.05" max="0.8" step="0.05" value="0.20">
+          </label>
+          <label class="color-row">
+            <span>Base Color</span>
+            <input id="inBaseColor" type="color" value="#1e2436">
+          </label>
+        </div>
+      </section>
+
+      <!-- TAB: MATERIAL -->
+      <section class="tab-pane" data-pane="material">
+        <div class="control-group inset">
+          <span class="group-title">Finish Presets</span>
+          <div class="preset-grid-2">
+            <button class="btn mat-btn on" data-mat="glossy" type="button">Glossy</button>
+            <button class="btn mat-btn" data-mat="metallic" type="button">Metallic</button>
+            <button class="btn mat-btn" data-mat="chrome" type="button">Chrome</button>
+            <button class="btn mat-btn" data-mat="gold" type="button">Gold</button>
+            <button class="btn mat-btn" data-mat="glass" type="button">Glass</button>
+            <button class="btn mat-btn" data-mat="neon" type="button">Neon Glow</button>
+            <button class="btn mat-btn" data-mat="matte" type="button">Matte</button>
+            <button class="btn mat-btn" data-mat="clay" type="button">Soft Clay</button>
+          </div>
+        </div>
+
+        <div class="control-group inset">
+          <span class="group-title">Color &amp; Surface</span>
+          <label class="switch-row">
+            <span>Keep Original SVG Colors</span>
+            <input id="inKeepSvgColor" type="checkbox" checked>
+            <span class="switch-track"></span>
+          </label>
+          <label class="color-row">
+            <span>Override Color</span>
+            <input id="inMainColor" type="color" value="#70a1fc">
+          </label>
+          <label class="slider-row">
+            <span>Metalness <output id="outMetal">0.35</output></span>
+            <input id="inMetal" type="range" min="0" max="1" step="0.05" value="0.35">
+          </label>
+          <label class="slider-row">
+            <span>Roughness <output id="outRough">0.22</output></span>
+            <input id="inRough" type="range" min="0" max="1" step="0.02" value="0.22">
+          </label>
+          <label class="slider-row">
+            <span>Clearcoat <output id="outCoat">0.60</output></span>
+            <input id="inCoat" type="range" min="0" max="1" step="0.05" value="0.60">
+          </label>
+          <label class="slider-row">
+            <span>Transparency <output id="outTrans">0.00</output></span>
+            <input id="inTrans" type="range" min="0" max="0.95" step="0.05" value="0">
+          </label>
+        </div>
+
+        <div class="control-group inset">
+          <span class="group-title">Lighting &amp; Backdrop</span>
+          <select id="inLightPreset" class="neu-select">
+            <option value="studio">Studio Softbox</option>
+            <option value="rim">Dramatic Rim</option>
+            <option value="sunset">Warm Sunset</option>
+            <option value="cyber">Cyber Neon</option>
+          </select>
+          <label class="slider-row">
+            <span>Environment Intensity <output id="outEnv">1.15</output></span>
+            <input id="inEnv" type="range" min="0.2" max="2.5" step="0.05" value="1.15">
+          </label>
+          <select id="inBgMode" class="neu-select">
+            <option value="theme">Match UI Theme</option>
+            <option value="transparent">Transparent (Checker)</option>
+            <option value="dark">Studio Black</option>
+            <option value="light">Studio White</option>
+            <option value="custom">Custom Color</option>
+          </select>
+          <label id="customBgRow" class="color-row" style="display:none">
+            <span>Custom Backdrop</span>
+            <input id="inBgColor" type="color" value="#121624">
+          </label>
+        </div>
+      </section>
+
+      <!-- TAB: MOTION -->
+      <section class="tab-pane" data-pane="motion">
+        <div class="control-group inset">
+          <span class="group-title">360° Animation Presets</span>
+          <div class="preset-grid-2">
+            <button class="btn anim-btn on" data-anim="spinY" type="button">360° Spin</button>
+            <button class="btn anim-btn" data-anim="turntable" type="button">Turntable Tilt</button>
+            <button class="btn anim-btn" data-anim="wobble" type="button">Float &amp; Sway</button>
+            <button class="btn anim-btn" data-anim="flip" type="button">Coin Flip</button>
+            <button class="btn anim-btn" data-anim="pulse" type="button">Pulse Spin</button>
+            <button class="btn anim-btn" data-anim="none" type="button">Paused</button>
+          </div>
+        </div>
+
+        <div class="control-group inset">
+          <span class="group-title">Playback Controls</span>
+          <label class="slider-row">
+            <span>Speed <output id="outSpeed">1.0x</output></span>
+            <input id="inSpeed" type="range" min="0.1" max="3.5" step="0.1" value="1.0">
+          </label>
+          <label class="switch-row">
+            <span>Reverse Direction</span>
+            <input id="inReverse" type="checkbox">
+            <span class="switch-track"></span>
+          </label>
+          <label class="switch-row">
+            <span>Auto-Center Orbit</span>
+            <input id="inAutoDamp" type="checkbox" checked>
+            <span class="switch-track"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- TAB: EXPORT -->
+      <section class="tab-pane" data-pane="export">
+        <div class="control-group inset">
+          <span class="group-title">Export 3D Model</span>
+          <div class="preset-grid">
+            <button id="btnExpGlb" class="btn pri" type="button">GLB</button>
+            <button id="btnExpStl" class="btn" type="button">STL</button>
+            <button id="btnExpObj" class="btn" type="button">OBJ</button>
+          </div>
+          <p style="margin:0;font-size:12px;color:var(--mu)">GLB keeps PBR materials &amp; colors. STL is ready for 3D printing.</p>
+        </div>
+
+        <div class="control-group inset">
+          <span class="group-title">Snapshot &amp; Video Recording</span>
+          <button id="btnSnapPng" class="btn" type="button">📷 Download PNG Snapshot</button>
+          <button id="btnRec360" class="btn pri" type="button">🎬 Record Seamless 360° Loop (WebM)</button>
+          <button id="btnRecToggle" class="btn" type="button">⏺ Start Manual Recording</button>
+          <p id="recStatus" style="margin:0;font-size:12px;color:var(--mu)">Records directly from the WebGL canvas at 60 FPS.</p>
+        </div>
+      </section>
+    </aside>
+
+    <section class="viewport-wrap raised" aria-label="3D Viewport">
+      <div id="canvasStage" class="canvas-stage">
+        <canvas id="glCanvas"></canvas>
+        <div class="viewport-hud">
+          <div id="hudInfo" class="hud-pill">wonder3d • Drag to orbit • Scroll to zoom</div>
+          <div id="hudRec" class="hud-pill" style="display:none"><span class="rec-dot"></span><span id="hudRecText">Recording...</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Paste SVG Modal -->
+  <div id="svgModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="svgModalTitle">
+    <div class="modal-card raised">
+      <h2 id="svgModalTitle" style="margin:0;font-size:17px">Paste SVG Code</h2>
+      <textarea id="svgPasteInput" placeholder="<svg viewBox=&quot;0 0 100 100&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;>...</svg>"></textarea>
+      <div style="display:flex;gap:10px;justify-content:flex-end">
+        <button id="btnCancelSvg" class="btn" type="button">Cancel</button>
+        <button id="btnApplySvg" class="btn pri" type="button">Load into wonder3d</button>
+      </div>
     </div>
+  </div>
 
-    <div style="display:flex;flex-direction:column;gap:16px" data-intro="Fine-tune the size, thickness and detail. The 3D preview updates live." data-step="3">
-      <label class="row"><span>Width <output id="o-width"></output></span><input type="range" id="width" min="30" max="250" value="100"></label>
-      <label class="row"><span>Max thickness <output id="o-maxT"></output></span><input type="range" id="maxT" min="1" max="10" step=".1" value="3.5"></label>
-      <label class="row"><span>Min thickness (base) <output id="o-minT"></output></span><input type="range" id="minT" min=".2" max="4" step=".1" value=".8"></label>
-      <label class="row"><span>Detail <output id="o-detail"></output></span><input type="range" id="detail" min="60" max="300" step="10" value="180"></label>
-      <label class="row"><span>Contrast <output id="o-contrast"></output></span><input type="range" id="contrast" min=".5" max="2.5" step=".1" value="1.2"></label>
-      <label class="row"><span>Smoothing <output id="o-smooth"></output></span><input type="range" id="smooth" min="0" max="5" step="1" value="1"></label>
-      <label class="row"><span>Brightness <output id="o-gamma"></output></span><input type="range" id="gamma" min=".5" max="2" step=".05" value="1"></label>
-      <label class="row"><span>Frame <output id="o-frame"></output></span><input type="range" id="frame" min="0" max="10" step=".5" value="0"></label>
-      <label class="row"><span>Curve (lamp) <output id="o-curve"></output></span><input type="range" id="curve" min="0" max="270" step="5" value="0"></label>
-      <label class="row"><span>Dome (vertical) <output id="o-dome"></output></span><input type="range" id="dome" min="0" max="120" step="5" value="0"></label>
-      <label class="sw">Invert heights <input type="checkbox" id="invert"><i></i></label>
-      <label class="sw">Remove background <input type="checkbox" id="rmbg"><i></i></label>
-      <label class="row" id="bgtol-row" hidden><span>Bg tolerance <output id="o-bgtol"></output></span><input type="range" id="bgtol" min="5" max="120" step="5" value="35"></label>
-      <label class="sw" id="cutout-row" hidden>Cutout (no background slab) <input type="checkbox" id="cutout" checked><i></i></label>
-      <label class="sw">Backlit preview <input type="checkbox" id="back"><i></i></label>
-      <label class="sw">Hanging loop (flat only) <input type="checkbox" id="hang"><i></i></label>
-      <label class="sw">Stand base (flat only) <input type="checkbox" id="stand"><i></i></label>
-    </div>
-  </section>
-
-  <section class="view">
-    <div id="stage" class="raised" data-intro="Your live 3D preview. Drag to rotate, scroll or pinch to zoom, right-drag to pan." data-step="4">
-      <button class="btn" id="fs" aria-label="Fullscreen" style="position:absolute;right:12px;top:12px;z-index:2;padding:8px 12px;min-height:0">⛶</button><div id="empty"><div><div style="font-size:42px">🧊</div>Upload a photo to see your relief here</div></div>
-    </div>
-    <div class="stats" id="stats"></div>
-    <button class="btn pri" id="dl" disabled data-intro="Happy? Download the STL and slice it in Cura, PrusaSlicer or Bambu Studio." data-step="5">⬇ Download STL</button>
-    <button class="btn" id="dl3" disabled>⬇ Download 3MF</button>
-    <p class="hint">Tip: for lithophanes print upright in white filament with 100% infill and ~0.12 mm layers. Everything runs locally in your browser.</p>
-  </section>
-</main>
-
-<section class="faq"><h2>FAQ</h2>
-<details class="raised"><summary>What is a lithophane?</summary><p>A thin 3D-printed picture whose thickness varies with brightness. Held to a light, thin areas glow and thick areas stay dark, revealing the photo.</p></details>
-<details class="raised"><summary>How do I print a lithophane?</summary><p>Print upright with white filament, 100% infill, 0.1–0.16 mm layers and a 0.4 mm nozzle. Keep minimum thickness at 0.8 mm or more.</p></details>
-<details class="raised"><summary>Is my photo uploaded anywhere?</summary><p>No. Everything runs in your browser, so your photo never leaves your device.</p></details>
-<details class="raised"><summary>Which slicers can open the STL?</summary><p>Cura, PrusaSlicer, Bambu Studio, OrcaSlicer and most other slicers.</p></details></section>
-<nav class="more" aria-label="More tools by wondermayank"><a class="btn" href="https://thunderstudy.indevs.in">📚 ThunderStudy</a><a class="btn" href="https://thundertest.indevs.in">📝 ThunderTest</a><a class="btn" href="https://project.wondermayank.in/tools/image">🖼️ Image tools</a><a class="btn" href="https://project.wondermayank.in/tools/pdf">📄 PDF tools</a><a class="btn" href="https://project.wondermayank.in/tools/wonderprint">🖨️ WonderPrint</a></nav>
-<footer>Made with ♥ by <a href="https://wondermayank.in" target="_blank" rel="noopener">wondermayank</a> · <a href="https://wondermayank.in" target="_blank" rel="noopener">wondermayank.in</a></footer>
-
-<script src="vendor/intro.min.js"></script>
-<script type="module">
-import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/OrbitControls.js';
-const $=s=>document.querySelector(s), ls={get:k=>{try{return localStorage.getItem(k)}catch(e){}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-
-/* ---------- toast ---------- */
-function toast(msg,type='info',ms=4500){
-  const t=document.createElement('div');t.className='toast '+type;t.setAttribute('role','alert');
-  const s=document.createElement('span');s.textContent=msg;const b=document.createElement('button');b.textContent='×';b.setAttribute('aria-label','Dismiss');
-  const kill=()=>t.remove();b.onclick=kill;t.append(s,b);$('#toasts').append(t);setTimeout(kill,ms);
-}
-window.addEventListener('error',()=>toast('Something went wrong. Please try again.','error'));
-window.addEventListener('unhandledrejection',()=>toast('Something went wrong. Please try again.','error'));
-
-/* ---------- theme / install ---------- */
-const setTheme=t=>{document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==='dark'?'#2b2e35':'#e0e5ec';ls.set('3dp-theme',t)};
-setTheme(ls.get('3dp-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
-$('#theme').onclick=()=>{setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');paint()};
-let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#install').hidden=false});
-$('#install').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('#install').hidden=true};
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-
-/* ---------- three.js preview ---------- */
-let renderer,scene,camera,controls,mesh,fitted=false,hemi,dl,fl,rl;
-const stage=$('#stage');
-function mkEnv(r){
-  const es=new THREE.Scene();es.background=new THREE.Color(0x2a2f3a);
-  const addP=(c,w,h,x,y,z,rx,ry)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));m.position.set(x,y,z);m.rotation.set(rx,ry,0);es.add(m)};
-  addP(0xffffff,24,14,0,12,8,-Math.PI/3,0);
-  addP(0xdbeafe,18,18,-14,2,6,0,Math.PI/2.5);
-  addP(0xfff1d6,18,18,14,4,-4,0,-Math.PI/2.5);
-  addP(0x475569,30,30,0,-12,0,Math.PI/2,0);
-  return new THREE.PMREMGenerator(r).fromScene(es,.04).texture;
-}
-try{
-  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;stage.prepend(renderer.domElement);
-  scene=new THREE.Scene();scene.environment=mkEnv(renderer);camera=new THREE.PerspectiveCamera(40,1,.1,5000);
-  hemi=new THREE.HemisphereLight(0xffffff,0x556070,.55);scene.add(hemi);
-  dl=new THREE.DirectionalLight(0xffffff,2.6);dl.position.set(-1,.7,.5);camera.add(dl);
-  fl=new THREE.DirectionalLight(0xc7d8ff,.7);fl.position.set(1.2,-.5,.4);camera.add(fl);
-  rl=new THREE.DirectionalLight(0xfff1d6,.9);rl.position.set(0,1,-1.2);camera.add(rl);
-  scene.add(camera);
-  controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;
-  const rs=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
-  new ResizeObserver(rs).observe(stage);rs();
-  (function loop(){requestAnimationFrame(loop);controls.update();renderer.render(scene,camera)})();
-}catch(e){toast('Your browser does not support WebGL, so the 3D preview is off. STL export still works.','warn',7000)}
-
-/* ---------- state & inputs ---------- */
-let img=null,tris=null,mode='litho',stl=null;
-const ids=['width','maxT','minT','detail','contrast','smooth','gamma','frame','curve','dome','bgtol'],units={width:' mm',maxT:' mm',minT:' mm',detail:' px',contrast:'×',smooth:'',gamma:'×',frame:' mm',curve:'°',dome:'°',bgtol:''};
-const val=id=>+$('#'+id).value;
-const label=()=>{ids.forEach(i=>$('#o-'+i).textContent=val(i)+units[i]);$('#bgtol-row').hidden=$('#cutout-row').hidden=!$('#rmbg').checked};
-let timer;const queue=()=>{label();save();clearTimeout(timer);timer=setTimeout(update,140)};
-ids.forEach(i=>$('#'+i).addEventListener('input',queue));$('#invert').onchange=$('#rmbg').onchange=$('#cutout').onchange=queue;$('#back').onchange=paint;$('#hang').onchange=$('#stand').onchange=queue;label();
-document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',x===b));update()});
-
-/* ---------- presets, transforms, settings ---------- */
-let th,fil=0xf4f1ea;const DEF={width:100,maxT:3.5,minT:.8,detail:180,contrast:1.2,smooth:1,gamma:1,frame:0,curve:0,dome:0,bgtol:35,invert:false,rmbg:false,cutout:true,hang:false,stand:false};
-const P={lamp:{mode:'litho',width:120,detail:200,curve:200},key:{mode:'litho',width:50,minT:1,detail:120,frame:2},wall:{mode:'litho',width:150,maxT:4,detail:260,frame:3},tactile:{mode:'height',width:100,maxT:6,minT:2,detail:120,contrast:1.8,smooth:2,frame:2},terrain:{mode:'height',width:120,maxT:10,minT:1,detail:160,smooth:2}};
-const setMode=m=>{mode=m;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',x.dataset.mode===m))};
-function apply(o){for(const k in o){if(k==='mode')setMode(o[k]);else if(typeof o[k]==='boolean')$('#'+k).checked=o[k];else $('#'+k).value=o[k]}queue()}
-function save(){const o={mode,invert:$('#invert').checked,rmbg:$('#rmbg').checked,cutout:$('#cutout').checked,hang:$('#hang').checked,stand:$('#stand').checked};ids.forEach(k=>o[k]=val(k));ls.set('3dp-set',JSON.stringify(o));return o}
-document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{apply({...DEF,...P[b.dataset.p]});toast('Preset applied: '+b.textContent.trim(),'success',2500)});
-$('#rst').onclick=()=>{apply({...DEF,mode:'litho'});toast('Reset to recommended values.','success',2500)};
-$('#minT').addEventListener('change',()=>{if(val('minT')<.6)toast('Min thickness under 0.6 mm may print poorly with a 0.4 mm nozzle. 0.8 mm is safe.','warn',6000)});
-$('#share').onclick=()=>navigator.clipboard.writeText(location.origin+location.pathname+'#'+btoa(JSON.stringify(save()))).then(()=>toast('Settings link copied.','success'),()=>toast('Could not copy the link.','error'));
-$('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():(stage.requestFullscreen?stage.requestFullscreen():toast('Fullscreen is not supported here.','error'));
-function xf(r){
-  if(!img)return toast('Upload a photo first.','error');
-  const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height,c=document.createElement('canvas'),x=c.getContext('2d');
-  if(r){c.width=h;c.height=w;x.translate(h,0);x.rotate(Math.PI/2)}else{c.width=w;c.height=h;x.translate(w,0);x.scale(-1,1)}
-  x.drawImage(img,0,0);img=c;fitted=false;update();
-}
-let matKey='matte',shadeKey='studio';
-const MATS={matte:{r:.85,m:0,cc:0,env:1},glossy:{r:.12,m:.1,cc:1,env:1.2},silver:{r:.15,m:1,cc:.4,env:1.6,c:0xe2e8f0},gold:{r:.16,m:1,cc:.5,env:1.6,c:0xf5c542},rosegold:{r:.18,m:1,cc:.4,env:1.5,c:0xe0a899},bronze:{r:.24,m:1,cc:.3,env:1.5,c:0xcd7f32},chrome:{r:.05,m:1,cc:1,env:1.8,c:0xffffff}};
-const SHADES={studio:{h:.55,dc:0xffffff,di:2.6,fc:0xc7d8ff,fi:.7,rc:0xfff1d6,ri:.9},warm:{h:.45,dc:0xffe4b5,di:2.8,fc:0xffb88c,fi:.75,rc:0xfff7ed,ri:1},cool:{h:.5,dc:0xe0f2fe,di:2.6,fc:0x93c5fd,fi:.8,rc:0xe2e8f0,ri:1},dramatic:{h:.22,dc:0xffffff,di:3.4,fc:0x64748b,fi:.25,rc:0xfde68a,ri:1.4}};
-function applyShade(k){shadeKey=k;document.querySelectorAll('[data-sh]').forEach(x=>x.classList.toggle('on',x.dataset.sh===k));const s=SHADES[k]||SHADES.studio;if(hemi){hemi.intensity=s.h;dl.color.setHex(s.dc);dl.intensity=s.di;fl.color.setHex(s.fc);fl.intensity=s.fi;rl.color.setHex(s.rc);rl.intensity=s.ri}}
-function applyMatChip(k){matKey=k;document.querySelectorAll('[data-mat]').forEach(x=>x.classList.toggle('on',x.dataset.mat===k));if(MATS[k]?.c!==undefined)fil=MATS[k].c;$('#back').checked=false;paint()}
-document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{fil=parseInt(b.dataset.c,16);$('#back').checked=false;paint()});
-document.querySelectorAll('[data-mat]').forEach(b=>b.onclick=()=>applyMatChip(b.dataset.mat));
-document.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>applyShade(b.dataset.sh));
-$('#rot').onclick=()=>xf(1);$('#flp').onclick=()=>xf(0);
-function bend(w,hh){
-  th=new Float32Array(tris.length/3);for(let i=0;i<th.length;i++)th[i]=tris[i*3+2];
-  const B=val('dome')*Math.PI/180;if(B){const R2=hh/B;for(let k=0;k<tris.length;k+=3){const f=(tris[k+1]-hh/2)/R2,r=R2+tris[k+2];tris[k+1]=r*Math.sin(f);tris[k+2]=r*Math.cos(f)-R2}}
-  const A=val('curve')*Math.PI/180;if(!A)return;const R=w/A;
-  for(let k=0;k<tris.length;k+=3){const t=(tris[k]-w/2)/R,r=R+tris[k+2];tris[k]=r*Math.sin(t);tris[k+2]=r*Math.cos(t)-R}
-}
-
-function box(a,x0,x1,y0,y1,z0,z1){
-  const v=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]];
-  [[0,3,2],[0,2,1],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[2,3,7],[2,7,6],[1,2,6],[1,6,5],[3,0,4],[3,4,7]].forEach(t=>t.forEach(i=>a.push(...v[i])));
-}
-let warned=0;
-function addOns(w,hh){
-  const e=[],c=w/2;
-  if($('#hang').checked){box(e,c-7,c-4,hh-.5,hh+9,0,1.6);box(e,c+4,c+7,hh-.5,hh+9,0,1.6);box(e,c-7,c+7,hh+6,hh+9,0,1.6)}
-  if($('#stand').checked)box(e,0,w,0,4,-20,.5);
-  if(!e.length)return;
-  const n=tris.length,o=new Float32Array(n+e.length);o.set(tris);o.set(e,n);tris=o;
-  const t=new Float32Array(th.length+e.length/3).fill(val('maxT'));t.set(th);th=t;
-}
-const CT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c}return t})();
-const crc=u=>{let c=-1;for(let i=0;i<u.length;i++)c=CT[(c^u[i])&255]^(c>>>8);return(c^-1)>>>0};
-function zip(files){
-  const P=[],C=[];let off=0;const enc=new TextEncoder();
-  for(const f of files){
-    const nm=enc.encode(f.n),c=crc(f.d),h=new DataView(new ArrayBuffer(30)),g=new DataView(new ArrayBuffer(46));
-    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint32(14,c,true);h.setUint32(18,f.d.length,true);h.setUint32(22,f.d.length,true);h.setUint16(26,nm.length,true);
-    g.setUint32(0,0x02014b50,true);g.setUint16(4,20,true);g.setUint16(6,20,true);g.setUint32(16,c,true);g.setUint32(20,f.d.length,true);g.setUint32(24,f.d.length,true);g.setUint16(28,nm.length,true);g.setUint32(42,off,true);
-    P.push(h.buffer,nm,f.d);C.push(g.buffer,nm);off+=30+nm.length+f.d.length;
-  }
-  let cs=0;C.forEach(x=>cs+=x.byteLength);
-  const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
-  return new Blob([...P,...C,e.buffer],{type:'model/3mf'});
-}
-function mk3mf(){
-  const m=new Map(),V=[],T=[],n=tris.length/3;
-  const id=k=>{const x=Math.round(tris[k]*1e3),y=Math.round(tris[k+1]*1e3),z=Math.round(tris[k+2]*1e3),key=x+','+y+','+z;let i=m.get(key);if(i===undefined){i=V.length;m.set(key,i);V.push(`<vertex x="${x/1e3}" y="${y/1e3}" z="${z/1e3}"/>`)}return i};
-  for(let t=0;t<n;t+=3)T.push(`<triangle v1="${id(t*3)}" v2="${id(t*3+3)}" v3="${id(t*3+6)}"/>`);
-  const X='<?xml version="1.0" encoding="UTF-8"?>',e=new TextEncoder(),f=(a,b)=>({n:a,d:e.encode(b)});
-  return zip([
-    f('[Content_Types].xml',X+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>'),
-    f('_rels/.rels',X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>'),
-    f('3D/3dmodel.model',X+'<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Title">Photo to 3D Relief</metadata><metadata name="Designer">wondermayank.in</metadata><resources><object id="1" type="model"><mesh><vertices>'+V.join('')+'</vertices><triangles>'+T.join('')+'</triangles></mesh></object></resources><build><item objectid="1"/></build></model>')
-  ]);
-}
-$('#dl3').onclick=()=>{
-  if(!tris)return toast('Upload a photo first, then download your 3MF.','error');
-  try{const a=document.createElement('a');a.href=URL.createObjectURL(mk3mf());a.download=`relief-${mode==='litho'?'lithophane':'heightmap'}-${val('width')}mm.3mf`;document.body.append(a);a.click();a.remove();toast('3MF downloaded! Open it in Bambu Studio, Orca or PrusaSlicer.','success')}
-  catch(x){toast('3MF export failed – try lowering the Detail slider.','error',6000)}
-};
-
-/* ---------- load image ---------- */
-function load(src,name,revoke){
-  const i=new Image();
-  i.onload=()=>{if(revoke)URL.revokeObjectURL(src);img=i;$('#fname').textContent=name||'Photo loaded';$('#empty').hidden=true;fitted=false;update();toast('Photo loaded – tweak the sliders, then download your STL.','success',3000)};
-  i.onerror=()=>{if(revoke)URL.revokeObjectURL(src);toast('Could not read that image. Try a JPG, PNG, WebP or SVG file (HEIC is not supported by browsers).','error',6000)};
-  i.src=src;
-}
-function svgToImageUrl(text){
-  const doc=new DOMParser().parseFromString(text,'image/svg+xml');
-  const svg=doc.documentElement;
-  if(!svg||svg.nodeName.toLowerCase()!=='svg'||doc.querySelector('parsererror'))return null;
-  let w=parseFloat(svg.getAttribute('width')),h=parseFloat(svg.getAttribute('height'));
-  const vb=svg.getAttribute('viewBox');
-  if((!w||!h)&&vb){
-    const p=vb.trim().split(/[\s,]+/).map(Number);
-    if(p.length===4&&p[2]>0&&p[3]>0){w=p[2];h=p[3]}
-  }
-  if(!w||!h){w=512;h=512}
-  const scale=1024/Math.max(w,h);
-  svg.setAttribute('width',String(Math.round(w*scale)));
-  svg.setAttribute('height',String(Math.round(h*scale)));
-  if(!svg.getAttribute('xmlns'))svg.setAttribute('xmlns','http://www.w3.org/2000/svg');
-  const xml=new XMLSerializer().serializeToString(svg);
-  return URL.createObjectURL(new Blob([xml],{type:'image/svg+xml;charset=utf-8'}));
-}
-function pick(f){
-  if(!f)return;
-  const isSvg=f.type==='image/svg+xml'||/\.svg$/i.test(f.name||'');
-  const isImg=f.type.startsWith('image/')||/\.(png|jpe?g|webp|gif|bmp|avif|svg)$/i.test(f.name||'');
-  if(!isImg)return toast('That is not an image. Please choose a JPG, PNG, WebP or SVG file.','error');
-  if(f.size>25*1048576)return toast('Image is larger than 25 MB. Please use a smaller photo.','error');
-  if(isSvg){
-    f.text().then(t=>{
-      const u=svgToImageUrl(t);
-      if(!u)return toast('Could not read that SVG file.','error',6000);
-      load(u,f.name,true);
-    }).catch(()=>toast('Could not read that SVG file.','error',6000));
-    return;
-  }
-  const u=URL.createObjectURL(f);load(u,f.name,true);
-}
-const drop=$('#drop'),file=$('#file');
-drop.onclick=()=>file.click();drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click()}};
-file.onchange=()=>{pick(file.files[0]);file.value=''};
-['dragenter','dragover'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add('over')}));
-['dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove('over')}));
-drop.addEventListener('drop',e=>pick(e.dataTransfer.files[0]));
-addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])][0];if(f)pick(f)});
-$('#sample').onclick=()=>{
-  const c=document.createElement('canvas');c.width=600;c.height=400;const x=c.getContext('2d');
-  const g=x.createRadialGradient(300,200,10,300,200,300);g.addColorStop(0,'#fff');g.addColorStop(1,'#222');x.fillStyle=g;x.fillRect(0,0,600,400);
-  x.fillStyle='#000';x.font='bold 190px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('3D',300,215);
-  x.strokeStyle='#fff';x.lineWidth=10;x.beginPath();x.arc(300,200,170,0,7);x.stroke();
-  load(c.toDataURL(),'Sample image');
-};
-
-/* ---------- height grid → triangles ---------- */
-function bgMask(d,W,H,tol,allBg){
-  const n=W*H,solid=new Uint8Array(n).fill(1);
-  const corners=[[0,0],[W-1,0],[0,H-1],[W-1,H-1]];
-  let trans=0;for(const[cx,cy]of corners)if(d[(cy*W+cx)*4+3]<200)trans++;
-  if(trans>=2){for(let i=0;i<n;i++)if(d[i*4+3]<128)solid[i]=0;return solid}
-  let br=0,bg=0,bb=0;for(const[cx,cy]of corners){const k=(cy*W+cx)*4;br+=d[k];bg+=d[k+1];bb+=d[k+2]}
-  br/=4;bg/=4;bb/=4;
-  if(allBg){
-    for(let i=0;i<n;i++){const k=i*4;if(d[k+3]<128||Math.hypot(d[k]-br,d[k+1]-bg,d[k+2]-bb)<=tol)solid[i]=0}
-    return solid;
-  }
-  const vis=new Uint8Array(n),q=new Int32Array(n);let qh=0,qt=0;
-  const push=(x,y)=>{const idx=y*W+x;if(vis[idx])return;const k=idx*4;if(d[k+3]<25||Math.hypot(d[k]-br,d[k+1]-bg,d[k+2]-bb)<=tol){vis[idx]=1;q[qt++]=idx}};
-  for(let x=0;x<W;x++){push(x,0);push(x,H-1)}
-  for(let y=1;y<H-1;y++){push(0,y);push(W-1,y)}
-  while(qh<qt){
-    const idx=q[qh++],x=idx%W,y=(idx/W)|0;solid[idx]=0;
-    if(x>0)push(x-1,y);if(x<W-1)push(x+1,y);if(y>0)push(x,y-1);if(y<H-1)push(x,y+1);
-  }
-  return solid;
-}
-function rdp(pts,eps){
-  const n=pts.length;if(n<3)return pts;
-  const keep=new Uint8Array(n);keep[0]=1;keep[n-1]=1;const st=[[0,n-1]];
-  while(st.length){
-    const[a,b]=st.pop();if(b-a<2)continue;
-    const ax=pts[a].x,ay=pts[a].y,dx=pts[b].x-ax,dy=pts[b].y-ay,len=Math.hypot(dx,dy);
-    let mx=0,idx=a;
-    for(let i=a+1;i<b;i++){const dist=len<1e-6?Math.hypot(pts[i].x-ax,pts[i].y-ay):Math.abs(dy*pts[i].x-dx*pts[i].y+pts[b].x*ay-pts[b].y*ax)/len;if(dist>mx){mx=dist;idx=i}}
-    if(mx>eps){keep[idx]=1;st.push([a,idx],[idx,b])}
-  }
-  const out=[];for(let i=0;i<n;i++)if(keep[i])out.push(pts[i]);
-  return out;
-}
-function chaikin(pts,passes=2){
-  let cur=pts;
-  for(let p=0;p<passes;p++){
-    const n=cur.length;if(n<3)break;const nxt=[];
-    for(let i=0;i<n;i++){const a=cur[i],b=cur[(i+1)%n];nxt.push({x:a.x*.75+b.x*.25,y:a.y*.75+b.y*.25},{x:a.x*.25+b.x*.75,y:a.y*.25+b.y*.75})}
-    cur=nxt;
-  }
-  return cur;
-}
-function pip(pt,poly){
-  let inside=false;
-  for(let i=0,j=poly.length-1;i<poly.length;j=i++){const xi=poly[i].x,yi=poly[i].y,xj=poly[j].x,yj=poly[j].y;if(((yi>pt.y)!==(yj>pt.y))&&(pt.x<(xj-xi)*(pt.y-yi)/(yj-yi+1e-12)+xi))inside=!inside}
-  return inside;
-}
-function maskToShapes(mask,W,H,widthMm){
-  const pw=W+2,M=(x,y)=>(x>=1&&x<=W&&y>=1&&y<=H)?mask[(y-1)*W+(x-1)]:0,edges=new Map();
-  const addE=(x1,y1,x2,y2,dir)=>{const k=x1+y1*(pw+1);let l=edges.get(k);if(!l){l=[];edges.set(k,l)}l.push({x1,y1,x2,y2,dir,used:false})};
-  for(let y=1;y<=H;y++)for(let x=1;x<=W;x++){
-    if(!M(x,y))continue;
-    if(!M(x,y-1))addE(x,y,x+1,y,0);if(!M(x+1,y))addE(x+1,y,x+1,y+1,1);
-    if(!M(x,y+1))addE(x+1,y+1,x,y+1,2);if(!M(x-1,y))addE(x,y+1,x,y,3);
-  }
-  const loops=[];
-  for(const list of edges.values())for(const e of list){
-    if(e.used)continue;const pts=[];let cur=e;
-    while(cur&&!cur.used){
-      cur.used=true;pts.push({x:cur.x1,y:cur.y1});
-      const nxtList=edges.get(cur.x2+cur.y2*(pw+1));if(!nxtList)break;
-      const pref=(cur.dir+3)%4;let best=null,bestScore=9;
-      for(const cand of nxtList){if(cand.used)continue;const sc=(cand.dir-pref+4)%4;if(sc<bestScore){bestScore=sc;best=cand}}
-      cur=best;
+  <script type="module" src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
-    if(pts.length>=4){
-      let area=0;for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];area+=a.x*b.y-b.x*a.y}
-      if(Math.abs(area)*.5>=Math.max(8,W*H*0.00012))loops.push({pts,area:Math.abs(area)*.5});
-    }
-  }
-  const sc=widthMm/W;
-  const smooth=loops.sort((a,b)=>b.area-a.area).map(l=>{
-    let p=l.pts,far=0,fdist=0;
-    for(let i=1;i<p.length;i++){const dd=Math.hypot(p[i].x-p[0].x,p[i].y-p[0].y);if(dd>fdist){fdist=dd;far=i}}
-    const p1=rdp(p.slice(0,far+1),.85),p2=rdp([...p.slice(far),p[0]],.85);
-    const simp=p1.slice(0,-1).concat(p2.slice(0,-1));
-    const sm=chaikin(simp.length>=3?simp:p,2);
-    return{pts:sm.map(q=>new THREE.Vector2((q.x-1)*sc,(H+1-q.y)*sc)),area:l.area};
-  }).filter(l=>l.pts.length>=3);
-  const shapes=[],meta=[];
-  for(let i=0;i<smooth.length;i++){
-    const L=smooth[i];let parent=-1,depth=0;
-    for(let j=0;j<i;j++)if(pip(L.pts[0],smooth[j].pts)){depth++;if(meta[j].depth%2===0)parent=meta[j].shapeIdx}
-    if(depth%2===0){const s=new THREE.Shape(L.pts);meta.push({depth,shapeIdx:shapes.length});shapes.push(s)}
-    else{meta.push({depth,shapeIdx:-1});if(parent>=0)shapes[parent].holes.push(new THREE.Path(L.pts))}
-  }
-  return shapes;
-}
-function heights(){
-  const iw=img.naturalWidth||img.width||1,ih=img.naturalHeight||img.height||1;
-  const W=val('detail'),H=Math.max(2,Math.round(W*ih/iw));
-  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});
-  const rm=$('#rmbg').checked,cut=rm&&$('#cutout').checked;
-  if(!rm){x.fillStyle='#fff';x.fillRect(0,0,W,H)}else x.clearRect(0,0,W,H);
-  x.imageSmoothingQuality='high';x.drawImage(img,0,0,W,H);
-  const d=x.getImageData(0,0,W,H).data,n=W*H;let l=new Float32Array(n);
-  const solid=rm?bgMask(d,W,H,val('bgtol'),cut):null;
-  if(solid&&$('#invert').checked)for(let i=0;i<n;i++)solid[i]=1-solid[i];
-  const k=val('contrast'),g=1/val('gamma');
-  for(let i=0;i<n;i++){let v=(.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2])/255;l[i]=Math.min(1,Math.max(0,(Math.pow(v,g)-.5)*k+.5))}
-  for(let p=0;p<val('smooth');p++){const o=new Float32Array(n);
-    for(let j=0;j<H;j++)for(let i=0;i<W;i++){let s=0,c=0;for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const a=i+di,b=j+dj;if(a>=0&&b>=0&&a<W&&b<H){const q=l[b*W+a],wt=Math.exp(-((q-l[j*W+i])**2)/.03);s+=wt*q;c+=wt}}o[j*W+i]=s/c}l=o}
-  let minT=val('minT'),maxT=val('maxT');
-  if(minT>=maxT){minT=maxT-.2;toast('Min thickness must be lower than max thickness – adjusted automatically.','warn')}
-  const inv=$('#invert').checked,h=new Float32Array(n);
-  for(let i=0;i<n;i++){let t=mode==='litho'?1-l[i]:l[i];if(inv)t=1-t;h[i]=solid&&!solid[i]?minT:minT+t*(maxT-minT)}
-  const s=val('width')/(W-1),f=Math.round(val('frame')/s);
-  if(f)for(let j=0;j<H;j++)for(let i=0;i<W;i++)if(i<f||j<f||i>=W-f||j>=H-f)h[j*W+i]=maxT;
-  return {h,W,H,s,solid:cut?solid:null};
-}
-function build({h,W,H,s,solid}){
-  const v=(i,j)=>[i*s,(H-1-j)*s,h[j*W+i]],b=(i,j)=>[i*s,(H-1-j)*s,0];
-  if(!solid){
-    const n=4*(W-1)*(H-1)+4*(W-1)+4*(H-1),a=new Float32Array(n*9);let k=0;
-    const T=(p,q,r)=>{a[k++]=p[0];a[k++]=p[1];a[k++]=p[2];a[k++]=q[0];a[k++]=q[1];a[k++]=q[2];a[k++]=r[0];a[k++]=r[1];a[k++]=r[2]};
-    const Q=(i1,j1,i2,j2)=>{const p=v(i1,j1),q=v(i2,j2),bp=b(i1,j1),bq=b(i2,j2);T(bp,q,bq);T(bp,p,q)};
-    for(let j=0;j<H-1;j++)for(let i=0;i<W-1;i++){
-      T(v(i,j),v(i,j+1),v(i+1,j));T(v(i+1,j),v(i,j+1),v(i+1,j+1));
-      T(b(i,j),b(i+1,j),b(i,j+1));T(b(i+1,j),b(i+1,j+1),b(i,j+1));}
-    for(let i=0;i<W-1;i++){Q(i,0,i+1,0);Q(i+1,H-1,i,H-1)}
-    for(let j=0;j<H-1;j++){Q(W-1,j,W-1,j+1);Q(0,j+1,0,j)}
-    return a;
-  }
-  const shapes=maskToShapes(solid,W,H,val('width'));
-  if(!shapes.length)return build({h,W,H,s,solid:null});
-  const d=val('maxT'),bv=Math.min(.4,d*.12);
-  const eg=new THREE.ExtrudeGeometry(shapes,{depth:d,bevelEnabled:true,bevelThickness:bv,bevelSize:Math.min(.35,val('width')*.004),bevelSegments:3,curveSegments:12});
-  const nonIdx=eg.index?eg.toNonIndexed():eg;
-  const out=new Float32Array(nonIdx.attributes.position.array);
-  eg.dispose();if(nonIdx!==eg)nonIdx.dispose();
-  return out;
-}
-function update(){
-  if(!img)return;
-  try{
-    const g=heights();tris=build(g);const w0=val('width'),h0=w0*(g.H-1)/(g.W-1);bend(w0,h0);
-    if(!val('curve')&&!val('dome'))addOns(w0,h0);else if(($('#hang').checked||$('#stand').checked)&&!warned){warned=1;toast('Hanging loop and stand base only work on flat plates (Curve and Dome at 0).','warn',6000)}
-    stl=null;
-    const w=val('width'),hh=w*(g.H-1)/(g.W-1),nt=tris.length/9;
-    $('#stats').innerHTML='';
-    [`📐 ${w.toFixed(0)} × ${hh.toFixed(0)} × ${val('maxT')} mm`,`🔺 ${nt.toLocaleString()} triangles`,`💾 ≈ ${(nt*50/1048576).toFixed(1)} MB`].forEach(t=>{const e=document.createElement('span');e.className='inset';e.textContent=t;$('#stats').append(e)});
-    $('#dl').disabled=$('#dl3').disabled=false;paint();
-  }catch(e){toast('Could not build the 3D model. Try lowering the Detail slider.','error',6000)}
-}
-function paint(){
-  if(!renderer||!tris)return;
-  if(mesh){scene.remove(mesh);mesh.geometry.dispose()}
-  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(tris,3));geo.computeVertexNormals();geo.center();
-  const dark=document.documentElement.dataset.theme==='dark';
-  const bk=$('#back').checked;stage.style.background=bk?'#15161b':'';let mat;
-  if(bk){const n=th.length,c=new Float32Array(n*3),a=val('minT'),b=Math.max(.1,val('maxT')-a);
-    for(let i=0;i<n;i++){const t=Math.min(1,Math.max(0,(th[i]-a)/b)),L=1-.88*t;c[i*3]=L;c[i*3+1]=.92*L;c[i*3+2]=.72*L}
-    geo.setAttribute('color',new THREE.BufferAttribute(c,3));mat=new THREE.MeshBasicMaterial({vertexColors:true})}
-  else{const mt=MATS[matKey]||MATS.matte;mat=new THREE.MeshPhysicalMaterial({color:fil,roughness:mt.r,metalness:mt.m,clearcoat:mt.cc||0,envMapIntensity:mt.env||1})}
-  mesh=new THREE.Mesh(geo,mat);
-  scene.add(mesh);
-  if(!fitted){geo.computeBoundingSphere();const r=geo.boundingSphere.radius;camera.position.set(0,-r*.35,r*2.6);controls.target.set(0,0,0);controls.update();fitted=true}
-}
-
-/* ---------- STL export ---------- */
-$('#dl').onclick=()=>{
-  if(!tris)return toast('Upload a photo first, then download your STL.','error');
-  try{
-    const nt=tris.length/9,buf=new ArrayBuffer(84+nt*50),dv=new DataView(buf);
-    new TextEncoder().encodeInto('Photo to 3D Relief - wondermayank.in',new Uint8Array(buf,0,80));dv.setUint32(80,nt,true);
-    let o=84;
-    for(let t=0;t<nt;t++){
-      const p=t*9,ux=tris[p+3]-tris[p],uy=tris[p+4]-tris[p+1],uz=tris[p+5]-tris[p+2],vx=tris[p+6]-tris[p],vy=tris[p+7]-tris[p+1],vz=tris[p+8]-tris[p+2];
-      let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const L=Math.hypot(nx,ny,nz)||1;
-      dv.setFloat32(o,nx/L,true);dv.setFloat32(o+4,ny/L,true);dv.setFloat32(o+8,nz/L,true);o+=12;
-      for(let q=0;q<9;q++){dv.setFloat32(o,tris[p+q],true);o+=4}o+=2;
-    }
-    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'model/stl'}));
-    a.download=`relief-${mode==='litho'?'lithophane':'heightmap'}-${val('width')}mm.stl`;document.body.append(a);a.click();a.remove();
-    toast('STL downloaded! Open it in your slicer to print.','success');
-  }catch(e){toast('STL export failed – the model may be too large. Lower the Detail slider.','error',6000)}
-};
-
-try{const r=location.hash.slice(1)?atob(location.hash.slice(1)):ls.get('3dp-set');if(r)apply(JSON.parse(r))}catch(e){}
-/* ---------- intro.js ---------- */
-function tour(){
-  if(!window.introJs)return toast('Guide could not load. Check your connection and reload.','error');
-  introJs().setOptions({nextLabel:'Next →',prevLabel:'← Back',doneLabel:'Done ✓',showProgress:false,showBullets:true,exitOnOverlayClick:true,scrollToElement:true}).oncomplete(()=>ls.set('3dp-tour','1')).onexit(()=>ls.set('3dp-tour','1')).start();
-}
-$('#guide').onclick=tour;
-if(!ls.get('3dp-tour'))setTimeout(tour,700);
-</script>
+  </script>
 </body>
 </html>

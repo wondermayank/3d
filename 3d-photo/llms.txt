@@ -1,16 +1,7 @@
-# Photo to 3D Relief
-
-> Free, private, in-browser tool that turns a photo into a 3D-printable lithophane or heightmap relief and exports a binary STL file. By wondermayank (https://wondermayank.in).
-
-URL: https://3d.wondermayank.in/3d-photo/
-
-## What it does
-- Upload, drag-and-drop or paste a JPG/PNG/WebP photo (up to 25 MB). Nothing is uploaded to a server.
-- Modes: Lithophane (dark = thicker, light shines through) and Heightmap (bright = higher).
-- Controls: width (mm), max/min thickness, detail, contrast, smoothing, invert.
-- Live 3D preview (Three.js), then one-click STL download for Cura, PrusaSlicer, Bambu Studio, etc.
-- Installable PWA, works offline after first load.
-
-## Links
-- Creator: https://wondermayank.in
-- Sitemap: https://3d.wondermayank.in/3d-photo/sitemap.xml
+# wonder3d
+wonder3d is a free, browser-based 3D Logo & SVG/Image-to-3D Studio.
+- Upload SVG, PNG, JPG, or WebP logos (or paste raw SVG markup)
+- Extrude into 3D with bevels and optional coin/medallion backplates
+- Customize PBR finishes (Glossy, Metallic, Chrome, Gold, Glass, Neon, Matte, Clay) and studio lighting
+- Animate with 360° spin, turntable, wobble, coin flip, and pulse presets
+- Export 3D models (GLB, STL, OBJ), PNG snapshots, and seamless 360° WebM video loops
