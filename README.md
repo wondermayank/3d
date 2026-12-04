@@ -64,6 +64,17 @@ flowchart LR
     U --> U1["3D Converter, 3D Printing Helper"]
 ```
 
+## ✨ Recent Updates
+
+- **3D Engine Upgrade (`3d-photo` & `3d-text`)**: Updated Three.js to `0.170.0` with `ACESFilmicToneMapping`, `SRGBColorSpace`, and 3-point studio lighting (`key`, `fill`, `rim`).
+- **SVG & Image to 3D (`3d-text`)**:
+  - Fixed SVG extrusion to support both **filled shapes** and **stroke/outline-only SVGs**, smoother curves, and complex paths.
+  - Added **Image to 3D** (`PNG`, `JPG`, `WebP`, `GIF`) with automatic **background removal**, **Bg tolerance** slider, **true 3D cutout** geometry (watertight side walls, no flat rectangular slab), and **Original colours** toggle.
+- **Background Removal, Cutout & Metallic Shades (`3d-photo`)**:
+  - Fixed SVG image loading (`viewBox` aspect-ratio preservation) and file extension fallback.
+  - Added **Remove background**, **Bg tolerance**, and **Cutout (no background slab)** options for clean 3D logo/subject cutouts.
+  - Added **Material** finishes (`Matte`, `Glossy`, `Silver`, `Gold`, `Rose Gold`, `Bronze`, `Chrome`) with a procedural studio environment map, plus **Shade** lighting presets (`Studio`, `Warm`, `Cool`, `Dramatic`).
+
 ## 🧭 Which tool should I use?
 
 | I want to... | Use |
