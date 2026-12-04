@@ -350,13 +350,17 @@ $('#sample').onclick=()=>{
 };
 
 /* ---------- height grid → triangles ---------- */
-function bgMask(d,W,H,tol){
+function bgMask(d,W,H,tol,allBg){
   const n=W*H,solid=new Uint8Array(n).fill(1);
   const corners=[[0,0],[W-1,0],[0,H-1],[W-1,H-1]];
   let trans=0;for(const[cx,cy]of corners)if(d[(cy*W+cx)*4+3]<200)trans++;
-  if(trans>=2){for(let i=0;i<n;i++)if(d[i*4+3]<25)solid[i]=0;return solid}
+  if(trans>=2){for(let i=0;i<n;i++)if(d[i*4+3]<128)solid[i]=0;return solid}
   let br=0,bg=0,bb=0;for(const[cx,cy]of corners){const k=(cy*W+cx)*4;br+=d[k];bg+=d[k+1];bb+=d[k+2]}
   br/=4;bg/=4;bb/=4;
+  if(allBg){
+    for(let i=0;i<n;i++){const k=i*4;if(d[k+3]<128||Math.hypot(d[k]-br,d[k+1]-bg,d[k+2]-bb)<=tol)solid[i]=0}
+    return solid;
+  }
   const vis=new Uint8Array(n),q=new Int32Array(n);let qh=0,qt=0;
   const push=(x,y)=>{const idx=y*W+x;if(vis[idx])return;const k=idx*4;if(d[k+3]<25||Math.hypot(d[k]-br,d[k+1]-bg,d[k+2]-bb)<=tol){vis[idx]=1;q[qt++]=idx}};
   for(let x=0;x<W;x++){push(x,0);push(x,H-1)}
@@ -367,15 +371,84 @@ function bgMask(d,W,H,tol){
   }
   return solid;
 }
+function rdp(pts,eps){
+  const n=pts.length;if(n<3)return pts;
+  const keep=new Uint8Array(n);keep[0]=1;keep[n-1]=1;const st=[[0,n-1]];
+  while(st.length){
+    const[a,b]=st.pop();if(b-a<2)continue;
+    const ax=pts[a].x,ay=pts[a].y,dx=pts[b].x-ax,dy=pts[b].y-ay,len=Math.hypot(dx,dy);
+    let mx=0,idx=a;
+    for(let i=a+1;i<b;i++){const dist=len<1e-6?Math.hypot(pts[i].x-ax,pts[i].y-ay):Math.abs(dy*pts[i].x-dx*pts[i].y+pts[b].x*ay-pts[b].y*ax)/len;if(dist>mx){mx=dist;idx=i}}
+    if(mx>eps){keep[idx]=1;st.push([a,idx],[idx,b])}
+  }
+  const out=[];for(let i=0;i<n;i++)if(keep[i])out.push(pts[i]);
+  return out;
+}
+function chaikin(pts,passes=2){
+  let cur=pts;
+  for(let p=0;p<passes;p++){
+    const n=cur.length;if(n<3)break;const nxt=[];
+    for(let i=0;i<n;i++){const a=cur[i],b=cur[(i+1)%n];nxt.push({x:a.x*.75+b.x*.25,y:a.y*.75+b.y*.25},{x:a.x*.25+b.x*.75,y:a.y*.25+b.y*.75})}
+    cur=nxt;
+  }
+  return cur;
+}
+function pip(pt,poly){
+  let inside=false;
+  for(let i=0,j=poly.length-1;i<poly.length;j=i++){const xi=poly[i].x,yi=poly[i].y,xj=poly[j].x,yj=poly[j].y;if(((yi>pt.y)!==(yj>pt.y))&&(pt.x<(xj-xi)*(pt.y-yi)/(yj-yi+1e-12)+xi))inside=!inside}
+  return inside;
+}
+function maskToShapes(mask,W,H,widthMm){
+  const pw=W+2,M=(x,y)=>(x>=1&&x<=W&&y>=1&&y<=H)?mask[(y-1)*W+(x-1)]:0,edges=new Map();
+  const addE=(x1,y1,x2,y2,dir)=>{const k=x1+y1*(pw+1);let l=edges.get(k);if(!l){l=[];edges.set(k,l)}l.push({x1,y1,x2,y2,dir,used:false})};
+  for(let y=1;y<=H;y++)for(let x=1;x<=W;x++){
+    if(!M(x,y))continue;
+    if(!M(x,y-1))addE(x,y,x+1,y,0);if(!M(x+1,y))addE(x+1,y,x+1,y+1,1);
+    if(!M(x,y+1))addE(x+1,y+1,x,y+1,2);if(!M(x-1,y))addE(x,y+1,x,y,3);
+  }
+  const loops=[];
+  for(const list of edges.values())for(const e of list){
+    if(e.used)continue;const pts=[];let cur=e;
+    while(cur&&!cur.used){
+      cur.used=true;pts.push({x:cur.x1,y:cur.y1});
+      const nxtList=edges.get(cur.x2+cur.y2*(pw+1));if(!nxtList)break;
+      const pref=(cur.dir+3)%4;let best=null,bestScore=9;
+      for(const cand of nxtList){if(cand.used)continue;const sc=(cand.dir-pref+4)%4;if(sc<bestScore){bestScore=sc;best=cand}}
+      cur=best;
+    }
+    if(pts.length>=4){
+      let area=0;for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];area+=a.x*b.y-b.x*a.y}
+      if(Math.abs(area)*.5>=Math.max(8,W*H*0.00012))loops.push({pts,area:Math.abs(area)*.5});
+    }
+  }
+  const sc=widthMm/W;
+  const smooth=loops.sort((a,b)=>b.area-a.area).map(l=>{
+    let p=l.pts,far=0,fdist=0;
+    for(let i=1;i<p.length;i++){const dd=Math.hypot(p[i].x-p[0].x,p[i].y-p[0].y);if(dd>fdist){fdist=dd;far=i}}
+    const p1=rdp(p.slice(0,far+1),.85),p2=rdp([...p.slice(far),p[0]],.85);
+    const simp=p1.slice(0,-1).concat(p2.slice(0,-1));
+    const sm=chaikin(simp.length>=3?simp:p,2);
+    return{pts:sm.map(q=>new THREE.Vector2((q.x-1)*sc,(H+1-q.y)*sc)),area:l.area};
+  }).filter(l=>l.pts.length>=3);
+  const shapes=[],meta=[];
+  for(let i=0;i<smooth.length;i++){
+    const L=smooth[i];let parent=-1,depth=0;
+    for(let j=0;j<i;j++)if(pip(L.pts[0],smooth[j].pts)){depth++;if(meta[j].depth%2===0)parent=meta[j].shapeIdx}
+    if(depth%2===0){const s=new THREE.Shape(L.pts);meta.push({depth,shapeIdx:shapes.length});shapes.push(s)}
+    else{meta.push({depth,shapeIdx:-1});if(parent>=0)shapes[parent].holes.push(new THREE.Path(L.pts))}
+  }
+  return shapes;
+}
 function heights(){
   const iw=img.naturalWidth||img.width||1,ih=img.naturalHeight||img.height||1;
   const W=val('detail'),H=Math.max(2,Math.round(W*ih/iw));
   const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});
-  const rm=$('#rmbg').checked;
+  const rm=$('#rmbg').checked,cut=rm&&$('#cutout').checked;
   if(!rm){x.fillStyle='#fff';x.fillRect(0,0,W,H)}else x.clearRect(0,0,W,H);
   x.imageSmoothingQuality='high';x.drawImage(img,0,0,W,H);
   const d=x.getImageData(0,0,W,H).data,n=W*H;let l=new Float32Array(n);
-  const solid=rm?bgMask(d,W,H,val('bgtol')):null;
+  const solid=rm?bgMask(d,W,H,val('bgtol'),cut):null;
+  if(solid&&$('#invert').checked)for(let i=0;i<n;i++)solid[i]=1-solid[i];
   const k=val('contrast'),g=1/val('gamma');
   for(let i=0;i<n;i++){let v=(.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2])/255;l[i]=Math.min(1,Math.max(0,(Math.pow(v,g)-.5)*k+.5))}
   for(let p=0;p<val('smooth');p++){const o=new Float32Array(n);
@@ -386,7 +459,7 @@ function heights(){
   for(let i=0;i<n;i++){let t=mode==='litho'?1-l[i]:l[i];if(inv)t=1-t;h[i]=solid&&!solid[i]?minT:minT+t*(maxT-minT)}
   const s=val('width')/(W-1),f=Math.round(val('frame')/s);
   if(f)for(let j=0;j<H;j++)for(let i=0;i<W;i++)if(i<f||j<f||i>=W-f||j>=H-f)h[j*W+i]=maxT;
-  return {h,W,H,s,solid:rm&&$('#cutout').checked?solid:null};
+  return {h,W,H,s,solid:cut?solid:null};
 }
 function build({h,W,H,s,solid}){
   const v=(i,j)=>[i*s,(H-1-j)*s,h[j*W+i]],b=(i,j)=>[i*s,(H-1-j)*s,0];
@@ -401,22 +474,14 @@ function build({h,W,H,s,solid}){
     for(let j=0;j<H-1;j++){Q(W-1,j,W-1,j+1);Q(0,j+1,0,j)}
     return a;
   }
-  const active=new Uint8Array((W-1)*(H-1));let any=false;
-  for(let j=0;j<H-1;j++)for(let i=0;i<W-1;i++)if(solid[j*W+i]+solid[j*W+i+1]+solid[(j+1)*W+i]+solid[(j+1)*W+i+1]>=3){active[j*(W-1)+i]=1;any=true}
-  if(!any)return build({h,W,H,s,solid:null});
-  const a=[];
-  const T=(p,q,r)=>{a.push(p[0],p[1],p[2],q[0],q[1],q[2],r[0],r[1],r[2])};
-  const Q=(i1,j1,i2,j2)=>{const p=v(i1,j1),q=v(i2,j2),bp=b(i1,j1),bq=b(i2,j2);T(bp,q,bq);T(bp,p,q)};
-  for(let j=0;j<H-1;j++)for(let i=0;i<W-1;i++){
-    if(!active[j*(W-1)+i])continue;
-    T(v(i,j),v(i,j+1),v(i+1,j));T(v(i+1,j),v(i,j+1),v(i+1,j+1));
-    T(b(i,j),b(i+1,j),b(i,j+1));T(b(i+1,j),b(i+1,j+1),b(i,j+1));
-    if(j===0||!active[(j-1)*(W-1)+i])Q(i,0+j,i+1,0+j);
-    if(j===H-2||!active[(j+1)*(W-1)+i])Q(i+1,j+1,i,j+1);
-    if(i===W-2||!active[j*(W-1)+i+1])Q(i+1,j,i+1,j+1);
-    if(i===0||!active[j*(W-1)+i-1])Q(i,j+1,i,j);
-  }
-  return new Float32Array(a);
+  const shapes=maskToShapes(solid,W,H,val('width'));
+  if(!shapes.length)return build({h,W,H,s,solid:null});
+  const d=val('maxT'),bv=Math.min(.4,d*.12);
+  const eg=new THREE.ExtrudeGeometry(shapes,{depth:d,bevelEnabled:true,bevelThickness:bv,bevelSize:Math.min(.35,val('width')*.004),bevelSegments:3,curveSegments:12});
+  const nonIdx=eg.index?eg.toNonIndexed():eg;
+  const out=new Float32Array(nonIdx.attributes.position.array);
+  eg.dispose();if(nonIdx!==eg)nonIdx.dispose();
+  return out;
 }
 function update(){
   if(!img)return;
